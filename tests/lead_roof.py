@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(1800)
 
     state = page.evaluate("""(() => {
-      const o = Y.find(x => x.ad === "Aşçılar Hamamı hizasındaki yeni hizmet yapısı");
+      const o = Y.find(x => x.id === "cook-kitchen-service");
       if (!o) return {found:false};
       return {
         found:true,
@@ -35,7 +35,7 @@ with sync_playwright() as p:
     assert state.get("length") > state.get("width"), "Building must run parallel to the chimney row"
 
     page.evaluate("""(() => {
-      const o = Y.find(x => x.ad === "Aşçılar Hamamı hizasındaki yeni hizmet yapısı");
+      const o = Y.find(x => x.id === "cook-kitchen-service");
       sec_(o, false);
     })()""")
     if page.locator(".genis").count():
