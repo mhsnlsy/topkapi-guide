@@ -54,7 +54,7 @@ const kayit={};for(const i in ES)ES[i].forEach(n=>kayit[n]=+i);
 const bolum=n=>Tt("sec")(n);
 const $=s=>document.getElementById(s);
 let L='en';try{L=localStorage.getItem('dil')==='tr'?'tr':'en'}catch(e){}
-const S={en:{hb:'About the Harem',hint:'Tip: tap empty ground inside the Harem for an introduction.',info:'Info',tiles:'Tiles',nums:'Numbers',iso:'Isometric',isoT:'Parallel-projection isometric view',rotL:'Rotate 90° left',rotR:'Rotate 90° right',top:'Top view',tour:'Tour',full:'Fullscreen',src:'Sources',other:'Türkçe',
+const S={en:{hb:'About the Harem',avlu:'About the Second Courtyard',hint:'Tip: tap empty ground inside the Harem or the Second Courtyard for an introduction.',info:'Info',tiles:'Tiles',nums:'Numbers',iso:'Isometric',isoT:'Parallel-projection isometric view',rotL:'Rotate 90° left',rotR:'Rotate 90° right',top:'Top view',tour:'Tour',full:'Fullscreen',src:'Sources',other:'Türkçe',
 ara:'Name or no.',araA:'Search buildings',notfound:'Not found',nowebgl:'3D view (WebGL) could not be started on this device.',bibh:'Bibliography',
 bibyk2:'“Ottoman Imperial Harem” and “Cariye.” Wikipedia. Accessed 4 December 2026; “The Imperial Harem and Its Residents,” chapter, Cambridge University Press. (Used for the general introduction to the Harem: population figures, origin of the concubines, eunuchs.)',bibyk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Accessed 4 December 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/. (Numbered plan and building names.)',
 bibn:'Masses were placed by hand over the plan image; heights, domes and façade details are representative. This is not a measured survey or a restitution.',
@@ -66,7 +66,7 @@ bu:'Building',ti:'Tiles',pan:n=>`This section catalogues ${n} tile panels.`,none
 anlat:{0:'Tap a building or type its name or number above. Pick a century below to watch the palace grow.',15:'Mehmed II founds the palace; the main building starts in the 1460s and is completed with the walls in 1478.',16:'The Harem grows; Sinan builds the Murad III Pavilion and Iznik tiles come to the fore.',17:'The Harem is renewed after the fire of 1665; the Revan (1635–36) and Baghdad (1639) pavilions are built.',18:'The Library of Ahmed III (1718), the Osman III Pavilion and Baroque renewals.',19:'The Mecidiye Pavilion and the last repairs.'},
 don:[[0,'Today','Whole plan'],[15,'15th c.','Founding, Mehmed II'],[16,'16th c.','Sinan; the Harem grows'],[17,'17th c.','After the fires; pavilions'],[18,'18th c.','Baroque renewals'],[19,'19th c.','Last additions']],
 sec:n=>n<=11&&n!==9||n>=22&&n<=25?'Around the Second Courtyard':(n>=26&&n<=47)?'Third Courtyard (Enderun)':n>=49&&n<=58?'Fourth Courtyard and gardens':n>=59?'Harem and surroundings':'Between the Council and the Harem'},
-tr:{hb:'Harem hakkında',hint:'İpucu: Harem içinde boş bir zemine dokunun, tanıtım yazısı açılır.',info:'Bilgi',tiles:'Çiniler',nums:'Numaralar',iso:'İzometrik',isoT:'Paralel izdüşümlü izometrik görünüm',rotL:'Sola 90° döndür',rotR:'Sağa 90° döndür',top:'Kuşbakışı',tour:'Sunum',full:'Tam ekran',src:'Kaynaklar',other:'English',
+tr:{hb:'Harem hakkında',avlu:'İkinci Avlu hakkında',hint:'İpucu: Harem veya İkinci Avlu içindeki boş zemine dokunun, tanıtım yazısı açılsın.',info:'Bilgi',tiles:'Çiniler',nums:'Numaralar',iso:'İzometrik',isoT:'Paralel izdüşümlü izometrik görünüm',rotL:'Sola 90° döndür',rotR:'Sağa 90° döndür',top:'Kuşbakışı',tour:'Sunum',full:'Tam ekran',src:'Kaynaklar',other:'English',
 ara:'Yapı adı veya no',araA:'Yapı ara',notfound:'Bulunamadı',nowebgl:'Bu cihazda 3B görünüm (WebGL) açılamadı.',bibh:'Kaynakça',
 bibyk2:'“Ottoman Imperial Harem” ve “Cariye.” Wikipedia. Erişim 4 Aralık 2026; “The Imperial Harem and Its Residents,” bölüm, Cambridge University Press. (Harem genel tanıtımı için: nüfus verileri, cariyelerin kökeni, hadımlar.)',bibyk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Erişim 4 Aralık 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/. (Numaralı plan ve yapı adları.)',
 bibn:'Kütleler plan görseli üzerinden elle yerleştirildi; yükseklik, kubbe ve cephe ayrıntıları temsilîdir. Rölöve veya restitüsyon değildir.',
@@ -230,13 +230,14 @@ if(cini){const c=ciniRenk(o);if(c){duvar=c;kur=c}else{duvar=0xd8d3c8;kur=0xb4b8b
 if(sec===o){duvar=0xd9663f;kur=0xb04a2a;op=1}
 for(const k in m){m[k].transparent=op<1;m[k].opacity=op;m[k].depthWrite=op===1;m[k].needsUpdate=true}m.duvar.color.setHex(duvar);{const RK=kur===0xc9ced5?0xd9dde3:kur;m.kursun.color.setHex(kur);m.kiremit.color.setHex(RK);m.kubbe.color.setHex(RK)}m.hat.transparent=true;m.hat.opacity=.30*op;m.hat.depthWrite=false;
 o.g.traverse(c=>{if(c.isMesh)c.castShadow=op===1})})}
-let mini=true,hg=false;
-function kartBar(){const p=$('panel'),b=document.createElement('div');b.className='bar';p.classList.toggle('mini',mini&&!!(sec||hg));
+let mini=true,hg=false,ag=false;
+function kartBar(){const p=$('panel'),b=document.createElement('div');b.className='bar';p.classList.toggle('mini',mini&&!!(sec||hg||ag));
 if(sec||hg){const g=document.createElement('button');g.className='genis';const yaz=()=>{g.textContent=mini?Tt('more'):Tt('less');g.setAttribute('aria-expanded',!mini)};yaz();g.onclick=()=>{mini=!mini;p.classList.toggle('mini',mini);p.scrollTop=0;yaz()};b.appendChild(g)}
 const x=document.createElement('button');x.className='kapat';x.textContent='✕';x.setAttribute('aria-label',Tt('close'));x.onclick=kartKapat;b.appendChild(x);p.prepend(b)}
-function kartKapat(){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false);if(sec||hg){sec=null;hg=false;boya();panel();pinKur()}}
+function kartKapat(){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false);if(sec||hg||ag){sec=null;hg=false;ag=false;boya();panel();pinKur()}}
 const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
-function haremAc(){sec=null;hg=true;mini=true;$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true);boya();panel();pinKur();if(uz>2500)git(new THREE.Vector3(X(300),0,Z(1100)),1700)}
+function haremAc(){sec=null;hg=true;ag=false;mini=true;$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true);boya();panel();pinKur();if(uz>2500)git(new THREE.Vector3(X(300),0,Z(1100)),1700)}
+function avluAc(){sec=null;hg=false;ag=true;mini=true;$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true);boya();panel();pinKur();if(uz>2500)git(new THREE.Vector3(X(785),0,Z(1740)),1850)}
 const EDATA=V.E;/*ENT*/
 let ENTRE=null,ENTL=null;
 function entRe(){if(ENTL===L&&ENTRE)return;ENTL=L;const m={},a=[];Object.entries(EDATA).forEach(([k,v])=>v.a[L].forEach(s=>{m[s.toLowerCase()]=k;a.push(s)}));a.sort((x,y)=>y.length-x.length);ENTRE=[m,new RegExp('(?<![\\p{L}\\p{N}])('+a.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu')]}
@@ -251,7 +252,7 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{if(e.key==='Escape')entKapat();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ent')){e.preventDefault();entAc(e.target)}});
 
 function panel(){panel0();ent($('panel'))}
-function panel0(){const p=$('panel');if(!sec&&hg){const g=V.HG[L];p.innerHTML=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${Tt('hb')}</h2><h1>${g.t}</h1><p class="donem">${g.d}</p>`+g.s.map(([h,t])=>`<h2 style="margin-top:14px">${h}</h2><p>${t}</p>`).join('');$('geri').onclick=()=>sec_(null);kartBar();return}
+function panel0(){const p=$('panel');if(!sec&&hg){const g=V.HG[L];p.innerHTML=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${Tt('hb')}</h2><h1>${g.t}</h1><p class="donem">${g.d}</p>`+g.s.map(([h,t])=>`<h2 style="margin-top:14px">${h}</h2><p>${t}</p>`).join('');$('geri').onclick=()=>sec_(null);kartBar();return}if(!sec&&ag){const g=V.AV[L];p.innerHTML='<button id="geri">'+Tt('back')+'</button><h2 style="margin-top:12px">'+Tt('avlu')+'</h2><h1>'+g.t+'</h1><p class="donem">'+g.d+'</p>'+g.s.map(([h,t])=>'<h2 style="margin-top:14px">'+h+'</h2><p>'+t+'</p>').join('');$('geri').onclick=()=>sec_(null);kartBar();return}
 if(!sec){const d=donem.find(x=>x[0]===yy);const n=Y.filter(o=>durum(o)>0).length;
 p.innerHTML=`<h2>${Tt('gen')}</h2><h1>${d[1]}</h1><p>${Tt('anlat')[yy]}</p>${yy?`<p class="k">${Tt('stat')(n)}</p>`:''}${cini?`<p>${Tt('leg')}</p>`:''}<p class="w">${Tt('note')}</p><p><button id="hbtn">${Tt('hb')}</button></p><p class="k">${Tt('hint')}</p>`;$('hbtn').onclick=haremAc;kartBar();return}
 const o=sec,r=bilinen(o);let h=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${o.no?Tt('pno')+o.no+' · ':''}${(L==='en'?o.baslikE:o.baslik)||(o.dis?Tt('first'):o.no===114?Tt('harem'):bolum(o.no))}</h2><h1>${isim(o)}</h1>`;
@@ -265,7 +266,7 @@ if(o.no>=59&&o.no<=114)h+=`<p><button id="hbtn">${Tt('hb')}</button></p>`;p.inne
 let Haz=null,Hel=null,az=-.35,el=.82,uz=3100,hed=new THREE.Vector3(0,0,120),H1=null;
 function kam(){if(Haz!==null){const d=Haz-az;az+=Math.abs(d)<.004?d:d*.12;if(Math.abs(d)<.004)Haz=null}if(Hel!==null){const d=Hel-el;el+=Math.abs(d)<.003?d:d*.12;if(Math.abs(d)<.003)Hel=null}const D=iso?6000:uz;if(iso){const t=uz*.325,a=innerWidth/innerHeight;Object.assign(ocam,{left:-t*a,right:t*a,top:t,bottom:-t});ocam.updateProjectionMatrix()}cam.position.set(hed.x+D*Math.cos(el)*Math.sin(az),hed.y+D*Math.sin(el),hed.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(hed);cam.updateMatrixWorld()}
 function git(v,u){H1={v:v.clone(),u}}
-function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(o.mer,520);else if(!o&&uc)git(new THREE.Vector3(0,0,120),genel())}
+function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(o.mer,520);else if(!o&&uc)git(new THREE.Vector3(0,0,120),genel())}
 const genel=()=>innerWidth<700?4300:3100;
 // etiketler
 const ONE=[1,6,8,12,22,33,43,46,47,52,57,97];let pins=[];
@@ -278,7 +279,7 @@ el_.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.client
 if(pt.size===2){const[a,b]=[...pt.values()],m=Math.hypot(a[0]-b[0],a[1]-b[1]);if(cimd)zum(cimd/m);cimd=m;hareket=99}
 else if(e.shiftKey||e.buttons===2){const k=uz/900;hed.x-=(dx*Math.cos(az)+dy*Math.sin(az))*k;hed.z-=(-dx*Math.sin(az)+dy*Math.cos(az))*k}
 else{Haz=Hel=null;az-=dx*.005;el=Math.max(.08,Math.min(1.54,el+dy*.004))}};
-const birak=e=>{const tek=pt.size===1;pt.delete(e.pointerId);cimd=0;if(tek&&hareket<(e.pointerType==='touch'?12:6)&&e.type==='pointerup'){const rc=new THREE.Raycaster();rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-e.clientY/innerHeight*2+1},cam);const h=rc.intersectObjects(Y.map(o=>o.g),true).find(h=>durum(h.object.userData.o)!==0);if(h)sec_(h.object.userData.o,false);else{$('bib').hidden=true;$('bKay').setAttribute('aria-pressed',false);const q=new THREE.Vector3();const ok=rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),q);if(ok&&inP([q.x+690,q.z+1200],V.HP)){if(!hg)haremAc()}else kartKapat()}}};
+const birak=e=>{const tek=pt.size===1;pt.delete(e.pointerId);cimd=0;if(tek&&hareket<(e.pointerType==='touch'?12:6)&&e.type==='pointerup'){const rc=new THREE.Raycaster();rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-e.clientY/innerHeight*2+1},cam);const h=rc.intersectObjects(Y.map(o=>o.g),true).find(h=>durum(h.object.userData.o)!==0);if(h)sec_(h.object.userData.o,false);else{$('bib').hidden=true;$('bKay').setAttribute('aria-pressed',false);const q=new THREE.Vector3();const ok=rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),q);if(ok){const p=[q.x+690,q.z+1200];if(inP(p,V.HP)){if(!hg)haremAc()}else if(inP(p,V.G.av)){if(!ag)avluAc()}else kartKapat()}else kartKapat()}}};
 el_.onpointerup=el_.onpointercancel=birak;el_.oncontextmenu=e=>e.preventDefault();
 let oncekiBant=true;
 function zum(k){uz=Math.max(220,Math.min(5000,uz*k));const b=uz<1900;if(b!==oncekiBant){oncekiBant=b;if(no)pinKur()}}
