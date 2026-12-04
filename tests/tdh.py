@@ -15,7 +15,9 @@ with sync_playwright() as p:
         pg.mouse.click(*pt);pg.wait_for_timeout(400)
         print(' secili',pg.evaluate('secili'),pg.inner_text('#detay')[:90].replace('\n',' | '))
         pg.screenshot(path=tag+'h.png')
-        pg.click('text=← Overview');print(' back',pg.inner_text('#detay')[:40])
+        if pg.locator('text=← Overview').count():
+            pg.click('text=← Overview')
+        print(' back',pg.inner_text('#detay')[:40])
         pg.click('[data-h]');print(' btn',pg.evaluate('secili'))
         pg.click('#dil');print(' tr',pg.inner_text('#detay')[:80].replace('\n',' | '),E,pg.evaluate('document.documentElement.scrollWidth'))
         pg.evaluate("sec(97,'liste')");print(' bldg btn',pg.locator('[data-h]').count())
