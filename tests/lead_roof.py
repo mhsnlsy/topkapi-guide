@@ -29,17 +29,23 @@ with sync_playwright() as p:
     assert state.get("found"), "New service building is missing from the 3D model"
     assert state.get("leadMaterial"), "Hipped roof is not using the lead material"
     assert state.get("leadTexture"), "Roof is not using the lead texture"
-    assert state.get("coordinates") == [1384, 1703], state
+    assert state.get("coordinates") == [1341, 1819], state
+    assert state.get("width") == 54 and state.get("length") == 162, state
+    assert state.get("polygon") == [[1314,1738],[1368,1738],[1368,1900],[1314,1900]], state
     assert state.get("length") > state.get("width"), "Building must run parallel to the chimney row"
 
     page.evaluate("""(() => {
       const o = Y.find(x => x.ad === "Aşçılar Hamamı hizasındaki yeni hizmet yapısı");
       sec_(o, false);
     })()""")
-    assert "lead-clad" in page.inner_text("#panel").lower()
+    if page.locator(".genis").count():
+        page.locator(".genis").click()
+    assert "lead-clad" in page.inner_text("#panel").lower(), page.inner_text("#panel")
     page.click("#bDil")
     page.wait_for_timeout(150)
-    assert "kurşun kaplamalıdır" in page.inner_text("#panel").lower()
+    if page.locator(".genis").count():
+        page.locator(".genis").click()
+    assert "kurşun kaplamalıdır" in page.inner_text("#panel").lower(), page.inner_text("#panel")
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") == 390
     print("lead roof: OK", state)

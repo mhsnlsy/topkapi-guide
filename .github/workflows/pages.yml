@@ -13,7 +13,7 @@ jobs:
       - run: npm ci
       - run: python3 -m pip install playwright
       - run: python3 -m playwright install --with-deps chromium
-      - run: cd kay && python3 sayfa.py && cd .. && python3 build.py
+      - run: npm run build
       - name: Run browser tests
         run: |
           set -e

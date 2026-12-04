@@ -142,8 +142,8 @@ function agac(x,y,m){const o=new THREE.Mesh(gm,m||sm);o.position.set(X(x),22,Z(y
 [[300,420],[318,440],[1110,250],[1125,275],[850,140],[870,165],[625,120],[645,150],[160,800],[178,820],[110,1180],[630,1050],[650,1070],[875,1830],[895,1850],[1020,1600],[1040,1620],[660,1500],[945,2050],[965,2075],[330,1880],[350,1900],[720,770],[1050,760]].forEach(([x,y])=>agac(x,y));
 // yuvarlak taçlı ağaçlar: bahçe içinde ve sur dışındaki koruda (konumlar temsilîdir)
 (function(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const icn=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
-const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45&&!(p[0]>1318&&p[0]<1450&&p[1]>1495&&p[1]<1910))yer.push(p)}});
-for(let i=0;i<3000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1180&&p[0]<1460&&p[1]>1230&&p[1]<2010))yer.push(p)}
+const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}});
+for(let i=0;i<3000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}
 const geo=(()=>{const g=new THREE.IcosahedronGeometry(1,2),ps=g.attributes.position,col=[];const hs=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
 for(let i=0;i<ps.count;i++){let x=ps.getX(i),y=ps.getY(i),z=ps.getZ(i);const n=1+(hs(Math.round(x*4),Math.round(y*4),Math.round(z*4))-.5)*.28;ps.setXYZ(i,x*n,y*n*.92,z*n);const l=.62+.5*(y*.5+.5)+(hs(Math.round(x*7),0,Math.round(z*7))-.5)*.12;col.push(l,l,l)}
 g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();return g})(),M=[mat(0x4d7b38,{vertexColors:true}),mat(0x5b8a3d,{vertexColors:true}),mat(0x35602b,{vertexColors:true})],trG=new THREE.CylinderGeometry(.5,.8,1,6),trI=null;const ims=M.map(m=>{const o=new THREE.InstancedMesh(geo,m,yer.length);o.castShadow=true;o.count=0;sc.add(o);return o});
@@ -197,21 +197,21 @@ const o={no:d.n,ad:d.a,adE:d.aE,k:kayit[d.n]!==undefined?kayit[d.n]:null,d,tip,h
 if(tip==='t'||tip==='i'||(tip==='k'&&d.n!==46&&d.n!==47))yapi(o);else yapiP(o)});
 // Aşçılar Hamamı hizasındaki yeni mutfak hizmet yapısı.
 // Konumu, mutfak bacalarıyla aynı kuzey-güney ekseninde; tarih bilinmediği için dönem verisi atanmaz.
-const YARDIMCI_YAPI_POLY=[[1336,1518],[1432,1518],[1432,1888],[1336,1888]];
+const YARDIMCI_YAPI_POLY=[[1314,1738],[1368,1738],[1368,1900],[1314,1900]];
 const YARDIMCI_YAPI_DATA={
  n:null,
- a:"Aşçılar Hamamı hizasındaki yeni hizmet yapısı",
- aE:"New service building beside the Cooks' Bath",
+ a:"Aşçılar Mescidi yanındaki hizmet yapısı",
+ aE:"Service building beside the Cooks' Mosque",
  y:null,t:"",tE:"",
- b:[["Aşçılar Hamamı hizasında, mutfak bacaları sırasına paralel konumlandırıldı. Kırma çatısı kurşun kaplamalıdır. Yapım tarihi henüz belirlenmedi."]],
- bE:[["Placed beside the Cooks' Bath, parallel to the kitchen chimney row. The hipped roof is lead-clad. Its construction date has not yet been established."]],
- c:[],cE:[],p:[],r:[YARDIMCI_YAPI_POLY],m:[1384,1703],u:""
+ b:[["Aşçılar Mescidi’nin hemen doğusunda, mutfak bacalı uzun bloğun güney ucunda konumlanır. Yapı, bacalar sırasına paraleldir. Kırma çatısı kurşun kaplamalıdır; yapım tarihi henüz belirlenmemiştir."]],
+ bE:[["Immediately east of the Cooks’ Mosque, at the southern end of the long kitchen block. The building runs parallel to the kitchen chimney row. Its hipped roof is lead-clad; its construction date has not yet been established."]],
+ c:[],cE:[],p:[],r:[YARDIMCI_YAPI_POLY],m:[1341,1819],u:""
 };
 yapiP({
- no:null,ad:YARDIMCI_YAPI_DATA.a,adE:YARDIMCI_YAPI_DATA.aE,k:null,d:YARDIMCI_YAPI_DATA,
- baslik:"Mutfak çevresindeki yardımcı yapı",baslikE:"Service building beside the kitchens",
+ no:null,ad:YARDIMCI_YAPI_DATA.a,adE:YARDIMCI_YAPI_DATA.aE,k:null,d:YARDIMCI_YAPI_DATA,ozel:true,
+ baslik:"Mutfak bacaları yanındaki hizmet yapısı",baslikE:"Service building beside the kitchen chimneys",
  tip:"f",catim:"kursun",h:20,
- x1:1336,x2:1432,y1:1518,y2:1888,cx:1384,cy:1703
+ x1:1314,x2:1368,y1:1738,y2:1900,cx:1341,cy:1819
 });
 
 // numarasız yapı blokları (revaklar, koğuş kanatları)
@@ -269,7 +269,7 @@ function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;if(o){$('panel').hi
 const genel=()=>innerWidth<700?4300:3100;
 // etiketler
 const ONE=[1,6,8,12,22,33,43,46,47,52,57,97];let pins=[];
-function pinKur(){$('pins').innerHTML='';pins=[];Y.forEach(o=>{const f=sec===o||(no&&o.no&&uz<1900)||(!no&&(ONE.includes(o.no)||o.dis&&o.k===30));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.no:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])})}
+function pinKur(){$('pins').innerHTML='';pins=[];Y.forEach(o=>{const f=sec===o||(no&&o.no&&uz<1900)||(!no&&(ONE.includes(o.no)||o.dis&&o.k===30||o.ozel));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.no:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])})}
 const v=new THREE.Vector3();
 function pinYer(){const dolu=[];pins.forEach(([b,o])=>{v.set(o.mer.x,o.top,o.mer.z).project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;let g=v.z<1;if(g&&!no&&sec!==o){if(dolu.some(p=>Math.abs(p[0]-x)<90&&Math.abs(p[1]-y)<20))g=false;else dolu.push([x,y])}b.style.display=g?'':'none';b.style.left=x+'px';b.style.top=y+'px'})}
 const el_=ren.domElement,pt=new Map();let hareket=0,cimd=0;
