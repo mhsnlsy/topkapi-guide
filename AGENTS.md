@@ -47,9 +47,10 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 - Source PDFs (thesis/books) are NOT in the repo (copyright); text was extracted into the `kay/*.py` data files.
 
 
-## Public mirror (PIN-gated) and admin build
-- Public site = Cloudflare Worker in `worker/` serving `worker/public/model.html` (/) and `dizin.html` (/dizin) after a 4-digit PIN.
-- PIN = HMAC(PIN_SECRET, period) mod 10000; period = 3 days, rotating at 00:00 Istanbul (anchor in `worker/src/pin.js`). Checked on the server; per-IP 5/min and global 20/min rate limits; the cookie dies when the PIN rotates.
-- `python3 build.py` writes `worker/public/*` (no secret). If a local `.admin_secret` file exists it also writes `model.admin.html` (gitignored) with a PIN button for the owner. NEVER commit `.admin_secret` or `model.admin.html`.
-- Deploy: `.github/workflows/worker.yml` (needs repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PIN_SECRET). Test: `node worker/test.mjs <secret>`.
-- GitHub Pages deploy is manual-only on purpose: Pages would publish the guide with no PIN.
+## Public mirror (personal links) and admin build
+- Public site = Cloudflare Worker in `worker/` serving `worker/public/model.html` (/) and `dizin.html` (/dizin) only to visitors with a personal link `https://<worker>/?k=TOKEN`.
+- A link is a signed token `<expiry>.<label>.<signature>` (HMAC with LINK_SECRET), valid 3 days from the moment it is created. Stateless; creating a new link = fresh 3-day window. A valid link sets an HttpOnly cookie and the URL is cleaned. Algorithm in `worker/src/link.js` (shared with the admin page).
+- `python3 build.py` writes `worker/public/*` (no secret). If a local `.admin_secret` file exists it also writes `model.admin.html` (gitignored) with a "Link" button that creates and copies visitor links. NEVER commit `.admin_secret` or `model.admin.html`.
+- Deploy: `.github/workflows/worker.yml` (repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, LINK_SECRET = contents of `.admin_secret`). Tests: `node worker/test.mjs <secret>`, `python3 tests/admin_link.py`.
+- A link cannot be revoked before it expires (stateless); to cut everyone off, change LINK_SECRET and rebuild the admin page.
+- GitHub Pages deploy is manual-only on purpose: Pages would publish the guide with no gate.

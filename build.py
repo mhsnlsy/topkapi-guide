@@ -22,13 +22,23 @@ open('worker/public/dizin.html','w').write(SKEL%open('dizin.html').read())
 if os.path.exists('.admin_secret'):
     sec=open('.admin_secret').read().strip()
     url=open('.admin_url').read().strip() if os.path.exists('.admin_url') else ''
-    pj=open('worker/src/pin.js').read().replace('export ','')
-    adm=("<script>(()=>{"+pj+"const S="+_j.dumps(sec)+",U="+_j.dumps(url)+";"
-     "const css='position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(0,0,0,.55)';"
-     "document.getElementById('bPin').onclick=async()=>{const p=periodNow(),pin=await pinFor(S,p),e=new Date(periodEnd(p)*1000),n=new Date(periodEnd(p+1)*1000);"
-     "const d=document.createElement('div');d.style.cssText=css;d.innerHTML='<div style=\"background:#fff;color:#222;border-radius:14px;padding:20px;width:min(320px,calc(100vw - 32px));text-align:center;font:15px system-ui\"><div style=\"opacity:.7\">Public mirror PIN</div><div style=\"font:700 44px/1.3 monospace;letter-spacing:.3em\">'+pin+'</div><div style=\"opacity:.7;margin:6px 0\">'+e.toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'})+' tarihine kadar<br>Sonraki PIN: '+await pinFor(S,p+1)+' ('+n.toLocaleDateString('tr-TR')+' sonuna kadar)</div>'+(U?'<div style=\"word-break:break-all;margin:8px 0\">'+U+'</div>':'')+'<button style=\"padding:10px 22px;border-radius:10px;border:0;background:#9c4a2f;color:#fff\">Kapat</button></div>';"
-     "d.onclick=ev=>{if(ev.target===d||ev.target.tagName==='BUTTON')d.remove()};document.body.appendChild(d)}})()</script>")
-    a=t.replace('<button id="bSol"','<button id="bPin">PIN</button><button id="bSol"',1)
-    assert 'id="bPin"' in a
+    lj=open('worker/src/link.js').read().replace('export ','')
+    js=r"""
+const S=%s,U0=%s;let U=U0;try{U=localStorage.getItem('tpU')||U0}catch(e){}
+document.getElementById('bLink').onclick=()=>{
+ const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(0,0,0,.55)';
+ d.innerHTML='<div style="background:#fff;color:#222;border-radius:14px;padding:18px;width:min(360px,calc(100vw - 32px));font:15px system-ui;box-sizing:border-box"><b>Ziyaretçi bağlantısı</b><div style="opacity:.7;margin:4px 0 10px">Her yeni bağlantı oluşturulduğu andan itibaren 3 gün geçerlidir.</div><label style="display:block;font-size:13px">Site adresi (Cloudflare Worker)</label><input id="lU" placeholder="https://….workers.dev" style="width:100%%;box-sizing:border-box;padding:8px;margin:2px 0 8px;border:1px solid #bbb;border-radius:8px"><label style="display:block;font-size:13px">Kişi / not (isteğe bağlı)</label><input id="lL" placeholder="ör. ahmet" style="width:100%%;box-sizing:border-box;padding:8px;margin:2px 0 10px;border:1px solid #bbb;border-radius:8px"><button id="lG" style="padding:10px 16px;border:0;border-radius:10px;background:#9c4a2f;color:#fff">Yeni bağlantı oluştur</button> <button id="lC" style="padding:10px 16px;border:1px solid #bbb;border-radius:10px;background:#fff;color:#222">Kapat</button><div id="lO" style="margin-top:12px;word-break:break-all"></div></div>';
+ document.body.appendChild(d);const $=i=>d.querySelector('#'+i);$('lU').value=U;
+ d.onclick=e=>{if(e.target===d)d.remove()};$('lC').onclick=()=>d.remove();
+ $('lG').onclick=async()=>{let u=$('lU').value.trim().replace(/\/+$/,'');if(!/^https:\/\//.test(u)){$('lO').textContent='Önce https:// ile başlayan site adresini yazın.';return}
+  U=u;try{localStorage.setItem('tpU',u)}catch(e){}
+  const {token,exp}=await makeToken(S,$('lL').value),link=u+'/?k='+token,e=new Date(exp*1000).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'});
+  $('lO').innerHTML='<div style="background:#f3efe6;border-radius:8px;padding:8px;font:13px monospace;user-select:all"></div><div style="opacity:.7;margin:6px 0">'+e+' tarihine kadar geçerli</div><button id="lK" style="padding:8px 14px;border:0;border-radius:8px;background:#2b6a4a;color:#fff">Kopyala</button>';
+  $('lO').firstChild.textContent=link;
+  $('lK').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('lK').textContent='Kopyalandı'}catch(e){const r=document.createRange();r.selectNodeContents($('lO').firstChild);getSelection().removeAllRanges();getSelection().addRange(r);$('lK').textContent='Metni seçtim, kopyalayın'}}}}
+""" % (_j.dumps(sec),_j.dumps(url))
+    adm="<script>(()=>{"+lj+js+"})()</script>"
+    a=t.replace('<button id="bSol"','<button id="bLink">Link</button><button id="bSol"',1)
+    assert 'id="bLink"' in a
     open('model.admin.html','w').write(a+adm)
     print('admin build written')

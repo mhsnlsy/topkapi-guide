@@ -1,4 +1,4 @@
-name: Deploy PIN-protected mirror
+name: Deploy link-protected mirror
 on:
   push:
     branches: [main]
@@ -20,6 +20,6 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
           command: deploy
-          secrets: PIN_SECRET
+          secrets: LINK_SECRET
         env:
-          PIN_SECRET: ${{ secrets.PIN_SECRET }}
+          LINK_SECRET: ${{ secrets.LINK_SECRET }}
