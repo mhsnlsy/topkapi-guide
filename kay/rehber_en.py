@@ -10,6 +10,7 @@ R={
 4:("Date of construction unknown.",["A small timber prayer room for the cooks, beside the palace kitchens."],[]),
 6:("Mehmed II period (15th c.); rebuilt by Sinan in the 16th c., extended in the 18th c.",
  ["The kitchens that fed the palace and the Imperial Council; known for their row of domed hearth units and tall chimneys.",
+ "On the courtyard side, the row of tall, round chimneys behind an arcade is the best-known view of the kitchens.",
   "About a hundred people worked here at the end of the 15th c., and some 160 at the start of the 16th c.",
   "After a great fire in the 16th c. the architect Sinan reorganised the kitchens.",
   "Under Ahmed III a kitchen bath, fountains and cooks' dormitories were added."],[]),

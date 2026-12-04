@@ -13,6 +13,7 @@ R={
 4:(None,"Yapım tarihi bilinmiyor.",["Saray mutfaklarının yanında, aşçılar için yapılmış küçük ahşap mescit."],[]),
 6:(15,"Fatih dönemi (15. yüzyıl); 16. yüzyılda Mimar Sinan yeniledi, 18. yüzyılda eklerle genişledi.",
  ["Sarayın ve Divan'ın yemeğinin pişirildiği mutfaklar; yan yana kubbeli ocak birimleri ve uzun bacalarıyla tanınır.",
+ "Avlu tarafında, revaklı cephenin ardında sıralanan uzun ve yuvarlak bacalar mutfakların en bilinen görüntüsüdür.",
   "15. yüzyıl sonunda yaklaşık yüz, 16. yüzyıl başında yüz altmış kişi burada çalışıyordu.",
   "16. yüzyıldaki büyük yangından sonra Mimar Sinan mutfakları yeniden düzenledi.",
   "III. Ahmed döneminde mutfak hamamı, çeşmeler ve aşçı koğuşları eklendi."],[]),
