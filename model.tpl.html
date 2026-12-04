@@ -1,0 +1,242 @@
+<title>Topkapı Palace Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--p:rgba(255,255,255,.93);--ink:#1c2430;--mut:#566072;--acc:#9c4a2f;--line:#d9d2c3;--warn:#f6e9d8;--bg:#cfe0ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--p:rgba(24,30,40,.93);--ink:#eef1f5;--mut:#a7b0bf;--acc:#e08a68;--line:#39414f;--warn:#3a2e22;--bg:#1b2533;color-scheme:dark}}
+:root[data-theme=dark]{--p:rgba(24,30,40,.93);--ink:#eef1f5;--mut:#a7b0bf;--acc:#e08a68;--line:#39414f;--warn:#3a2e22;--bg:#1b2533;color-scheme:dark}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;background:var(--bg)}canvas{display:block;touch-action:none}
+button,input{font:inherit;color:inherit}button{background:var(--p);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--p)}
+#top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));left:max(12px,env(safe-area-inset-left,0px));display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:none;z-index:3}
+#top>*{pointer-events:auto}#ara{background:var(--p);border:1px solid var(--line);border-radius:999px;padding:7px 13px;width:190px}
+#panel{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:62px;bottom:104px;width:min(350px,calc(100% - 24px));background:var(--p);border:1px solid var(--line);border-radius:18px;padding:16px 18px;overflow:auto;box-sizing:border-box;z-index:2}
+#panel h1{font:700 24px/1.2 Georgia,serif;margin:2px 0 4px}#panel h2{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0}
+.w{background:var(--warn);border-radius:10px;padding:8px 10px;font-size:12.5px}.k{color:var(--mut);font-size:12.5px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+#time{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;overflow-x:auto;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:8px;z-index:2}
+#time button{border-radius:12px;flex:1 0 128px;text-align:left}#time small{display:block;opacity:.7;font-size:11px;white-space:nowrap}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--p);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.pin.n{padding:0 5px;font-size:10px}
+#bib{position:absolute;inset:60px 12px 104px auto;width:min(460px,calc(100% - 24px));background:var(--p);border:1px solid var(--line);border-radius:18px;padding:14px 18px;overflow:auto;box-sizing:border-box;z-index:4;font-size:12.5px}
+#bib p{padding-left:1.6em;text-indent:-1.6em}
+.bar{position:sticky;top:0;float:right;display:flex;gap:6px;margin:-6px -8px 4px 8px;z-index:1}.bar .genis{display:none}.bar button{padding:5px 11px}.donem{color:var(--acc);font-weight:600}
+@media(max-width:900px){#panel{top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:auto;right:max(12px,env(safe-area-inset-right,0px));max-width:520px;max-height:48vh;padding:12px 14px}
+#panel h1{font-size:19px}.bar .genis{display:block}
+#panel.mini{max-height:none;overflow:hidden}#panel.mini>*:not(.bar):not(h1):not(.donem){display:none}#panel.mini .bar{float:none;position:static;justify-content:flex-end;margin:0 0 4px}
+#panel.mini h1{margin:0}#panel.mini .donem{margin:2px 0 0;font-size:13px}#time small{display:none}#time button{flex-basis:auto;white-space:nowrap}#panel{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:640px){#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
+.ent{border-bottom:1px dotted var(--acc);cursor:pointer;color:inherit}.ent:hover,.ent:focus{color:var(--acc);outline:none}
+#entp{box-sizing:border-box;position:fixed;z-index:60;background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 36px 12px 14px;font-size:13px;line-height:1.45;max-height:60vh;overflow:auto;-webkit-backdrop-filter:blur(6px)}
+#entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
+@media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}
+</style>
+<div id="app"></div><div id="pins"></div>
+<div id="top"><input id="ara" list="dl"><datalist id="dl"></datalist>
+<button data-s="info" id="bBilgi" aria-pressed="true"></button><button data-s="tiles" id="bCini" aria-pressed="false"></button><button data-s="nums" id="bNo" aria-pressed="false"></button><button id="bIso" data-s="iso" data-st="isoT" aria-pressed="false"></button><button id="bSol" data-sa="rotL" data-st="rotL">↺</button><button id="bSag" data-sa="rotR" data-st="rotR">↻</button><button data-s="top" id="bUst" aria-pressed="false"></button><button data-s="tour" id="bTur" aria-pressed="false"></button><button data-s="full" id="bTam"></button><button data-s="src" id="bKay" aria-pressed="false"></button><button id="bDil"></button></div>
+<aside id="panel"></aside>
+<aside id="bib" hidden><h2 data-s="bibh"></h2><!--BIB--><p data-s="bibyk"></p><p data-s="bibyk2"></p><p class="k" data-s="bibn"></p></aside>
+<nav id="time"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/*HELPERS*/
+/*M*/
+const AD="Bâbüsselâm|Kapıağası Dairesi|Dolap Ocağı|Aşçılar Mescidi|Aşçılar Hamamı|Mutfaklar|Helvahane|Bâbüssaâde|Dış Hazine|Sadrazam Odası|Divan-ı Hümâyûn|Adalet Kulesi|Dolaplı Kubbe|Zülüflü Baltacılar Ocağı|Zülüflü Baltacılar Koğuşu|Zülüflü Baltacılar Mescidi|Zülüflü Baltacılar Külhanı|Zülüflü Baltacılar Hamamı|Zülüflü Baltacılar Dinlenme Salonu|Şal Dairesi|Raht Hazinesi|Has Ahırlar|Beşir Ağa Mescidi|Cenaze Kapısı|Mehterhane|Bâbüssaâde Ağası Dairesi|Enderun Mektebi Büyük Oda|Enderun Mektebi Hamamı|Enderun Mektebi Küçük Oda|Hünkâr Hamamı Külhanı|Seferli Koğuşu|Fatih Köşkü Hamamı|Fatih Köşkü (Hazine)|Kilerli Koğuşu|Hazinedar Koğuşu|Silahtar Koğuşu|Arzhane|Şadırvanlı Sofa|Has Oda Mescidi|Has Oda (Hırka-i Saadet)|Destimâl Odası|Has Oda Koğuşu|Ağalar Mescidi|Hünkâr Mahfili|Harem Hanımlar Mescidi|Enderun (III. Ahmed) Kütüphanesi|Arz Odası|Kuşhane Kapısı|Revan Köşkü|Sünnet Odası|İftariye Kameriyesi|Bağdat Köşkü|Sofa Köşkü|Hekimbaşı Odası|Esvab Odası|Sofa Mescidi|Mecidiye Köşkü|Gülhane Kapısı|Demir Kapı|Şadırvanlı Sofa (Harem)|Karaağalar Hamamı|Büyük Biniş|Karaağalar Mescidi|Karaağalar Taşlığı|Karaağalar Koğuşu|Karaağalar Ayak Yolu|Şehzade Mektebi|Dârüssaâde Ağası Sofası|Dârüssaâde Ağası Odası|Dârüssaâde Ağası Hamamı|Perde Kapısı|Nöbet Yeri|Cariyeler Koridoru|Cariyeler Hamamı|Cariyeler Mutfağı ve Kileri|Cariyeler Ayak Yolu|Cariyeler Koğuşu|Alt Taşlığa İnen Merdivenler|Kadınefendi Daireleri|Hemşireler Dairesi|Cariyeler Koğuşu (alt)|Odunluk|Cariyeler Hastanesi Hamamı|Ayakyolları|Şal Kapısı|Valide Sultan Mutfağı|Hazinedar Dairesi|Valide Sultan Sofası|Valide Sultan Yatak Odası|Valide Sultan İbadet Yeri|Valide Sultan Dairesi Girişi|Valide Sultan Hamamı|Hünkâr Hamamı|I. Abdülhamid Dairesi|III. Selim Dairesi|III. Osman Dairesi|Hünkâr Sofası|III. Murad Köşkü|I. Ahmed Köşkü|III. Ahmed Köşkü|II. Osman Köşkü|IV. Mehmed Köşkü|Ocaklı Sofa|Çeşmeli Sofa|Pertevniyal Valide Sultan Dairesi|Haseki Sultan Daireleri|Depo|Harem Hazinesi|Cinlerin Meşveret Yeri|Altın Yol|Kuşhane Dairesi|Kuşhane Mutfağı|Mabeyn-i Hümâyûn Dairesi|Büyük Havuz|Aslanhane".split('|');
+// plan pikseli: karo kaydırması + ekran*1.28
+const TL={A:[356,0,1.28],B:[0,900,1.28],C:[356,700,1.28],D:[180,1400,1.28],E:[180,1663,1.28],O:[-923,0,4.03]};
+// no,karo,x1,y1,x2,y2,tip,yükseklik  (tip: d kubbeli, f düz, k köşk, g kapı, t kule, c revaklı)
+const TIP=Object.fromEntries(`1 E 366 405 492 485 g 46;2 E 362 365 540 445 f 30;3 O 445 562 565 590 f 22;4 O 532 520 556 540 d 22;5 O 532 497 556 517 f 20;6 O 530 330 558 495 m 34;7 C 655 438 755 478 d 30;8 C 410 415 505 465 g 36;9 B 445 262 505 392 d 34;10 B 422 397 465 475 d 34;11 B 418 485 465 522 d 34;12 B 385 495 408 520 t 128;13 B 355 520 383 560 d 28;14 B 205 540 345 566 f 20;15 D 78 188 188 240 f 28;16 B 285 517 318 545 f 24;17 B 256 512 280 535 f 20;18 B 210 505 252 530 d 18;19 D 50 180 78 212 f 22;20 B 175 497 205 522 f 20;21 B 148 525 195 575 d 34;22 O 252 432 272 545 f 24;23 E 38 310 98 372 d 30;24 E 98 392 130 420 g 24;25 E 112 48 152 365 c 22;26 C 478 388 505 418 f 28;27 C 298 383 385 412 f 28;28 C 208 380 298 408 f 24;29 C 565 392 600 428 f 28;30 C 668 322 735 370 d 26;31 C 665 160 765 315 c 30;32 C 718 98 770 150 d 30;33 A 662 440 778 575 c 40;34 A 545 400 655 502 d 28;35 A 375 405 528 500 c 30;36 A 312 432 360 478 f 30;37 A 228 432 268 475 d 38;38 A 226 490 266 530 d 38;39 A 170 488 212 532 d 38;40 A 170 430 214 476 d 42;41 A 168 552 202 580 d 30;42 C 227 12 285 105 c 30;43 C 215 165 300 285 f 36;44 C 272 128 318 178 f 28;45 C 162 168 225 240 f 28;46 C 380 162 470 218 k 36;47 C 405 262 505 335 k 34;48 C 160 355 195 392 g 26;49 A 222 320 276 380 k 36;50 A 90 372 132 408 f 28;51 A 100 296 124 316 i 10;52 A 110 145 198 262 k 40;53 A 322 195 372 270 f 28;54 A 468 208 500 240 f 24;55 A 590 298 632 338 f 22;56 A 682 362 732 398 f 20;57 A 620 80 732 270 f 40;58 A 480 36 548 70 g 24;59 A 98 490 124 515 g 24;60 B 355 488 383 515 d 26;61 B 255 470 300 495 d 20;62 B 148 462 180 495 f 18;63 B 322 458 360 482 f 28;64 B 372 335 412 460 c 22;65 B 305 370 345 450 f 38;66 B 322 335 378 352 f 20;67 B 345 318 385 335 f 40;68 B 372 290 402 312 f 34;69 B 385 280 402 292 f 28;70 B 330 292 348 308 d 20;71 B 408 300 432 325 g 26;72 B 402 250 435 272 f 28;73 B 285 264 380 278 c 18;74 B 288 282 318 312 d 28;75 B 238 410 272 455 f 26;76 B 178 425 200 452 f 18;77 B 180 355 232 418 c 34;78 B 200 328 232 345 f 12;79 B 178 252 222 335 f 38;80 B 118 277 170 305 f 28;81 B 66 265 115 320 c 28;82 B 25 265 58 430 f 22;83 B 12 438 105 495 f 22;84 B 106 458 130 488 f 18;85 B 120 520 145 545 g 20;86 B 272 228 298 250 f 30;87 B 228 228 252 250 f 28;88 B 202 190 232 222 d 38;89 B 182 224 222 244 f 28;90 B 168 220 182 236 f 24;91 B 280 198 308 220 f 28;92 B 255 152 285 180 d 26;93 B 262 120 290 150 d 28;94 B 178 108 215 150 f 34;95 B 125 135 165 165 f 30;96 B 58 30 98 70 k 34;97 B 214 55 262 105 d 44;98 B 225 0 272 30 d 44;99 B 188 0 208 14 k 30;100 B 192 20 212 40 f 24;101 C 38 130 70 160 f 28;102 C 2 130 35 160 f 28;103 B 320 68 355 100 d 34;104 B 292 52 315 78 f 26;105 B 278 95 305 115 f 24;106 B 355 68 422 132 f 28;107 B 402 126 420 140 f 16;108 B 322 30 420 58 d 28;109 C 100 166 135 182 f 20;110 C 134 255 158 335 c 18;111 C 156 330 185 352 f 22;112 C 156 305 185 328 f 22;113 A 112 545 140 575 f 22;115 A -137 500 -33 541 f 18`.split(';').map(s=>{const a=s.split(' ');return[+a[0],[a[6],+a[7]]]}));TIP[114]=['f',3];
+const V=/*V*/,VD={};V.D.forEach(d=>VD[d.n]=d);
+// önceki araştırma kayıtlarının plan numaralarıyla eşleşmesi
+const ES={0:[13,60],1:[12],2:[63],3:[65],4:[67,68,69,70],5:[14,15,16,17,18,19],6:[72],7:[73],8:[74,75,76,77],9:[79],10:[81,82,83,84],11:[86,87,88,89,90,91],12:[98],13:[97],14:[92,93],15:[99],16:[96],17:[94],18:[47],19:[46],20:[43],21:[40],22:[33],23:[35],24:[49],25:[52],26:[50],27:[51],28:[57]};
+const kayit={};for(const i in ES)ES[i].forEach(n=>kayit[n]=+i);
+const bolum=n=>Tt("sec")(n);
+const $=s=>document.getElementById(s);
+let L='en';try{L=localStorage.getItem('dil')==='tr'?'tr':'en'}catch(e){}
+const S={en:{hb:'About the Harem',hint:'Tip: tap empty ground inside the Harem for an introduction.',info:'Info',tiles:'Tiles',nums:'Numbers',iso:'Isometric',isoT:'Parallel-projection isometric view',rotL:'Rotate 90° left',rotR:'Rotate 90° right',top:'Top view',tour:'Tour',full:'Fullscreen',src:'Sources',other:'Türkçe',
+ara:'Name or no.',araA:'Search buildings',notfound:'Not found',nowebgl:'3D view (WebGL) could not be started on this device.',bibh:'Bibliography',
+bibyk2:'“Ottoman Imperial Harem” and “Cariye.” Wikipedia. Accessed 4 December 2026; “The Imperial Harem and Its Residents,” chapter, Cambridge University Press. (Used for the general introduction to the Harem: population figures, origin of the concubines, eunuchs.)',bibyk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Accessed 4 December 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/. (Numbered plan and building names.)',
+bibn:'Masses were placed by hand over the plan image; heights, domes and façade details are representative. This is not a measured survey or a restitution.',
+more:'Read more',less:'Collapse',close:'Close card',back:'← Overview',pno:'Plan no. ',first:'First Courtyard (approximate location)',harem:'Harem',
+gen:'Topkapı Palace · building phases',stat:n=>`In this century, solid or translucent: ${n} masses. Solid: standing in that century. Faint grey: date of construction unknown.`,
+leg:'<span class="sw" style="background:#3f8f3a"></span>16th c. tiles<br><span class="sw" style="background:#2f5fb3"></span>17th c.<br><span class="sw" style="background:#d08a12"></span>18th c.<br><span class="sw" style="background:#8b8f96"></span>tiles present, undated',
+note:'The layout was redrawn by enlarging the numbered plan; heights and façades are representative. The First Courtyard is not on this plan and is placed schematically to the south.',
+bu:'Building',ti:'Tiles',pan:n=>`This section catalogues ${n} tile panels.`,none:'No information has been added for this section yet.',
+anlat:{0:'Tap a building or type its name or number above. Pick a century below to watch the palace grow.',15:'Mehmed II founds the palace; the main building starts in the 1460s and is completed with the walls in 1478.',16:'The Harem grows; Sinan builds the Murad III Pavilion and Iznik tiles come to the fore.',17:'The Harem is renewed after the fire of 1665; the Revan (1635–36) and Baghdad (1639) pavilions are built.',18:'The Library of Ahmed III (1718), the Osman III Pavilion and Baroque renewals.',19:'The Mecidiye Pavilion and the last repairs.'},
+don:[[0,'Today','Whole plan'],[15,'15th c.','Founding, Mehmed II'],[16,'16th c.','Sinan; the Harem grows'],[17,'17th c.','After the fires; pavilions'],[18,'18th c.','Baroque renewals'],[19,'19th c.','Last additions']],
+sec:n=>n<=11&&n!==9||n>=22&&n<=25?'Around the Second Courtyard':(n>=26&&n<=47)?'Third Courtyard (Enderun)':n>=49&&n<=58?'Fourth Courtyard and gardens':n>=59?'Harem and surroundings':'Between the Council and the Harem'},
+tr:{hb:'Harem hakkında',hint:'İpucu: Harem içinde boş bir zemine dokunun, tanıtım yazısı açılır.',info:'Bilgi',tiles:'Çiniler',nums:'Numaralar',iso:'İzometrik',isoT:'Paralel izdüşümlü izometrik görünüm',rotL:'Sola 90° döndür',rotR:'Sağa 90° döndür',top:'Kuşbakışı',tour:'Sunum',full:'Tam ekran',src:'Kaynaklar',other:'English',
+ara:'Yapı adı veya no',araA:'Yapı ara',notfound:'Bulunamadı',nowebgl:'Bu cihazda 3B görünüm (WebGL) açılamadı.',bibh:'Kaynakça',
+bibyk2:'“Ottoman Imperial Harem” ve “Cariye.” Wikipedia. Erişim 4 Aralık 2026; “The Imperial Harem and Its Residents,” bölüm, Cambridge University Press. (Harem genel tanıtımı için: nüfus verileri, cariyelerin kökeni, hadımlar.)',bibyk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Erişim 4 Aralık 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/. (Numaralı plan ve yapı adları.)',
+bibn:'Kütleler plan görseli üzerinden elle yerleştirildi; yükseklik, kubbe ve cephe ayrıntıları temsilîdir. Rölöve veya restitüsyon değildir.',
+more:'Devamını oku',less:'Küçült',close:'Kartı kapat',back:'← Genel görünüm',pno:'Planda no. ',first:'Birinci Avlu (temsilî yer)',harem:'Harem',
+gen:'Topkapı Sarayı · yapı evreleri',stat:n=>`Bu yüzyılda dolu veya yarı saydam: ${n} kütle. Dolu: o yüzyılda ayakta. Silik gri: yapım dönemi bilinmiyor.`,
+leg:'<span class="sw" style="background:#3f8f3a"></span>16. yy çini<br><span class="sw" style="background:#2f5fb3"></span>17. yy<br><span class="sw" style="background:#d08a12"></span>18. yy<br><span class="sw" style="background:#8b8f96"></span>çini var, tarihi belirtilmemiş',
+note:'Yerleşim numaralı plan büyütülerek yeniden çizildi; yükseklikler ve cepheler temsilîdir. Birinci Avlu bu planda yok, güneyde temsilî duruyor.',
+bu:'Yapı',ti:'Çini',pan:n=>`Bu bölümde kataloglanmış ${n} çini pano bulunur.`,none:'Bu bölüm hakkında henüz bilgi eklenmedi.',
+anlat:{0:'Bir yapıya dokunun ya da yukarıdan adını veya numarasını yazın. Alttan yüzyıl seçerek sarayın nasıl büyüdüğünü izleyin.',15:'Fatih Sultan Mehmed döneminde saray kuruluyor; ana yapım 1460’larda başlar, 1478’de surlarla tamamlanır.',16:'Harem büyüyor; Mimar Sinan III. Murad Köşkü’nü yapıyor ve İznik çinileri öne çıkıyor.',17:'1665 yangını sonrasında Harem yenileniyor; Revan (1635–36) ve Bağdat (1639) köşkleri yapılıyor.',18:'III. Ahmed Kütüphanesi (1718), III. Osman Köşkü ve barok yenilemeler.',19:'Mecidiye Köşkü ve son onarımlar.'},
+don:[[0,'Bugün','Planın tamamı'],[15,'15. yüzyıl','Kuruluş, Fatih devri'],[16,'16. yüzyıl','Sinan, Harem büyüyor'],[17,'17. yüzyıl','Yangın sonrası, köşkler'],[18,'18. yüzyıl','Barok yenilemeler'],[19,'19. yüzyıl','Son ekler']],
+sec:n=>n<=11&&n!==9||n>=22&&n<=25?'İkinci Avlu çevresi':(n>=26&&n<=47)?'Üçüncü Avlu (Enderun)':n>=49&&n<=58?'Dördüncü Avlu ve bahçeler':n>=59?'Harem ve çevresi':'Divan / Harem sınırı'}};
+const Tt=k=>S[L][k],F=(d,k)=>L==='en'?d[k+'E']:d[k],isim=o=>L==='en'?(o.adE||o.ad):o.ad,kisa=s=>s.split(' (')[0];
+
+let donem=S[L].don;
+
+let yy=0,sec=null,cini=false,no=false;
+const sc=new THREE.Scene(),pcam=new THREE.PerspectiveCamera(36,1,10,9000),ocam=new THREE.OrthographicCamera(-1,1,1,-1,1,20000);let cam=pcam,iso=false;
+let ren;try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('app').textContent=Tt('nowebgl')}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;$('app').appendChild(ren.domElement);
+sc.add(new THREE.HemisphereLight(0xf4f8ff,0x9a8f74,.7));const gun=new THREE.DirectionalLight(0xfff0d8,.62);gun.position.set(-700,1100,500);gun.castShadow=true;gun.shadow.mapSize.set(2048,2048);Object.assign(gun.shadow.camera,{left:-1500,right:1500,top:1500,bottom:-1500,far:3500});gun.shadow.bias=-.0008;sc.add(gun);
+const X=x=>x-690,Z=y=>y-1200;
+const mat=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+function kutu(w,h,d,m,x,y,z,g,r){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);o.castShadow=o.receiveShadow=true;if(r)o.rotation.y=r;(g||sc).add(o);return o}
+function alan(pts,c,y){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));const o=new THREE.Mesh(new THREE.ShapeGeometry(s),mat(c));o.rotation.x=-Math.PI/2;o.position.y=y;o.receiveShadow=true;sc.add(o)}
+const P=(t,a)=>a.map(p=>[TL[t][0]+p[0]*TL[t][2],TL[t][1]+p[1]*TL[t][2]]);
+alan([[-4000,-3500],[5500,-3500],[5500,6500],[-4000,6500]],0x5f8a45,-8);
+alan(V.G.z,0xece4d2,-2);
+V.G.g.forEach(a=>alan(a,0x93bf62,-1));V.G.t.forEach(a=>alan(a,0xe3ddd0,-1.2));
+V.G.s.forEach(a=>{const s=new THREE.Shape(a.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:2,bevelEnabled:false}),mat(0x74b7c4));o.rotation.x=-Math.PI/2;o.position.y=-.5;sc.add(o)});
+// duvarlar (plandan)
+V.G.w.forEach(l=>l.reduce((a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1];kutu(6,16,Math.hypot(dx,dz)+5,mat(0xe2d2ae),X((a[0]+b[0])/2),-2,Z((a[1]+b[1])/2),null,Math.atan2(dx,dz));return b}));
+
+// serviler
+const sm=mat(0x2f5a33),gm=new THREE.ConeGeometry(8,46,8);
+function agac(x,y,m){const o=new THREE.Mesh(gm,m||sm);o.position.set(X(x),22,Z(y));o.castShadow=true;sc.add(o)}
+[[300,420],[318,440],[1110,250],[1125,275],[850,140],[870,165],[625,120],[645,150],[160,800],[178,820],[110,1180],[630,1050],[650,1070],[875,1830],[895,1850],[1020,1600],[1040,1620],[660,1500],[945,2050],[965,2075],[330,1880],[350,1900],[720,770],[1050,760]].forEach(([x,y])=>agac(x,y));
+// yuvarlak taçlı ağaçlar: bahçe içinde ve sur dışındaki koruda (konumlar temsilîdir)
+(function(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const icn=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
+const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45)yer.push(p)}});
+for(let i=0;i<1700;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560))yer.push(p)}
+const geo=new THREE.IcosahedronGeometry(1,1),M=[mat(0x3f7a35),mat(0x4f8c3c),mat(0x2f6630)];const ims=M.map(m=>{const o=new THREE.InstancedMesh(geo,m,yer.length);o.castShadow=true;o.count=0;sc.add(o);return o});
+const d=new THREE.Object3D();yer.forEach(p=>{const im=ims[Math.floor(rnd()*3)],r=10+rnd()*9;d.position.set(X(p[0]),r*1.25+3,Z(p[1]));d.scale.set(r,r*.9,r);d.rotation.y=rnd()*6;d.updateMatrix();im.setMatrixAt(im.count++,d.matrix)});ims.forEach(o=>o.instanceMatrix.needsUpdate=true)})();
+const kubbeG=new THREE.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI/2),sil=new THREE.CylinderGeometry(1,1,1,16),alem=new THREE.ConeGeometry(2,10,6);
+function koy(g,geo,m,x,y,z,sx,sy,sz){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=o.receiveShadow=true;g.add(o);return o}
+function kubbe(g,m,x,y,z,r){koy(g,sil,m.duvar,x,y+r*.16,z,r*1.04,r*.32,r*1.04);koy(g,kubbeG,m.kursun,x,y+r*.32,z,r,r*.72,r);koy(g,alem,m.altin,x,y+r*1.04+4,z,1,1,1)}
+function pencere(g,m,w,d,h){const kat=h>34?2:1;for(let k=0;k<kat;k++){const y=7+k*17;for(let x=-w/2+8;x<w/2-5;x+=13){kutu(5,9,1.2,m.cam,x,y,d/2,g);kutu(5,9,1.2,m.cam,x,y,-d/2,g)}for(let z=-d/2+8;z<d/2-5;z+=13){kutu(1.2,9,5,m.cam,w/2,y,z,g);kutu(1.2,9,5,m.cam,-w/2,y,z,g)}}}
+const Y=[];
+const icinde=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
+function cokgen(g,a,h,m,y0,sac){const s=new THREE.Shape(a.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,sac?{depth:h,bevelEnabled:true,bevelThickness:1.2,bevelSize:sac,bevelSegments:1}:{depth:h,bevelEnabled:false}),m);o.rotation.x=-Math.PI/2;o.position.y=y0||0;o.castShadow=o.receiveShadow=true;g.add(o);return o}
+const KUB=V.G.c.map(c=>({c,al:false}));
+function kirma(g,a,h,m){let P=a.map(p=>[X(p[0]),Z(p[1])]);const c=[P.reduce((s,p)=>s+p[0],0)/4,P.reduce((s,p)=>s+p[1],0)/4];
+P=P.map(p=>{const dx=p[0]-c[0],dz=p[1]-c[1],l=Math.hypot(dx,dz)||1;return[p[0]+dx/l*2,p[1]+dz/l*2]});
+const L=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),md=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],lp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+if(L(P[0],P[1])+L(P[2],P[3])<L(P[1],P[2])+L(P[3],P[0]))P=[P[1],P[2],P[3],P[0]];
+const[A,B,C,D]=P,m1=md(D,A),m2=md(B,C),len=L(m1,m2)||1,w=(L(B,C)+L(D,A))/4,H=Math.min(w*.55,16),t=Math.min(w/len,.5),R1=lp(m1,m2,t),R2=lp(m1,m2,1-t);
+const v=[],y0=h+.5,T=(...q)=>{const p=q.map(r=>[r[0],r===R1||r===R2?y0+H:y0,r[1]]);const ux=p[1][0]-p[0][0],uz=p[1][2]-p[0][2],vx=p[2][0]-p[0][0],vz=p[2][2]-p[0][2];if(uz*vx-ux*vz<0)p.reverse();p.forEach(r=>v.push(...r))};
+T(A,B,R2);T(A,R2,R1);T(C,D,R1);T(C,R1,R2);T(B,C,R2);T(D,A,R1);
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.computeVertexNormals();const o=new THREE.Mesh(geo,m);o.castShadow=o.receiveShadow=true;g.add(o)}
+function yapiP(o){const g=new THREE.Group();const m={duvar:mat(0xe8d6b2),kursun:mat(0xc9ced5),cam:mat(0x54483c),altin:mat(0xc9a23c)};const h=o.h;
+o.d.r.forEach(a=>{cokgen(g,a,h,m.duvar);const kub=KUB.some(k=>icinde(k.c,a));if(a.length===4&&!kub&&o.tip!=='d')kirma(g,a,h,m.kursun);else cokgen(g,a,2,m.kursun,h,1.8)});
+KUB.forEach(k=>{if(!k.al&&o.d.r.some(a=>icinde(k.c,a))){k.al=true;kubbe(g,m,X(k.c[0]),h+3,Z(k.c[1]),k.c[2]*.95)}});
+sc.add(g);o.g=g;o.m=m;o.mer=new THREE.Vector3(X(o.cx),h,Z(o.cy));o.top=h+16;g.traverse(c=>c.userData.o=o);Y.push(o)}
+function yapi(o){const g=new THREE.Group();const m={duvar:mat(o.renk||0xe8d6b2),kursun:mat(0xc9ced5),cam:mat(0x54483c),altin:mat(0xc9a23c)};
+const w=Math.max(12,o.x2-o.x1-3),d=Math.max(12,o.y2-o.y1-3),h=o.h,r=Math.min(w,d)/2;g.position.set(X((o.x1+o.x2)/2),0,Z((o.y1+o.y2)/2));
+const cati=()=>kutu(w+4,4,d+4,m.kursun,0,h,0,g);
+if(o.tip==='t'){kutu(w,h*.62,d,m.duvar,0,0,0,g);kutu(w+8,5,d+8,m.kursun,0,h*.62,0,g);kutu(w*.72,h*.28,d*.72,m.duvar,0,h*.65,0,g);for(const s of[-1,1]){kutu(5,13,1.4,m.cam,0,h*.73,s*d*.36,g);kutu(1.4,13,5,m.cam,s*w*.36,h*.73,0,g)}const k=koy(g,new THREE.ConeGeometry(1,1,8),m.kursun,0,h*.93+22,0,w*.55,44,w*.55);koy(g,alem,m.altin,0,h*.93+48,0,1,1.4,1)}
+else if(o.tip==='k'){const n=o.no===46||o.no===47?4:8;if(n===4){kutu(w,h,d,m.duvar,0,0,0,g);kutu(w+18,4,d+18,m.kursun,0,h,0,g);pencere(g,m,w,d,h)}else{koy(g,new THREE.CylinderGeometry(1,1,1,8),m.duvar,0,h/2,0,r*.9,h,r*.9);koy(g,new THREE.CylinderGeometry(.8,1,1,8),m.kursun,0,h+4,0,r*1.2,8,r*1.2);for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8,q=r*.9*Math.cos(Math.PI/8)+.4;kutu(8,15,1.4,m.cam,Math.sin(a)*q,9,Math.cos(a)*q,g,a)}}kubbe(g,m,0,h+4,0,r*.58)}
+else if(o.tip==='i'){const q=Math.min(w,d)/2-1;kutu(w,1.5,d,m.duvar,0,0,0,g);for(const a of[-1,1])for(const b of[-1,1])koy(g,sil,m.altin,a*q,h/2+1.5,b*q,.5,h,.5);kutu(w+1,.8,d+1,m.altin,0,h+1.5,0,g);koy(g,kubbeG,m.altin,0,h+2.2,0,w*.55,w*.5,d*.55);koy(g,alem,m.altin,0,h+2.2+w*.5+2,0,.5,.6,.5)}
+else if(o.tip==='g'){kutu(w,h*.75,d,m.duvar,0,0,0,g);kutu(w+5,4,d+5,m.kursun,0,h*.75,0,g);kutu(Math.min(w*.28,20),h*.5,d+1.5,m.cam,0,0,0,g);if(o.no===1)for(const s of[-1,1]){koy(g,new THREE.CylinderGeometry(1,1,1,8),m.duvar,s*w*.28,h*.55,d/2,12,h*1.1,12);koy(g,new THREE.ConeGeometry(1,1,8),m.kursun,s*w*.28,h*1.1+17,d/2,14,34,14)}if(o.no===8){kutu(w*1.15,4,d*.8,m.kursun,0,h*.8,d*.45,g);for(let x=-w/2;x<=w/2;x+=w/5)koy(g,sil,m.duvar,x,h*.4,d*.8,2,h*.8,2);kubbe(g,m,0,h*.8,0,14)}}
+else if(o.tip==='c'){kutu(w*.78,h,d,m.duvar,w*.11,0,0,g);kutu(w+4,4,d+4,m.kursun,0,h,0,g);const n=Math.max(2,Math.round(d/17));for(let i=0;i<=n;i++)koy(g,sil,m.duvar,-w/2+2,h/2,-d/2+i*d/n,2,h,2);pencere(g,m,w*.78,d,h)}
+else if(o.tip==='m'){const n=10;kutu(w,h,d,m.duvar,0,0,0,g);cati();pencere(g,m,w,d,h);for(let i=0;i<n;i++){const z=-d/2+(i+.5)*d/n;kubbe(g,m,-w*.2,h+4,z,Math.min(d/n,w*.5)/2.3);koy(g,sil,m.duvar,w*.25,h+16,z,6,28,6);koy(g,new THREE.ConeGeometry(1,1,8),m.kursun,w*.25,h+37,z,9,15,9)}}
+else{kutu(w,h,d,m.duvar,0,0,0,g);cati();pencere(g,m,w,d,h);
+if(o.tip==='d'){const nx=Math.max(1,Math.min(3,Math.round(w/Math.min(d,50)))),nz=Math.max(1,Math.min(5,Math.round(d/Math.min(w,50))));for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)kubbe(g,m,-w/2+(i+.5)*w/nx,h+4,-d/2+(j+.5)*d/nz,Math.min(w/nx,d/nz)*.44)}
+else{const ax=w>d,L=ax?w:d,W=(ax?d:w)/2+2,H=Math.min(15,W*.45),sh=new THREE.Shape([new THREE.Vector2(-W,0),new THREE.Vector2(W,0),new THREE.Vector2(0,H)]);const t=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:L+3,bevelEnabled:false}),m.kursun);if(ax){t.rotation.y=Math.PI/2;t.position.set(-(L+3)/2,h+3,0)}else t.position.set(0,h+3,-(L+3)/2);t.castShadow=true;g.add(t)}}
+sc.add(g);o.g=g;o.m=m;o.mer=new THREE.Vector3(g.position.x,h,g.position.z);o.top=h+(o.tip==='t'?55:o.tip==='m'?45:Math.min(r,30)+8);g.traverse(c=>c.userData.o=o);Y.push(o)}
+V.D.forEach(d=>{const xs=d.r.flat().map(p=>p[0]),ys=d.r.flat().map(p=>p[1]);const[tip,h]=TIP[d.n]||['f',24];
+const o={no:d.n,ad:d.a,adE:d.aE,k:kayit[d.n]!==undefined?kayit[d.n]:null,d,tip,h,x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys),y2:Math.max(...ys),cx:d.m[0],cy:d.m[1]};
+if(tip==='t'||tip==='i'||(tip==='k'&&d.n!==46&&d.n!==47))yapi(o);else yapiP(o)});
+// numarasız yapı blokları (revaklar, koğuş kanatları)
+V.G.x.forEach(a=>{const g=new THREE.Group(),m=mat(0xe2d0ad);cokgen(g,a,14,m);KUB.forEach(k=>{if(!k.al&&icinde(k.c,a)){k.al=true;kubbe(g,{duvar:m,kursun:mat(0xc9ced5),altin:mat(0xc9a23c)},X(k.c[0]),17,Z(k.c[1]),k.c[2]*.95)}});sc.add(g)});
+// Birinci Avlu: verilen planın dışında, temsilî yerleşim
+alan([[150,2480],[1520,2480],[1520,3250],[150,3250]],0x9bb368,-3);
+[[29,860,3200,990,3270,'g',46],[30,330,2680,520,2960,'d',60],[31,100,2520,300,2700,'f',28],[32,40,2250,190,2400,'c',40],[33,1260,2620,1420,2850,'m',24],[34,1270,2500,1310,2540,'t',90]].forEach(([k,a,b,c,d,t,h])=>yapi({no:null,ad:M[k][0],adE:V.BAN[k],k,x1:a,y1:b,x2:c,y2:d,tip:t,h,dis:true}));
+
+const bilinen=o=>o.k!==null?M[o.k]:null;
+const durum=o=>{if(!yy)return 2;const y=o.d&&o.d.y;if(y)return y<=yy?2:0;const r=bilinen(o);if(r)return +r[7][yy-15];if(o.dis&&V.BA[o.k])return V.BA[o.k][0]<=yy?2:0;return -1};
+const cinC={c16:0x3f8f3a,c17:0x2f5fb3,c18:0xd08a12,c0:0x8b8f96};
+function ciniRenk(o){const r=bilinen(o);let c=r&&r[9]?r[9][0]:null;if(!c&&o.d){const p=o.d.p;c=p.some(x=>x[1]===17)?'c17':p.some(x=>x[1]===18)?'c18':(o.d.c.length||p.length)?'c0':null}if(!c)return null;if(yy&&c!=='c0'&&yy<+c.slice(1))return null;if(durum(o)<=0)return null;return cinC[c]}
+function boya(){Y.forEach(o=>{const s=durum(o),m=o.m;let duvar=o.dis?0xdcc8a2:0xe8d6b2,kur=0xc9ced5,op=1;
+if(s===1)op=.5;if(s===0)op=.08;if(s===-1){op=.22;duvar=0xdddddd;kur=0xd0d0d0}
+if(cini){const c=ciniRenk(o);if(c){duvar=c;kur=c}else{duvar=0xd8d3c8;kur=0xb4b8bd}}
+if(sec===o){duvar=0xd9663f;kur=0xb04a2a;op=1}
+for(const k in m){m[k].transparent=op<1;m[k].opacity=op;m[k].depthWrite=op===1;m[k].needsUpdate=true}m.duvar.color.setHex(duvar);m.kursun.color.setHex(kur);
+o.g.traverse(c=>{if(c.isMesh)c.castShadow=op===1})})}
+let mini=true,hg=false;
+function kartBar(){const p=$('panel'),b=document.createElement('div');b.className='bar';p.classList.toggle('mini',mini&&!!(sec||hg));
+if(sec||hg){const g=document.createElement('button');g.className='genis';const yaz=()=>{g.textContent=mini?Tt('more'):Tt('less');g.setAttribute('aria-expanded',!mini)};yaz();g.onclick=()=>{mini=!mini;p.classList.toggle('mini',mini);p.scrollTop=0;yaz()};b.appendChild(g)}
+const x=document.createElement('button');x.className='kapat';x.textContent='✕';x.setAttribute('aria-label',Tt('close'));x.onclick=kartKapat;b.appendChild(x);p.prepend(b)}
+function kartKapat(){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false);if(sec||hg){sec=null;hg=false;boya();panel();pinKur()}}
+const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
+function haremAc(){sec=null;hg=true;mini=true;$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true);boya();panel();pinKur();if(uz>2500)git(new THREE.Vector3(X(300),0,Z(1100)),1700)}
+const EDATA=V.E;/*ENT*/
+let ENTRE=null,ENTL=null;
+function entRe(){if(ENTL===L&&ENTRE)return;ENTL=L;const m={},a=[];Object.entries(EDATA).forEach(([k,v])=>v.a[L].forEach(s=>{m[s.toLowerCase()]=k;a.push(s)}));a.sort((x,y)=>y.length-x.length);ENTRE=[m,new RegExp('(?<![\\p{L}\\p{N}])('+a.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu')]}
+function ent(root){if(!root)return;entRe();const [m,re]=ENTRE,seen=new Set(),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('h1,h2,h3,button,.bar,.donem,.ent,a,option')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(n=>{const t=n.nodeValue;re.lastIndex=0;let last=0,f=null,r;while((r=re.exec(t))){const k=m[r[1].toLowerCase()];if(!k||seen.has(k))continue;seen.add(k);f=f||document.createDocumentFragment();f.append(t.slice(last,r.index));const s=document.createElement('span');s.className='ent';s.tabIndex=0;s.setAttribute('role','button');s.dataset.e=k;s.textContent=r[1];f.append(s);last=r.index+r[1].length}
+if(f){f.append(t.slice(last));n.replaceWith(f)}})}
+function entKapat(){const p=document.getElementById('entp');if(p)p.hidden=true}
+function entAc(el){const k=el.dataset.e,d=EDATA[k][L];let p=document.getElementById('entp');if(!p){p=document.createElement('div');p.id='entp';p.setAttribute('role','dialog');document.body.appendChild(p)}
+p.innerHTML=`<button class="x" aria-label="${L==='en'?'Close':'Kapat'}">✕</button><h4>${d.t}</h4><div class="r">${d.r}</div><p>${d.s}</p><p><b>${L==='en'?'Key event':'Öne çıkan olay'}:</b> ${d.e}</p><p><b>${L==='en'?'At Topkapı':'Topkapı\'da'}:</b> ${d.p}</p>`;p.hidden=false;p.querySelector('.x').onclick=entKapat;
+if(innerWidth>900){const r=el.getBoundingClientRect(),w=Math.min(340,innerWidth-16);p.style.cssText=`width:${w}px;left:${Math.max(8,Math.min(r.left,innerWidth-w-8))}px;top:${Math.min(r.bottom+6,innerHeight-p.offsetHeight-8)}px;bottom:auto`;const h=p.offsetHeight;if(r.bottom+6+h>innerHeight-8)p.style.top=Math.max(8,r.top-h-6)+'px'}else p.style.cssText=''}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.ent');if(s){e.preventDefault();e.stopPropagation();entAc(s);return}if(!e.target.closest('#entp'))entKapat()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')entKapat();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ent')){e.preventDefault();entAc(e.target)}});
+
+function panel(){panel0();ent($('panel'))}
+function panel0(){const p=$('panel');if(!sec&&hg){const g=V.HG[L];p.innerHTML=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${Tt('hb')}</h2><h1>${g.t}</h1><p class="donem">${g.d}</p>`+g.s.map(([h,t])=>`<h2 style="margin-top:14px">${h}</h2><p>${t}</p>`).join('');$('geri').onclick=()=>sec_(null);kartBar();return}
+if(!sec){const d=donem.find(x=>x[0]===yy);const n=Y.filter(o=>durum(o)>0).length;
+p.innerHTML=`<h2>${Tt('gen')}</h2><h1>${d[1]}</h1><p>${Tt('anlat')[yy]}</p>${yy?`<p class="k">${Tt('stat')(n)}</p>`:''}${cini?`<p>${Tt('leg')}</p>`:''}<p class="w">${Tt('note')}</p><p><button id="hbtn">${Tt('hb')}</button></p><p class="k">${Tt('hint')}</p>`;$('hbtn').onclick=haremAc;kartBar();return}
+const o=sec,r=bilinen(o);let h=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${o.no?Tt('pno')+o.no+' · ':''}${o.dis?Tt('first'):o.no===114?Tt('harem'):bolum(o.no)}</h2><h1>${isim(o)}</h1>`;
+const dur=c=>{const s=yy;yy=c;const v=durum(o);yy=s;return v};
+h+='<p>'+[15,16,17,18,19].map(c=>{const s=dur(c);return `<span class="sw" style="background:${s===2?'#9c4a2f':s===1?'#dcae98':'#c9c9c9'}"></span>${c}`}).join(' &nbsp;')+'</p>';
+const d=o.d,ba=o.dis?(L==='en'?(x=>[0,x[0],x[1]])(V.BAE[o.k]):V.BA[o.k]):null,li=(a,b)=>a.length?`<h2 style="margin-top:12px">${b}</h2><ul style="padding-left:18px;margin:4px 0">${a.map(x=>`<li>${Array.isArray(x)?x[0]:x}</li>`).join('')}</ul>`:'';
+if(ba)h+=`<p class="donem">${ba[1]}</p>`+li(ba[2],Tt('bu'));
+if(d){const dt=F(d,'t'),db=F(d,'b'),dc=F(d,'c');if(dt)h+=`<p class="donem">${dt}</p>`;h+=li(db,Tt('bu'))+li(dc,Tt('ti'));if(d.p.length)h+=`<p>${Tt('pan')(d.p.length)}</p>`;if(!db.length&&!dc.length&&!dt)h+=`<p class="k">${Tt('none')}</p>`}
+if(o.no>=59&&o.no<=114)h+=`<p><button id="hbtn">${Tt('hb')}</button></p>`;p.innerHTML=h;$('geri').onclick=()=>sec_(null);if($('hbtn'))$('hbtn').onclick=haremAc;kartBar()}
+// kamera
+let Haz=null,Hel=null,az=-.35,el=.82,uz=3100,hed=new THREE.Vector3(0,0,120),H1=null;
+function kam(){if(Haz!==null){const d=Haz-az;az+=Math.abs(d)<.004?d:d*.12;if(Math.abs(d)<.004)Haz=null}if(Hel!==null){const d=Hel-el;el+=Math.abs(d)<.003?d:d*.12;if(Math.abs(d)<.003)Hel=null}const D=iso?6000:uz;if(iso){const t=uz*.325,a=innerWidth/innerHeight;Object.assign(ocam,{left:-t*a,right:t*a,top:t,bottom:-t});ocam.updateProjectionMatrix()}cam.position.set(hed.x+D*Math.cos(el)*Math.sin(az),hed.y+D*Math.sin(el),hed.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(hed);cam.updateMatrixWorld()}
+function git(v,u){H1={v:v.clone(),u}}
+function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(o.mer,520);else if(!o&&uc)git(new THREE.Vector3(0,0,120),genel())}
+const genel=()=>innerWidth<700?4300:3100;
+// etiketler
+const ONE=[1,6,8,12,22,33,43,46,47,52,57,97];let pins=[];
+function pinKur(){$('pins').innerHTML='';pins=[];Y.forEach(o=>{const f=sec===o||(no&&o.no&&uz<1900)||(!no&&(ONE.includes(o.no)||o.dis&&o.k===30));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.no:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])})}
+const v=new THREE.Vector3();
+function pinYer(){const dolu=[];pins.forEach(([b,o])=>{v.set(o.mer.x,o.top,o.mer.z).project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;let g=v.z<1;if(g&&!no&&sec!==o){if(dolu.some(p=>Math.abs(p[0]-x)<90&&Math.abs(p[1]-y)<20))g=false;else dolu.push([x,y])}b.style.display=g?'':'none';b.style.left=x+'px';b.style.top=y+'px'})}
+const el_=ren.domElement,pt=new Map();let hareket=0,cimd=0;
+el_.onpointerdown=e=>{el_.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);hareket=0;H1=null;tur(false)};
+el_.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];hareket+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
+if(pt.size===2){const[a,b]=[...pt.values()],m=Math.hypot(a[0]-b[0],a[1]-b[1]);if(cimd)zum(cimd/m);cimd=m;hareket=99}
+else if(e.shiftKey||e.buttons===2){const k=uz/900;hed.x-=(dx*Math.cos(az)+dy*Math.sin(az))*k;hed.z-=(-dx*Math.sin(az)+dy*Math.cos(az))*k}
+else{Haz=Hel=null;az-=dx*.005;el=Math.max(.08,Math.min(1.54,el+dy*.004))}};
+const birak=e=>{const tek=pt.size===1;pt.delete(e.pointerId);cimd=0;if(tek&&hareket<(e.pointerType==='touch'?12:6)&&e.type==='pointerup'){const rc=new THREE.Raycaster();rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-e.clientY/innerHeight*2+1},cam);const h=rc.intersectObjects(Y.map(o=>o.g),true).find(h=>durum(h.object.userData.o)!==0);if(h)sec_(h.object.userData.o,false);else{$('bib').hidden=true;$('bKay').setAttribute('aria-pressed',false);const q=new THREE.Vector3();const ok=rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),q);if(ok&&inP([q.x+690,q.z+1200],V.HP)){if(!hg)haremAc()}else kartKapat()}}};
+el_.onpointerup=el_.onpointercancel=birak;el_.oncontextmenu=e=>e.preventDefault();
+let oncekiBant=true;
+function zum(k){uz=Math.max(220,Math.min(5000,uz*k));const b=uz<1900;if(b!==oncekiBant){oncekiBant=b;if(no)pinKur()}}
+el_.addEventListener('wheel',e=>{e.preventDefault();H1=null;zum(Math.exp(e.deltaY*.001))},{passive:false});
+function donemSec(y){yy=y;[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.y===y));boya();panel();pinKur()}
+function zamanKur(){$('time').innerHTML='';donem.forEach(([y,a,b])=>{const e=document.createElement('button');e.dataset.y=y;e.innerHTML=`<b>${a}</b><small>${b}</small>`;e.onclick=()=>{tur(false);donemSec(y)};$('time').appendChild(e)})}zamanKur();
+let ZT=null;function tur(a){if(!a&&!ZT)return;clearInterval(ZT);ZT=null;$('bTur').setAttribute('aria-pressed',a);if(a){sec_(null);let i=1;donemSec(donem[i][0]);ZT=setInterval(()=>{i=i%5+1;donemSec(donem[i][0])},5000)}}
+const bas=(id,f)=>$(id).onclick=()=>{const a=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',a);f(a)};
+bas('bBilgi',a=>$('panel').hidden=!a);bas('bCini',a=>{cini=a;boya();panel()});bas('bNo',a=>{no=a;if(a&&uz>=1900)git(new THREE.Vector3(0,0,-250),1700);pinKur();setTimeout(pinKur,900)});
+bas('bUst',a=>{Hel=a?1.54:(iso?.6155:.82);if(a)Haz=Math.round(az/(Math.PI/2))*Math.PI/2;H1=null});
+bas('bIso',a=>{iso=a;cam=a?ocam:pcam;if(a){Hel=.6155;Haz=Math.round((az-Math.PI/4)/(Math.PI/2))*Math.PI/2+Math.PI/4}else Hel=.82;$('bUst').setAttribute('aria-pressed',false);kam();boyut()});
+$('bSol').onclick=()=>{Haz=(Haz??az)+Math.PI/2};$('bSag').onclick=()=>{Haz=(Haz??az)-Math.PI/2};bas('bTur',tur);bas('bKay',a=>$('bib').hidden=!a);
+$('bTam').onclick=()=>{const r=document.documentElement;(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen&&r.requestFullscreen())?.catch?.(()=>{})};
+const nz=s=>s.replace(/[İI]/g,'i').toLowerCase().replace(/ı/g,'i').replace(/[âá]/g,'a').replace(/[îí]/g,'i').replace(/[ûú]/g,'u').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[’']/g,"'");
+function listeKur(){$('dl').innerHTML='';Y.forEach(o=>{const e=document.createElement('option');e.value=(o.no?o.no+' · ':'')+isim(o);$('dl').appendChild(e)})}
+$('ara').onchange=()=>{const q=nz($('ara').value.trim());if(!q)return;const ad=o=>[nz(isim(o)),nz(o.ad),nz((o.no?o.no+' · ':'')+isim(o))];
+const f=Y.find(o=>String(o.no)===q||ad(o).includes(q))||Y.find(o=>ad(o).some(x=>x.includes(q)));if(f){if(durum(f)===0)donemSec(0);sec_(f);$('ara').value='';$('ara').blur()}else{$('ara').value='';$('ara').placeholder=Tt('notfound')}};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const i=donem.findIndex(x=>x[0]===yy);if(e.key==='ArrowRight')donemSec(donem[(i+1)%6][0]);if(e.key==='ArrowLeft')donemSec(donem[(i+5)%6][0]);if(e.key==='Escape')kartKapat()});
+function boyut(){ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
+ [pcam,ocam].forEach(c=>{if(innerWidth>900)c.setViewOffset(innerWidth,innerHeight,-170,0,innerWidth,innerHeight);else c.setViewOffset(innerWidth,innerHeight,0,innerHeight*.12,innerWidth,innerHeight);c.updateProjectionMatrix()})}
+addEventListener('resize',boyut);boyut();uz=genel();if(innerWidth<=900){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false)}
+function dil(){document.documentElement.lang=L;donem=S[L].don;
+document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
+document.querySelectorAll('[data-sa]').forEach(e=>e.setAttribute('aria-label',Tt(e.dataset.sa)));document.querySelectorAll('[data-st]').forEach(e=>e.title=Tt(e.dataset.st));
+$('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=Tt('other');
+zamanKur();listeKur();donemSec(yy);pinKur()}
+$('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
+dil();
+(function kare(){requestAnimationFrame(kare);if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012;kam();ren.render(sc,cam);pinYer()})();
+</script>

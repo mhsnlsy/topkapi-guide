@@ -1,0 +1,4 @@
+.ent{border-bottom:1px dotted var(--acc);cursor:pointer;color:inherit}.ent:hover,.ent:focus{color:var(--acc);outline:none}
+#entp{box-sizing:border-box;position:fixed;z-index:60;background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 36px 12px 14px;font-size:13px;line-height:1.45;max-height:60vh;overflow:auto;-webkit-backdrop-filter:blur(6px)}
+#entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
+@media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}

@@ -1,0 +1,174 @@
+<title>Topkapı Palace Plan Index</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f3ec;--k:#fff;--ink:#1d232b;--mut:#5d6672;--line:#ddd6c6;--acc:#9c3d22;--yer:#ece5d3;--yesil:#cddbb0;--bina:#c4b9a3;--bilgi:#e9b99a;--cini:#8fb4dd;--su:#a9d6de;--duvar:#6e5c40;--tas:#dcd9d2;--agac:#5f9447;--warn:#fbf0dc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181e;--k:#1c222b;--ink:#e9ecf1;--mut:#a2abb8;--line:#333c49;--acc:#f09a75;--yer:#242b34;--yesil:#2c3c2a;--bina:#4b525e;--bilgi:#8a543c;--cini:#35608f;--su:#27535c;--duvar:#a89574;--tas:#333b45;--agac:#3d5f34;--warn:#362c1c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14181e;--k:#1c222b;--ink:#e9ecf1;--mut:#a2abb8;--line:#333c49;--acc:#f09a75;--yer:#242b34;--yesil:#2c3c2a;--bina:#4b525e;--bilgi:#8a543c;--cini:#35608f;--su:#27535c;--duvar:#a89574;--tas:#333b45;--agac:#3d5f34;--warn:#362c1c;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.w{max-width:1240px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 26px/1.2 Georgia,serif;margin:0}h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 4px}h3{font:700 20px/1.25 Georgia,serif;margin:2px 0 6px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:13px}
+.hd{display:flex;gap:10px;align-items:center;justify-content:space-between}.hd h1{min-width:0}.hd button{flex:none}.arac{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+input,select,button{font:inherit;color:inherit;background:var(--k);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+button{cursor:pointer}input{flex:1 1 200px;min-width:0}select{max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.kutu{background:var(--k);border:1px solid var(--line);border-radius:12px;min-width:0}
+#planK{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px)}
+#kay{overflow:auto;height:min(80vh,900px);border-radius:12px}
+svg{display:block;width:100%;height:auto}
+.bg{cursor:pointer}.b{fill:var(--bina);stroke:var(--duvar);stroke-width:3;stroke-linejoin:round}.bil .b{fill:var(--bilgi)}.cin .b{fill:var(--cini)}.havuz .b{fill:var(--su)}.bg.sec .b{stroke:var(--acc);stroke-width:7}
+.agac{fill:var(--agac);opacity:.75}.kubbe{fill:none;stroke:var(--duvar);stroke-width:1.5;opacity:.6;pointer-events:none}.et2{fill:var(--mut);font:700 19px system-ui;letter-spacing:1px;pointer-events:none}
+.m{cursor:pointer}.m circle{fill:var(--k);stroke:var(--ink);stroke-width:1.5}.m text{font:600 13px system-ui;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.m.soluk{opacity:.18}.m.sec circle{fill:var(--acc);stroke:var(--acc)}.m.sec text{fill:var(--k)}
+.zum{display:flex;gap:6px;padding:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);font-size:12.5px}
+.zum button{padding:3px 11px}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;border:1px solid var(--ink)}
+#detay{padding:14px 18px;margin-bottom:12px}#detay ul{margin:4px 0;padding-left:18px}#detay li{margin:6px 0}
+.donem{font-weight:600;color:var(--acc);margin:0 0 6px}.at{display:block;text-align:right;color:var(--mut);font-size:12.5px}.uy{background:var(--warn);border-radius:8px;padding:8px 10px;font-size:13.5px}
+#liste{padding:4px 8px 10px}#liste h2{padding:0 8px}
+#liste button{display:flex;gap:10px;width:100%;border:0;border-radius:8px;background:none;text-align:left;padding:6px 8px;align-items:baseline}
+#liste button:hover{background:var(--yer)}#liste button[aria-current=true]{background:var(--yer);box-shadow:inset 3px 0 var(--acc)}
+.no{min-width:30px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}.ad{flex:1;min-width:0}.et{font-size:11.5px;color:var(--mut);white-space:nowrap}
+details{margin-top:18px;font-size:13.5px}details p{padding-left:1.6em;text-indent:-1.6em}summary{cursor:pointer;font-weight:600}
+@media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}#planK{position:static}#kay{height:56vh}.et{display:none}}
+.ent{border-bottom:1px dotted var(--acc);cursor:pointer;color:inherit}.ent:hover,.ent:focus{color:var(--acc);outline:none}
+#entp{box-sizing:border-box;position:fixed;z-index:60;background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 36px 12px 14px;font-size:13px;line-height:1.45;max-height:60vh;overflow:auto;-webkit-backdrop-filter:blur(6px)}
+#entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
+@media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}
+</style>
+<div class="w">
+<div class="hd"><h1 data-i="h1"></h1><button id="dil" aria-label="Language / Dil"></button></div>
+<p class="mut" data-i="intro"></p>
+<div class="arac">
+<input id="q" type="search">
+<select id="fs"><option value=""></option><option value="İkinci Avlu ve çevresi"></option><option value="Üçüncü Avlu (Enderun)"></option><option value="Dördüncü Avlu"></option><option value="Harem"></option></select>
+<select id="fy"><option value=""></option><option value="15"></option><option value="16"></option><option value="17"></option><option value="18"></option><option value="19"></option><option value="0"></option></select>
+<select id="fc"><option value=""></option><option value="1"></option><option value="2"></option></select>
+<button id="sil" data-i="clear"></button>
+</div>
+<div class="g">
+<div id="planK" class="kutu"><div id="kay"><svg id="svg" role="img" ></svg></div>
+<div class="zum"><button id="ky">−</button><button id="by">+</button><span class="sw" style="background:var(--cini)"></span><span data-i="lg1"></span><span class="sw" style="background:var(--bilgi)"></span><span data-i="lg2"></span><span class="sw" style="background:var(--bina)"></span><span data-i="lg3"></span></div></div>
+<div style="min-width:0"><div id="detay" class="kutu" tabindex="-1"></div><div class="kutu"><p class="mut" id="say" style="padding:6px 16px 0"></p><div id="liste"></div></div></div>
+</div>
+<details><summary data-i="bibs"></summary>
+<p>Dumlupınar, Fatma Zehra. “Topkapı Sarayı Harem Dairesi 17. Yüzyıl Çini Pano Tasarımları.” Doktora tezi, Marmara Üniversitesi, 2015.</p>
+<p>Ortaylı, İlber. <i>Osmanlı Sarayında Hayat</i>. Yitik Hazine Yayınları, 2008.</p>
+<p>Sağdıç, Elif. “Topkapı Sarayı’nın İkinci Avlusunun Dönüşümü ve Kayıp Mekanları.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2018.</p>
+<p>Tokmak, Fatih Volkan. “Topkapı Sarayı Haremindeki Hünkâr Sofası ve Çevre Yapılarının Yapısal ve Dekoratif Dönüşümlerinin İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2022.</p>
+<p>Torlaklı, Nevin. “Topkapı Sarayı Harem Dairesinde Bulunan Çinilerin İncelenip Kataloglanması ve Desen Uygulaması.” Yüksek lisans tezi, Dokuz Eylül Üniversitesi, 2019.</p>
+<p>Uluköylü, Enes. “Topkapı Sarayı Haremindeki Cariyeler ve Karaağalar Taşlıklarının Yapısal ve Dekoratif Dönüşümünün İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2023.</p>
+<p>Ürkmez, Aybüke. “Topkapı Sarayı Haremindeki Valide ve İkballer Taşlıklarının Yapısal ve Dekoratif Dönüşümlerinin İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2022.</p>
+<p>Yıldır, Lale. “Topkapı Sarayı’ndaki Su Mimarisiyle İlgili Yapıların Taş Tezyinatının Desen ve Sembolizm Yönünden İncelenmesi.” Sanatta yeterlik tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2023.</p>
+<p data-i="yk"></p>
+<p data-i="yk2"></p>
+<p data-i="meth"></p>
+</details>
+</div>
+<script>
+const D=/*D*/,G=/*G*/,HGD=/*HG*/;
+const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
+const $=s=>document.getElementById(s),NS='http://www.w3.org/2000/svg';
+let L='en';try{L=localStorage.getItem('dil')==='tr'?'tr':'en'}catch(e){}
+const I={en:{h1:'Topkapı Palace Plan Index',intro:'The numbered plan with 115 entries: tap a number on the plan or a name in the list to see its date, function and tiles.',
+q:'Search: number, name or word',fs:'Section',fy:'First built',fc:'Tiles',clear:'Clear',svg:'Numbered palace plan',zo:'Zoom out',zi:'Zoom in',
+hb:'About the Harem',hint:'Tip: click an empty spot inside the Harem on the plan for an introduction.',ov:'← Overview',lg1:'tile information',lg2:'building information',lg3:'nothing yet',bibs:'Bibliography and method',
+yk2:'“Ottoman Imperial Harem” and “Cariye.” Wikipedia. Accessed 4 December 2026; “The Imperial Harem and Its Residents,” chapter, Cambridge University Press. (Used for the general introduction to the Harem: population figures, origin of the concubines, eunuchs.)',yk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Accessed 4 December 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/.',
+meth:'Method: numbers and names are taken from the Yedikıta plan; building positions were redrawn by hand over an enlargement of that plan (not a measured survey). The texts are summaries written by reading the sources above together. Where sources disagree on a date, the commonly accepted one is given, or the most likely range if there is none. The “first built” filter refers to the century a building was first founded. Panel counts come from reading the Dumlupınar catalogue with optical character recognition. Titles of the sources are given in their original language.',
+sec0:'All sections',sy0:'All centuries',sy:'First built: ',sy00:'Century of first construction unknown',sc0:'Tiles: all',sc1:'With tile information',sc2:'With panels in the catalogue',
+how:'How to use',howp:'Choose a number on the plan or search above. Entries marked “tiles” in the list have tile information.',howm:'The list of sources is in the “Bibliography” section at the bottom of the page.',
+no:'Plan no.',st:'Building',tile:'Tiles',pan:'Tile panels:',pan1:n=>` ${n} panels are catalogued in this section`,p17:a=>`, ${a} of them 17th c.`,p18:b=>`, ${b} of them 18th c.`,pu:y=>`, ${y} undated`,
+none:'No information has been added for this section yet.',show:'Show on plan',cnt:n=>`${n} / 115 entries`,nm:'No match. Use “Clear” to remove the filters.',cen:y=>y+'th c.',tl:'tiles',other:'Türkçe'},
+tr:{h1:'Topkapı Sarayı Plan Dizini',intro:'115 numaralı plan: bir numaraya veya listedeki ada dokun. Yapım dönemi, işlevi ve çinileri açılır.',
+q:'Ara: numara, yapı adı veya kelime (ör. Sinan, çini, hamam)',fs:'Bölüm',fy:'İlk yapım yüzyılı',fc:'Çini',clear:'Temizle',svg:'Numaralı saray planı',zo:'Uzaklaştır',zi:'Yakınlaştır',
+hb:'Harem hakkında',hint:'İpucu: planda Harem içinde boş bir yere tıklayın, tanıtım yazısı açılır.',ov:'← Genel görünüm',lg1:'çini bilgisi var',lg2:'yapı bilgisi var',lg3:'henüz yok',bibs:'Kaynakça ve yöntem',
+yk2:'“Ottoman Imperial Harem” ve “Cariye.” Wikipedia. Erişim 4 Aralık 2026; “The Imperial Harem and Its Residents,” bölüm, Cambridge University Press. (Harem genel tanıtımı için: nüfus verileri, cariyelerin kökeni, hadımlar.)',yk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Erişim 4 Aralık 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/.',
+meth:'Yöntem: numaralar ve adlar Yedikıta planından alındı; yapı konumları o plan büyütülerek elle yeniden çizildi (ölçekli rölöve değildir). Metinler yukarıdaki kaynakların birlikte okunmasıyla yazılmış özetlerdir. Kaynakların ayrıştığı tarihlerde ortak kanı, ortak kanı olmayan yerlerde en olası tarih aralığı verildi. “İlk yapım” filtresi yapının ilk kuruluş yüzyılına göredir. Pano sayıları Dumlupınar kataloğunun optik karakter tanımayla okunmasından çıkarıldı.',
+sec0:'Tüm bölümler',sy0:'Tüm yüzyıllar',sy:'İlk yapım: ',sy00:'Yapım yüzyılı saptanmadı',sc0:'Çini: hepsi',sc1:'Çini bilgisi olanlar',sc2:'Katalogda panosu olanlar',
+how:'Nasıl kullanılır',howp:'Plandan bir numara seç ya da yukarıdan ara. Listede “çini” yazanlarda çini bilgisi var.',howm:'Kaynakların listesi sayfanın altındaki “Kaynakça” bölümündedir.',
+no:'planda no.',st:'Yapı',tile:'Çini',pan:'Çini panoları:',pan1:n=>` bu bölümde kataloglanmış ${n} pano`,p17:a=>`, ${a} tanesi 17. yy`,p18:b=>`, ${b} tanesi 18. yy`,pu:y=>`, ${y} tanesinin tarihi okunamadı`,
+none:'Bu bölüm hakkında henüz bilgi eklenmedi.',show:'Planda göster',cnt:n=>`${n} / 115 numara`,nm:'Eşleşen yok. “Temizle” ile filtreleri kaldır.',cen:y=>y+'. yy',tl:'çini',other:'English'}};
+const T=k=>I[L][k],F=(d,k)=>L==='en'?d[k+'E']:d[k];
+
+const norm=s=>s.replace(/[İI]/g,'i').toLowerCase().replace(/ı/g,'i').replace(/[âá]/g,'a').replace(/[îí]/g,'i').replace(/[ûú]/g,'u').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[’']/g,"'");
+function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+const svg=$('svg'),pts=a=>a.map(p=>p.join(',')).join(' ');
+svg.setAttribute('viewBox','-10 -10 1380 2430');
+const cz=(a,st)=>E('polygon',{points:pts(a),style:st},svg);
+cz(G.z,'fill:var(--yer)');
+G.g.forEach(a=>cz(a,'fill:var(--yesil)'));
+{let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,ic=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
+const ag=E('g',{style:'pointer-events:none'},svg);G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/9000);for(let i=0;i<n;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(ic(p,a))E('circle',{cx:p[0],cy:p[1],r:7+rnd()*6,class:'agac'},ag)}})}G.t.forEach(a=>cz(a,'fill:var(--tas)'));
+G.w.forEach(a=>E('polyline',{points:pts(a),style:'fill:none;stroke:var(--duvar);stroke-width:8;stroke-linejoin:round'},svg));
+G.s.forEach(a=>cz(a,'fill:var(--su);stroke:var(--duvar);stroke-width:2'));
+G.x.forEach(a=>cz(a,'fill:var(--bina);stroke:var(--duvar);stroke-width:3'));
+const cini=d=>d.c.length||d.p.length,var_=d=>d.b.length||cini(d);
+const SK={};D.forEach(d=>{const g=SK[d.n]=E('g',{class:'bg'+(cini(d)?' cin':var_(d)?' bil':'')+(d.n===114?' havuz':'')},svg);d.r.forEach(a=>E('polygon',{points:pts(a),class:'b'},g));g.onclick=()=>sec(d.n,'plan')});
+G.c.forEach(([x,y,r])=>E('circle',{cx:x,cy:y,r,class:'kubbe'},svg));
+const ETX=G.e.map(([t,x,y])=>E('text',{x,y,class:'et2','text-anchor':'middle'},svg));
+const M={},ET=[];G.e.forEach(([t,x,y],i)=>{});D.forEach(d=>{const[x,y]=d.m,g=E('g',{class:'m',tabindex:0,role:'button'},svg);E('circle',{cx:x,cy:y,r:13},g);E('text',{x,y},g).textContent=d.n;g.d=d;E('title',{},g);g.onclick=()=>sec(d.n,'plan');g.onkeydown=e=>{if(e.key==='Enter')sec(d.n,'plan')};g.xy=[x,y];M[d.n]=g});
+let zum=1,secili=null;
+function olcek(z){const k=$('kay'),cx=(k.scrollLeft+k.clientWidth/2)/zum,cy=(k.scrollTop+k.clientHeight/2)/zum;zum=Math.max(1,Math.min(4,z));svg.style.width=zum*100+'%';k.scrollLeft=cx*zum-k.clientWidth/2;k.scrollTop=cy*zum-k.clientHeight/2}
+$('by').onclick=()=>olcek(zum*1.4);$('ky').onclick=()=>olcek(zum/1.4);
+function planaGit(n){const g=M[n];if(!g)return;if(zum<1.8)olcek(2);const k=$('kay'),s=svg.getBoundingClientRect().width/1380;k.scrollTo({left:(g.xy[0]+10)*s-k.clientWidth/2,top:(g.xy[1]+10)*s-k.clientHeight/2})}
+const li=a=>'<ul>'+a.map(([t])=>`<li>${t}</li>`).join('')+'</ul>';
+const kisa=s=>s.split(' (')[0];
+const EDATA=HGD.E;/*ENT*/
+let ENTRE=null,ENTL=null;
+function entRe(){if(ENTL===L&&ENTRE)return;ENTL=L;const m={},a=[];Object.entries(EDATA).forEach(([k,v])=>v.a[L].forEach(s=>{m[s.toLowerCase()]=k;a.push(s)}));a.sort((x,y)=>y.length-x.length);ENTRE=[m,new RegExp('(?<![\\p{L}\\p{N}])('+a.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu')]}
+function ent(root){if(!root)return;entRe();const [m,re]=ENTRE,seen=new Set(),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('h1,h2,h3,button,.bar,.donem,.ent,a,option')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(n=>{const t=n.nodeValue;re.lastIndex=0;let last=0,f=null,r;while((r=re.exec(t))){const k=m[r[1].toLowerCase()];if(!k||seen.has(k))continue;seen.add(k);f=f||document.createDocumentFragment();f.append(t.slice(last,r.index));const s=document.createElement('span');s.className='ent';s.tabIndex=0;s.setAttribute('role','button');s.dataset.e=k;s.textContent=r[1];f.append(s);last=r.index+r[1].length}
+if(f){f.append(t.slice(last));n.replaceWith(f)}})}
+function entKapat(){const p=document.getElementById('entp');if(p)p.hidden=true}
+function entAc(el){const k=el.dataset.e,d=EDATA[k][L];let p=document.getElementById('entp');if(!p){p=document.createElement('div');p.id='entp';p.setAttribute('role','dialog');document.body.appendChild(p)}
+p.innerHTML=`<button class="x" aria-label="${L==='en'?'Close':'Kapat'}">✕</button><h4>${d.t}</h4><div class="r">${d.r}</div><p>${d.s}</p><p><b>${L==='en'?'Key event':'Öne çıkan olay'}:</b> ${d.e}</p><p><b>${L==='en'?'At Topkapı':'Topkapı\'da'}:</b> ${d.p}</p>`;p.hidden=false;p.querySelector('.x').onclick=entKapat;
+if(innerWidth>900){const r=el.getBoundingClientRect(),w=Math.min(340,innerWidth-16);p.style.cssText=`width:${w}px;left:${Math.max(8,Math.min(r.left,innerWidth-w-8))}px;top:${Math.min(r.bottom+6,innerHeight-p.offsetHeight-8)}px;bottom:auto`;const h=p.offsetHeight;if(r.bottom+6+h>innerHeight-8)p.style.top=Math.max(8,r.top-h-6)+'px'}else p.style.cssText=''}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.ent');if(s){e.preventDefault();e.stopPropagation();entAc(s);return}if(!e.target.closest('#entp'))entKapat()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')entKapat();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ent')){e.preventDefault();entAc(e.target)}});
+
+function detay(){detay0();ent($('detay'))}
+function detay0(){const d=D.find(d=>d.n===secili),el=$('detay');
+if(secili==='h'){const g=HGD.HG[L];el.innerHTML=`<p style="margin:0 0 8px"><button data-o="1">${T('ov')}</button></p><div class="mut">${T('hb')}</div><h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('');el.querySelector('[data-o]').onclick=()=>sec(0,'sira');return}
+if(!d){el.innerHTML=`<h3>${T('how')}</h3><p>${T('howp')}</p><p class="mut">${T('hint')}</p><p><button data-h="1">${T('hb')}</button></p><p class="mut">${T('howm')}</p>`;el.querySelector('[data-h]').onclick=harem;return}
+const dt=F(d,'t'),db=F(d,'b'),dc=F(d,'c');
+let h=`<div class="mut">${F(d,'s')} · ${T('no')} ${d.n}</div><h3>${F(d,'a')}</h3>`;
+if(dt)h+=`<p class="donem">${dt}</p>`;
+if(db.length)h+=`<h2>${T('st')}</h2>`+li(db);
+if(cini(d)){h+=`<h2>${T('tile')}</h2>`;if(dc.length)h+=li(dc);
+if(d.p.length){const a=d.p.filter(p=>p[1]===17).length,b=d.p.filter(p=>p[1]===18).length,y=d.p.length-a-b;h+=`<p><b>${T('pan')}</b>${T('pan1')(d.p.length)}${a?T('p17')(a):''}${b?T('p18')(b):''}${y?T('pu')(y):''}.</p>`}}
+if(!var_(d)&&!dt)h+=`<p class="mut">${T('none')}</p>`;
+h+=`<p style="display:flex;gap:8px;flex-wrap:wrap"><button data-g="${d.n-1}" ${d.n===1?'disabled':''}>← ${d.n-1||''}</button><button data-g="${d.n+1}" ${d.n===115?'disabled':''}>${d.n<115?d.n+1:''} →</button>${d.r?`<button data-p="1">${T('show')}</button>`:''}${d.s==='Harem'?`<button data-h="1">${T('hb')}</button>`:''}</p>`;
+el.innerHTML=h;el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>sec(+b.dataset.g,'sira'));const hh=el.querySelector('[data-h]');if(hh)hh.onclick=harem;const p=el.querySelector('[data-p]');if(p)p.onclick=()=>{planaGit(d.n);$('planK').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function harem(){secili='h';detay();for(const k in M){M[k].classList.remove('sec');SK[k].classList.remove('sec')}document.querySelectorAll('#liste button').forEach(b=>b.setAttribute('aria-current',false));const r=$('detay').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.7)$('detay').scrollIntoView({block:'start',behavior:'smooth'})}
+svg.addEventListener('click',e=>{if(e.target.closest('.bg,.m'))return;const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const p=q.matrixTransform(svg.getScreenCTM().inverse());if(inP([p.x,p.y],HGD.HP))harem()});
+function sec(n,kimden){secili=n;detay();for(const k in M){M[k].classList.toggle('sec',+k===n);SK[k].classList.toggle('sec',+k===n)}if(M[n])svg.appendChild(M[n]);
+document.querySelectorAll('#liste button').forEach(b=>b.setAttribute('aria-current',+b.dataset.n===n));
+if(kimden!=='plan')planaGit(n);
+if(kimden!=='sira'){const r=$('detay').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.7)$('detay').scrollIntoView({block:'start',behavior:'smooth'})}}
+function uyar(d){const q=norm($('q').value.trim()),s=$('fs').value,y=$('fy').value,c=$('fc').value;
+if(s&&d.s!==s)return false;if(y!==''&&(d.y||0)!==+y)return false;if(c==='1'&&!cini(d))return false;if(c==='2'&&!d.p.length)return false;
+if(!q)return true;if(/^\d+$/.test(q)&&+q<=115)return d.n===+q;return norm([d.a,d.aE,d.u,d.pa,...d.b.flat(),...d.c.flat(),...d.bE.flat(),...d.cE.flat()].join(' ')).includes(q)}
+function liste(){const L_=D.filter(uyar),el=$('liste');el.innerHTML='';let s='';
+L_.forEach(d=>{if(d.s!==s){s=d.s;const h=document.createElement('h2');h.textContent=F(d,'s');el.appendChild(h)}
+const b=document.createElement('button');b.dataset.n=d.n;b.setAttribute('aria-current',d.n===secili);b.innerHTML=`<span class="no">${d.n}</span><span class="ad">${F(d,'a')}</span><span class="et">${[d.y?T('cen')(d.y):'',cini(d)?T('tl'):''].filter(Boolean).join(' · ')}</span>`;b.onclick=()=>sec(d.n,'liste');el.appendChild(b)});
+$('say').textContent=L_.length?T('cnt')(L_.length):T('nm');
+const set=new Set(L_.map(d=>d.n));for(const k in M)M[k].classList.toggle('soluk',!set.has(+k))}
+['q','fs','fy','fc'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',liste));
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('liste').querySelector('button');if(b)b.click()}});
+$('sil').onclick=()=>{['q','fs','fy','fc'].forEach(i=>$(i).value='');liste()};
+function dil(){document.documentElement.lang=L;
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
+$('q').placeholder=T('q');$('q').setAttribute('aria-label',T('q').split(':')[0]);
+const so=(id,arr)=>[...$(id).options].forEach((o,i)=>o.textContent=arr[i]);
+$('fs').setAttribute('aria-label',T('fs'));$('fy').setAttribute('aria-label',T('fy'));$('fc').setAttribute('aria-label',T('fc'));
+so('fs',[T('sec0'),...['İkinci Avlu ve çevresi','Üçüncü Avlu (Enderun)','Dördüncü Avlu','Harem'].map(k=>F(D.find(d=>d.s===k),'s'))]);
+so('fy',[T('sy0'),...[15,16,17,18,19].map(y=>T('sy')+T('cen')(y)),T('sy00')]);so('fc',[T('sc0'),T('sc1'),T('sc2')]);
+svg.setAttribute('aria-label',T('svg'));$('ky').setAttribute('aria-label',T('zo'));$('by').setAttribute('aria-label',T('zi'));
+$('dil').textContent=T('other');
+for(const n in M){const g=M[n],d=g.d;g.setAttribute('aria-label',d.n+' '+F(d,'a'));g.querySelector('title').textContent=d.n+'. '+F(d,'a')}
+ETX.forEach((e,i)=>e.textContent=L==='en'?G.eE[i]:G.e[i][0]);
+detay();liste()}
+$('dil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
+dil();
+if(innerWidth<821){olcek(2.2);const k=$('kay');k.scrollLeft=k.scrollWidth*.12;k.scrollTop=k.scrollHeight*.3}
+</script>

@@ -1,0 +1,65 @@
+import json,re,sys
+TEM=lambda x:re.sub(r"\s*\((?:[A-ZÇÖÜŞİ][a-zçğıöşü]+,\s*)?s\. ?[\d–-]+\)|;?\s*yüzyılı için [^;.]*s\. ?\d+'?[a-z]* bakılmalı|,? s\. ?\d+[–-]?\d*",'',x or '')
+sys.path.insert(0,'.')
+from kayit import K,PANO
+K[72]=(15,[("Cariyeler Taşlığı, Valide Taşlığı ve Altınyol'a kapı verir; Ayverdi'nin planında Fatih dönemine tarihlenen birimler arasında.","vali",222,"Nöbet Yeri")],[],"")
+PANO[88]=("Valide Sofası",["Valide Sofası","Sultan Sofas","Sofası batı"])
+import geo
+m=open('../model.tpl.html').read()
+def js(a,b): i=m.index(a); return m[i+len(a):m.index(b,i+len(a))]
+AD=js('const AD="','".split').split('|')
+def sek(n):
+    if n<=25: return "İkinci Avlu ve çevresi"
+    if n<=48: return "Üçüncü Avlu (Enderun)"
+    if n<=58: return "Dördüncü Avlu"
+    return "Harem"
+SEK={n:sek(n) for n in range(1,116)}
+for n in range(13,21): SEK[n]="İkinci Avlu ve çevresi"
+SEK[48]="Üçüncü Avlu (Enderun)"; SEK[8]="İkinci Avlu ve çevresi"
+KAY={'ikin':"Sağdıç, “İkinci Avlu”",'cari':"Uluköylü, “Cariyeler ve Karaağalar”",'hunk':"Tokmak, “Hünkâr Sofası”",'vali':"Ürkmez, “Valide ve İkballer”",'su':"Yıldır, “Su Mimarisi”",'cini':"Torlaklı, “Harem Çinileri”",'pano':"Dumlupınar, “Çini Pano”",'orta':"Ortaylı, Osmanlı Sarayında Hayat"}
+at=lambda s,p:KAY.get(s,'')
+from ek import E
+from rehber import R as RH,BA
+from rehber_en import R as RE,BA as BAE
+from harem_giris import HG
+from ent_data import ENT
+EDATA={k:dict(a=v["a"],en=v["en"],tr=v["tr"]) for k,v in ENT.items()}
+from adlar_en import N as NE,SEKE,ETE,BAN
+P_=json.load(open('pano.json'));used=set();pano={}
+for no,(ad,keys) in PANO.items():
+    pano[no]=[]
+    for i,o in enumerate(P_):
+        if i not in used and any(k in o['loc'] for k in keys):
+            used.add(i);t=o['t'].lower();pano[no].append([o['pg'],18 if t.startswith('18') else 17 if t.startswith('17') else 0])
+assert len(used)==len(P_)
+def hull(P):
+    P=sorted(set(map(tuple,P)))
+    cr=lambda o,a,b:(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
+    lo=[]
+    for p in P:
+        while len(lo)>=2 and cr(lo[-2],lo[-1],p)<=0:lo.pop()
+        lo.append(p)
+    up=[]
+    for p in reversed(P):
+        while len(up)>=2 and cr(up[-2],up[-1],p)<=0:up.pop()
+        up.append(p)
+    return [list(p) for p in lo[:-1]+up[:-1]]
+HP=hull([p for n in list(range(60,115))+[13] for poly in geo.BINA[n] for p in poly])
+D=[]
+for n in range(1,116):
+    y,b,c,u=K.get(n,(None,[],[],''))
+    gr={'b':{},'c':{}}
+    for tur,L in (('b',b),('c',c)):
+        for t,src,p,_ in L: t=TEM(t);gr[tur].setdefault(src,[]).append(t)
+    for tur,t,src in E.get(n,[]): gr[tur].setdefault(src,[]).append(t)
+    b=[(t,s,0,0) for s,L in gr['b'].items() for t in L];c=[(t,s,0,0) for s,L in gr['c'].items() for t in L]
+    if n in RH:
+        ry,rt,rb,rc=RH[n];y=ry;b=[(x,'',0,0) for x in rb];c=[(x,'',0,0) for x in rc];u=''
+    else: rt=''
+    ee=RE.get(n);tE,bE_,cE_=(ee if ee else ('',[],[]))
+    D.append(dict(aE=NE[n-1],sE=SEKE[SEK[n]],tE=tE,bE=[[x,''] for x in bE_],cE=[[x,''] for x in cE_],t=rt,n=n,a=AD[n-1],s=SEK[n],y=y,b=[[t,at(s,p)] for t,s,p,_ in b],c=[[t,at(s,p)] for t,s,p,_ in c],p=pano.get(n,[]),pa=PANO.get(n,[''])[0],u=TEM(u),r=geo.BINA[n],m=geo.YER[n]))
+print('numara',len(D),'koordinatlı',len(D),'kayıtlı',sum(1 for d in D if d['b'] or d['c'] or d['p']),'çinili',sum(1 for d in D if d['c'] or d['p']),'pano',sum(len(d['p']) for d in D))
+t=open('liste.tpl.html').read().replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
+open('../dizin.html','w').write(t)
+
+json.dump(dict(BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))

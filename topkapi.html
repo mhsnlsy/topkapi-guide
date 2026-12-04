@@ -1,0 +1,166 @@
+<title>Topkapı Avlu ve Harem</title>
+<style>
+/* Düzen: zaman sürgüsü, altında plan + künye; sonra Harem çini kartları */
+:root{--bg:#f3f6f7;--card:#fff;--fg:#14232e;--mut:#566873;--line:#c3d0d6;--cob:#1f4e99;--tur:#0f7c80;--red:#a8382b;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e171d;--card:#162229;--fg:#e4edf0;--mut:#9aaeb7;--line:#2e414b;--cob:#8db4f5;--tur:#5cc6c4;--red:#ef8d7e;--on:#0e171d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e171d;--card:#162229;--fg:#e4edf0;--mut:#9aaeb7;--line:#2e414b;--cob:#8db4f5;--tur:#5cc6c4;--red:#ef8d7e;--on:#0e171d;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2;margin:0 0 8px}h2{margin-top:32px}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);padding:16px;min-width:0}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-template-areas:"s s s" "h . m" "k . m" "a . m" "z . m" "r . n" "b b b"}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px dashed var(--line);padding:8px 4px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+button.dated{border:2px solid var(--tur)}
+button[aria-pressed=true]{background:var(--cob);color:var(--on);border-color:var(--cob)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red)}
+input[type=range]{width:100%}
+.cite{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tag{display:inline-block;font-size:12px;border:1px solid;padding:0 6px;margin:0 4px 4px 0}
+.c16{color:var(--red)}.c17{color:var(--cob)}.c0{color:var(--mut)}
+ul{padding-left:18px}
+</style>
+<main>
+<h1>Topkapı Sarayı: Avlular ve Harem</h1>
+<p class="mut">Örnek çalışma. Bilgiler Drive klasöründeki dört tezin ve Ortaylı’nın kitabının okunabilen bölümlerinden alındı. "Belirtilmemiş" ifadesi, okunan bölümde bilgiye rastlanmadığı anlamına gelir.</p>
+<h2>3B model, yüzyıl yüzyıl</h2>
+<p><button id="g2">Birinci Avlu</button> <button id="g0">Harem</button> <button id="g1">Üçüncü ve Dördüncü Avlu</button></p>
+<p class="mut">Sürükleyerek döndür, bir kütleye dokun. Kütlelerin konumu, boyu ve yüksekliği temsilîdir; rölöve veya restitüsyon planı değildir. Harem’de Cariyeler Alt Taşlığı daha alt kotta gösterildi. Avlularda Bâbüssaâde tarafı öndedir; Dördüncü Avlu’nun set farkları gösterilmedi. Birinci Avlu’da Bâb-ı Hümâyûn öndedir; Sağdıç’ın bu avlu başlığında andığı Çinili Köşk’ün konumu da temsilîdir.</p>
+<div class="box">
+<label for="yy"><b id="yyv"></b></label><input id="yy" type="range" min="15" max="19" value="17">
+<p><button id="cini" aria-pressed="false">Çini katmanı</button> <button id="sol">⟲ Döndür</button> <button id="sag">Döndür ⟳</button></p>
+<div id="sahne" style="height:420px;touch-action:none;position:relative"></div>
+<p class="mut" id="lejant"></p>
+<div id="liste" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
+<div class="box" id="hk" aria-live="polite" style="margin-top:12px"></div>
+<h2>Sarayın zaman çizgisi</h2>
+<div class="box"><label for="yil"><b>Yıl: <span id="yv"></span></b></label>
+<input id="yil" type="range" min="1450" max="1930" value="1930">
+<ul id="olay"></ul></div>
+<h2>İkinci Avlu (Divan Meydanı)</h2>
+<p class="mut">Şematik yerleşimdir, ölçekli değildir; konumlar yaklaşıktır. Düz çerçeve: seçilen yıla kadar tarihli bir kaydı var. Kesik çerçeve: henüz yok. Kesik çerçeve yapının o yıl bulunmadığını göstermez.</p>
+<div class="grid"><div class="box"><div class="plan" id="plan"></div></div><div class="box" id="kunye" aria-live="polite"></div></div>
+<h2>Harem: çiniler hangi dönemden?</h2>
+<p>Torlaklı'ya göre Harem'de 17. yüzyıl çinileri ağırlıktadır; yer yer 16. yüzyıl, 18. yüzyıl Tekfur Sarayı ve Avrupa çinileri de görülür. Çini kullanımı 1665 yangınından sonra yoğunlaşır (özet ve s. 6). Mekânın yapım tarihi ile çininin tarihi aşağıda ayrı verildi.</p>
+<div class="cards" id="harem"></div>
+<h2>Kaynaklar (Chicago)</h2>
+<ul class="cite">
+<li>Ortaylı, İlber. <i>Osmanlı Sarayında Hayat</i>. İstanbul: Yitik Hazine Yayınları, 2008.</li>
+<li>Sağdıç, Elif. “Topkapı Sarayı’nın İkinci Avlusunun Dönüşümü ve Kayıp Mekanları.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2018.</li>
+<li>Torlaklı, Nevin. “Topkapı Sarayı Harem Dairesinde Bulunan Çinilerin İncelenip Kataloglanması ve Desen Uygulaması.” Yüksek lisans tezi, Dokuz Eylül Üniversitesi, 2019.</li>
+<li>Tokmak, Fatih Volkan. “Topkapı Sarayı Haremindeki Hünkâr Sofası ve Çevre Yapılarının Yapısal ve Dekoratif Dönüşümlerinin İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2022.</li>
+<li>Uluköylü, Enes. “Topkapı Sarayı Haremindeki Cariyeler ve Karaağalar Taşlıklarının Yapısal ve Dekoratif Dönüşümünün İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2023.</li>
+</ul>
+</main>
+<script>
+const S=n=>"Sağdıç, “İkinci Avlu”, "+n+".";
+// [alan, ad, ilk tarihli kayıt yılı|null, bilgi, sayfa]
+const B=[
+["s","Bâbüssaâde",1775,"Üçüncü Avlu'ya geçiş kapısı. Üzerinde I. Abdülhamid'i öven H. 1188 (M. 1775) tarihli onarım kitabesi var. İlk yapım tarihi belirtilmemiş.","43"],
+["h","Dış Hazine",1528,"İlk olarak II. Mehmed döneminde yapıldı; I. Süleyman yıktırıp 1526–1528'de yeniden inşa ettirdi. Dikdörtgen planlı, sekiz kubbeli.","37"],
+["k","Kubbealtı",1820,"Divan-ı Hümayun'un toplandığı yapı. 1819–1820'de restore edildi; kaynak mimari özelliklerinin Lale Devri'ni yansıttığını söylüyor. İlk yapım tarihi belirtilmemiş.","24, 36–37"],
+["a","Adalet Kulesi",1808,"Sarayın en yüksek yapısı (45 m). Bugünkü görünümü büyük ölçüde II. Mahmud dönemine (1808–1839) aittir. Uluköylü (s. 202) ise üstteki kâgir köşkün Abdülaziz döneminde yapılmış olabileceğini belirtiyor.","37"],
+["z","Zülüflü Baltacılar",null,"Koğuş, mescit, çeşme ve hamamdan oluşur. Duvarlar çini kaplı; çinilerin ve yapının tarihi belirtilmemiş. Ocağın 15. yüzyılda kurulmuş olması yapının tarihi değildir.","41–42"],
+["r","Has Ahır ve Beşir Ağa Camii",1730,"Beşir Ağa Camii 1730'da Darüssaâde Ağası Hacı Beşir Ağa tarafından yaptırıldı. Has Ahır'ın yapım tarihi belirtilmemiş.","41"],
+["m","Mutfaklar",null,"Matbah-ı Âmire: mutfaklar, helvahane, yağhane, mescit ve görevli daireleri. Bu bölümde yapım tarihi belirtilmemiş.","42–43"],
+["n","Namazgâh",1789,"III. Selim (1789–1807) yaptırdı.","39"],
+["b","Bâbüsselâm",1757,"İkinci Avlu'nun girişi. III. Mustafa döneminde (1757–1773) onarıldı ve barok eklemeler yapıldı. İlk yapım tarihi belirtilmemiş.","23–24, 36"]];
+const O=[[1465,"Genel kabule göre sarayın inşası başlar; 1478'de tamamlanır. Kritovulos 1459–60, Evliya Çelebi 1455–1458 verir.","Sağdıç, 21"],
+[1523,"I. Süleyman döneminde kapsamlı yenileme ve genişletme (İbrahim Paşa'nın sadrazamlığı, 1523–1536).","Sağdıç, 23"],
+[1574,"III. Murad döneminde (1574–1595) Harem'in Eski Saray'dan Topkapı'ya taşınması.","Uluköylü, 20"],
+[1635,"Revan Köşkü; 1639'da Bağdat Köşkü.","Sağdıç, 23"],
+[1665,"Harem yangını; sonrasında çini kullanımı yoğunlaşır.","Torlaklı, 6"],
+[1718,"III. Ahmed (Enderun) Kütüphanesi.","Sağdıç, 46"],
+[1856,"Yangından sonra Arz Odası Abdülmecid tarafından yenilenir.","Sağdıç, 46"],
+[1924,"Saray resmen müze olur.","Sağdıç, 25"]];
+// [mekan, yapı tarihi, çini etiketi, sınıf, not, sayfa]
+const H=[
+["Kadın Efendiler Taşlığı ve Daireleri","III. Murad, 16. yy sonu","17. yy","c17","Çoğunlukla beyaz zeminde mavi, lacivert, yeşil; rozet, rumi, hatayi.","32"],
+["Valide Sultan Dairesi ve Taşlığı","III. Murad, Nurbanu Sultan için; ikinci kat 18. yy sonu (III. Selim)","17. yy İznik","c17","Altıgen çiniler, madalyon çiçekler, bahar dalları.","44"],
+["Şadırvanlı Sofa","Belirtilmemiş","Mekâna özgü tarih belirtilmemiş","c0","Celi sülüs yazılı panolar, ayaklı kâseler, selviler. Yazıda Harem'in yeniden yapıldığı anlatılır.","9"],
+["Saltanat (Cümle) Kapısı","Belirtilmemiş","Mekâna özgü tarih belirtilmemiş","c0","Ayaklı kâse, hatayi, bahar dalı; mavi zeminde beyaz celi sülüs.","64"],
+["Çeşmeli Sofa, III. Murad ve I. Ahmed Has Odaları, Veliaht Dairesi","Okunan metinde belirtilmemiş","Okunan metinde belirtilmemiş","c0","Tezde fotoğraflarla kataloglanmış; görseller bu okumada incelenemedi. Oda adından çini tarihi çıkarılmadı.","74–135"]];
+const $=id=>document.getElementById(id);let sec=1;
+B.forEach((b,i)=>{const e=document.createElement('button');e.textContent=b[1];e.style.gridArea=b[0];e.onclick=()=>{sec=i;ciz()};$('plan').append(e)});
+function ciz(){const y=+$('yil').value;$('yv').textContent=y;
+[...$('plan').children].forEach((e,i)=>{e.classList.toggle('dated',B[i][2]!==null&&B[i][2]<=y);e.setAttribute('aria-pressed',i===sec)});
+const b=B[sec];$('kunye').innerHTML=`<h3>${b[1]}</h3><p>${b[3]}</p><p class="cite">${S(b[4])}</p>`;
+$('olay').innerHTML=O.filter(o=>o[0]<=y).map(o=>`<li><b>${o[0]}</b> ${o[1]} <span class="mut">(${o[2]})</span></li>`).join('')||'<li>Bu yıla kadar listede olay yok.</li>'}
+$('yil').oninput=ciz;ciz();
+$('harem').innerHTML=H.map(h=>`<article class="box"><h3>${h[0]}</h3><span class="tag ${h[3]}">Çini: ${h[2]}</span><p><b>Yapı:</b> ${h[1]}</p><p>${h[4]}</p><p class="cite">Torlaklı, “Çiniler”, ${h[5]}.</p></article>`).join('');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const U=p=>"Uluköylü, “Cariyeler ve Karaağalar”, "+p+".",T=p=>"Torlaklı, “Çiniler”, "+p+".",H=p=>"Tokmak, “Hünkâr Sofası”, "+p+".",SG=p=>"Sağdıç, “İkinci Avlu”, "+p+".",O=b=>"Ortaylı, Osmanlı Sarayında Hayat; sayfa numarası okunamadı, PDF’de “"+b+"” diye ara.";
+// ad, x, z, en, boy, yükseklik, kot, 15..19 durumu (2 kayıt, 1 tartışmalı, 0 yok), yüzyıl notları, çini [rengi, metni]
+const M=[
+["Dolaplı Kubbe ve Şadırvanlı Sofa",-7,3,2.4,2,2.2,0,"02222",{16:"Anhegger-Eyüpoğlu dönemlemesinde 16. yy yapıları arasında. "+U(190),17:"1665 yangınından sonra Karaağalar çevresi yenilendi. "+U(194)},["c0","Şadırvanlı Sofa çinilidir; mekâna özgü tarih belirtilmemiş. "+T(9)]],
+["Adalet Kulesi",-7,.3,1.4,1.4,6,0,"22222",{15:"Anhegger-Eyüpoğlu 15. yy yapıları arasında gösterir. "+U(186),19:"Üstteki ahşap köşk yerine kâgir köşk yapıldı; bunun Abdülaziz döneminde olabileceği belirtiliyor ("+U(202)+") Sağdıç ise bugünkü görünümü büyük ölçüde II. Mahmud dönemine bağlıyor (s. 37). Kaynaklar ayrışıyor."}],
+["Karaağalar Camii",-4.8,3.6,1.6,1.6,1.8,0,"22222",{15:"15. yy yapıları arasında. "+U(186),17:"1665 yangını sonrası yenileme dönemi. "+U(194)},["c0","Mihrapta Kâbe tasvirli çini pano var; okunan bölümde tarihi saptanmadı. "+U(163)]],
+["Karaağalar Koğuşu",-4.4,.6,2,3.4,3,0,"02222",{16:"16. yy yapıları arasında; 1584 Hünernâme'deki yapı grubunun bir kısmı koğuş olabilir. "+U("189–190"),19:"Taşlık cephesindeki 1807–1858 tarihli kitabeler cephenin bu yüzyılda değiştiğini düşündürüyor. "+U(202)}],
+["Darüssaâde Ağası ve Şehzadegân Mektebi",-4.6,-2.4,2.2,1.8,2.8,0,"22222",{15:"Darüssaâde Ağası Odası 15. yy yapıları arasında; Mektep henüz listede değil. "+U(186),16:"Mektep için 1574 tarihli masraf kaydı. "+U(189),17:"IV. Mehmed onarımlarında yenilendiği düşünülüyor. "+U(194),18:"Mektep, Beşir Ağa döneminde barok üslupla son şeklini aldı. "+U(198)},["c17","Şehzadegân Mektebi'nde 17. yy'a ait Kâbe tasvirli çini pano. "+U(194)]],
+["Zülüflü Baltacılar",-7.2,-3,2,2.6,2,0,"12222",{15:"Ortaylı Fatih devrine bağlar; Eldem ve Akozan 16. yy başında yenilenmiş olabileceğini söyler. "+U(186),16:"III. Murad döneminde genişletildi; H. 995 (1586–87) kitabesi. "+U(191)},["c0","Duvarlar çini kaplı; tarih belirtilmemiş. Sağdıç, “İkinci Avlu”, 41–42."]],
+["Nöbet Yeri",-2,1,1.4,1.4,1.6,0,"22222",{15:"15. yy yapıları arasında; Altınyol ile Valide ve Cariyeler taşlıklarına kapı verir. "+U(186)}],
+["Cariyeler Koridoru ve Kırk Merdiven",.2,2.6,3,.8,1,0,"22222",{15:"Anhegger-Eyüpoğlu planında görülüyor; çevre yapıları henüz yok. "+U(116)}],
+["Cariyeler Hamamı ve Koğuşu",3.6,3.4,2.8,2,2.4,0,"02222",{16:"Koğuş ve hizmet yapıları 16. yy'a tarihleniyor (varsayım). "+U(120),17:"1665 yangınından sonra kâgir yeniden inşa dönemi. "+U(124),18:"Hamam, kiler, mutfak ve koğuş barok bezemeyle yenilendi. "+U(130)}],
+["Kadınefendi Daireleri",3.6,1,2.8,1.6,2.6,0,"01222",{16:"Torlaklı, taşlık ve daireleri III. Murad dönemine, 16. yy sonuna bağlar. "+T(32),17:"Eldem ve Akozan'a göre dairelerin önemli kısmı 1668 inşaatındandır. "+U(124),18:"Cephedeki revakların arası kapatıldı. "+U(130)},["c17","17. yy çinileri. "+T(32)]],
+["Cariyeler Alt Taşlığı ve Hastane",7,2.2,2.6,3.6,1.8,-2,"01122",{16:"Anhegger-Eyüpoğlu 16. yy sayar. "+U(120),18:"Eldem hastaneyi tümüyle 18.–19. yy planında gösterir. "+U("135–136"),19:"Hamam, koğuş ve odunluk II. Mahmud döneminde eklendi (Anhegger-Eyüpoğlu). "+U("135–136")}],
+["Valide Sultan Dairesi ve Taşlığı",0,-1.4,3,2.6,2.6,0,"02222",{16:"III. Murad, Nurbanu Sultan için yaptırdı. "+T(44),17:"1662 yangını Valide Taşlığı'nı etkiledi. "+U(194),18:"Yüzyıl sonunda III. Selim ikinci katı yaptırdı. "+T(44)},["c17","17. yy İznik çinileri. "+T(44)]],
+["III. Murad Odası",3.4,-2.6,2.4,2.4,3.4,0,"02222",{16:"Mimar Sinan, 1579; sarayın bilinen ilk hünkâr odası. "+H(72),18:"Aynı tez III. Ahmed ve I. Ahmed odalarını bu odaya bitişik gösterir. "+H(72)},["c16","16. yy İznik çinilerinin korunduğu tek oda olarak geçiyor. "+H(24)]],
+["Hünkâr Sofası",3.4,-5.2,2.6,2,3.2,0,"01222",{16:"Tarih tartışmalı: Necipoğlu 1595 onarımında Sofa için İznik'ten çini getirildiğini aktarır ("+H(84)+") Tez ise Sofa'nın 17. yy'da inşa edildiğini yazar ("+H(86)+")",17:"17. yy inşası; yangınlardan sonra kâgir kubbe yerine ahşap kubbe. "+H(86),18:"III. Osman döneminde kapsamlı onarım. "+H(52)},["c17","Şeritlerin bir bölümünde IV. Mehmed adı ve 1666 tarihi var ("+H(52)+") 18. yy'da bazı çiniler söküldü, Edirne'den mavi-beyaz çiniler getirildi ("+H(92)+")"]],
+["Hünkâr ve Valide Sultan Hamamları",.2,-4.3,2.4,1.4,1.8,0,"02222",{16:"Hünkâr Hamamı Mimar Sinan yapısı. "+H(54),18:"Valide Sultan Hamamı bu yüzyılda eklendi ("+H(54)+") Onarımlarda eski çiniler korunamadı ("+H(58)+")"}],
+["I. Ahmed Has Odası",6.2,-3,2,1.8,2.6,0,"00222",{17:"Çeşme kitabesi H. 1017 (1608). "+H(70),18:"Aynı tez bu odayı 18. yy hünkâr odaları arasında da sayıyor; kendi içinde tutarsız, kontrol edilmeli. "+H(92)},["c17","17. yy çinileri. "+H("70–71")]],
+["III. Osman Köşkü",6.2,-6,2,2,2.4,0,"00022",{18:"I. Mahmud döneminde başlandı, III. Osman döneminde tamamlandı. "+H(135),19:"II. Mahmud döneminde iki yanına ahşap ekler yapıldı. "+H(137)},["c18","1756'da Viyana'dan getirildiği düşünülen Avrupa çinileri. "+H(135)]],
+["I. Abdülhamid Odası",.6,-6.4,1.8,1.6,2.2,0,"00022",{18:"18. yy hünkâr odalarından. "+H(92)},["c18","Hollanda ve Viyana çinileri. "+H("61–62")]],
+["Arz Odası",0,5,2.6,1.8,2,0,"22222",{15:"İlk olarak Fatih döneminde yapıldı. "+O("Arz Odası"),16:"1509 depreminde zarar gördü, Kanuni döneminde yeniden yapıldı. "+O("Arz Odası"),19:"1856 yangınından sonra Abdülmecid yeniletti. "+SG("45–46")},["c0","Duvarlar çinilerle bezeli; çini tarihi belirtilmemiş. "+SG(45)],1],
+["III. Ahmed Kütüphanesi",0,1.8,2.2,2,2.4,0,"00022",{18:"1718'de inşa edildi. "+SG(46)},["c16","İçi 16. yy İznik çinileriyle kaplı: çini yapıdan eskidir. "+SG(46)],1],
+["Ağalar Camii",-4.6,2,2,3,2,0,"22222",{15:"Fatih Sultan Mehmed yaptırdı. "+O("Enderun Ağalar Camii"),19:"1925'te kütüphaneye dönüştürüldü. "+SG(48)},null,1],
+["Has Oda (Hırka-i Saadet)",-4.6,-1.8,2.8,2.8,2.8,0,"22222",{15:"II. Mehmed döneminde köşk olarak yapıldı. "+O("Has Oda"),16:"I. Selim'in getirdiği kutsal emanetler burada korunmaya başlandı. "+SG(47),18:"III. Ahmed döneminde ciddi onarım. "+O("Has Oda")},null,1],
+["Fatih Köşkü (Hazine)",5,3.4,2.2,3.4,2.4,0,"22222",{15:"Tarih için kaynaklar ayrışıyor: Sağdıç 1472 ("+SG(48)+") Ortaylı 1462–1463'te tamamlandığını yazar ("+O("Fatih Köşkü")+")"},null,1],
+["Hazine Koğuşu",5,-1,2,2.4,2,0,"11112",{19:"Yüzyılın ilk yarısında yıkılıp yeniden yapıldı; 1856 yangınından sonra onarıldı. Önceki yapının tarihi okunan bölümde yok. "+O("Hazine Koğuşu")},null,1],
+["Revan Köşkü",-3.4,-5,1.8,1.8,2,0,"00222",{17:"IV. Murad, 1635. "+SG(49)},["c0","İç ve dış duvarlar mermer ve renkli çini; çini tarihi ayrıca belirtilmemiş. "+SG("49–50")],1],
+["Bağdat Köşkü",-.8,-6.6,2.2,2.2,2.4,0,"00222",{17:"IV. Murad, 1639. "+SG(50)},["c0","Dış duvarların üst kısmı renkli çini; çini tarihi ayrıca belirtilmemiş. "+SG(50)],1],
+["Sünnet Odası",-5.8,-5.2,1.6,2,2,0,"00222",{17:"I. İbrahim döneminde (1640–1648). "+SG(23)},["c0","Mavi çinili duvarlar anılır; tarih belirtilmemiş. "+O("Sünnet Odası")],1],
+["İftariye Köşkü",-3.8,-7.2,1,1,1.2,0,"00222",{17:"I. İbrahim döneminde (1640–1648). "+SG(23)},null,1],
+["Mecidiye Köşkü",4.4,-6,2.4,2,2.2,0,"00002",{19:"Abdülmecid döneminde; saraya yapılan son ilave olarak anılır. "+O("Saraya yapılan son ilave")},null,1],
+["Bâb-ı Hümâyûn",0,6,3.2,1.4,2.6,0,"22222",{15:"Kitabesine göre 1478'de yapıldı. "+SG(27),16:"1584 tarihli Hünername, duvarları çini kaplı ve üstü köşklü gösterir. "+SG(27),19:"Üstteki köşk 1867 yangınında harap oldu; 1929'daki ikinci yangında tamamen çöktü. "+SG(27)},null,2],
+["Aya İrini",-4,2,2.6,4,3,0,"22222",{15:"Bizans yapısı (4. yy); 15. yy'da cephanelik olarak kullanıldı. "+SG("31–32"),19:"1846'da eski silah ve eser koleksiyonu düzenlendi. "+SG(32)},null,2],
+["Darphane-i Âmire",-5,-3,3,3,1.8,0,"00222",{17:"17. yy başlarından itibaren sikke basılan yer. "+SG(32)},null,2],
+["Çinili Köşk",-2,-6,2.4,2.2,2.4,0,"22222",{15:"II. Mehmed, 1472. "+SG(33),18:"1737 yangınında hasar gördü; onarımda cephe değişti. "+SG(33),19:"Yüzyıl sonlarında müze binası olarak kullanılmaya başlandı. "+SG(33)},["c0","Erken dönem Türk çinileriyle bezeli; okunan cümlede yüzyıl ayrıca belirtilmemiş. "+SG(33)],2],
+["Has Fırın",5,1,2,2.6,1.6,0,"11222",{17:"Has Fırınlar 1616'da I. Ahmed döneminde tamamlandı; önceki durum bu cümleden anlaşılmıyor. "+SG(28)},null,2],
+["Su Terazisi",4.4,4,.8,.8,3.6,0,"11111",{15:"Sarayın en eski tesislerinden sayılıyor, yapım tarihi verilmemiş; önündeki çeşme 18. yy'a tarihleniyor. "+SG(30)},null,2]];
+const $=i=>document.getElementById(i),el=$('sahne');let grup=0,sec=9,ci=false,aci=.5,R,S,C,K=[];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+M.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m[0];b.onclick=()=>{sec=i;ciz()};$('liste').append(b)});
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));el.append(R.domElement);
+S=new THREE.Scene();C=new THREE.PerspectiveCamera(38,1,.1,200);
+S.add(new THREE.AmbientLight(0xffffff,.65));const l=new THREE.DirectionalLight(0xffffff,.55);l.position.set(5,12,8);S.add(l);
+const g=new THREE.GridHelper(22,22,0x7f949e,0x7f949e);g.position.y=-2.01;g.material.opacity=.25;g.material.transparent=true;S.add(g);
+M.forEach((m,i)=>{const geo=new THREE.BoxGeometry(m[3],m[5],m[4]);const k=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({transparent:true}));
+k.position.set(m[1],m[6]+m[5]/2,m[2]);const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial());k.add(e);k.userData={i,e};S.add(k);K.push(k)});
+}catch(x){R=null;el.textContent='3B görünüm bu cihazda açılamadı. Aşağıdaki düğmelerle bilgileri inceleyebilirsin.'}
+function kamera(){if(!R)return;const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);C.aspect=w/h;const d=C.aspect<1?27/Math.max(C.aspect,.55):28;
+C.position.set(Math.sin(aci)*d*.8,d*.65,Math.cos(aci)*d*.8);C.lookAt(0,-.5,-1);C.updateProjectionMatrix();R.render(S,C)}
+function ciz(){const y=+$('yy').value,n=y-15;$('yyv').textContent=y+'. yüzyıl';$('g0').setAttribute('aria-pressed',grup===0);$('g1').setAttribute('aria-pressed',grup===1);$('g2').setAttribute('aria-pressed',grup===2);
+const renk={c16:'#3f8f3a',c17:css('--cob'),c18:'#d08a12',c0:css('--mut')};
+K.forEach((k,i)=>{const m=M[i],d=+m[7][n],t=m[9],mat=k.material;
+let c=i===sec?css('--red'):css('--tur');if(ci&&i!==sec)c=t&&d&&y>=+t[0].slice(1)?renk[t[0]]:css('--line');
+mat.color.set(c);mat.opacity=d===2?1:d===1?.45:i===sec?.2:0;mat.depthWrite=d===2;k.visible=(m[10]||0)===grup;k.userData.e.material.color.set(i===sec?css('--red'):css('--mut'))});
+$('lejant').textContent=ci?'Çini katmanı: yeşil 16. yy · mavi 17. yy · turuncu 18. yy · gri çini var, tarihi belirsiz · açık renk bu yüzyıl için çini bilgisi yok. Seçili yapı kırmızı.':'Dolu: bu yüzyılda kayıtlı · yarı saydam: tartışmalı · yalnız çizgi: kayıt yok. Seçili yapı kırmızı.';
+[...$('liste').children].forEach((b,i)=>{b.hidden=(M[i][10]||0)!==grup;b.setAttribute('aria-pressed',i===sec);b.classList.toggle('dated',M[i][7][n]==='2')});
+const m=M[sec],notlar=Object.entries(m[8]).filter(([a])=>a<=y);
+$('hk').innerHTML=`<h3>${m[0]}</h3><p><b>${y}. yüzyıl:</b> ${['kayıt yok','tartışmalı','kayıtlı'][m[7][n]]}</p>`+(notlar.map(([a,t])=>`<p><b>${a}. yy</b> ${t}</p>`).join('')||'<p>Okunan bölümlerde bu yüzyıla kadar bilgi yok.</p>')+(m[9]?`<p class="cite"><b>Çini:</b> ${m[9][1]}</p>`:'');kamera()}
+$('yy').oninput=ciz;[['g0',0,9],['g1',1,18],['g2',2,29]].forEach(([id,g,i])=>$(id).onclick=()=>{grup=g;sec=i;ciz()});$('cini').onclick=e=>{ci=!ci;e.target.setAttribute('aria-pressed',ci);ciz()};
+$('sol').onclick=()=>{aci-=.4;kamera()};$('sag').onclick=()=>{aci+=.4;kamera()};
+let x0=null,yol=0;el.onpointerdown=e=>{x0=e.clientX;yol=0;el.setPointerCapture(e.pointerId)};
+el.onpointermove=e=>{if(x0===null)return;const d=e.clientX-x0;x0=e.clientX;yol+=Math.abs(d);aci-=d*.008;kamera()};
+el.onpointercancel=()=>x0=null;
+el.onpointerup=e=>{x0=null;if(yol>5||!R)return;const r=R.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();
+ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},C);const h=ray.intersectObjects(K.filter(k=>k.visible),false)[0];if(h){sec=h.object.userData.i;ciz()}};
+addEventListener('resize',kamera);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',ciz);
+new MutationObserver(ciz).observe(document.documentElement,{attributes:true});ciz();
+})();
+</script>

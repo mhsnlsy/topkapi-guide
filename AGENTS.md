@@ -1,0 +1,44 @@
+# AGENTS.md — rules for any AI/human working on this repo
+
+Owner: Muhsin (Istanbul Studies MA student). Talk to him in **Turkish**; the project content is **English by default**, Turkish via the in-page toggle.
+
+## What this is
+Two self-contained HTML pages (no server):
+- `dizin.html` — plan index (115 numbered items, SVG plan + list)
+- `model.html` — 3D isometric/perspective model (three.js r128 from cdnjs)
+Both are GENERATED. Never edit them by hand.
+
+## Build
+`npm run build`  (= `cd kay && python3 sayfa.py && cd .. && python3 build.py`)
+Writes `dizin.html`, `model.html`, `veri.json`. Python 3 only, no packages.
+
+## Where to edit
+| What | File |
+|---|---|
+| Turkish guide texts | `kay/rehber.py` |
+| English guide texts | `kay/rehber_en.py` |
+| English names / section names / plan labels | `kay/adlar_en.py` |
+| Harem introduction (EN+TR) | `kay/harem_giris.py` |
+| Name popups (sultans, architects…) | `kay/ent_data.py` (+ `ent.js`, `ent.css`) |
+| Plan geometry, coordinates, tiles | `kay/kayit.py`, `kay/geo.py`, `kay/ek.py`, `kay/pano.json` |
+| Plan index page template | `kay/liste.tpl.html` |
+| 3D page template | `model.tpl.html`, helpers in `topkapi.html` |
+After editing, rebuild and run the tests.
+
+## Tests (Playwright + local three.js)
+`npm install` (installs three@0.128.0), `pip install playwright && playwright install chromium`, then from repo root e.g. `python3 tests/tp.py` (popups), `tests/th.py` (Harem intro), `tests/tm.py` (mobile 3D), `tests/td.py`, `tests/tdh.py` (index). Tests use swiftshader flags; they must print no page errors and scrollWidth == viewport width. **Always test before publishing.**
+
+## Content conventions (do not break)
+- Guide text states the common consensus; **no researcher/source names inline**. Sources live only in the Bibliography.
+- Conflicting dates: give the common view or an estimate.
+- Simple wording; usability over visuals. Pages must work at 400 px width, no horizontal scroll, light + dark theme.
+- Kadınefendis = "consorts". "Queen Mother" is NOT an official title; Valide Sultan = mother of the sultan.
+- Sultans did not take official wives; the favourite who bore a child became consort.
+- i18n: every user-visible string needs EN and TR (dictionaries `I` in dizin, `S` in 3D; data fields `aE,sE,tE,bE,cE`).
+
+## Known caveats / TODO
+- Some guide sentences come from general knowledge, not the thesis sources; Harem population figures and popup "At Topkapı" lines need verification.
+- Move date to Topkapı is stated only as "16th century".
+- Heights/layouts are representative; First Courtyard is schematic. 11 plan numbers have no text yet.
+- Mobile toolbar wraps to 3 rows (a "Menu" button was proposed).
+- Source PDFs (thesis/books) are NOT in the repo (copyright); text was extracted into the `kay/*.py` data files.
