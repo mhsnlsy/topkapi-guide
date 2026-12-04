@@ -35,14 +35,15 @@ with sync_playwright() as p:
     page.wait_for_timeout(350)
     assert "The Second Courtyard (Divan Meydanı)" in page.inner_text("#panel"), page.inner_text("#panel")
     assert "The Second Courtyard (Divan Meydanı)" in page.inner_text("#panel"), page.inner_text("#panel")
-    assert "The palace's main administrative and service court" in page.inner_text("#panel"), page.inner_text("#panel")
+    assert "The palace's public working court" in page.inner_text("#panel"), page.inner_text("#panel")
     assert not errors, errors
 
     page.click("#bDil")
     page.wait_for_timeout(150)
     assert "İkinci Avlu (Divan Meydanı)" in page.inner_text("#panel"), page.inner_text("#panel")
+    page.click(".genis"); page.wait_for_timeout(150)
     assert "Kubbealtı" in page.inner_text("#panel")
-    assert "Saray mutfakları" in page.inner_text("#panel")
+    assert "saray mutfak" in page.inner_text("#panel").lower()
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") == 390
 
