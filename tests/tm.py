@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
-three=open('/home/claude/saray/node_modules/three/build/three.min.js').read()
-page_html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+open('/home/claude/saray/model.html').read()+'</body></html>'
+three=open('node_modules/three/build/three.min.js').read()
+page_html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+open('model.html').read()+'</body></html>'
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
     for w,h,tag in [(1280,800,'d'),(400,800,'m')]:
