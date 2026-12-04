@@ -36,10 +36,10 @@ with sync_playwright() as p:
       const o = Y.find(x => x.ad === "Aşçılar Hamamı hizasındaki yeni hizmet yapısı");
       sec_(o, false);
     })()""")
-    assert "kurşun kaplamalıdır" in page.inner_text("#panel").lower()
+    assert "lead-clad" in page.inner_text("#panel").lower()
     page.click("#bDil")
     page.wait_for_timeout(150)
-    assert "lead-clad" in page.inner_text("#panel").lower()
+    assert "kurşun kaplamalıdır" in page.inner_text("#panel").lower()
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") == 390
     print("lead roof: OK", state)
