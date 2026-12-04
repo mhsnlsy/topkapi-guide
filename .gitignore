@@ -3,3 +3,7 @@ __pycache__/
 *.png
 sources/
 .DS_Store
+.admin_secret
+.admin_url
+model.admin.html
+worker/node_modules/

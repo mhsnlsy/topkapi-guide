@@ -1,0 +1,24 @@
+name = "topkapi-guide-mirror"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+# Rate limits (Cloudflare Rate Limiting API). Per IP: 5 PIN tries / minute. Global: 20 tries / minute.
+[[ratelimits]]
+name = "LIMIT_IP"
+namespace_id = "7301"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[ratelimits]]
+name = "LIMIT_ALL"
+namespace_id = "7302"
+  [ratelimits.simple]
+  limit = 20
+  period = 60

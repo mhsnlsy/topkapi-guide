@@ -45,3 +45,11 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 - Heights/layouts are representative; First Courtyard is schematic. 11 plan numbers have no text yet.
 - Mobile toolbar wraps to 3 rows (a "Menu" button was proposed).
 - Source PDFs (thesis/books) are NOT in the repo (copyright); text was extracted into the `kay/*.py` data files.
+
+
+## Public mirror (PIN-gated) and admin build
+- Public site = Cloudflare Worker in `worker/` serving `worker/public/model.html` (/) and `dizin.html` (/dizin) after a 4-digit PIN.
+- PIN = HMAC(PIN_SECRET, period) mod 10000; period = 3 days, rotating at 00:00 Istanbul (anchor in `worker/src/pin.js`). Checked on the server; per-IP 5/min and global 20/min rate limits; the cookie dies when the PIN rotates.
+- `python3 build.py` writes `worker/public/*` (no secret). If a local `.admin_secret` file exists it also writes `model.admin.html` (gitignored) with a PIN button for the owner. NEVER commit `.admin_secret` or `model.admin.html`.
+- Deploy: `.github/workflows/worker.yml` (needs repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PIN_SECRET). Test: `node worker/test.mjs <secret>`.
+- GitHub Pages deploy is manual-only on purpose: Pages would publish the guide with no PIN.
