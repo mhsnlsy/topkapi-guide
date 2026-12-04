@@ -6,7 +6,7 @@ K[72]=(15,[("Cariyeler Taşlığı, Valide Taşlığı ve Altınyol'a kapı veri
 PANO[88]=("Valide Sofası",["Valide Sofası","Sultan Sofas","Sofası batı"])
 import geo
 # Mutfaklar (6) = bacalı uzun blok (planda 7'nin alt parçası); eski 6 dikdörtgeni gerçekte yok; 7 (Helvahane) üst parçada kalır
-_k=geo.BINA[7];geo.BINA[6]=[_k[1]];geo.BINA[7]=[_k[0]];geo.YER[6]=[1263,1655]
+_k=geo.BINA[7];geo.BINA[6]=[_k[1]]+[[[1152,1290+58*i],[1216,1290+58*i],[1216,1290+58*(i+1)],[1152,1290+58*(i+1)]] for i in range(10)];geo.BINA[7]=[_k[0]];geo.YER[6]=[1263,1655]
 m=open('../model.tpl.html').read()
 def js(a,b): i=m.index(a); return m[i+len(a):m.index(b,i+len(a))]
 AD=js('const AD="','".split').split('|')
