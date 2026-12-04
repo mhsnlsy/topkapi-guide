@@ -43,8 +43,6 @@ with sync_playwright() as p:
     assert "lead-clad" in page.inner_text("#panel").lower(), page.inner_text("#panel")
     page.click("#bDil")
     page.wait_for_timeout(150)
-    if page.locator(".genis").count():
-        page.locator(".genis").click()
     assert "kurşun kaplamalıdır" in page.inner_text("#panel").lower(), page.inner_text("#panel")
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") == 390
