@@ -143,7 +143,7 @@ function agac(x,y,m){const o=new THREE.Mesh(gm,m||sm);o.position.set(X(x),22,Z(y
 // yuvarlak taçlı ağaçlar: bahçe içinde ve sur dışındaki koruda (konumlar temsilîdir)
 (function(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const icn=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45)yer.push(p)}});
-for(let i=0;i<3000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1180&&p[0]<1345&&p[1]>1230&&p[1]<1910))yer.push(p)}
+for(let i=0;i<3000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1180&&p[0]<1460&&p[1]>1230&&p[1]<2010))yer.push(p)}
 const geo=(()=>{const g=new THREE.IcosahedronGeometry(1,2),ps=g.attributes.position,col=[];const hs=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
 for(let i=0;i<ps.count;i++){let x=ps.getX(i),y=ps.getY(i),z=ps.getZ(i);const n=1+(hs(Math.round(x*4),Math.round(y*4),Math.round(z*4))-.5)*.28;ps.setXYZ(i,x*n,y*n*.92,z*n);const l=.62+.5*(y*.5+.5)+(hs(Math.round(x*7),0,Math.round(z*7))-.5)*.12;col.push(l,l,l)}
 g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();return g})(),M=[mat(0x4d7b38,{vertexColors:true}),mat(0x5b8a3d,{vertexColors:true}),mat(0x35602b,{vertexColors:true})],trG=new THREE.CylinderGeometry(.5,.8,1,6),trI=null;const ims=M.map(m=>{const o=new THREE.InstancedMesh(geo,m,yer.length);o.castShadow=true;o.count=0;sc.add(o);return o});
@@ -174,7 +174,7 @@ function arkad(g,m,xw,ya,yb){const n=Math.max(1,Math.round((yb-ya)/16)),l=(yb-ya
 for(let i=0;i<=n;i++){const z=Z(ya+i*l);koy(g,sil,m.korn,X(xw),6,z,.9,12,.9);koy(g,sil,m.korn,X(xw),12.4,z,1.5,.8,1.5)}
 kutu(9.6,1.4,yb-ya+2,m.kursun,X(xw+4),11.9,Z((ya+yb)/2),g)}
 function yapiP(o){const g=new THREE.Group();const m=malz(0xf8f1e3);const h=o.h;
-o.d.r.forEach(a=>{cokgen(g,a,h,m.duvar);cokgen(g,a,3,m.sokel,0,1.0);cokgen(g,a,1.6,m.korn,h-1.6,1.3);const kub=KUB.some(k=>icinde(k.c,a));if(a.length===4&&!kub&&o.tip!=='d')kirma(g,a,h,m.kiremit);else cokgen(g,a,2,m.kursun,h,1.8)});
+o.d.r.forEach(a=>{cokgen(g,a,h,m.duvar);cokgen(g,a,3,m.sokel,0,1.0);cokgen(g,a,1.6,m.korn,h-1.6,1.3);const kub=KUB.some(k=>icinde(k.c,a));if(a.length===4&&!kub&&o.tip!=='d')kirma(g,a,h,o.catim==='kursun'?m.kursun:m.kiremit);else cokgen(g,a,2,m.kursun,h,1.8)});
 KUB.forEach(k=>{if(!k.al&&o.d.r.some(a=>icinde(k.c,a))){k.al=true;if((o.no===6||o.no===7)&&k.c[0]<1265)bacaUnit(g,m,X(k.c[0]),h+3,Z(k.c[1]),k.c[2]*.95);else kubbe(g,m,X(k.c[0]),h+3,Z(k.c[1]),k.c[2]*.95)}});
 if(o.no===7)arkad(g,m,1233-8,1290,1450);if(o.no===6)arkad(g,m,1223-8,1450,1770)
 {const hs=n=>{const s=Math.sin(n*127.1)*43758.5;return s-Math.floor(s)},hr=o.no>=59&&o.no<=114?.6:.2;o.d.r.forEach((a,i)=>{if(a.length!==4||hs(o.no*7+i)>hr||KUB.some(k=>icinde(k.c,a)))return;const cx=a.reduce((s,q)=>s+q[0],0)/4,cy=a.reduce((s,q)=>s+q[1],0)/4,n=1+(hs(o.no+i)>.6?1:0);for(let j=0;j<n;j++){const ox=(hs(o.no*3+i+j)-.5)*14,oy=(hs(o.no*5+i+j)-.5)*14;koy(g,sil,m.tugla,X(cx+ox),h+6,Z(cy+oy),1.5,10,1.5);koy(g,sil,m.tugla,X(cx+ox),h+11.2,Z(cy+oy),2,1.4,2)}})}
@@ -195,6 +195,25 @@ sc.add(g);o.g=g;o.m=m;o.mer=new THREE.Vector3(g.position.x,h,g.position.z);o.top
 V.D.forEach(d=>{const xs=d.r.flat().map(p=>p[0]),ys=d.r.flat().map(p=>p[1]);const[tip,h]=TIP[d.n]||['f',24];
 const o={no:d.n,ad:d.a,adE:d.aE,k:kayit[d.n]!==undefined?kayit[d.n]:null,d,tip,h,x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys),y2:Math.max(...ys),cx:d.m[0],cy:d.m[1]};
 if(tip==='t'||tip==='i'||(tip==='k'&&d.n!==46&&d.n!==47))yapi(o);else yapiP(o)});
+// Aşçılar Hamamı hizasındaki yeni mutfak hizmet yapısı.
+// Konumu, mutfak bacalarıyla aynı kuzey-güney ekseninde; tarih bilinmediği için dönem verisi atanmaz.
+const YARDIMCI_YAPI_POLY=[[1336,1518],[1432,1518],[1432,1888],[1336,1888]];
+const YARDIMCI_YAPI_DATA={
+ n:null,
+ a:"Aşçılar Hamamı hizasındaki yeni hizmet yapısı",
+ aE:"New service building beside the Cooks' Bath",
+ y:null,t:"",tE:"",
+ b:[["Aşçılar Hamamı hizasında, mutfak bacaları sırasına paralel konumlandırıldı. Kırma çatısı kurşun kaplamalıdır. Yapım tarihi henüz belirlenmedi."]],
+ bE:[["Placed beside the Cooks' Bath, parallel to the kitchen chimney row. The hipped roof is lead-clad. Its construction date has not yet been established."]],
+ c:[],cE:[],p:[],r:[YARDIMCI_YAPI_POLY],m:[1384,1703],u:""
+};
+yapiP({
+ no:null,ad:YARDIMCI_YAPI_DATA.a,adE:YARDIMCI_YAPI_DATA.aE,k:null,d:YARDIMCI_YAPI_DATA,
+ baslik:"Mutfak çevresindeki yardımcı yapı",baslikE:"Service building beside the kitchens",
+ tip:"f",catim:"kursun",h:20,
+ x1:1336,x2:1432,y1:1518,y2:1888,cx:1384,cy:1703
+});
+
 // numarasız yapı blokları (revaklar, koğuş kanatları)
 V.G.x.forEach(a=>{const g=new THREE.Group(),m=malz(0xe2d0ad);cokgen(g,a,14,m.duvar);cokgen(g,a,2.6,m.sokel,0,1.0);cokgen(g,a,1.6,m.korn,12.4,1.3);cokgen(g,a,2,m.kursun,14,1.6);KUB.forEach(k=>{if(!k.al&&icinde(k.c,a)){k.al=true;kubbe(g,m,X(k.c[0]),17,Z(k.c[1]),k.c[2]*.95)}});sc.add(g)});
 // Birinci Avlu: verilen planın dışında, temsilî yerleşim
@@ -235,7 +254,7 @@ function panel(){panel0();ent($('panel'))}
 function panel0(){const p=$('panel');if(!sec&&hg){const g=V.HG[L];p.innerHTML=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${Tt('hb')}</h2><h1>${g.t}</h1><p class="donem">${g.d}</p>`+g.s.map(([h,t])=>`<h2 style="margin-top:14px">${h}</h2><p>${t}</p>`).join('');$('geri').onclick=()=>sec_(null);kartBar();return}
 if(!sec){const d=donem.find(x=>x[0]===yy);const n=Y.filter(o=>durum(o)>0).length;
 p.innerHTML=`<h2>${Tt('gen')}</h2><h1>${d[1]}</h1><p>${Tt('anlat')[yy]}</p>${yy?`<p class="k">${Tt('stat')(n)}</p>`:''}${cini?`<p>${Tt('leg')}</p>`:''}<p class="w">${Tt('note')}</p><p><button id="hbtn">${Tt('hb')}</button></p><p class="k">${Tt('hint')}</p>`;$('hbtn').onclick=haremAc;kartBar();return}
-const o=sec,r=bilinen(o);let h=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${o.no?Tt('pno')+o.no+' · ':''}${o.dis?Tt('first'):o.no===114?Tt('harem'):bolum(o.no)}</h2><h1>${isim(o)}</h1>`;
+const o=sec,r=bilinen(o);let h=`<button id="geri">${Tt('back')}</button><h2 style="margin-top:12px">${o.no?Tt('pno')+o.no+' · ':''}${(L==='en'?o.baslikE:o.baslik)||(o.dis?Tt('first'):o.no===114?Tt('harem'):bolum(o.no))}</h2><h1>${isim(o)}</h1>`;
 const dur=c=>{const s=yy;yy=c;const v=durum(o);yy=s;return v};
 h+='<p>'+[15,16,17,18,19].map(c=>{const s=dur(c);return `<span class="sw" style="background:${s===2?'#9c4a2f':s===1?'#dcae98':'#c9c9c9'}"></span>${c}`}).join(' &nbsp;')+'</p>';
 const d=o.d,ba=o.dis?(L==='en'?(x=>[0,x[0],x[1]])(V.BAE[o.k]):V.BA[o.k]):null,li=(a,b)=>a.length?`<h2 style="margin-top:12px">${b}</h2><ul style="padding-left:18px;margin:4px 0">${a.map(x=>`<li>${Array.isArray(x)?x[0]:x}</li>`).join('')}</ul>`:'';
