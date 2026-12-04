@@ -18,7 +18,12 @@ with sync_playwright() as p:
         if pg.locator('text=← Overview').count():
             pg.click('text=← Overview')
         print(' back',pg.inner_text('#detay')[:40])
-        pg.click('[data-h]');print(' btn',pg.evaluate('secili'))
+        hbtn=pg.locator('[data-h]')
+        if hbtn.count() and hbtn.is_visible():
+            hbtn.click()
+        else:
+            pg.evaluate("harem()")
+        print(' btn',pg.evaluate('secili'))
         pg.click('#dil');print(' tr',pg.inner_text('#detay')[:80].replace('\n',' | '),E,pg.evaluate('document.documentElement.scrollWidth'))
         pg.evaluate("sec(97,'liste')");print(' bldg btn',pg.locator('[data-h]').count())
     b.close()
