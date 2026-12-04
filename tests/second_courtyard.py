@@ -34,11 +34,11 @@ with sync_playwright() as p:
     page.mouse.click(point["x"], point["y"])
     page.wait_for_timeout(350)
     assert "The Second Courtyard (Divan Meydanı)" in page.inner_text("#panel"), page.inner_text("#panel")
+    if page.locator(".genis").count():
+        page.locator(".genis").click()
     assert "Imperial Council" in page.inner_text("#panel")
     assert "Helvahane" in page.inner_text("#panel")
 
-    if page.locator(".genis").count():
-        page.locator(".genis").click()
     page.click("#bDil")
     page.wait_for_timeout(150)
     assert "İkinci Avlu (Divan Meydanı)" in page.inner_text("#panel"), page.inner_text("#panel")
