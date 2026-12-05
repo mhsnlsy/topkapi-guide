@@ -37,6 +37,7 @@ After editing, rebuild and run the tests.
 - i18n: every user-visible string needs EN and TR (dictionaries `I` in dizin, `S` in 3D; data fields `aE,sE,tE,bE,cE`).
 
 ## 3D visual style (model.tpl.html)
+The owner wants it to look less blocky: lead-grey roofs and fuller domes, deep eaves with ridge lines, two-tier Ottoman windows, soft multi-lobed trees and cypresses, contact shade under walls. Merge repeated small parts (`birlestir`) to keep phones fast.
 Procedural textures are drawn on canvas in `TX` (wall with arched windows, terracotta roof, lead, ribbed dome, grass, paving); materials come from `malz(color)`. Walls get plinth + cornice + faint ink outlines (`hat`). UVs are rewritten per geometry (`uvKutu`, `uvOl`, in `cokgen`). Trees: noisy crowns with vertex-colour gradient + trunks. Style inspiration: soft isometric illustration; **no images/tiles from isometricistanbul.com are used** (its terms forbid reuse) — keep it that way. `boya()` recolours roofs/domes/walls for periods, tiles and selection; keep new materials inside `malz` so it keeps working.
 
 ## Known caveats / TODO
