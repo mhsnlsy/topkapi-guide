@@ -17,6 +17,8 @@ def spoken(text):
     text = re.sub(r'\br\. (?=\d)', 'reigned ', text)
     text = re.sub(r'H[üu]rrem(?: Sultan)?\s*\(Roxelana\)|Roxelana\s*\(H[üu]rrem(?: Sultan)?\)', 'Roxelana', text)
     text = re.sub(r'H[üu]rrem(?: Sultan)?', 'Roxelana', text)
+    text = re.sub(r'(\d(?:st|nd|rd|th)) c\.', r'\1 century', text)
+    text = re.sub(r'\bc\. (?=\d)', 'around ', text)
     return re.sub(r'\s+', ' ', text).strip()
 
 def synth(text, voice, key):

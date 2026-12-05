@@ -67,6 +67,12 @@ for n in range(1,116):
     for x_tr,x_en in EKM.get(n,[]): b=list(b)+[(x_tr,'',0,0)];bE_.append(x_en)
     D.append(dict(aE=NE[n-1],sE=SEKE[SEK[n]],tE=tE,bE=[[x,''] for x in bE_],cE=[[x,''] for x in cE_],t=rt,n=n,a=AD[n-1],s=SEK[n],y=y,b=[[t,at(s,p)] for t,s,p,_ in b],c=[[t,at(s,p)] for t,s,p,_ in c],p=pano.get(n,[]),pa=PANO.get(n,[''])[0],u=TEM(u),r=geo.BINA[n],m=geo.YER[n]))
 print('numara',len(D),'koordinatlı',len(D),'kayıtlı',sum(1 for d in D if d['b'] or d['c'] or d['p']),'çinili',sum(1 for d in D if d['c'] or d['p']),'pano',sum(len(d['p']) for d in D))
+from yazim import hepsi
+for d in D:
+    for k in ('tE','bE','cE'): d[k]=hepsi(d[k])
+for g in (HG,AV,TC,FC,GN): g['en']=hepsi(g['en'])
+for v in EDATA.values(): v['en']=hepsi(v['en'])
+BAE=hepsi(BAE)
 t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
 open('../dizin.html','w').write(t)
 
