@@ -35,6 +35,12 @@ with sync_playwright() as p:
                 pass
                 g.locator(box + ' .ses button').first.click(); g.wait_for_timeout(600)
                 assert 'Pause' in g.locator(box + ' .ses button').first.inner_text(), (page, kind)
+                if kind != 'E':  # same text is in the open card: player stays small
+                    assert g.is_visible('#sesBar.kucuk') and not g.is_visible('#sesBar .mt'), (page, kind, 'duplicate text')
+                    g.click('#sesBar .katla'); assert g.is_visible('#sesBar .mt'); g.click('#sesBar .katla'); assert not g.is_visible('#sesBar .mt')
+                    if page == 'model.html':
+                        g.click('#bBilgi'); g.wait_for_timeout(500); assert g.is_visible('#sesBar .mt'), 'card closed: text back'
+                        g.click('#bBilgi'); g.wait_for_timeout(500)
                 g.locator(box + ' .ses button').first.click()
             if kind == 'E':
                 g.keyboard.press('Escape'); g.wait_for_timeout(200)
