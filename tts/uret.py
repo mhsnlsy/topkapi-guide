@@ -58,6 +58,10 @@ def cards():
             key = 'B|' + x['aE']
             assert key not in c, 'two long buildings share a name: ' + key
             c[key] = end(x['aE']) + ' ' + body
+    for k, v in d['BAE'].items():
+        body = ' '.join(end(a) for a in v[1])
+        if len(plain(body)) >= MIN:
+            c['B|' + d['BAN'][k]] = end(d['BAN'][k]) + ' ' + body
     return c
 
 def name(text):

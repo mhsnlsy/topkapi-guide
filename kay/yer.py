@@ -25,4 +25,5 @@ def yer(veri):
     for d in V['D']: O['B|'+d['aE']]=dict(x=[a[0] for a in d['bE']+d['cE']],n=[d['n']])
     for k,e in V['E'].items():
         c=e['en'];O['E|'+c['t']]=dict(x=[c['s'],'Key event: '+c['e'],c['p']],n=KART.get(k,[]))
+    for k,v in V['BAE'].items(): O['B|'+V['BAN'][k]]=dict(x=v[1],n=['k'+k])
     return O

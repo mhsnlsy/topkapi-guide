@@ -22,7 +22,7 @@ import json as _J
 _g=_J.dumps(kur('veri.json'),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 def _sira():  # natural reading order of the narrated cards
     v=_J.load(open('veri.json'));k=['I|%s|%s'%(v[i]['en']['t'],h) for i in ('GN','BC','AV','TC','FC','HG') for h,_ in v[i]['en']['s']]
-    return k+['B|'+d['aE'] for d in v['D']]+['E|'+e['en']['t'] for e in v['E'].values()]
+    return k+['B|'+n for n in v['BAN'].values()]+['B|'+d['aE'] for d in v['D']]+['E|'+e['en']['t'] for e in v['E'].values()]
 from yer import yer
 _man_=_J.load(open(_man)) if os.path.exists(_man) else {}
 _yer={k:v for k,v in yer('veri.json').items() if k in _man_}

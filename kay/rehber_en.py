@@ -214,7 +214,7 @@ R={
 }
 BA={
 29:("Mehmed II period (1478); the kiosk above was lost in fires of the 19th and 20th c.",["The monumental first gate into the palace; there used to be a pavilion above it."]),
-30:("Byzantine (4th–6th c.); arsenal in Ottoman times.",["A church surviving from Byzantium; in palace times it was a weapons store, and the first museum collection was arranged here in the 19th c."]),
+30:("Byzantine (4th–6th c.); arsenal in Ottoman times.",["Hagia Irene (Hagia Eirene) is Greek for “Holy Peace”. The church is not named after a saint called Irene: it was dedicated to the peace of God.", "It stands on the left of a visitor coming through the Imperial Gate and is one of the oldest churches of the city, built in Byzantine times. The building we see today goes back mainly to Justinian's rebuilding after the riot of 532 and to a renewal in the 8th century.", "The palace walls enclosed it after the conquest of 1453, and it was never turned into a mosque. The Ottomans used it as an arsenal, where weapons and war booty were stored.", "In the 19th century the first Ottoman museum collection was arranged here, an early step towards the museums of Istanbul."]),
 31:("17th c.",["The mint where the state struck its coins."]),
 32:("Mehmed II period (1472).",["One of the oldest buildings of the palace; today it is the tile museum."]),
 33:("Early 17th c. (1616).",["The ovens where the palace bread was baked."]),
