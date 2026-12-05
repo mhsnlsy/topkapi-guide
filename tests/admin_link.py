@@ -11,7 +11,7 @@ with sync_playwright() as p:
     page.route("**/three.min.js", lambda r: r.fulfill(body=three, content_type="application/javascript"))
     page.route("https://x/", lambda r: r.fulfill(body=html, content_type="text/html; charset=utf-8"))
     page.goto("https://x/"); page.wait_for_timeout(1800)
-    page.click("#bLink"); page.click("#lG"); page.wait_for_timeout(200)
+    page.click("#bMenu"); page.click("#bLink"); page.click("#lG"); page.wait_for_timeout(200)
     assert "https://" in page.inner_text("#lO"), "must require site address"
     page.fill("#lU", "https://guide.example.workers.dev/"); page.fill("#lL", "Ahmet K")
     page.click("#lG"); page.wait_for_timeout(300)
