@@ -226,7 +226,7 @@ BA={
 30:(15,"Bizans dönemi (4.–6. yüzyıl); Osmanlı döneminde cephanelik.",["“Aya İrini” (Hagia Eirene) Yunanca “Kutsal Barış” demektir. Kilise İrini adlı bir azizeye değil, Tanrı'nın barışına adanmıştır.", "Bâb-ı Hümâyun'dan girenin solunda durur ve şehrin en eski kiliselerinden biridir; Bizans döneminde yapılmıştır. Bugünkü yapı büyük ölçüde 532 ayaklanmasından sonra Justinianus'un yaptırdığı onarıma ve 8. yüzyıldaki yenilemeye uzanır.", "1453 fethinden sonra saray surlarının içinde kaldı ve camiye çevrilmedi. Osmanlılar burayı silahların ve savaş ganimetlerinin saklandığı cebehane olarak kullandı.", "19. yüzyılda ilk Osmanlı müze koleksiyonu burada düzenlendi; bu, İstanbul müzelerine giden yolda erken bir adımdı."]),
 31:(17,"17. yüzyıl.",["Devletin sikke bastığı darphane."]),
 32:(15,"Fatih dönemi (1472).",["Sarayın en eski yapılarından; bugün çini müzesi."]),
-33:(17,"17. yüzyıl başı (1616).",["Sarayın ekmeğinin pişirildiği fırınlar."]),
+33:(17,"17. yüzyıl başı (1616).",["Sarayın ekmeğinin pişirildiği fırınlar.","Bugünkü bilet gişesi bu binanın içindedir."]),
 34:(15,"Tarihi kesin değil.",["Saraya gelen suyun basıncını ayarlayan su terazisi."]),
 }
 
