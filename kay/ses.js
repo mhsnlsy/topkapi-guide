@@ -1,8 +1,8 @@
 // Narration player (prerecorded English audio). A "Listen" button on every card that has a file,
 // a floating button with the whole list, and a player bar that keeps playing while you look around.
-(function(M,SIRA){
+(function(M,SIRA,YER){
 if(!M||!Object.keys(M).length)return;
-const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false;
+const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false,metin=false,isaretli=null,sonMetin=null;
 try{const v=+localStorage.getItem('tpHiz');if(HIZ.includes(v))hiz=v}catch(e){}
 const tr=()=>document.documentElement.lang==='tr';
 const ANAHTAR=SIRA.filter(k=>M[k]).concat(Object.keys(M).filter(k=>!SIRA.includes(k)));
@@ -18,7 +18,9 @@ st.textContent=`.ses{display:flex;gap:6px;align-items:center;margin:6px 0 10px;f
 #panel.mini>.ses.bas{display:flex!important;margin:8px 0 0}
 #sesAna{position:fixed;z-index:55;right:max(12px,env(safe-area-inset-right,0px));font:600 14px system-ui,sans-serif;padding:11px 17px;border-radius:999px;border:1px solid;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #sesBar,#sesListe{position:fixed;z-index:56;box-sizing:border-box;right:max(8px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 16px));background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.3);font:13.5px/1.4 system-ui,sans-serif;text-align:left}
-#sesBar{padding:9px 10px}#sesBar .ad{font-weight:600;margin:0 2px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#sesBar .al{display:flex;gap:6px;align-items:center}#sesBar .x{margin-left:auto}#sesBar button:disabled{opacity:.4}
+#sesBar{padding:9px 10px}#sesBar .ad{display:block;width:100%;text-align:left;border:0;border-radius:8px;margin:0 0 7px;padding:0 2px}#sesBar .ad span{display:block;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#sesBar .ad small{opacity:.7}#sesBar .ad[aria-expanded=true] span{white-space:normal}
+#sesBar .mt{max-height:38vh;overflow:auto;margin-top:8px;border-top:1px solid var(--line);padding:0 4px;overscroll-behavior:contain}@media (max-width:699px){#sesBar .mt{max-height:28vh}}#sesBar .mt p{margin:8px 0;font-size:14px;line-height:1.55}
+#sesBar{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}#sesBar .al{display:flex;gap:6px;align-items:center}#sesBar .x{margin-left:auto}#sesBar button:disabled{opacity:.4}
 #sesListe{z-index:57;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:auto;padding:0 8px 8px}#sesListe .ust{position:sticky;top:0;background:inherit;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px 6px;background:var(--k,var(--p))}
 #sesListe h4{margin:12px 4px 2px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;opacity:.65}
 #sesListe button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;display:block;width:100%;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -43,10 +45,14 @@ function cal(f){if(aktif===f&&!au.paused)return au.pause();
 const adim=n=>{const f=kuyruk[kuyruk.indexOf(aktif)+n];if(f)cal(f)};
 function durdur(){au.pause();aktif=null;yenile()}
 const etiket=f=>f===aktif&&!au.paused?(tr()?'❚❚ Duraklat':'❚❚ Pause'):(tr()?'▶ Dinle':'▶ Listen');
-function yenile(){document.querySelectorAll('.ses button').forEach(b=>b.textContent='🎧 '+etiket(b.dataset.f));
+// mark the place being narrated on the model / plan
+function isaretle(){if(aktif===isaretli)return;isaretli=aktif;if(window.tpVurgu)window.tpVurgu(aktif?(YER[KF[aktif]]||{n:[]}).n:[])}
+function yenile(){isaretle();document.querySelectorAll('.ses button').forEach(b=>b.textContent='🎧 '+etiket(b.dataset.f));
  ana.textContent=tr()?'🎧 Dinle (İngilizce)':'🎧 Listen';ana.hidden=!!aktif||!liste.hidden;bar.hidden=!aktif||!liste.hidden;
  if(aktif){const i=kuyruk.indexOf(aktif),k=KF[aktif];
-  bar.innerHTML=`<div class="ad" role="status">${hata?(tr()?'Ses yüklenemedi':'Audio unavailable'):esc((k[0]==='I'?grup(k).split(':')[0]+' · ':'')+baslik(k))}</div><div class="al"><button data-a="on" aria-label="${tr()?'Önceki':'Previous'}" ${i<1?'disabled':''}>⏮</button><button data-a="oy" class="oy">${au.paused?'▶':'❚❚'}</button><button data-a="so" aria-label="${tr()?'Sonraki':'Next'}" ${i<0||i>=kuyruk.length-1?'disabled':''}>⏭</button><button data-a="li">☰ ${tr()?'Liste':'List'}</button><button data-a="x" class="x" aria-label="${tr()?'Kapat':'Close'}">✕</button></div>`;
+  const eski=bar.querySelector('.mt'),kaydir=eski&&sonMetin===aktif?eski.scrollTop:0;sonMetin=aktif;
+  bar.innerHTML=`<button class="ad" data-a="mt" aria-expanded="${metin}"><span role="status">${hata?(tr()?'Ses yüklenemedi':'Audio unavailable'):esc((k[0]==='I'?grup(k).split(':')[0]+' · ':'')+baslik(k))}</span><small>${metin?(tr()?'Metni gizle ▴':'Hide text ▴'):(tr()?'Metni göster ▾':'Show text ▾')}</small></button><div class="al"><button data-a="on" aria-label="${tr()?'Önceki':'Previous'}" ${i<1?'disabled':''}>⏮</button><button data-a="oy" class="oy">${au.paused?'▶':'❚❚'}</button><button data-a="so" aria-label="${tr()?'Sonraki':'Next'}" ${i<0||i>=kuyruk.length-1?'disabled':''}>⏭</button><button data-a="li">☰ ${tr()?'Liste':'List'}</button><button data-a="x" class="x" aria-label="${tr()?'Kapat':'Close'}">✕</button></div>`;
+  if(metin){const d=document.createElement('div');d.className='mt';d.lang='en';d.innerHTML=(YER[k]?YER[k].x:[]).map(p=>'<p>'+esc(p.replace(/<[^>]*>/g,''))+'</p>').join('');bar.appendChild(d);d.scrollTop=kaydir}
   bar.querySelector('.al').insertBefore(hizSec(),bar.querySelector('.x'));bar.querySelector('.oy').setAttribute('aria-label',au.paused?'Play':'Pause')}
  yerlestir()}
 function listeAc(){const t=tr();let h=`<div class="ust"><b>${t?'Sesli anlatım (İngilizce)':'Audio guide'}</b><button data-a="kapat">✕ ${t?'Kapat':'Close'}</button></div>`,son=null;
@@ -57,7 +63,7 @@ function listeAc(){const t=tr();let h=`<div class="ust"><b>${t?'Sesli anlatım (
  liste.innerHTML=h;liste.hidden=false;yenile();liste.scrollTop=0}
 ana.onclick=listeAc;
 liste.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;liste.hidden=true;if(b.dataset.f){if(b.dataset.f===aktif&&!au.paused)return yenile();cal(b.dataset.f)}else yenile()};
-bar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-a]');if(!b)return;({on:()=>adim(-1),so:()=>adim(1),oy:()=>cal(aktif),li:listeAc,x:durdur})[b.dataset.a]()};
+bar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-a]');if(!b)return;({on:()=>adim(-1),so:()=>adim(1),oy:()=>cal(aktif),li:listeAc,x:durdur,mt:()=>{metin=!metin;yenile()}})[b.dataset.a]()};
 au.onplay=au.onpause=yenile;au.onended=()=>{const f=kuyruk[kuyruk.indexOf(aktif)+1];if(f)cal(f);else yenile()};au.onerror=()=>{hata=true;yenile()};
 function cubuk(f,bas){const d=document.createElement('div');d.className='ses'+(bas?' bas':'');
  const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent='🎧 '+etiket(f);b.onclick=e=>{e.stopPropagation();cal(f)};

@@ -50,8 +50,23 @@ with sync_playwright() as p:
         else: g.evaluate('tpGit(49)'); g.wait_for_timeout(400)
         assert g.inner_text('#sesBar .oy') == '❚❚', 'keeps playing'
         g.screenshot(path=f'/tmp/bar-{page}.png')
+        g.click('#sesBar .ad'); assert len(g.inner_text('#sesBar .mt')) > 40, 'narrated text shown'
+        # every section: highlight follows the track and the text matches it
+        if page == 'dizin.html':
+            g.evaluate("document.querySelector('#sesBar [data-a=x]').click()"); g.click('#sesAna')
+            g.locator('#sesListe button', has_text='The Baghdad Pavilion').click(); g.wait_for_timeout(500)
+            assert g.evaluate("document.querySelectorAll('.bg.oku').length") == 1
+            g.click('#sesBar [data-a=so]'); g.wait_for_timeout(500)
+            assert g.evaluate("document.querySelectorAll('.bg.oku').length") == 1 and 'Circumcision' in g.inner_text('#sesBar .ad')
+        else:
+            g.evaluate("document.querySelector('#sesBar [data-a=x]').click()"); g.click('#sesAna')
+            g.locator('#sesListe button', has_text='The Baghdad Pavilion').click(); g.wait_for_timeout(2500)
+            assert 'Baghdad Pavilion' in g.inner_text('#pins')
+        assert g.evaluate('document.documentElement.scrollWidth') <= 400
+        g.screenshot(path=f'/tmp/text-{page}.png')
         g.click('#sesBar .oy'); g.wait_for_timeout(200); assert g.inner_text('#sesBar .oy') == '▶'
         g.click('#sesBar [data-a=x]'); assert g.is_visible('#sesAna') and not g.is_visible('#sesBar')
+        assert g.evaluate("document.querySelectorAll('.bg.oku').length") == 0
         print(page, found, len(req), 'audio requests')
         assert all(found.values()), found
         assert g.evaluate('document.documentElement.scrollWidth') <= 400

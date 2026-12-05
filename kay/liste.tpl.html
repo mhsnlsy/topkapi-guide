@@ -17,7 +17,7 @@ button{cursor:pointer}input{flex:1 1 200px;min-width:0}select{max-width:100%}
 #planK{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px)}
 #kay{overflow:auto;height:min(80vh,900px);border-radius:12px}
 svg{display:block;width:100%;height:auto}
-.bg{cursor:pointer}.b{fill:var(--bina);stroke:var(--duvar);stroke-width:3;stroke-linejoin:round}.bil .b{fill:var(--bilgi)}.cin .b{fill:var(--cini)}.havuz .b{fill:var(--su)}.bg.sec .b{stroke:var(--acc);stroke-width:7}
+.bg{cursor:pointer}.b{fill:var(--bina);stroke:var(--duvar);stroke-width:3;stroke-linejoin:round}.bil .b{fill:var(--bilgi)}.cin .b{fill:var(--cini)}.havuz .b{fill:var(--su)}.bg.sec .b{stroke:var(--acc);stroke-width:7}.bg.oku .b{fill:#f2b32c;stroke:#a86a00;stroke-width:6}
 .agac{fill:var(--agac);opacity:.75}.kubbe{fill:none;stroke:var(--duvar);stroke-width:1.5;opacity:.6;pointer-events:none}.et2{fill:var(--mut);font:700 19px system-ui;letter-spacing:1px;pointer-events:none}
 .m{cursor:pointer}.m circle{fill:var(--k);stroke:var(--ink);stroke-width:1.5}.m text{font:600 13px system-ui;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .m.soluk{opacity:.18}.m.sec circle{fill:var(--acc);stroke:var(--acc)}.m.sec text{fill:var(--k)}
@@ -162,6 +162,8 @@ const o=D.map(d=>({t:d.n+'. '+F(d,'a'),alt:d.a+' '+d.aE,k:en?'Building':'Yapı',
 return o.concat(window.tpAnsAra?window.tpAnsAra(L):[],araOrtak(L,['GN','HG','AV','TC','FC'].map(k=>[k,HGD[k][L]]),EDATA,(k,h)=>{if(k==='HG')harem();else{secili=null;const g=HGD[k][L];$('detay').innerHTML=`<h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([a,p])=>`<h2>${a}</h2><p>${p}</p>`).join('');ent($('detay'))}
 const b=[...document.querySelectorAll('#detay h2')].find(e=>e.textContent===h);(b||$('detay')).scrollIntoView({block:'start'})},(k,el)=>entAc({dataset:{e:k},getBoundingClientRect:()=>el.getBoundingClientRect()})))}
 const ARAMA=araKur($('q'),()=>L,araOgeler);
+window.tpVurgu=ns=>{for(const k in SK)SK[k].classList.toggle('oku',ns.includes(+k));const a=ns.filter(n=>M[n]);if(!a.length)return;
+const k=$('kay'),xs=a.map(n=>M[n].xy[0]),ys=a.map(n=>M[n].xy[1]),orta=v=>(Math.min(...v)+Math.max(...v))/2,s=svg.getBoundingClientRect().width/1380;k.scrollTo({left:(orta(xs)+10)*s-k.clientWidth/2,top:(orta(ys)+10)*s-k.clientHeight/2,behavior:'smooth'})};
 window.tpGit=n=>{sec(n,'ara');$('planK').scrollIntoView({block:'nearest'})};window.tpSecili=()=>typeof secili==='number'?secili:null;
 $('sil').onclick=()=>{['q','fs','fy','fc'].forEach(i=>$(i).value='');liste()};
 function dil(){document.documentElement.lang=L;
