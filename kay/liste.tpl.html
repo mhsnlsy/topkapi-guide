@@ -8,7 +8,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
 .w{max-width:1240px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{font:700 26px/1.2 Georgia,serif;margin:0}h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 4px}h3{font:700 20px/1.25 Georgia,serif;margin:2px 0 6px}
 p{margin:6px 0}.mut{color:var(--mut);font-size:13px}
-.hd{display:flex;gap:10px;align-items:center;justify-content:space-between}.hd h1{min-width:0}.hd button{flex:none}.arac{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.hd{display:flex;gap:10px;align-items:center;justify-content:space-between}.hd h1{min-width:0}.hd button{flex:none}.hd h1{margin-right:auto}.arac{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 input,select,button{font:inherit;color:inherit;background:var(--k);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
 button{cursor:pointer}input{flex:1 1 200px;min-width:0}select{max-width:100%}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
@@ -62,6 +62,7 @@ details{margin-top:18px;font-size:13.5px}details p{padding-left:1.6em;text-inden
 <p>Yıldır, Lale. “Topkapı Sarayı’ndaki Su Mimarisiyle İlgili Yapıların Taş Tezyinatının Desen ve Sembolizm Yönünden İncelenmesi.” Sanatta yeterlik tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2023.</p>
 <p data-i="yk"></p>
 <p data-i="yk2"></p>
+<p data-i="yk3"></p>
 <p data-i="meth"></p>
 </details>
 </div>
@@ -70,7 +71,7 @@ const D=/*D*/,G=/*G*/,HGD=/*HG*/;
 const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const $=s=>document.getElementById(s),NS='http://www.w3.org/2000/svg';
 let L='en';try{L=localStorage.getItem('dil')==='tr'?'tr':'en'}catch(e){}
-const I={en:{h1:'Topkapı Palace Plan Index',intro:'The numbered plan with 115 entries: tap a number on the plan or a name in the list to see its date, function and tiles.',
+const I={en:{yk3:'“Topkapı Sarayı,” “Dârüssaâde,” “Revan Köşkü,” “Bağdat Köşkü,” “Beşir Ağa Camii” and “Enderun.” TDV İslâm Ansiklopedisi. Accessed 5 December 2026. (Used for building details and encyclopedia entries.)',h1:'Topkapı Palace Plan Index',intro:'The numbered plan with 115 entries: tap a number on the plan or a name in the list to see its date, function and tiles.',
 q:'Search: number, name or word',fs:'Section',fy:'First built',fc:'Tiles',clear:'Clear',svg:'Numbered palace plan',zo:'Zoom out',zi:'Zoom in',
 hb:'About the Harem',hint:'Tip: click an empty spot inside the Harem on the plan for an introduction.',ov:'← Overview',lg1:'tile information',lg2:'building information',lg3:'nothing yet',bibs:'Bibliography and method',
 yk2:'“Ottoman Imperial Harem” and “Cariye.” Wikipedia. Accessed 4 December 2026; “The Imperial Harem and Its Residents,” chapter, Cambridge University Press. (Used for the general introduction to the Harem: population figures, origin of the concubines, eunuchs.) “Imperial Council (Ottoman Empire).” Wikipedia. Accessed 4 December 2026; “The Second Court.” Archnet; “Kitchen Servants and Mensal Customs in the Ottoman Palace.” Republic of Turkey Ministry of Culture and Tourism. (Used for the Second Courtyard introduction: Council, pay-day session, ambassadors, kitchens.) “Topkapı Palace Museum: Third and Fourth Courtyards.” Republic of Turkey Ministry of Culture and Tourism; “Topkapı Palace.” Archnet; “Enderun” and “Tulip Period.” Wikipedia. Accessed 4 December 2026. (Used for the Third and Fourth Courtyard introductions.) “Topkapı Palace Museum.” Republic of Turkey Ministry of Culture and Tourism; “Topkapı Palace,” “Ottoman Empire” and “History of the Ottoman Empire.” Wikipedia; “Historic Areas of Istanbul.” UNESCO World Heritage Centre. Accessed 4 December 2026. (Used for the general introduction to the palace.)',yk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Accessed 4 December 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/.',
@@ -79,7 +80,7 @@ sec0:'All sections',sy0:'All centuries',sy:'First built: ',sy00:'Century of firs
 how:'How to use',howp:'Choose a number on the plan or search above. Entries marked “tiles” in the list have tile information.',howm:'The list of sources is in the “Bibliography” section at the bottom of the page.',
 no:'Plan no.',st:'Building',tile:'Tiles',pan:'Tile panels:',pan1:n=>` ${n} panels are catalogued in this section`,p17:a=>`, ${a} of them 17th c.`,p18:b=>`, ${b} of them 18th c.`,pu:y=>`, ${y} undated`,
 none:'No information has been added for this section yet.',show:'Show on plan',cnt:n=>`${n} / 115 entries`,nm:'No match. Use “Clear” to remove the filters.',cen:y=>y+'th c.',tl:'tiles',other:'Türkçe'},
-tr:{h1:'Topkapı Sarayı Plan Dizini',intro:'115 numaralı plan: bir numaraya veya listedeki ada dokun. Yapım dönemi, işlevi ve çinileri açılır.',
+tr:{yk3:'“Topkapı Sarayı”, “Dârüssaâde”, “Revan Köşkü”, “Bağdat Köşkü”, “Beşir Ağa Camii” ve “Enderun”. TDV İslâm Ansiklopedisi. Erişim 5 Aralık 2026. (Yapı ayrıntıları ve ansiklopedi maddeleri için.)',h1:'Topkapı Sarayı Plan Dizini',intro:'115 numaralı plan: bir numaraya veya listedeki ada dokun. Yapım dönemi, işlevi ve çinileri açılır.',
 q:'Ara: numara, yapı adı veya kelime (ör. Sinan, çini, hamam)',fs:'Bölüm',fy:'İlk yapım yüzyılı',fc:'Çini',clear:'Temizle',svg:'Numaralı saray planı',zo:'Uzaklaştır',zi:'Yakınlaştır',
 hb:'Harem hakkında',hint:'İpucu: planda Harem içinde boş bir yere tıklayın, tanıtım yazısı açılır.',ov:'← Genel görünüm',lg1:'çini bilgisi var',lg2:'yapı bilgisi var',lg3:'henüz yok',bibs:'Kaynakça ve yöntem',
 yk2:'“Ottoman Imperial Harem” ve “Cariye.” Wikipedia. Erişim 4 Aralık 2026; “The Imperial Harem and Its Residents,” bölüm, Cambridge University Press. (Harem genel tanıtımı için: nüfus verileri, cariyelerin kökeni, hadımlar.) “Imperial Council (Ottoman Empire).” Wikipedia. Erişim 4 Aralık 2026; “The Second Court.” Archnet; “Kitchen Servants and Mensal Customs in the Ottoman Palace.” T.C. Kültür ve Turizm Bakanlığı. (İkinci Avlu tanıtımı için: Divan, ulufe divanı, elçi kabulü, mutfaklar.) “Topkapı Sarayı Müzesi: Üçüncü ve Dördüncü Avlu.” T.C. Kültür ve Turizm Bakanlığı; “Topkapı Palace.” Archnet; “Enderun” ve “Lale Devri.” Wikipedia. Erişim 4 Aralık 2026. (Üçüncü ve Dördüncü Avlu tanıtımları için.) “Topkapı Sarayı Müzesi.” T.C. Kültür ve Turizm Bakanlığı; “Topkapı Palace,” “Ottoman Empire” ve “History of the Ottoman Empire.” Wikipedia; “Historic Areas of Istanbul.” UNESCO Dünya Mirası Merkezi. Erişim 4 Aralık 2026. (Sarayın genel tanıtımı için.)',yk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Erişim 4 Aralık 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/.',
@@ -158,9 +159,10 @@ const set=new Set(L_.map(d=>d.n));for(const k in M)M[k].classList.toggle('soluk'
 function goster(){const r=$('detay');r.scrollIntoView({block:'start',behavior:'smooth'})}
 function araOgeler(){const en=L==='en';
 const o=D.map(d=>({t:d.n+'. '+F(d,'a'),alt:d.a+' '+d.aE,k:en?'Building':'Yapı',n:d.n,x:[F(d,'t')||'',...F(d,'b').map(a=>a[0]),...F(d,'c').map(a=>a[0])],go:()=>sec(d.n,'ara')}));
-return o.concat(araOrtak(L,['GN','HG','AV','TC','FC'].map(k=>[k,HGD[k][L]]),EDATA,(k,h)=>{if(k==='HG')harem();else{secili=null;const g=HGD[k][L];$('detay').innerHTML=`<h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([a,p])=>`<h2>${a}</h2><p>${p}</p>`).join('');ent($('detay'))}
+return o.concat(window.tpAnsAra?window.tpAnsAra(L):[],araOrtak(L,['GN','HG','AV','TC','FC'].map(k=>[k,HGD[k][L]]),EDATA,(k,h)=>{if(k==='HG')harem();else{secili=null;const g=HGD[k][L];$('detay').innerHTML=`<h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([a,p])=>`<h2>${a}</h2><p>${p}</p>`).join('');ent($('detay'))}
 const b=[...document.querySelectorAll('#detay h2')].find(e=>e.textContent===h);(b||$('detay')).scrollIntoView({block:'start'})},(k,el)=>entAc({dataset:{e:k},getBoundingClientRect:()=>el.getBoundingClientRect()})))}
 const ARAMA=araKur($('q'),()=>L,araOgeler);
+window.tpGit=n=>{sec(n,'ara');$('planK').scrollIntoView({block:'nearest'})};window.tpSecili=()=>typeof secili==='number'?secili:null;
 $('sil').onclick=()=>{['q','fs','fy','fc'].forEach(i=>$(i).value='');liste()};
 function dil(){document.documentElement.lang=L;
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));

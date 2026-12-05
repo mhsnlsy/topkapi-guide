@@ -16,7 +16,12 @@ open('model.html','w').write(t)
 # narration player (files live next to the pages in audio/)
 import os
 _man='worker/public/audio/manifest.json'
+import sys;sys.path.insert(0,'kay')
+from graf import kur
+import json as _J
+_g=_J.dumps(kur('veri.json'),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 _ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+')</script>'
+_ses+='<script>'+open('kay/ansik.js').read()+'('+_g+')</script>'
 t+=_ses
 open('model.html','w').write(t)
 _d=open('dizin.html').read()+_ses

@@ -19,7 +19,7 @@ with sync_playwright() as p:
             for q in ('council','harem','97','tile'):
                 g.fill(inp,q);g.wait_for_timeout(200);n=g.locator('#sonuc button').count();assert n,q
                 for i in sorted({0,n//2,n-1}):
-                    g.fill(inp,q);g.wait_for_timeout(100);g.locator('#sonuc button').nth(i).click();g.wait_for_timeout(250)
+                    g.fill(inp,q);g.wait_for_timeout(100);g.locator('#sonuc button').nth(i).click();g.wait_for_timeout(250);g.evaluate('tpAns.kapat()')
             g.fill(inp,'zzzz');assert g.locator('#sonuc button').count()==0
             g.press(inp,'Escape')
             g.click('#bDil' if name=='model' else '#dil');g.wait_for_timeout(300)

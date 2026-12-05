@@ -57,3 +57,6 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 
 ## Narration (English)
 Prerecorded once with Google Chirp 3 HD `en-US-Chirp3-HD-Iapetus` at 1.05x (`tts/uret.py`); Hürrem is read as "Roxelana". Files + manifest: `worker/public/audio/`. Player: `kay/ses.js`. After changing a long card's text, run the "Generate narration" workflow (only changed texts are generated), then `git pull`, `npm run build`, commit. The key is the repo secret GOOGLE_TTS_API_KEY; never commit it.
+
+## Encyclopedia and mind map
+Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `kay/graf.py` builds the links (names found in texts + `related` + `nums`) and fails the build on a node without links. UI: `kay/ansik.js` (both pages). Test: `python3 tests/ansik.py`. Do not state present-day use of buildings.

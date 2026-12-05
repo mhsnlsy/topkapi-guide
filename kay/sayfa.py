@@ -29,6 +29,7 @@ from avlu34_giris import TC,FC
 from genel_giris import GN
 from ent_data import ENT
 EDATA={k:dict(a=v["a"],en=v["en"],tr=v["tr"]) for k,v in ENT.items()}
+from ek_metin import M as EKM
 from adlar_en import N as NE,SEKE,ETE,BAN
 P_=json.load(open('pano.json'));used=set();pano={}
 for no,(ad,keys) in PANO.items():
@@ -62,6 +63,8 @@ for n in range(1,116):
         ry,rt,rb,rc=RH[n];y=ry;b=[(x,'',0,0) for x in rb];c=[(x,'',0,0) for x in rc];u=''
     else: rt=''
     ee=RE.get(n);tE,bE_,cE_=(ee if ee else ('',[],[]))
+    bE_=list(bE_)
+    for x_tr,x_en in EKM.get(n,[]): b=list(b)+[(x_tr,'',0,0)];bE_.append(x_en)
     D.append(dict(aE=NE[n-1],sE=SEKE[SEK[n]],tE=tE,bE=[[x,''] for x in bE_],cE=[[x,''] for x in cE_],t=rt,n=n,a=AD[n-1],s=SEK[n],y=y,b=[[t,at(s,p)] for t,s,p,_ in b],c=[[t,at(s,p)] for t,s,p,_ in c],p=pano.get(n,[]),pa=PANO.get(n,[''])[0],u=TEM(u),r=geo.BINA[n],m=geo.YER[n]))
 print('numara',len(D),'koordinatlı',len(D),'kayıtlı',sum(1 for d in D if d['b'] or d['c'] or d['p']),'çinili',sum(1 for d in D if d['c'] or d['p']),'pano',sum(len(d['p']) for d in D))
 t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
