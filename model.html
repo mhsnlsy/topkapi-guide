@@ -122,7 +122,9 @@ let donem=S[L].don;
 let yy=0,sec=null,cini=false,no=false;
 const sc=new THREE.Scene(),pcam=new THREE.PerspectiveCamera(36,1,10,9000),ocam=new THREE.OrthographicCamera(-1,1,1,-1,1,20000);let cam=pcam,iso=false;
 let ren;try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('app').textContent=Tt('nowebgl')}
-ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;$('app').appendChild(ren.domElement);
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+// battery: draw only when something changed; the sun is fixed, so shadows are recomputed only after boya()
+ren.shadowMap.autoUpdate=false;let kirli=true;$('app').appendChild(ren.domElement);
 sc.add(new THREE.HemisphereLight(0xdce8fa,0xb09c78,.64));const gun=new THREE.DirectionalLight(0xffe8c2,.86);gun.position.set(-900,820,600);gun.castShadow=true;gun.shadow.mapSize.set(2048,2048);Object.assign(gun.shadow.camera,{left:-1500,right:1500,top:1500,bottom:-1500,far:3500});gun.shadow.bias=-.0008;sc.add(gun);
 const X=x=>x-690,Z=y=>y-1200;
 const mat=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
@@ -368,7 +370,7 @@ const durum=o=>{if(!yy)return 2;const y=o.d&&o.d.y;if(y)return y<=yy?2:0;const r
 const cinC={c16:0x3f8f3a,c17:0x2f5fb3,c18:0xd08a12,c0:0x8b8f96};
 function ciniRenk(o){const r=bilinen(o);let c=r&&r[9]?r[9][0]:null;if(!c&&o.d){const p=o.d.p;c=p.some(x=>x[1]===17)?'c17':p.some(x=>x[1]===18)?'c18':(o.d.c.length||p.length)?'c0':null}if(!c)return null;if(yy&&c!=='c0'&&yy<+c.slice(1))return null;if(durum(o)<=0)return null;return cinC[c]}
 let vurgu=new Set();
-function boya(){ROTA.forEach(a=>{if(a.g)a.g.visible=!yy});Y.forEach(o=>{const s=durum(o),m=o.m;let duvar=o.dis?0xdcc8a2:0xf8f1e3,kur=0x97a1ab,op=1;
+function boya(){kirli=ren.shadowMap.needsUpdate=true;ROTA.forEach(a=>{if(a.g)a.g.visible=!yy});Y.forEach(o=>{const s=durum(o),m=o.m;let duvar=o.dis?0xdcc8a2:0xf8f1e3,kur=0x97a1ab,op=1;
 if(s===1)op=.5;if(s===0)op=.08;if(s===-1){op=.22;duvar=0xdddddd;kur=0xd0d0d0}
 if(cini){const c=ciniRenk(o);if(c){duvar=c;kur=c}else{duvar=0xd8d3c8;kur=0xb4b8bd}}
 if(vurgu.has(o)){duvar=0xf2b32c;kur=0xd98f14;op=1}
@@ -416,7 +418,7 @@ const genel=()=>innerWidth<700?4300:3100;
 // etiketler
 const ONE=[1,6,8,12,22,33,43,46,47,52,57,97];let pins=[];
 function sarnicAc(){avluAc('AV');mini=false;panel();pinKur();setTimeout(()=>{const h=[...$('panel').querySelectorAll('h2,h3,h4,summary,b')].find(e=>/cisterns under|altındaki sarnıçlar/i.test(e.textContent));if(h)h.scrollIntoView({block:'start'})},50)}
-function pinKur(){$('pins').innerHTML='';pins=[];if(!yy&&!no)ROTA.forEach(a=>{const b=document.createElement('div');b.className='pin';b.textContent=a.ad[L==='en'?1:0];if(a.renk){b.style.borderColor=b.style.color='#fff';b.style.background='#'+a.renk.toString(16).padStart(6,'0');b.style.fontSize='9.5px'}b.onclick=()=>a.git?sarnicAc():a.no?window.tpGit(a.no):sec_(Y.find(o=>o.dis&&o.k===a.k));$('pins').appendChild(b);pins.push([b,a])});Y.forEach(o=>{const f=sec===o||(vurgu.has(o)&&vurgu.size<=3)||(no&&o.no&&uz<1900)||(!no&&(ONE.includes(o.no)||o.dis&&o.k===30||o.ozel));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.no:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])})}
+function pinKur(){kirli=true;$('pins').innerHTML='';pins=[];if(!yy&&!no)ROTA.forEach(a=>{const b=document.createElement('div');b.className='pin';b.textContent=a.ad[L==='en'?1:0];if(a.renk){b.style.borderColor=b.style.color='#fff';b.style.background='#'+a.renk.toString(16).padStart(6,'0');b.style.fontSize='9.5px'}b.onclick=()=>a.git?sarnicAc():a.no?window.tpGit(a.no):sec_(Y.find(o=>o.dis&&o.k===a.k));$('pins').appendChild(b);pins.push([b,a])});Y.forEach(o=>{const f=sec===o||(vurgu.has(o)&&vurgu.size<=3)||(no&&o.no&&uz<1900)||(!no&&(ONE.includes(o.no)||o.dis&&o.k===30||o.ozel));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.no:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])})}
 const v=new THREE.Vector3();
 function pinYer(){const dolu=[];pins.forEach(([b,o])=>{v.set(o.mer.x,o.top,o.mer.z).project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;let g=v.z<1;if(g&&!no&&sec!==o){if(dolu.some(p=>Math.abs(p[0]-x)<90&&Math.abs(p[1]-y)<20))g=false;else dolu.push([x,y])}b.style.display=g?'':'none';b.style.left=x+'px';b.style.top=y+'px'})}
 $('bMenu').onclick=()=>{const a=$('top').classList.toggle('acik');$('bMenu').setAttribute('aria-expanded',a)};
@@ -487,7 +489,7 @@ if(d===kay_)return;kay_=d;if(d)cam.setViewOffset(innerWidth,innerHeight,0,-d,inn
 window.tpGit3=true;window.tpSecili=()=>sec&&sec.no||null;window.tpAnsYer=b=>$('bDil').before(b);
 window.tpGit=n=>{const y=Y.find(y=>y.no===n);if(!y)return;if(durum(y)===0)donemSec(0);sec_(y);$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const i=donem.findIndex(x=>x[0]===yy);if(e.key==='ArrowRight')donemSec(donem[(i+1)%6][0]);if(e.key==='ArrowLeft')donemSec(donem[(i+5)%6][0]);if(e.key==='Escape')kartKapat()});
-function boyut(){ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
+function boyut(){kirli=true;ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
  [pcam,ocam].forEach(c=>{if(innerWidth>900)c.setViewOffset(innerWidth,innerHeight,-170,0,innerWidth,innerHeight);else c.setViewOffset(innerWidth,innerHeight,0,innerHeight*.12,innerWidth,innerHeight);c.updateProjectionMatrix()})}
 addEventListener('resize',boyut);boyut();uz=genel();if(innerWidth<=900){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false)}
 function dil(){document.documentElement.lang=L;donem=S[L].don;
@@ -497,7 +499,14 @@ $('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$(
 zamanKur();ARAMA.kapat();donemSec(yy);pinKur()}
 $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();
-(function kare(){requestAnimationFrame(kare);if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012;kam();ortala();ren.render(sc,cam);pinYer()})();
+// 60 fps at most; lower resolution while the camera moves, full resolution once it rests
+const PR=Math.min(devicePixelRatio,2),PRH=Math.min(PR,1.25);let prS=PR,imza='',oynadi=-1e9,onceki=0;
+addEventListener('visibilitychange',()=>{kirli=true});ren.domElement.addEventListener('webglcontextrestored',()=>{kirli=ren.shadowMap.needsUpdate=true});
+(function kare(t=0){requestAnimationFrame(kare);if(t&&t-onceki<15)return;const adim=onceki?Math.min(3,(t-onceki)/16.7):1;onceki=t;
+if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
+const yeni=cam.matrixWorld.elements.join()+cam.projectionMatrix.elements.join();if(yeni!==imza){imza=yeni;oynadi=t;kirli=true}
+const pr=t-oynadi<250||(pt.size&&prS===PRH)?PRH:PR;if(pr!==prS){prS=pr;ren.setPixelRatio(pr);kirli=true}
+if(!kirli)return;kirli=false;ren.render(sc,cam);pinYer()})();
 </script>
 <script>// Narration player (prerecorded English audio). A "Listen" button on every card that has a file,
 // a floating button with the whole list, and a player bar that keeps playing while you look around.
