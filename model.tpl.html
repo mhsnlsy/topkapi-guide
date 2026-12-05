@@ -34,7 +34,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 @media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}
 </style>
 <div id="app"></div><div id="pins"></div>
-<div id="top"><input id="ara" list="dl"><datalist id="dl"></datalist>
+<div id="top"><input id="ara" type="search">
 <button data-s="info" id="bBilgi" aria-pressed="true"></button><button data-s="tiles" id="bCini" aria-pressed="false"></button><button data-s="nums" id="bNo" aria-pressed="false"></button><button id="bIso" data-s="iso" data-st="isoT" aria-pressed="false"></button><button id="bSol" data-sa="rotL" data-st="rotL">↺</button><button id="bSag" data-sa="rotR" data-st="rotR">↻</button><button data-s="top" id="bUst" aria-pressed="false"></button><button data-s="tour" id="bTur" aria-pressed="false"></button><button data-s="full" id="bTam"></button><button data-s="src" id="bKay" aria-pressed="false"></button><button id="bDil"></button><button id="bMenu" aria-expanded="false">☰ Menu</button></div>
 <aside id="panel"></aside>
 <aside id="bib" hidden><h2 data-s="bibh"></h2><!--BIB--><p data-s="bibyk"></p><p data-s="bibyk2"></p><p class="k" data-s="bibn"></p></aside>
@@ -297,9 +297,12 @@ bas('bIso',a=>{iso=a;cam=a?ocam:pcam;if(a){Hel=.6155;Haz=Math.round((az-Math.PI/
 $('bSol').onclick=()=>{Haz=(Haz??az)+Math.PI/2};$('bSag').onclick=()=>{Haz=(Haz??az)-Math.PI/2};bas('bTur',tur);bas('bKay',a=>$('bib').hidden=!a);
 $('bTam').onclick=()=>{const r=document.documentElement;(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen&&r.requestFullscreen())?.catch?.(()=>{})};
 const nz=s=>s.replace(/[İI]/g,'i').toLowerCase().replace(/ı/g,'i').replace(/[âá]/g,'a').replace(/[îí]/g,'i').replace(/[ûú]/g,'u').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[’']/g,"'");
-function listeKur(){$('dl').innerHTML='';Y.forEach(o=>{const e=document.createElement('option');e.value=(o.no?o.no+' · ':'')+isim(o);$('dl').appendChild(e)})}
-$('ara').onchange=()=>{const q=nz($('ara').value.trim());if(!q)return;const ad=o=>[nz(isim(o)),nz(o.ad),nz((o.no?o.no+' · ':'')+isim(o))];
-const f=Y.find(o=>String(o.no)===q||ad(o).includes(q))||Y.find(o=>ad(o).some(x=>x.includes(q)));if(f){if(durum(f)===0)donemSec(0);sec_(f);$('ara').value='';$('ara').blur()}else{$('ara').value='';$('ara').placeholder=Tt('notfound')}};
+/*ARA*/
+function araOgeler(){const en=L==='en',dizi=x=>(x||[]).map(a=>Array.isArray(a)?a[0]:a);
+const o=Y.map(y=>{const d=y.d,ba=y.dis?(en?(V.BAE[y.k]||[]):((V.BA[y.k]||[]).slice(1))):null;
+return{t:(y.no?y.no+'. ':'')+isim(y),alt:y.ad+' '+(y.adE||''),k:en?'Building':'Yapı',n:y.no,x:d?[F(d,'t')||'',...dizi(F(d,'b')),...dizi(F(d,'c'))]:ba?[ba[0]||'',...(ba[1]||[])]:[],go:()=>{if(durum(y)===0)donemSec(0);sec_(y)}}});
+return o.concat(araOrtak(L,['GN','HG','AV','TC','FC'].map(k=>[k,V[k][L]]),V.E,(k,h)=>{k==='HG'?haremAc():avluAc(k);mini=false;panel();const b=[...document.querySelectorAll('#panel h2')].find(e=>e.textContent===h);if(b)b.scrollIntoView({block:'start'})},(k,el)=>entAc({dataset:{e:k},getBoundingClientRect:()=>el.getBoundingClientRect()})))}
+const ARAMA=araKur($('ara'),()=>L,araOgeler);
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const i=donem.findIndex(x=>x[0]===yy);if(e.key==='ArrowRight')donemSec(donem[(i+1)%6][0]);if(e.key==='ArrowLeft')donemSec(donem[(i+5)%6][0]);if(e.key==='Escape')kartKapat()});
 function boyut(){ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
  [pcam,ocam].forEach(c=>{if(innerWidth>900)c.setViewOffset(innerWidth,innerHeight,-170,0,innerWidth,innerHeight);else c.setViewOffset(innerWidth,innerHeight,0,innerHeight*.12,innerWidth,innerHeight);c.updateProjectionMatrix()})}
@@ -308,7 +311,7 @@ function dil(){document.documentElement.lang=L;donem=S[L].don;
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
 document.querySelectorAll('[data-sa]').forEach(e=>e.setAttribute('aria-label',Tt(e.dataset.sa)));document.querySelectorAll('[data-st]').forEach(e=>e.title=Tt(e.dataset.st));
 $('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=Tt('other');$('bMenu').textContent=L==='en'?'☰ Menu':'☰ Menü';
-zamanKur();listeKur();donemSec(yy);pinKur()}
+zamanKur();ARAMA.kapat();donemSec(yy);pinKur()}
 $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();
 (function kare(){requestAnimationFrame(kare);if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012;kam();ren.render(sc,cam);pinYer()})();

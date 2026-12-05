@@ -34,7 +34,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 @media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}
 </style>
 <div id="app"></div><div id="pins"></div>
-<div id="top"><input id="ara" list="dl"><datalist id="dl"></datalist>
+<div id="top"><input id="ara" type="search">
 <button data-s="info" id="bBilgi" aria-pressed="true"></button><button data-s="tiles" id="bCini" aria-pressed="false"></button><button data-s="nums" id="bNo" aria-pressed="false"></button><button id="bIso" data-s="iso" data-st="isoT" aria-pressed="false"></button><button id="bSol" data-sa="rotL" data-st="rotL">↺</button><button id="bSag" data-sa="rotR" data-st="rotR">↻</button><button data-s="top" id="bUst" aria-pressed="false"></button><button data-s="tour" id="bTur" aria-pressed="false"></button><button data-s="full" id="bTam"></button><button data-s="src" id="bKay" aria-pressed="false"></button><button id="bDil"></button><button id="bMenu" aria-expanded="false">☰ Menu</button></div>
 <aside id="panel"></aside>
 <aside id="bib" hidden><h2 data-s="bibh"></h2><p>Dumlupınar, Fatma Zehra. “Topkapı Sarayı Harem Dairesi 17. Yüzyıl Çini Pano Tasarımları.” Doktora tezi, Marmara Üniversitesi, 2015.</p><p>Ortaylı, İlber. <i>Osmanlı Sarayında Hayat</i>. Yitik Hazine Yayınları, 2008.</p><p>Sağdıç, Elif. “Topkapı Sarayı’nın İkinci Avlusunun Dönüşümü ve Kayıp Mekanları.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2018.</p><p>Tokmak, Fatih Volkan. “Topkapı Sarayı Haremindeki Hünkâr Sofası ve Çevre Yapılarının Yapısal ve Dekoratif Dönüşümlerinin İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2022.</p><p>Torlaklı, Nevin. “Topkapı Sarayı Harem Dairesinde Bulunan Çinilerin İncelenip Kataloglanması ve Desen Uygulaması.” Yüksek lisans tezi, Dokuz Eylül Üniversitesi, 2019.</p><p>Uluköylü, Enes. “Topkapı Sarayı Haremindeki Cariyeler ve Karaağalar Taşlıklarının Yapısal ve Dekoratif Dönüşümünün İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2023.</p><p>Ürkmez, Aybüke. “Topkapı Sarayı Haremindeki Valide ve İkballer Taşlıklarının Yapısal ve Dekoratif Dönüşümlerinin İncelenmesi.” Yüksek lisans tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2022.</p><p>Yıldır, Lale. “Topkapı Sarayı’ndaki Su Mimarisiyle İlgili Yapıların Taş Tezyinatının Desen ve Sembolizm Yönünden İncelenmesi.” Sanatta yeterlik tezi, Fatih Sultan Mehmet Vakıf Üniversitesi, 2023.</p><p data-s="bibyk"></p><p data-s="bibyk2"></p><p class="k" data-s="bibn"></p></aside>
@@ -333,9 +333,41 @@ bas('bIso',a=>{iso=a;cam=a?ocam:pcam;if(a){Hel=.6155;Haz=Math.round((az-Math.PI/
 $('bSol').onclick=()=>{Haz=(Haz??az)+Math.PI/2};$('bSag').onclick=()=>{Haz=(Haz??az)-Math.PI/2};bas('bTur',tur);bas('bKay',a=>$('bib').hidden=!a);
 $('bTam').onclick=()=>{const r=document.documentElement;(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen&&r.requestFullscreen())?.catch?.(()=>{})};
 const nz=s=>s.replace(/[İI]/g,'i').toLowerCase().replace(/ı/g,'i').replace(/[âá]/g,'a').replace(/[îí]/g,'i').replace(/[ûú]/g,'u').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[’']/g,"'");
-function listeKur(){$('dl').innerHTML='';Y.forEach(o=>{const e=document.createElement('option');e.value=(o.no?o.no+' · ':'')+isim(o);$('dl').appendChild(e)})}
-$('ara').onchange=()=>{const q=nz($('ara').value.trim());if(!q)return;const ad=o=>[nz(isim(o)),nz(o.ad),nz((o.no?o.no+' · ':'')+isim(o))];
-const f=Y.find(o=>String(o.no)===q||ad(o).includes(q))||Y.find(o=>ad(o).some(x=>x.includes(q)));if(f){if(durum(f)===0)donemSec(0);sec_(f);$('ara').value='';$('ara').blur()}else{$('ara').value='';$('ara').placeholder=Tt('notfound')}};
+// Full-text search shared by both pages. araKur(input, getLang, getItems): items = [{t:title,k:kind,x:[texts],n:number|null,go(input)}]
+function araKur(inp,dil,ogeler){
+const nz=s=>String(s).replace(/<[^>]*>/g,' ').replace(/[İI]/g,'i').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/[’]/g,"'");
+const st=document.createElement('style');st.textContent='#sonuc{position:fixed;z-index:70;box-sizing:border-box;overflow:auto;background:var(--p,var(--k));color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:6px;font-size:13px;line-height:1.4;text-align:left}#sonuc[hidden]{display:none}#sonuc button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px;color:inherit;cursor:pointer;font:inherit}#sonuc button:hover,#sonuc button:focus{background:rgba(128,128,128,.15)}#sonuc small{display:block;opacity:.7}#sonuc mark{background:rgba(214,160,40,.4);color:inherit}#sonuc .say{padding:4px 8px;opacity:.7}';document.head.appendChild(st);
+const box=document.createElement('div');box.id='sonuc';box.hidden=true;document.body.appendChild(box);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// folded text with a map back to the original positions, so the snippet highlights the right letters
+const parca=(s,w)=>{s=String(s).replace(/<[^>]*>/g,' ');let f='',m=[];for(let i=0;i<s.length;i++){const c=nz(s[i]);for(const h of c){f+=h;m.push(i)}}
+ const i=f.indexOf(w);if(i<0)return null;const a=m[i],b=m[i+w.length-1]+1,x=Math.max(0,a-40),y=Math.min(s.length,b+60);return(x?'…':'')+esc(s.slice(x,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b,y))+(y<s.length?'…':'')};
+function bul(q){const Q=nz(q).trim();if(!Q)return[];const no=/^\d+$/.test(Q);if(!no&&Q.length<2)return[];const W=Q.split(/\s+/);
+ return ogeler().map(o=>{if(no)return String(o.n)===Q?[0,o]:null;const ad=nz(o.t+' '+(o.alt||'')),tum=ad+' '+nz(o.x.join(' '));return W.every(w=>tum.includes(w))?[W.every(w=>ad.includes(w))?0:1,o]:null}).filter(Boolean).sort((a,b)=>a[0]-b[0]).map(a=>a[1])}
+function yer(){const r=inp.getBoundingClientRect(),w=Math.min(420,innerWidth-16);box.style.width=w+'px';box.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';box.style.top=(r.bottom+6)+'px';box.style.maxHeight=Math.max(160,innerHeight-r.bottom-18)+'px'}
+const kapat=()=>{box.hidden=true};
+function ciz(){const q=inp.value.trim(),L=dil(),R=bul(q),W=nz(q).split(/\s+/);if(!q||(q.length<2&&!/^\d+$/.test(q)))return kapat();
+ box.innerHTML='<div class="say" role="status">'+(R.length?(L==='en'?R.length+' result'+(R.length>1?'s':''):R.length+' sonuç'):(L==='en'?'Not found':'Bulunamadı'))+'</div>';
+ R.forEach(o=>{let p=null;if(!/^\d+$/.test(q))for(const x of o.x){for(const w of W){p=parca(x,w);if(p)break}if(p)break}
+  const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+esc(o.t)+'</b><small>'+esc(o.k)+'</small>'+(p?'<span>'+p+'</span>':'');b.onclick=e=>{e.stopPropagation();kapat();inp.blur();o.go(inp)};box.appendChild(b)});
+ const e=document.getElementById("entp");if(e)e.hidden=true;box.hidden=false;box.scrollTop=0;yer()}
+inp.setAttribute('autocomplete','off');
+inp.addEventListener('input',ciz);inp.addEventListener('focus',ciz);
+inp.addEventListener('keydown',e=>{if(e.key==='Escape')kapat();if(e.key==='Enter'){ciz();const b=box.querySelector('button');if(b)b.click()}});
+document.addEventListener('pointerdown',e=>{if(e.target!==inp&&!box.contains(e.target))kapat()},true);
+addEventListener('resize',()=>{if(!box.hidden)yer()});
+return{kapat,ciz}}
+// shared entries: introductions and name cards
+function araOrtak(L,intro,E,ac,kart){const en=L==='en',o=[];
+ intro.forEach(([k,g])=>g.s.forEach(([h,t])=>o.push({t:g.t+' · '+h,k:en?'Introduction':'Tanıtım',x:[t],n:null,go:()=>ac(k,h)})));
+ Object.entries(E).forEach(([k,v])=>{const d=v[L];o.push({t:d.t,alt:v.a[L].join(' '),k:en?'Information card':'Bilgi kartı',x:[d.r,d.s,d.e,d.p],n:null,go:i=>kart(k,i)})});
+ return o}
+
+function araOgeler(){const en=L==='en',dizi=x=>(x||[]).map(a=>Array.isArray(a)?a[0]:a);
+const o=Y.map(y=>{const d=y.d,ba=y.dis?(en?(V.BAE[y.k]||[]):((V.BA[y.k]||[]).slice(1))):null;
+return{t:(y.no?y.no+'. ':'')+isim(y),alt:y.ad+' '+(y.adE||''),k:en?'Building':'Yapı',n:y.no,x:d?[F(d,'t')||'',...dizi(F(d,'b')),...dizi(F(d,'c'))]:ba?[ba[0]||'',...(ba[1]||[])]:[],go:()=>{if(durum(y)===0)donemSec(0);sec_(y)}}});
+return o.concat(araOrtak(L,['GN','HG','AV','TC','FC'].map(k=>[k,V[k][L]]),V.E,(k,h)=>{k==='HG'?haremAc():avluAc(k);mini=false;panel();const b=[...document.querySelectorAll('#panel h2')].find(e=>e.textContent===h);if(b)b.scrollIntoView({block:'start'})},(k,el)=>entAc({dataset:{e:k},getBoundingClientRect:()=>el.getBoundingClientRect()})))}
+const ARAMA=araKur($('ara'),()=>L,araOgeler);
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const i=donem.findIndex(x=>x[0]===yy);if(e.key==='ArrowRight')donemSec(donem[(i+1)%6][0]);if(e.key==='ArrowLeft')donemSec(donem[(i+5)%6][0]);if(e.key==='Escape')kartKapat()});
 function boyut(){ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
  [pcam,ocam].forEach(c=>{if(innerWidth>900)c.setViewOffset(innerWidth,innerHeight,-170,0,innerWidth,innerHeight);else c.setViewOffset(innerWidth,innerHeight,0,innerHeight*.12,innerWidth,innerHeight);c.updateProjectionMatrix()})}
@@ -344,7 +376,7 @@ function dil(){document.documentElement.lang=L;donem=S[L].don;
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
 document.querySelectorAll('[data-sa]').forEach(e=>e.setAttribute('aria-label',Tt(e.dataset.sa)));document.querySelectorAll('[data-st]').forEach(e=>e.title=Tt(e.dataset.st));
 $('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=Tt('other');$('bMenu').textContent=L==='en'?'☰ Menu':'☰ Menü';
-zamanKur();listeKur();donemSec(yy);pinKur()}
+zamanKur();ARAMA.kapat();donemSec(yy);pinKur()}
 $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();
 (function kare(){requestAnimationFrame(kare);if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012;kam();ren.render(sc,cam);pinYer()})();

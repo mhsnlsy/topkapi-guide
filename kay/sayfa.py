@@ -64,7 +64,7 @@ for n in range(1,116):
     ee=RE.get(n);tE,bE_,cE_=(ee if ee else ('',[],[]))
     D.append(dict(aE=NE[n-1],sE=SEKE[SEK[n]],tE=tE,bE=[[x,''] for x in bE_],cE=[[x,''] for x in cE_],t=rt,n=n,a=AD[n-1],s=SEK[n],y=y,b=[[t,at(s,p)] for t,s,p,_ in b],c=[[t,at(s,p)] for t,s,p,_ in c],p=pano.get(n,[]),pa=PANO.get(n,[''])[0],u=TEM(u),r=geo.BINA[n],m=geo.YER[n]))
 print('numara',len(D),'koordinatlı',len(D),'kayıtlı',sum(1 for d in D if d['b'] or d['c'] or d['p']),'çinili',sum(1 for d in D if d['c'] or d['p']),'pano',sum(len(d['p']) for d in D))
-t=open('liste.tpl.html').read().replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
+t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
 open('../dizin.html','w').write(t)
 
 json.dump(dict(BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))

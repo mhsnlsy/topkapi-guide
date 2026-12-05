@@ -154,7 +154,13 @@ const b=document.createElement('button');b.dataset.n=d.n;b.setAttribute('aria-cu
 $('say').textContent=L_.length?T('cnt')(L_.length):T('nm');
 const set=new Set(L_.map(d=>d.n));for(const k in M)M[k].classList.toggle('soluk',!set.has(+k))}
 ['q','fs','fy','fc'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',liste));
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('liste').querySelector('button');if(b)b.click()}});
+/*ARA*/
+function goster(){const r=$('detay');r.scrollIntoView({block:'start',behavior:'smooth'})}
+function araOgeler(){const en=L==='en';
+const o=D.map(d=>({t:d.n+'. '+F(d,'a'),alt:d.a+' '+d.aE,k:en?'Building':'Yapı',n:d.n,x:[F(d,'t')||'',...F(d,'b').map(a=>a[0]),...F(d,'c').map(a=>a[0])],go:()=>sec(d.n,'ara')}));
+return o.concat(araOrtak(L,['GN','HG','AV','TC','FC'].map(k=>[k,HGD[k][L]]),EDATA,(k,h)=>{if(k==='HG')harem();else{secili=null;const g=HGD[k][L];$('detay').innerHTML=`<h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([a,p])=>`<h2>${a}</h2><p>${p}</p>`).join('');ent($('detay'))}
+const b=[...document.querySelectorAll('#detay h2')].find(e=>e.textContent===h);(b||$('detay')).scrollIntoView({block:'start'})},(k,el)=>entAc({dataset:{e:k},getBoundingClientRect:()=>el.getBoundingClientRect()})))}
+const ARAMA=araKur($('q'),()=>L,araOgeler);
 $('sil').onclick=()=>{['q','fs','fy','fc'].forEach(i=>$(i).value='');liste()};
 function dil(){document.documentElement.lang=L;
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
