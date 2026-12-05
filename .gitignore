@@ -7,3 +7,4 @@ sources/
 .admin_url
 model.admin.html
 worker/node_modules/
+tts/out/
