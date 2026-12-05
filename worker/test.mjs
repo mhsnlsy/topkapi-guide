@@ -22,4 +22,12 @@ const old = await makeToken(secret, 'a', now - VALID - 10); if (await checkToken
 r = await get('/?k=' + old.token); if (r.status !== 401) throw 'expired link refused';
 r = await get('/', {Cookie: 'tp=' + (await makeToken('other', 'x')).token}); if (r.status !== 401) throw 'other secret';
 const t2 = await makeToken(secret, 'a', now + 3600); if (t2.exp <= exp) throw 'renewed link has a later expiry';
+const A = '/audio/0123456789abcdef.mp3';
+env.ASSETS = {fetch: async () => new Response('0123456789')};
+r = await get(A); if (r.status !== 401) throw 'audio needs a link';
+r = await get(A, {Cookie: c}); if (r.status !== 200 || (await r.text()) !== '0123456789') throw 'audio';
+r = await get(A, {Cookie: c, Range: 'bytes=0-1'}); if (r.status !== 206 || (await r.text()) !== '01' || r.headers.get('Content-Range') !== 'bytes 0-1/10') throw 'range';
+r = await get(A, {Cookie: c, Range: 'bytes=-3'}); if ((await r.text()) !== '789') throw 'suffix range';
+r = await get(A, {Cookie: c, Range: 'bytes=20-'}); if (r.status !== 416) throw 'bad range';
+r = await get('/audio/manifest.json', {Cookie: c}); if (r.status !== 404) throw 'only mp3';
 console.log('worker OK');

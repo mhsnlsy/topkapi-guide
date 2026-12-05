@@ -13,6 +13,15 @@ t=t.replace('/*ARA*/',open('kay/ara.js').read()).replace('/*HELPERS*/',helpers).
 t=t.replace('/*V*/',open('veri.json').read())
 open('model.html','w').write(t)
 
+# narration player (files live next to the pages in audio/)
+import os
+_man='worker/public/audio/manifest.json'
+_ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+')</script>'
+t+=_ses
+open('model.html','w').write(t)
+_d=open('dizin.html').read()+_ses
+open('dizin.html','w').write(_d)
+
 # ---- public mirror (PIN-gated Worker) and admin build -------------------------------------------------
 import os,json as _j
 SKEL='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>html,body{margin:0}</style></head><body>%s</body></html>'

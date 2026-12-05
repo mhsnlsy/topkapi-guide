@@ -21,6 +21,18 @@ export default {
       return new Response(null, {status: 303, headers: {Location: url.pathname, 'Set-Cookie': `${COOKIE}=${k}; Max-Age=${age}; Path=/; HttpOnly; Secure; SameSite=Lax`, 'Cache-Control': 'no-store'}});
     }
     if (!(await checkToken(env.LINK_SECRET, cookieOf(req, COOKIE)))) return html(NO(lang), 401);
+    // narration files; byte ranges are needed by iPhone Safari
+    if (/^\/audio\/[0-9a-f]{16}\.mp3$/.test(url.pathname)) {
+      const a = await env.ASSETS.fetch(new Request(url, {method: 'GET'}));
+      if (a.status !== 200) return new Response('Not found', {status: 404});
+      const buf = await a.arrayBuffer(), n = buf.byteLength;
+      const h = {'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex, nofollow'};
+      const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
+      if (!m || (!m[1] && !m[2])) return new Response(buf, {headers: {...h, 'Content-Length': String(n)}});
+      const from = m[1] ? Number(m[1]) : Math.max(0, n - Number(m[2])), to = m[1] && m[2] ? Math.min(Number(m[2]), n - 1) : n - 1;
+      if (from > to || from >= n) return new Response(null, {status: 416, headers: {'Content-Range': `bytes */${n}`}});
+      return new Response(buf.slice(from, to + 1), {status: 206, headers: {...h, 'Content-Range': `bytes ${from}-${to}/${n}`, 'Content-Length': String(to - from + 1)}});
+    }
     const path = url.pathname === '/' ? '/model.html' : url.pathname === '/dizin' ? '/dizin.html' : null;
     if (!path) return new Response('Not found', {status: 404});
     const r = await env.ASSETS.fetch(new Request(new URL(path, url), {method: 'GET'}));

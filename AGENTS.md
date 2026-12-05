@@ -54,3 +54,6 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 - Deploy: `.github/workflows/worker.yml` (repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, LINK_SECRET = contents of `.admin_secret`). Tests: `node worker/test.mjs <secret>`, `python3 tests/admin_link.py`.
 - A link cannot be revoked before it expires (stateless); to cut everyone off, change LINK_SECRET and rebuild the admin page.
 - GitHub Pages deploy is manual-only on purpose: Pages would publish the guide with no gate.
+
+## Narration (English)
+Prerecorded once with Google Chirp 3 HD `en-US-Chirp3-HD-Iapetus` at 1.05x (`tts/uret.py`); Hürrem is read as "Roxelana". Files + manifest: `worker/public/audio/`. Player: `kay/ses.js`. After changing a long card's text, run the "Generate narration" workflow (only changed texts are generated), then `git pull`, `npm run build`, commit. The key is the repo secret GOOGLE_TTS_API_KEY; never commit it.

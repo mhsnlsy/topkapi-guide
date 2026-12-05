@@ -17,7 +17,7 @@ jobs:
       - name: Run browser tests
         run: |
           set -e
-          for test in tests/td.py tests/tdh.py tests/th.py tests/tm.py tests/tp.py tests/tk.py tests/tl.py tests/lead_roof.py tests/second_courtyard.py tests/search.py; do
+          for test in tests/td.py tests/tdh.py tests/th.py tests/tm.py tests/tp.py tests/tk.py tests/tl.py tests/lead_roof.py tests/second_courtyard.py tests/search.py tests/audio.py; do
             echo "::group::${test}"
             python3 "${test}"
             echo "::endgroup::"

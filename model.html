@@ -426,3 +426,135 @@ $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}ca
 dil();
 (function kare(){requestAnimationFrame(kare);if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012;kam();ren.render(sc,cam);pinYer()})();
 </script>
+<script>// Narration player: adds "Listen" + speed choice under the heading of every card that has a prerecorded file.
+(function(M){
+if(!M||!Object.keys(M).length)return;
+const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null;
+try{const v=+localStorage.getItem('tpHiz');if(HIZ.includes(v))hiz=v}catch(e){}
+const st=document.createElement('style');st.textContent='.ses{display:flex;gap:6px;align-items:center;margin:4px 0 8px}.ses button,.ses select{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.ses option{color:#000}';document.head.appendChild(st);
+const ad=b=>b.dataset.f===aktif&&!au.paused?'❚❚ Pause':'▶ Listen';
+const yenile=()=>document.querySelectorAll('.ses button').forEach(b=>b.textContent=ad(b));
+au.onplay=au.onpause=au.onended=yenile;
+function cubuk(f){const d=document.createElement('div');d.className='ses';
+ const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent=ad(b);
+ b.onclick=()=>{if(aktif===f&&!au.paused)return au.pause();if(aktif!==f){aktif=f;au.src='audio/'+f}au.defaultPlaybackRate=au.playbackRate=hiz;au.play().catch(()=>{b.textContent='Audio unavailable'})};
+ const s=document.createElement('select');s.setAttribute('aria-label','Playback speed');HIZ.forEach(v=>s.add(new Option(v+'×',v,false,v===hiz)));
+ s.onchange=()=>{hiz=+s.value;au.defaultPlaybackRate=au.playbackRate=hiz;try{localStorage.setItem('tpHiz',hiz)}catch(e){}document.querySelectorAll('.ses select').forEach(x=>x.value=hiz)};
+ d.append(b,s);return d}
+function tara(){const en=document.documentElement.lang!=='tr',var_=new Set();
+ for(const id of['panel','detay','entp']){const kok=document.getElementById(id);if(!kok||kok.hidden)continue;
+  const bas=kok.querySelector('h1,h3,h4');if(!bas)continue;const t=bas.textContent.trim(),hedef=[];
+  if(id==='entp')hedef.push([M['E|'+t],bas]);else{hedef.push([M['B|'+t]||M['B|'+t.replace(/^\d+\.\s*/,'')],bas]);kok.querySelectorAll('h2').forEach(h=>hedef.push([M['I|'+t+'|'+h.textContent.trim()],h]))}
+  for(const[f,h]of hedef){const n=h.nextElementSibling,eski=n&&n.classList.contains('ses')?n:null;
+   if(!f||!en){if(eski)eski.remove();continue}var_.add(f);
+   if(!eski)h.after(cubuk(f));else if(eski.firstChild.dataset.f!==f)eski.replaceWith(cubuk(f))}}
+ // stop when the playing card is closed or the language changes
+ if(aktif&&!au.paused&&!var_.has(aktif))au.pause()}
+let bekle=0;new MutationObserver(()=>{if(!bekle)bekle=setTimeout(()=>{bekle=0;tara()},60)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+new MutationObserver(tara).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+tara();
+})
+({
+"B|Baghdad Pavilion": "ac091943b91dce11.mp3",
+"B|Black Eunuchs' Dormitory": "e620a59ed585d425.mp3",
+"B|Circumcision Room (Sünnet Odası)": "6fcc893eeb284a9c.mp3",
+"B|Consorts' Apartments (Kadınefendi Daireleri)": "66c3aa4c99be8116.mp3",
+"B|Fountain Hall, Harem (Şadırvanlı Sofa)": "1a4f3bee9f6fa856.mp3",
+"B|Gate of Felicity (Bâbüssaâde)": "da875302c144931d.mp3",
+"B|Gate of Salutation (Bâbüsselâm)": "ae9c7a9d2a6d63ab.mp3",
+"B|Halberdiers' Quarters (Zülüflü Baltacılar Ocağı)": "518322b3a392218a.mp3",
+"B|Imperial Council (Divan-ı Hümâyûn)": "5007999a29b1894a.mp3",
+"B|Imperial Hall (Hünkâr Sofası)": "702ab1bc889e1d5c.mp3",
+"B|Library of Ahmed III": "0a1a33532b9d74d4.mp3",
+"B|Palace Kitchens (Mutfaklar)": "341805d1987044ba.mp3",
+"B|Sultan's Mother's Hall": "dbd8d9d016a40fb9.mp3",
+"B|Tower of Justice (Adalet Kulesi)": "9245fb6dfe4d53a9.mp3",
+"E|Abdulhamid I": "fc3cdd49de4a945e.mp3",
+"E|Abdulmejid I": "50c63773690c0500.mp3",
+"E|Ahmed I": "04a2416f4e1274a9.mp3",
+"E|Ahmed III": "0d2dea5001efd31b.mp3",
+"E|Chief Black Eunuch": "515f90b9ed9da5bd.mp3",
+"E|Enderun": "7320ed10e51feb2c.mp3",
+"E|Hajji Beshir Agha": "35c8bf830a164e14.mp3",
+"E|Hürrem Sultan (Roxelana)": "3c13297695d17ba0.mp3",
+"E|Ibrahim": "f9441beb6c18bf56.mp3",
+"E|Iznik tiles": "b29921d744a9859e.mp3",
+"E|Mahmud I": "bab0e01a0ae7ca60.mp3",
+"E|Mahmud II": "105a217a80470e9a.mp3",
+"E|Mehmed II “the Conqueror” (Fatih)": "824bb7c27edc3986.mp3",
+"E|Mehmed IV": "8163586326e375ee.mp3",
+"E|Mimar Sinan": "3f403bfc8073e560.mp3",
+"E|Murad III": "cc0839f2c7668671.mp3",
+"E|Murad IV": "f8a6ac4570020d92.mp3",
+"E|Nurbanu Sultan": "8fb3612ec603da9e.mp3",
+"E|Osman II": "6065af7cdeac2fa8.mp3",
+"E|Osman III": "a29b8a95dd2a2667.mp3",
+"E|Selim I “the Grim” (Yavuz)": "a77b95a2424a586e.mp3",
+"E|Selim II": "e31b2ebf78f5283f.mp3",
+"E|Selim III": "055448c677f20802.mp3",
+"E|Spoonmaker's Diamond (Kaşıkçı Elması)": "aabe0a856249b3a4.mp3",
+"E|Suleiman I “the Magnificent” (Kanuni)": "c2af03e16d9e61c2.mp3",
+"E|The Balyan family": "5c2722ecc72a37c1.mp3",
+"E|Topkapı Dagger (Topkapı Hançeri)": "37e1b80f73ab4500.mp3",
+"E|Valide Sultan": "3b812d700b77f4a8.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|Fires and repairs": "f986ccf65192b5c7.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The Baghdad Pavilion": "bce73ff716a05bb4.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The Chief Physician's Room and the Sofa Mosque": "d41f47d2f3b1769c.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The Circumcision Room": "fb3848c7cf0ebd55.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The Mecidiye Pavilion": "91b1273d0cee053f.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The Revan Pavilion": "b9f8feb30616c5bb.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The Tulip Garden and the Tulip Period": "2025497fcea52a1a.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The Wardrobe Room and the gardeners": "24be075df2204bed.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|The İftar Pavilion": "a930a2c30aa88ce5.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|What the name means": "0fa9872f003f0c68.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|What visitors see today": "e6ee4d5fcd1046c1.mp3",
+"I|The Fourth Courtyard (Tulip Garden and Terraces)|When it was built": "1f043d064e1fbe4b.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Damage and repairs": "4f8d719b938771bd.mp3",
+"I|The Harem (Harem-i Hümâyûn)|How many people lived here": "832afe542be1fbf3.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Myth and reality": "278895ea3deee721.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Privacy and the way in": "7264d6f1bb090178.mp3",
+"I|The Harem (Harem-i Hümâyûn)|The Harem as a school": "96a7ee7afcebdef6.mp3",
+"I|The Harem (Harem-i Hümâyûn)|What the word means": "d4cf8296cb2513ff.mp3",
+"I|The Harem (Harem-i Hümâyûn)|When it was built": "07b013d3be4f6c51.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Where the concubines came from": "31365cbb52e3d069.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Who lived here": "bb1c811547ebac08.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Who the Karaağalar were": "5f09aa9f10aab565.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Why there were eunuchs": "4cc94d40e5a3a589.mp3",
+"I|The Harem (Harem-i Hümâyûn)|Why they were not Muslim": "05bf81729685f3a6.mp3",
+"I|The Second Courtyard (Divan Meydanı)|A courtyard of silence": "29db2b681f93680c.mp3",
+"I|The Second Courtyard (Divan Meydanı)|Fires and repairs": "9c3b1369699cdf04.mp3",
+"I|The Second Courtyard (Divan Meydanı)|Pay day for the army": "d15f1c2bde029780.mp3",
+"I|The Second Courtyard (Divan Meydanı)|Receiving foreign ambassadors": "fd4bf205422c6099.mp3",
+"I|The Second Courtyard (Divan Meydanı)|Stables, wells and service buildings": "41a54de92f221f48.mp3",
+"I|The Second Courtyard (Divan Meydanı)|The Gate of Felicity": "416c42f1272d13ea.mp3",
+"I|The Second Courtyard (Divan Meydanı)|The Gate of Salutation": "28f0d31d7f109396.mp3",
+"I|The Second Courtyard (Divan Meydanı)|The Imperial Council": "2f84d3ffbf2a4501.mp3",
+"I|The Second Courtyard (Divan Meydanı)|The latticed window and the Tower of Justice": "690bc21a894e20a4.mp3",
+"I|The Second Courtyard (Divan Meydanı)|The palace kitchens": "7b40ec431b7bb29a.mp3",
+"I|The Second Courtyard (Divan Meydanı)|What the name means": "14161ad23571eeea.mp3",
+"I|The Second Courtyard (Divan Meydanı)|When it was built": "3f6e169f1fa5f67c.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|Fires and repairs": "44f027e38b1393c3.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|Mosques, baths and service rooms": "635c9a35bcdb5004.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|The Audience Chamber": "08f5f1663854ec0b.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|The Enderun School": "ff9dfc8a800fd3b5.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|The Gate of Felicity and the rule of silence": "5af114a6db5b33ed.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|The Library of Ahmed III": "3c346a0a24599c95.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|The Privy Chamber and the Sacred Relics": "3753d8b24eaf8a34.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|The Treasury": "cd917101c9ce14eb.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|The pages' dormitories": "b8d470db9f48c8fd.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|What the name means": "6f78092a89966be7.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|What visitors see today": "6cc5c4b244958ede.mp3",
+"I|The Third Courtyard (Enderun Courtyard)|When it was built": "ac2c6942c2ec3b2a.mp3",
+"I|Topkapı Palace: A General Introduction|From palace to museum": "1b75882a068c662d.mp3",
+"I|Topkapı Palace: A General Introduction|The 16th century": "535bd4865bc2069c.mp3",
+"I|Topkapı Palace: A General Introduction|The 17th century": "ea42fef95247a3e8.mp3",
+"I|Topkapı Palace: A General Introduction|The 18th century": "0b8c0e20a1789b24.mp3",
+"I|Topkapı Palace: A General Introduction|The 19th century and the end of the court": "3347fd3e892c949b.mp3",
+"I|Topkapı Palace: A General Introduction|The Ottoman Empire in brief: the height": "0899feea2de6eb49.mp3",
+"I|Topkapı Palace: A General Introduction|The Ottoman Empire in brief: the later centuries": "69a9db3213f7d147.mp3",
+"I|Topkapı Palace: A General Introduction|The Ottoman Empire in brief: the rise": "1b62ad599b8d88dd.mp3",
+"I|Topkapı Palace: A General Introduction|The three parts of the plan": "d0a8100d1ee258c5.mp3",
+"I|Topkapı Palace: A General Introduction|What the name means": "ab2e5c566f4111a9.mp3",
+"I|Topkapı Palace: A General Introduction|When work began": "d5cc7101dfa618bd.mp3",
+"I|Topkapı Palace: A General Introduction|Where it stands": "a6a911fffd7b09ce.mp3"
+})</script>
