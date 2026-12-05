@@ -108,3 +108,7 @@ GEO=dict(g=alan(G),t=[P(x) for x in T if len(x.split())>5],s=alan(S),w=[[[ *nokt
 BINA={n:alan(v[1]) for n,v in B.items()}
 YER={n:nokta(v[0]) for n,v in B.items()}
 ETIKET=[["FİL BAHÇESİ",180,380],["İNCİRLİK B.",495,150],["LALE BAHÇESİ",825,415],["ŞİMŞİRLİK",180,800],["ENDERUN AVLUSU",955,772],["DİVAN MEYDANI",770,1760],["ALAY MEYDANI",640,2390],["GÖZDELER TAŞLIĞI",455,805],["VALİDE TAŞLIĞI",455,1160],["CARİYELER",105,1390],["HAREM BAHÇESİ",125,1180],["III. OSMAN T.",165,1020]]
+# İkinci/Üçüncü Avlu sınır duvarları batıda Harem yapılarına kadar uzanır (arada boşluk kalmasın)
+for _l in GEO['w']:
+    if list(_l[0]) in ([690,1180],[690,1229]):
+        _l.insert(0,[643,_l[0][1]-2])
