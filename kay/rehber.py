@@ -229,3 +229,16 @@ BA={
 33:(17,"17. yüzyıl başı (1616).",["Sarayın ekmeğinin pişirildiği fırınlar."]),
 34:(15,"Tarihi kesin değil.",["Saraya gelen suyun basıncını ayarlayan su terazisi."]),
 }
+
+# Kalan plan numaraları için kısa metinler
+R[5]=(None, 'Yapım tarihi kesin değil.', ['Aşçıların ve diğer mutfak görevlilerinin kullandığı, mutfak bölümündeki hamam.'], [])
+R[20]=(None, 'Yapım tarihi bilinmiyor.', ['Zülüflü Baltacılar Ocağı çevresindeki yapılar arasında, Şal Dairesi adıyla anılan küçük bölüm. Kullanımı hakkında bilgi azdır.'], [])
+R[26]=(None, 'Yapım tarihi bilinmiyor.', ["Ak hadımların başı olan, Bâbüssaâde ile iç saraydan sorumlu Bâbüssaâde Ağası'nın dairesi."], [])
+R[39]=(None, 'Yapım tarihi bilinmiyor.', ['Has Oda yapı topluluğuna ait küçük mescit.'], [])
+R[44]=(None, 'Yapım tarihi bilinmiyor.', ['Ağalar Camii ile bağlantılı, padişaha ayrılmış namaz yeri.'], [])
+R[58]=(None, 'Yapım tarihi bilinmiyor.', ["Dördüncü Avlu'nun kenarında, sarayın aşağısındaki Gülhane bahçelerine açılan kapı."], [])
+R[66]=(None, 'Yapım tarihi bilinmiyor.', ['Harem girişinde yaşayan ve nöbet tutan karaağaların kullandığı tuvaletler.'], [])
+R[105]=(None, 'Adı 19. yüzyıldandır.', ["Sultan Abdülaziz'in (1861–76) annesi Pertevniyal Valide Sultan'ın adıyla anılan daire."], [])
+R[107]=(None, 'Yapım tarihi bilinmiyor.', ["Harem'e ait depo."], [])
+R[108]=(None, 'Yapım tarihi bilinmiyor.', ["Harem'in para ve değerli eşyalarının saklandığı yer."], [])
+R[115]=(None, 'Yapım tarihi bilinmiyor.', ['Adı “aslan evi” anlamına gelir. Yapının tarihi ve kullanımı hakkında bilgi azdır.'], [])

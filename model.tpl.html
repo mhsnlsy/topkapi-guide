@@ -26,7 +26,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 #panel h1{font-size:19px}.bar .genis{display:block}
 #panel.mini{max-height:none;overflow:hidden}#panel.mini>*:not(.bar):not(h1):not(.donem){display:none}#panel.mini .bar{float:none;position:static;justify-content:flex-end;margin:0 0 4px}
 #panel.mini h1{margin:0}#panel.mini .donem{margin:2px 0 0;font-size:13px}#time small{display:none}#time button{flex-basis:auto;white-space:nowrap}#panel{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
-@media(max-width:640px){#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
+#bMenu{display:none}
+@media(max-width:640px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bBilgi):not(#bDil):not(#bMenu){display:none}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
 .ent{border-bottom:1px dotted var(--acc);cursor:pointer;color:inherit}.ent:hover,.ent:focus{color:var(--acc);outline:none}
 #entp{box-sizing:border-box;position:fixed;z-index:60;background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 36px 12px 14px;font-size:13px;line-height:1.45;max-height:60vh;overflow:auto;-webkit-backdrop-filter:blur(6px)}
 #entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
@@ -34,7 +35,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 </style>
 <div id="app"></div><div id="pins"></div>
 <div id="top"><input id="ara" list="dl"><datalist id="dl"></datalist>
-<button data-s="info" id="bBilgi" aria-pressed="true"></button><button data-s="tiles" id="bCini" aria-pressed="false"></button><button data-s="nums" id="bNo" aria-pressed="false"></button><button id="bIso" data-s="iso" data-st="isoT" aria-pressed="false"></button><button id="bSol" data-sa="rotL" data-st="rotL">↺</button><button id="bSag" data-sa="rotR" data-st="rotR">↻</button><button data-s="top" id="bUst" aria-pressed="false"></button><button data-s="tour" id="bTur" aria-pressed="false"></button><button data-s="full" id="bTam"></button><button data-s="src" id="bKay" aria-pressed="false"></button><button id="bDil"></button></div>
+<button data-s="info" id="bBilgi" aria-pressed="true"></button><button data-s="tiles" id="bCini" aria-pressed="false"></button><button data-s="nums" id="bNo" aria-pressed="false"></button><button id="bIso" data-s="iso" data-st="isoT" aria-pressed="false"></button><button id="bSol" data-sa="rotL" data-st="rotL">↺</button><button id="bSag" data-sa="rotR" data-st="rotR">↻</button><button data-s="top" id="bUst" aria-pressed="false"></button><button data-s="tour" id="bTur" aria-pressed="false"></button><button data-s="full" id="bTam"></button><button data-s="src" id="bKay" aria-pressed="false"></button><button id="bDil"></button><button id="bMenu" aria-expanded="false">☰ Menu</button></div>
 <aside id="panel"></aside>
 <aside id="bib" hidden><h2 data-s="bibh"></h2><!--BIB--><p data-s="bibyk"></p><p data-s="bibyk2"></p><p class="k" data-s="bibn"></p></aside>
 <nav id="time"></nav>
@@ -273,6 +274,8 @@ const ONE=[1,6,8,12,22,33,43,46,47,52,57,97];let pins=[];
 function pinKur(){$('pins').innerHTML='';pins=[];Y.forEach(o=>{const f=sec===o||(no&&o.no&&uz<1900)||(!no&&(ONE.includes(o.no)||o.dis&&o.k===30||o.ozel));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.no:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])})}
 const v=new THREE.Vector3();
 function pinYer(){const dolu=[];pins.forEach(([b,o])=>{v.set(o.mer.x,o.top,o.mer.z).project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;let g=v.z<1;if(g&&!no&&sec!==o){if(dolu.some(p=>Math.abs(p[0]-x)<90&&Math.abs(p[1]-y)<20))g=false;else dolu.push([x,y])}b.style.display=g?'':'none';b.style.left=x+'px';b.style.top=y+'px'})}
+$('bMenu').onclick=()=>{const a=$('top').classList.toggle('acik');$('bMenu').setAttribute('aria-expanded',a)};
+ren.domElement.addEventListener('pointerdown',()=>{$('top').classList.remove('acik');$('bMenu').setAttribute('aria-expanded',false)});
 const el_=ren.domElement,pt=new Map();let hareket=0,cimd=0,cm=null;
 el_.onpointerdown=e=>{el_.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);hareket=0;H1=null;cm=null;cimd=0;if(pt.size===2){const[a,b]=[...pt.values()];cimd=Math.hypot(a[0]-b[0],a[1]-b[1]);cm=[(a[0]+b[0])/2,(a[1]+b[1])/2]}tur(false)};
 el_.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];hareket+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
@@ -304,7 +307,7 @@ addEventListener('resize',boyut);boyut();uz=genel();if(innerWidth<=900){$('panel
 function dil(){document.documentElement.lang=L;donem=S[L].don;
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
 document.querySelectorAll('[data-sa]').forEach(e=>e.setAttribute('aria-label',Tt(e.dataset.sa)));document.querySelectorAll('[data-st]').forEach(e=>e.title=Tt(e.dataset.st));
-$('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=Tt('other');
+$('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=Tt('other');$('bMenu').textContent=L==='en'?'☰ Menu':'☰ Menü';
 zamanKur();listeKur();donemSec(yy);pinKur()}
 $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();

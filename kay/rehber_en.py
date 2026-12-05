@@ -220,3 +220,16 @@ BA={
 33:("Early 17th c. (1616).",["The ovens where the palace bread was baked."]),
 34:("Date uncertain.",["The water tower that regulated the pressure of the water coming into the palace."]),
 }
+
+# Short texts for the remaining plan numbers
+R[5]=('Date of construction uncertain.', ['The bath used by the cooks and other kitchen staff, in the kitchen area.'], [])
+R[20]=('Date of construction unknown.', ["A small unit in the group of buildings around the Halberdiers' Quarters, known as the Shawl Quarters. Little is recorded about its use."], [])
+R[26]=('Date of construction unknown.', ['The quarters of the Chief White Eunuch (Bâbüssaâde Ağası), who headed the white eunuchs and was responsible for the Gate of Felicity and the inner palace.'], [])
+R[39]=('Date of construction unknown.', ['A small prayer room belonging to the Privy Chamber complex.'], [])
+R[44]=('Date of construction unknown.', ["The sultan's own screened place of prayer, connected with the Aghas' Mosque."], [])
+R[58]=('Date of construction unknown.', ['A gate at the edge of the Fourth Courtyard, leading towards the Gülhane gardens below the palace.'], [])
+R[66]=('Date of construction unknown.', ['The latrines serving the black eunuchs who lived and kept guard at the entrance of the Harem.'], [])
+R[105]=('Name from the 19th century.', ['An apartment known by the name of Pertevniyal Valide Sultan, the mother of Sultan Abdulaziz (reigned 1861–76).'], [])
+R[107]=('Date of construction unknown.', ['A storeroom of the Harem.'], [])
+R[108]=('Date of construction unknown.', ["The place where the Harem's money and valuables were kept."], [])
+R[115]=('Date of construction unknown.', ['The name means “lion house”. Little is recorded about the history and use of this building.'], [])

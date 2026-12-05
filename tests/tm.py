@@ -14,9 +14,9 @@ with sync_playwright() as p:
         if tag=='d':
             bad=pg.evaluate("(()=>{let bad=[];for(const y of [0,15,16,17,18,19]){donemSec(y);for(const o of Y){sec_(o,false);if(/undefined|NaN/.test(document.getElementById('panel').textContent))bad.push([y,o.ad])}}sec_(null,false);donemSec(0);return bad.slice(0,5)})()")
             print('panel',bad,errs)
-            pg.click('#bUst');pg.wait_for_timeout(800);pg.screenshot(path='d2.png');pg.click('#bUst')
-            pg.click('#bIso');pg.wait_for_timeout(2500);pg.screenshot(path='d5.png');pg.click('#bSag');pg.wait_for_timeout(2500);pg.screenshot(path='d6.png');pg.click('#bIso');pg.wait_for_timeout(1500);print('iso',errs)
+            (pg.click('#bMenu') if pg.is_visible('#bMenu') and not pg.is_visible('#bUst') else None);pg.click('#bUst');pg.wait_for_timeout(800);pg.screenshot(path='d2.png');pg.click('#bUst')
+            (pg.click('#bMenu') if pg.is_visible('#bMenu') and not pg.is_visible('#bUst') else None);pg.click('#bIso');pg.wait_for_timeout(2500);pg.screenshot(path='d5.png');pg.click('#bSag');pg.wait_for_timeout(2500);pg.screenshot(path='d6.png');pg.click('#bIso');pg.wait_for_timeout(1500);print('iso',errs)
             pg.fill('#ara','imperial hall');pg.dispatch_event('#ara','change');pg.wait_for_timeout(9000);pg.screenshot(path='d3.png')
             print(pg.inner_text('#panel')[:140]);pg.click('#bDil');pg.wait_for_timeout(300);print('TR',pg.inner_text('#panel')[:140]);print(pg.inner_text('#top')[:160]);pg.fill('#ara','hünkar sofasi');pg.dispatch_event('#ara','change');pg.wait_for_timeout(500);print(pg.inner_text('#panel')[:100]);pg.click('#bDil');pg.wait_for_timeout(300);print('EN again',pg.inner_text('#panel')[:80],errs)
-            pg.click('text=← Overview');pg.click('#bCini');pg.click('[data-y="17"]');pg.wait_for_timeout(9000);pg.screenshot(path='d4.png');print(errs)
+            pg.click('text=← Overview');(pg.click('#bMenu') if pg.is_visible('#bMenu') and not pg.is_visible('#bUst') else None);pg.click('#bCini');pg.click('[data-y="17"]');pg.wait_for_timeout(9000);pg.screenshot(path='d4.png');print(errs)
     b.close()
