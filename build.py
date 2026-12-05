@@ -20,7 +20,10 @@ import sys;sys.path.insert(0,'kay')
 from graf import kur
 import json as _J
 _g=_J.dumps(kur('veri.json'),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-_ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+')</script>'
+def _sira():  # natural reading order of the narrated cards
+    v=_J.load(open('veri.json'));k=['I|%s|%s'%(v[i]['en']['t'],h) for i in ('GN','AV','TC','FC','HG') for h,_ in v[i]['en']['s']]
+    return k+['B|'+d['aE'] for d in v['D']]+['E|'+e['en']['t'] for e in v['E'].values()]
+_ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+','+_J.dumps(_sira(),ensure_ascii=False).replace('</','<\\/')+')</script>'
 _ses+='<script>'+open('kay/ansik.js').read()+'('+_g+')</script>'
 t+=_ses
 open('model.html','w').write(t)

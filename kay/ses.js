@@ -1,28 +1,76 @@
-// Narration player: adds "Listen" + speed choice under the heading of every card that has a prerecorded file.
-(function(M){
+// Narration player (prerecorded English audio). A "Listen" button on every card that has a file,
+// a floating button with the whole list, and a player bar that keeps playing while you look around.
+(function(M,SIRA){
 if(!M||!Object.keys(M).length)return;
-const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null;
+const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false;
 try{const v=+localStorage.getItem('tpHiz');if(HIZ.includes(v))hiz=v}catch(e){}
-const st=document.createElement('style');st.textContent='.ses{display:flex;gap:6px;align-items:center;margin:4px 0 8px}.ses button,.ses select{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.ses option{color:#000}';document.head.appendChild(st);
-const ad=b=>b.dataset.f===aktif&&!au.paused?'❚❚ Pause':'▶ Listen';
-const yenile=()=>document.querySelectorAll('.ses button').forEach(b=>b.textContent=ad(b));
-au.onplay=au.onpause=au.onended=yenile;
-function cubuk(f){const d=document.createElement('div');d.className='ses';
- const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent=ad(b);
- b.onclick=()=>{if(aktif===f&&!au.paused)return au.pause();if(aktif!==f){aktif=f;au.src='audio/'+f}au.defaultPlaybackRate=au.playbackRate=hiz;au.play().catch(()=>{b.textContent='Audio unavailable'})};
- const s=document.createElement('select');s.setAttribute('aria-label','Playback speed');HIZ.forEach(v=>s.add(new Option(v+'×',v,false,v===hiz)));
- s.onchange=()=>{hiz=+s.value;au.defaultPlaybackRate=au.playbackRate=hiz;try{localStorage.setItem('tpHiz',hiz)}catch(e){}document.querySelectorAll('.ses select').forEach(x=>x.value=hiz)};
- d.append(b,s);return d}
-function tara(){const en=document.documentElement.lang!=='tr',var_=new Set();
- for(const id of['panel','detay','entp']){const kok=document.getElementById(id);if(!kok||kok.hidden)continue;
+const tr=()=>document.documentElement.lang==='tr';
+const ANAHTAR=SIRA.filter(k=>M[k]).concat(Object.keys(M).filter(k=>!SIRA.includes(k)));
+const KF={};ANAHTAR.forEach(k=>{KF[M[k]]=KF[M[k]]||k});
+const baslik=k=>{const p=k.split('|');return p[0]==='I'?p[2]:p[1]};
+const grup=k=>{const p=k.split('|');return p[0]==='I'?p[1]:p[0]};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const st=document.createElement('style');
+st.textContent=`.ses{display:flex;gap:6px;align-items:center;margin:6px 0 10px;flex-wrap:wrap}
+.ses button,.ses select,#sesBar button,#sesBar select{font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.ses button,#sesAna,#sesBar .oy{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.ses button{font-size:14px;padding:9px 18px}
+#sesBar option,.ses option{color:#000}
+#panel.mini>.ses.bas{display:flex!important;margin:8px 0 0}
+#sesAna{position:fixed;z-index:55;right:max(12px,env(safe-area-inset-right,0px));font:600 14px system-ui,sans-serif;padding:11px 17px;border-radius:999px;border:1px solid;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#sesBar,#sesListe{position:fixed;z-index:56;box-sizing:border-box;right:max(8px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 16px));background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.3);font:13.5px/1.4 system-ui,sans-serif;text-align:left}
+#sesBar{padding:9px 10px}#sesBar .ad{font-weight:600;margin:0 2px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#sesBar .al{display:flex;gap:6px;align-items:center}#sesBar .x{margin-left:auto}#sesBar button:disabled{opacity:.4}
+#sesListe{z-index:57;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:auto;padding:0 8px 8px}#sesListe .ust{position:sticky;top:0;background:inherit;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px 6px;background:var(--k,var(--p))}
+#sesListe h4{margin:12px 4px 2px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;opacity:.65}
+#sesListe button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;display:block;width:100%;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+#sesListe .ust button{width:auto;border:1px solid var(--line);border-radius:999px;padding:5px 11px}#sesListe button[aria-current=true]{color:var(--acc);font-weight:700}
+#sesBar[hidden],#sesListe[hidden],#sesAna[hidden]{display:none}`;
+document.head.appendChild(st);
+const yap=(t,i)=>{const e=document.createElement(t);e.id=i;document.body.appendChild(e);return e};
+const ana=yap('button','sesAna'),bar=yap('div','sesBar'),liste=yap('div','sesListe');ana.type='button';bar.hidden=liste.hidden=true;
+liste.setAttribute('role','dialog');
+['pointerdown','click','wheel','touchstart','touchmove'].forEach(t=>[bar,liste,ana].forEach(e=>e.addEventListener(t,x=>x.stopPropagation())));
+// 3D page: under the toolbar; plan index: bottom corner
+const ust=document.getElementById('top');
+function yerlestir(){for(const e of[ana,bar,liste]){if(ust){e.style.top=Math.round(ust.getBoundingClientRect().bottom+8)+'px';e.style.bottom='auto'}else{e.style.bottom='calc(12px + env(safe-area-inset-bottom,0px))';e.style.top='auto'}}
+ liste.style.maxHeight=Math.max(220,innerHeight-(ust?ust.getBoundingClientRect().bottom+20:24))+'px'}
+if(ust&&window.ResizeObserver)new ResizeObserver(yerlestir).observe(ust);else document.body.style.paddingBottom='72px';
+addEventListener('resize',yerlestir);
+function hizSec(){const s=document.createElement('select');s.setAttribute('aria-label',tr()?'Oynatma hızı':'Playback speed');HIZ.forEach(v=>s.add(new Option(v+'×',v,false,v===hiz)));
+ s.onchange=()=>{hiz=+s.value;au.defaultPlaybackRate=au.playbackRate=hiz;try{localStorage.setItem('tpHiz',hiz)}catch(e){}document.querySelectorAll('.ses select,#sesBar select').forEach(x=>x.value=hiz)};return s}
+function cal(f){if(aktif===f&&!au.paused)return au.pause();
+ if(aktif!==f||hata){aktif=f;hata=false;au.src='audio/'+f;const g=grup(KF[f]);kuyruk=ANAHTAR.filter(k=>grup(k)===g).map(k=>M[k])}
+ au.defaultPlaybackRate=au.playbackRate=hiz;au.play().catch(()=>{hata=true;yenile()});yenile()}
+const adim=n=>{const f=kuyruk[kuyruk.indexOf(aktif)+n];if(f)cal(f)};
+function durdur(){au.pause();aktif=null;yenile()}
+const etiket=f=>f===aktif&&!au.paused?(tr()?'❚❚ Duraklat':'❚❚ Pause'):(tr()?'▶ Dinle':'▶ Listen');
+function yenile(){document.querySelectorAll('.ses button').forEach(b=>b.textContent='🎧 '+etiket(b.dataset.f));
+ ana.textContent=tr()?'🎧 Dinle (İngilizce)':'🎧 Listen';ana.hidden=!!aktif||!liste.hidden;bar.hidden=!aktif||!liste.hidden;
+ if(aktif){const i=kuyruk.indexOf(aktif),k=KF[aktif];
+  bar.innerHTML=`<div class="ad" role="status">${hata?(tr()?'Ses yüklenemedi':'Audio unavailable'):esc((k[0]==='I'?grup(k).split(':')[0]+' · ':'')+baslik(k))}</div><div class="al"><button data-a="on" aria-label="${tr()?'Önceki':'Previous'}" ${i<1?'disabled':''}>⏮</button><button data-a="oy" class="oy">${au.paused?'▶':'❚❚'}</button><button data-a="so" aria-label="${tr()?'Sonraki':'Next'}" ${i<0||i>=kuyruk.length-1?'disabled':''}>⏭</button><button data-a="li">☰ ${tr()?'Liste':'List'}</button><button data-a="x" class="x" aria-label="${tr()?'Kapat':'Close'}">✕</button></div>`;
+  bar.querySelector('.al').insertBefore(hizSec(),bar.querySelector('.x'));bar.querySelector('.oy').setAttribute('aria-label',au.paused?'Play':'Pause')}
+ yerlestir()}
+function listeAc(){const t=tr();let h=`<div class="ust"><b>${t?'Sesli anlatım (İngilizce)':'Audio guide'}</b><button data-a="kapat">✕ ${t?'Kapat':'Close'}</button></div>`,son=null;
+ const no=k=>{const N=window.tpAns&&window.tpAns.N,i=N&&Object.keys(N).find(i=>N[i].n&&N[i].t.en===k.slice(2));return i?N[i].n:999};
+ const S=ANAHTAR.filter(k=>k[0]==='I').concat(ANAHTAR.filter(k=>k[0]==='B').sort((a,b)=>no(a)-no(b)),ANAHTAR.filter(k=>k[0]==='E'));
+ S.forEach(k=>{const g=grup(k);if(g!==son){son=g;h+=`<h4>${esc(g==='B'?(t?'Yapılar':'Buildings'):g==='E'?(t?'Kişiler ve kavramlar':'People and terms'):g)}</h4>`}
+  h+=`<button data-f="${M[k]}" aria-current="${M[k]===aktif}">▶ ${esc(baslik(k))}</button>`});
+ liste.innerHTML=h;liste.hidden=false;yenile();liste.scrollTop=0}
+ana.onclick=listeAc;
+liste.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;liste.hidden=true;if(b.dataset.f){if(b.dataset.f===aktif&&!au.paused)return yenile();cal(b.dataset.f)}else yenile()};
+bar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-a]');if(!b)return;({on:()=>adim(-1),so:()=>adim(1),oy:()=>cal(aktif),li:listeAc,x:durdur})[b.dataset.a]()};
+au.onplay=au.onpause=yenile;au.onended=()=>{const f=kuyruk[kuyruk.indexOf(aktif)+1];if(f)cal(f);else yenile()};au.onerror=()=>{hata=true;yenile()};
+function cubuk(f,bas){const d=document.createElement('div');d.className='ses'+(bas?' bas':'');
+ const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent='🎧 '+etiket(f);b.onclick=e=>{e.stopPropagation();cal(f)};
+ d.append(b);return d}
+function tara(){for(const id of['panel','detay','entp']){const kok=document.getElementById(id);if(!kok||kok.hidden)continue;
   const bas=kok.querySelector('h1,h3,h4');if(!bas)continue;const t=bas.textContent.trim(),hedef=[];
   if(id==='entp')hedef.push([M['E|'+t],bas]);else{hedef.push([M['B|'+t]||M['B|'+t.replace(/^\d+\.\s*/,'')],bas]);kok.querySelectorAll('h2').forEach(h=>hedef.push([M['I|'+t+'|'+h.textContent.trim()],h]))}
-  for(const[f,h]of hedef){const n=h.nextElementSibling,eski=n&&n.classList.contains('ses')?n:null;
-   if(!f||!en){if(eski)eski.remove();continue}var_.add(f);
-   if(!eski)h.after(cubuk(f));else if(eski.firstChild.dataset.f!==f)eski.replaceWith(cubuk(f))}}
- // stop when the playing card is closed or the language changes
- if(aktif&&!au.paused&&!var_.has(aktif))au.pause()}
+  // in the 3D card the button for the building sits under the date line, so it also shows while collapsed
+  for(let[f,h]of hedef){const ana_=h===bas;if(ana_&&id!=='entp')h=kok.querySelector('.donem')||h;
+   const n=h.nextElementSibling,eski=n&&n.classList.contains('ses')?n:null;
+   if(!f||tr()){if(eski)eski.remove();continue}
+   if(!eski)h.after(cubuk(f,ana_));else if(eski.firstChild.dataset.f!==f)eski.replaceWith(cubuk(f,ana_))}}}
 let bekle=0;new MutationObserver(()=>{if(!bekle)bekle=setTimeout(()=>{bekle=0;tara()},60)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
-new MutationObserver(tara).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-tara();
+new MutationObserver(()=>{tara();yenile();if(!liste.hidden)listeAc()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+yenile();tara();
 })

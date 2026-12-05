@@ -27,15 +27,31 @@ with sync_playwright() as p:
             box = '#entp' if kind == 'E' else ('#panel' if page == 'model.html' else '#detay')
             n = g.locator(box + ' .ses').count(); found[kind] = n
             more = g.locator('#panel .genis[aria-expanded=false]')
+            if kind == 'B' and page == 'model.html':
+                assert g.locator('#panel .ses.bas button').is_visible(), 'listen visible on collapsed card'
             if kind != 'E' and page == 'model.html' and more.count():
                 more.first.click(); g.wait_for_timeout(300)
             if n:
-                g.locator(box + ' .ses select').first.select_option('1.5')
+                pass
                 g.locator(box + ' .ses button').first.click(); g.wait_for_timeout(600)
                 assert 'Pause' in g.locator(box + ' .ses button').first.inner_text(), (page, kind)
                 g.locator(box + ' .ses button').first.click()
             if kind == 'E':
                 g.keyboard.press('Escape'); g.wait_for_timeout(200)
+        # audio keeps playing while the card is closed; list and player bar work
+        g.evaluate("document.querySelector('#sesBar [data-a=x]')?.click()"); g.wait_for_timeout(300)
+        g.click('#sesAna'); assert g.locator('#sesListe button[data-f]').count() == len(set(man))
+        g.screenshot(path=f'/tmp/list-{page}.png')
+        g.locator('#sesListe button[data-f]').first.click(); g.wait_for_timeout(700)
+        assert g.is_visible('#sesBar') and g.inner_text('#sesBar .oy') == '❚❚'
+        g.select_option('#sesBar select', '1.5')
+        first = g.inner_text('#sesBar .ad'); g.click('#sesBar [data-a=so]'); g.wait_for_timeout(500); assert g.inner_text('#sesBar .ad') != first
+        if page == 'model.html': g.click('#bBilgi'); g.wait_for_timeout(400); assert not g.is_visible('#panel')
+        else: g.evaluate('tpGit(49)'); g.wait_for_timeout(400)
+        assert g.inner_text('#sesBar .oy') == '❚❚', 'keeps playing'
+        g.screenshot(path=f'/tmp/bar-{page}.png')
+        g.click('#sesBar .oy'); g.wait_for_timeout(200); assert g.inner_text('#sesBar .oy') == '▶'
+        g.click('#sesBar [data-a=x]'); assert g.is_visible('#sesAna') and not g.is_visible('#sesBar')
         print(page, found, len(req), 'audio requests')
         assert all(found.values()), found
         assert g.evaluate('document.documentElement.scrollWidth') <= 400
