@@ -2,8 +2,8 @@
 // a floating button with the whole list, and a player bar that keeps playing while you look around.
 (function(M,SIRA,YER){
 if(!M||!Object.keys(M).length)return;
-const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false,metin=false,isaretli=null,sonMetin=null;
-try{const v=+localStorage.getItem('tpHiz');if(HIZ.includes(v))hiz=v}catch(e){}
+const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false,metin=true,isaretli=null,sonMetin=null;
+try{const v=+localStorage.getItem('tpHiz');if(HIZ.includes(v))hiz=v;metin=localStorage.getItem('tpMetin')!=='0'}catch(e){}
 const tr=()=>document.documentElement.lang==='tr';
 const ANAHTAR=SIRA.filter(k=>M[k]).concat(Object.keys(M).filter(k=>!SIRA.includes(k)));
 const KF={};ANAHTAR.forEach(k=>{KF[M[k]]=KF[M[k]]||k});
@@ -63,7 +63,7 @@ function listeAc(){const t=tr();let h=`<div class="ust"><b>${t?'Sesli anlatım (
  liste.innerHTML=h;liste.hidden=false;yenile();liste.scrollTop=0}
 ana.onclick=listeAc;
 liste.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;liste.hidden=true;if(b.dataset.f){if(b.dataset.f===aktif&&!au.paused)return yenile();cal(b.dataset.f)}else yenile()};
-bar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-a]');if(!b)return;({on:()=>adim(-1),so:()=>adim(1),oy:()=>cal(aktif),li:listeAc,x:durdur,mt:()=>{metin=!metin;yenile()}})[b.dataset.a]()};
+bar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-a]')||(!e.target.closest('select,.mt,button,label')&&bar.querySelector('[data-a=mt]'));if(!b)return;({on:()=>adim(-1),so:()=>adim(1),oy:()=>cal(aktif),li:listeAc,x:durdur,mt:()=>{metin=!metin;try{localStorage.setItem('tpMetin',metin?'1':'0')}catch(e){}yenile()}})[b.dataset.a]()};
 au.onplay=au.onpause=yenile;au.onended=()=>{const f=kuyruk[kuyruk.indexOf(aktif)+1];if(f)cal(f);else yenile()};au.onerror=()=>{hata=true;yenile()};
 function cubuk(f,bas){const d=document.createElement('div');d.className='ses'+(bas?' bas':'');
  const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent='🎧 '+etiket(f);b.onclick=e=>{e.stopPropagation();cal(f)};

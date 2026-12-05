@@ -50,7 +50,7 @@ with sync_playwright() as p:
         else: g.evaluate('tpGit(49)'); g.wait_for_timeout(400)
         assert g.inner_text('#sesBar .oy') == '❚❚', 'keeps playing'
         g.screenshot(path=f'/tmp/bar-{page}.png')
-        g.click('#sesBar .ad'); assert len(g.inner_text('#sesBar .mt')) > 40, 'narrated text shown'
+        assert g.is_visible('#sesBar .mt'), 'text open by default'; g.click('#sesBar .ad'); assert not g.is_visible('#sesBar .mt'); g.click('#sesBar .ad'); assert len(g.inner_text('#sesBar .mt')) > 40, 'narrated text shown'
         # every section: highlight follows the track and the text matches it
         if page == 'dizin.html':
             g.evaluate("document.querySelector('#sesBar [data-a=x]').click()"); g.click('#sesAna')

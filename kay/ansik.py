@@ -144,8 +144,8 @@ A('sunnet','concept',"Circumcision festivals","Sünnet düğünleri","Circumcisi
 
 # ---- things, building types, art
 A('kutsal','concept',"Sacred Relics","Mukaddes Emanetler","Sacred Relics|Holy Mantle","Mukaddes Emanetler|kutsal emanetler",
-"Relics associated with the Prophet Muhammad and early Islam, including his mantle. Many came to the palace after Selim I's conquest of Egypt; they are kept in the Privy Chamber.",
-"Hz. Muhammed ve erken İslam ile ilişkilendirilen emanetler; Hırka-i Saâdet de bunlardandır. Birçoğu Yavuz Sultan Selim'in Mısır'ı fethinden sonra saraya geldi; Has Oda'da korunur.","selim1 hasoda",[40])
+"Relics associated with the Prophet Muhammad and early Islam, including his mantle. Many came to the palace after Selim I's conquest of Egypt; they are kept in the Privy Chamber. Today the exhibition in the Privy Chamber apartment shows about three hundred objects, among them the casket of the Holy Mantle, letters and other items attributed to the Prophet, swords of the caliphs, objects from the Kaaba and items attributed to earlier prophets.",
+"Hz. Muhammed ve erken İslam ile ilişkilendirilen emanetler; Hırka-i Saâdet de bunlardandır. Birçoğu Yavuz Sultan Selim'in Mısır'ı fethinden sonra saraya geldi; Has Oda'da korunur. Bugün Has Oda dairesindeki sergide yaklaşık üç yüz eser gösterilir: Hırka-i Saâdet'in muhafazası, Hz. Peygamber'e atfedilen mektuplar ve eşyalar, halifelerin kılıçları, Kâbe ile ilgili eserler ve önceki peygamberlere atfedilen eşyalar.","selim1 hasoda",[37,39,40])
 A('kosk','concept',"Pavilion (köşk)","Köşk","pavilion|pavilions|Pavilion","köşk|köşkler|Köşkü",
 "A small, often domed building for rest and view, open to the garden through many windows. The palace's pavilions are among the best examples of this kind of Ottoman architecture.",
 "Dinlenme ve manzara için yapılan, çoğu kubbeli, bol pencereyle bahçeye açılan küçük yapı. Sarayın köşkleri bu Osmanlı mimarisinin en seçkin örneklerindendir.","avlu4 cini",[49,52,53,57,98,99])
