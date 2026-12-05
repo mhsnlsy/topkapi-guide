@@ -156,13 +156,13 @@ dal([0,4,0],[2,46,0],13,8.5);ekle(new THREE.SphereGeometry(1,10,8),koyu,-9.5,20,
 [[[2,40,0],[-30,66,10],6,3],[[-30,66,10],[-48,70,22],3,1.4],[[2,44,0],[24,78,-12],6,3],[[24,78,-12],[40,92,-6],3,1.4],[[1,42,0],[6,86,18],5.5,2.5],[[-30,66,10],[-34,88,-4],2.6,1.2],[[2,44,0],[-8,82,-26],4.5,1.8]].forEach(b=>dal(...b));
 [[-48,73,22,13],[-34,90,-4,15],[6,90,18,18],[40,94,-6,15],[-8,86,-26,14],[18,84,4,13]].forEach(([x,y,z,r])=>ekle(new THREE.IcosahedronGeometry(r,1),yap,x,y,z).scale.y=.65);sc.add(g)})();
 // Sarnıç kalıntısı (temsilî): alçak tuğla duvarlar ve karanlık açıklık
-(function(){const t=mat(0x9c6a4e),k=mat(0x2b2723),x=X(758),z=Z(1935);kutu(30,1,44,k,x,-.5,z);for(const s of[-1,1]){kutu(5,8,50,t,x+s*17,0,z);kutu(30,6,5,t,x,0,z+s*23)}for(const d of[-10,6])kutu(30,3,3,t,x,1,z+d)})();
+(function(){const t=mat(0x9c6a4e),k=mat(0x2b2723),x=X(842),z=Z(1719);kutu(30,1,44,k,x,-.5,z);for(const s of[-1,1]){kutu(5,8,50,t,x+s*17,0,z);kutu(30,6,5,t,x,0,z+s*23)}for(const d of[-10,6])kutu(30,3,3,t,x,1,z+d)})();
 // yuvarlak taçlı ağaçlar: bahçe içinde ve sur dışındaki koruda (konumlar temsilîdir)
 (function(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const icn=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}});
 for(let i=0;i<3000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1128&&p[0]<1345&&p[1]>1230&&p[1]<1910)&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}
 for(let i=yer.length-1;i>=0;i--){const[x,y]=yer[i];if(x>770&&x<1125&&y>1275&&y<1430||x>660&&x<860&&y>2220&&y<2420)yer.splice(i,1)}
-const yakin=(x,y)=>YOL2.some(l=>l.slice(1).some((b,i)=>{const a=l[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<30}))||Math.hypot(x-758,y-1935)<60;
+const yakin=(x,y)=>YOL2.some(l=>l.slice(1).some((b,i)=>{const a=l[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<30}))||Math.hypot(x-842,y-1719)<60;
 for(let i=yer.length-1;i>=0;i--)if(yakin(...yer[i]))yer.splice(i,1);
 for(let i=yer.length-1;i>=0;i--){const[x,y]=yer[i];if(x>985&&x<1145&&y>1290&&y<1720)yer.splice(i,1)}
 const geo=(()=>{const pos=[],nor=[],col=[],uv=[];const hs=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
@@ -311,7 +311,7 @@ yapiP({
 });
 
 // Bugünkü gezi güzergâhı: Harem'e İkinci Avlu'dan girilir, Üçüncü Avlu'ya çıkılır (plan no. 13 ve 48)
-const ROTA=[{ad:['Harem girişi','Harem entrance'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains'],x:758,y:1935,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office'],x:1250,y:2735,top:26,k:33}];
+const ROTA=[{ad:['Harem girişi','Harem entrance'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains'],x:842,y:1719,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office'],x:1250,y:2735,top:26,k:33}];
 // bilet gişesi Has Fırın binasının içinde: yalnızca ön (yola bakan) yüzünde etiket
 ROTA.forEach(a=>{if(!a.yon){a.mer=new THREE.Vector3(X(a.x),a.top,Z(a.y));return}const s=new THREE.Shape([[-38,-8],[8,-8],[8,-20],[38,0],[8,20],[8,8],[-38,8]].map(p=>new THREE.Vector2(p[0]*a.yon,p[1])));a.g=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:6,bevelEnabled:false}),new THREE.MeshBasicMaterial({color:a.renk}));a.g.rotation.x=-Math.PI/2;a.g.position.set(X(a.x),70,Z(a.y));sc.add(a.g);a.mer=new THREE.Vector3(X(a.x),70,Z(a.y));a.top=92});
 
