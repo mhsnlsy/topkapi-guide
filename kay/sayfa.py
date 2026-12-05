@@ -27,6 +27,7 @@ from harem_giris import HG
 from avlu_giris import AV
 from avlu34_giris import TC,FC
 from genel_giris import GN
+from avlu1_giris import BC
 from ent_data import ENT
 EDATA={k:dict(a=v["a"],en=v["en"],tr=v["tr"]) for k,v in ENT.items()}
 from ek_metin import M as EKM
@@ -70,10 +71,10 @@ print('numara',len(D),'koordinatlı',len(D),'kayıtlı',sum(1 for d in D if d['b
 from yazim import hepsi
 for d in D:
     for k in ('tE','bE','cE'): d[k]=hepsi(d[k])
-for g in (HG,AV,TC,FC,GN): g['en']=hepsi(g['en'])
+for g in (HG,AV,TC,FC,GN,BC): g['en']=hepsi(g['en'])
 for v in EDATA.values(): v['en']=hepsi(v['en'])
 BAE=hepsi(BAE)
-t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
+t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
 open('../dizin.html','w').write(t)
 
-json.dump(dict(BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))

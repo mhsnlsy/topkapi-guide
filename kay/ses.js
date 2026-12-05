@@ -61,7 +61,7 @@ function yenile(){isaretle();document.querySelectorAll('.ses button').forEach(b=
   const katla=`<button data-a="mt" class="katla">${acik?(tr()?'▴ Küçült':'▴ Collapse'):(tr()?'▾ Metin':'▾ Text')}</button>`;
   bar.classList.toggle('kucuk',!acik);
   bar.innerHTML=!acik?`<div class="al">${oy}${baslikD}${katla}${kapat}</div>`
-   :`${baslikD}<div class="al"><button data-a="on" aria-label="${tr()?'Önceki':'Previous'}" ${i<1?'disabled':''}>⏮</button>${oy}<button data-a="so" aria-label="${tr()?'Sonraki':'Next'}" ${i<0||i>=kuyruk.length-1?'disabled':''}>⏭</button><button data-a="li" aria-label="${tr()?'Liste':'List'}">☰</button>${kapat}</div><div class="al alt">${katla}</div>`;
+   :`${baslikD}<div class="al"><button data-a="on" aria-label="${tr()?'Önceki':'Previous'}" ${i<1?'disabled':''}>⏮</button>${oy}<button data-a="so" aria-label="${tr()?'Sonraki':'Next'}" ${i<0||i>=kuyruk.length-1?'disabled':''}>⏭</button><button data-a="li">☰ ${tr()?'Bölümler':'Chapters'}</button>${kapat}</div><div class="al alt">${katla}</div>`;
   if(acik){const d=document.createElement('div');d.className='mt';d.lang='en';d.innerHTML=(YER[k]?YER[k].x:[]).map(p=>'<p>'+esc(p.replace(/<[^>]*>/g,''))+'</p>').join('');bar.appendChild(d);d.scrollTop=kaydir;
    bar.querySelector('.alt').prepend(hizSec())}
   bar.querySelector('.oy').setAttribute('aria-label',au.paused?'Play':'Pause')}

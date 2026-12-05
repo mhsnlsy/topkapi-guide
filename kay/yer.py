@@ -1,9 +1,10 @@
 # Text and place of every narratable card: key -> {x:[paragraphs], n:[plan numbers to highlight]}
 import json
 def R(a,b): return list(range(a,b+1))
-AVLU={'AV':R(1,25),'TC':R(26,48),'FC':R(49,58),'HG':R(59,114),'GN':[]}
+AVLU={'BC':['k%d'%k for k in R(29,34)],'AV':R(1,25),'TC':R(26,48),'FC':R(49,58),'HG':R(59,114),'GN':[]}
 # sections that talk about particular buildings (English headings); others highlight their whole courtyard
 BOLUM={
+ 'BC':{'The Imperial Gate':['k29'],'Hagia Irene':['k30'],'The Mint and the service buildings':['k31','k33','k34']},
  'AV':{'The Gate of Salutation':[1],'The Imperial Council':[10,11],'The latticed window and the Tower of Justice':[11,12],'Receiving foreign ambassadors':[8,11,47],
        'The palace kitchens':[4,5,6,7],'Stables, wells and service buildings':[3,14,15,21,22,23],'The Gate of Felicity':[8]},
  'TC':{'The Gate of Felicity and the rule of silence':[8],'The Audience Chamber':[47],'The Enderun School':[27,28,29,31],"The pages' dormitories":[31,34,35,36,42],

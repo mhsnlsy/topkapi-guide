@@ -112,7 +112,7 @@ R={
 56:("Reign of Mahmud II (1809).",["A mosque built on the site of the old Silahdar Agha Pavilion."],[]),
 57:("Reign of Abdulmejid (1858–59).",
  ["The last major addition to the palace, built on the site of the old Tent Pavilion.",
-  "Designed in the French Empire style by an architect of the Balyan family. It commands the Bosphorus."],[]),
+  "Designed in the French Empire style. It commands a wide view of the Bosphorus."],[]),
 59:("Date of construction unknown.",["The iron gate at the end of the Golden Way; it opens from the Harem to the Fourth Courtyard."],[]),
 60:("16th c.; renewed by Mehmed IV after the fire of 1665.",
  ["The entrance hall of the Harem; from here one passes to the Great Mounting Block, the Eunuchs' Mosque and the Tower of Justice.",

@@ -117,7 +117,7 @@ R={
 56:(19,"II. Mahmud dönemi (1809).",["Eski Silahdar Ağa Köşkü'nün yerine yapılan mescit."],[]),
 57:(19,"Abdülmecid dönemi (1858–59).",
  ["Saraya yapılan son büyük ek; eski Çadır Köşkü'nün yerine yapıldı.",
-  "Fransız ampir üslubunda, Balyan ailesinden bir mimarın eseri. Boğaz'a hâkim bir konumdadır."],[]),
+  "Fransız ampir üslubundadır. Boğaz'a hâkim bir konumdadır."],[]),
 59:(None,"Yapım tarihi bilinmiyor.",["Altınyol'un ucundaki demir kapı; Harem'den dördüncü avluya açılır."],[]),
 60:(16,"16. yüzyıl; 1665 yangınından sonra IV. Mehmed yeniledi.",
  ["Harem'in giriş holü; Büyük Biniş, Karaağalar Mescidi ve Adalet Kulesi'ne buradan geçilir.",
