@@ -28,6 +28,22 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 #panel.mini h1{margin:0}#panel.mini .donem{margin:2px 0 0;font-size:13px}#time small{display:none}#time button{flex-basis:auto;white-space:nowrap}#panel{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
 #bMenu{display:none}
 @media(max-width:640px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bBilgi):not(#bDil):not(#bMenu){display:none}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
+/* polish: depth, focus and motion; no blur filters so dragging stays cheap */
+:root{--sh:0 1px 2px rgba(20,28,40,.12),0 6px 18px rgba(20,28,40,.14)}
+#panel,#time,#bib{box-shadow:var(--sh)}
+#top button,#top #ara{box-shadow:0 1px 2px rgba(20,28,40,.14),0 3px 10px rgba(20,28,40,.1)}
+button,#ara{transition:background-color .15s,color .15s,border-color .15s,transform .1s}
+button:hover{border-color:var(--acc)}button:active{transform:scale(.97)}
+button[aria-pressed=true]:hover{border-color:var(--ink)}
+button:focus-visible,#ara:focus-visible,.pin:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ara:focus{border-color:var(--acc)}
+#time button{border-radius:12px}#time button[aria-pressed=true]{box-shadow:0 2px 8px rgba(20,28,40,.25)}
+.pin{box-shadow:0 1px 3px rgba(20,28,40,.28);font-weight:500;letter-spacing:.01em;line-height:1.35}
+.pin:hover{border-color:var(--acc);z-index:1}
+#panel h2{font-weight:600}#panel h1{letter-spacing:-.005em}
+#panel,#bib{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+@media(prefers-reduced-motion:reduce){button,#ara{transition:none}button:active{transform:none}}
+
 .ent{border-bottom:1px dotted var(--acc);cursor:pointer;color:inherit}.ent:hover,.ent:focus{color:var(--acc);outline:none}
 #entp{box-sizing:border-box;position:fixed;z-index:60;background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 36px 12px 14px;font-size:13px;line-height:1.45;max-height:60vh;overflow:auto;-webkit-backdrop-filter:blur(6px)}
 #entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
