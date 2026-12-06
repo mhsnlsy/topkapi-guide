@@ -253,7 +253,7 @@ const DEN=(()=>{const n0=sc.children.length,IM=(u,v)=>{const a=(u-613)*3.18,b=(v
  const PK=[[[640,520],[740,420],[800,360],[900,370],[950,430],[960,520],[940,600],[860,580],[780,560],[700,590]],[[180,640],[330,600],[480,560],[580,600],[520,720],[470,860],[400,930],[330,980],[240,940],[180,820]],[[990,560],[1030,560],[1040,760],[1030,950],[990,1000],[960,900],[975,700]],[[600,1120],[760,1090],[900,1150],[1000,1230],[1040,1330],[950,1420],[800,1380],[650,1300],[560,1220]],[[800,95],[940,95],[1000,120],[1040,170],[1066,262],[1040,300],[980,252],[930,178],[860,142]]].map(a=>a.map(p=>IM(...p)));
  const agac=[];{let s=23;const r=()=>(s=(s*16807)%2147483647)/2147483647;PK.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/9000);for(let i=0;i<n*3&&agac.length<500;i++){const p=[x0+r()*(x1-x0),y0+r()*(y1-y0)];if(pip(p,a)&&r()<.5)agac.push(p)}})}
  const yasak=(x,y)=>pip([x,y],poly(0))||uzk(x,y,YOLK)<75;
- return{agac,yasak,pip,IM}})();
+ return{agac,yasak,pip,IM,uzk}})();
 (function(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const icn=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}});
 for(let i=0;i<3000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1128&&p[0]<1345&&p[1]>1230&&p[1]<1910)&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}
@@ -408,21 +408,26 @@ yapiP({
 });
 
 // Bugünkü gezi güzergâhı: Harem'e İkinci Avlu'dan girilir, Üçüncü Avlu'ya çıkılır (plan no. 13 ve 48)
-const ROTA=[{ad:['Harem girişi','Harem entrance'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains'],x:842,y:1719,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office'],x:1250,y:2735,top:26,k:33}];
+const ROTA=[{ad:['Harem girişi','Harem entrance'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains'],x:842,y:1719,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office'],x:835,y:2465,top:26,k:33}];
 // bilet gişesi Has Fırın binasının içinde: yalnızca ön (yola bakan) yüzünde etiket
 ROTA.forEach(a=>{if(!a.yon){a.mer=new THREE.Vector3(X(a.x),a.top,Z(a.y));return}const s=new THREE.Shape([[-38,-8],[8,-8],[8,-20],[38,0],[8,20],[8,8],[-38,8]].map(p=>new THREE.Vector2(p[0]*a.yon,p[1])));a.g=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:6,bevelEnabled:false}),new THREE.MeshBasicMaterial({color:a.renk}));a.g.rotation.x=-Math.PI/2;a.g.position.set(X(a.x),70,Z(a.y));sc.add(a.g);a.mer=new THREE.Vector3(X(a.x),70,Z(a.y));a.top=92});
 
 // numarasız yapı blokları (revaklar, koğuş kanatları)
 V.G.x.forEach(a=>{const g=new THREE.Group(),m=malz(0xe2d0ad);cokgen(g,a,14,m.duvar);cokgen(g,a,2.6,m.sokel,0,1.0);cokgen(g,a,1.6,m.korn,12.4,1.3);cokgen(g,a,2,m.kursun,14,1.6);KUB.forEach(k=>{if(!k.al&&icinde(k.c,a)){k.al=true;kubbe(g,m,X(k.c[0]),17,Z(k.c[1]),k.c[2]*.95)}});sc.add(g)});
 // Birinci Avlu: verilen planın dışında; yapıların birbirine göre konumu İBB 3B İstanbul görünümüne bakılarak yaklaşık verildi
-alan([[150,2480],[1520,2480],[1520,3250],[150,3250]],0x9bb368,-3,TX.grass,70);
-[[29,860,3200,990,3270,'g',46],[30,240,2720,640,2880,'d',60],[31,100,2520,300,2700,'f',28],[32,40,2250,190,2400,'c',40],[33,1260,2620,1420,2850,'m',24],[34,1270,2500,1310,2540,'t',90]].forEach(([k,a,b,c,d,t,h])=>yapi({no:null,ad:M[k][0],adE:V.BAN[k],k,x1:a,y1:b,x2:c,y2:d,tip:t,h,dis:true}));
+// Birinci Avlu yerleşimi: kullanıcının işaretlediği 3B kuşbakışı görüntüye göre (ölçek ve yön Bâbüsselâm'ın planına oturtuldu)
+const BI=(u,v)=>{const a=(u-535)*.857,b=(v-118)*.857;return[759+a*.99912+b*.04188,2255-a*.04188+b*.99912]},GK=BI(435,1315),GY=Math.round(GK[1]);
+const YOLP=[[435,1315],[416,1130],[407,980],[420,820],[440,680],[480,500],[520,300],[535,125]].map(q=>BI(...q));
+alan([[150,2480],[1520,2480],[1520,GY+30],[150,GY+30]],0x9bb368,-3,TX.grass,70);
+[[29,Math.round(GK[0])-65,GY-35,Math.round(GK[0])+65,GY+35,'g',46],[30,394,2902,600,3032,'d',60],[31,100,2520,300,2700,'f',28],[32,40,2250,190,2400,'c',40],[33,790,2385,880,2545,'m',24],[34,1270,2500,1310,2540,'t',90]].forEach(([k,a,b,c,d,t,h])=>yapi({no:null,ad:M[k][0],adE:V.BAN[k],k,x1:a,y1:b,x2:c,y2:d,tip:t,h,dis:true}));
 
 {const g=new THREE.Group(),tas=mat(0xd8cdb4),yol=0xd6cdb8;
-alan([[735,2262],[790,2262],[950,3205],[895,3205]],yol,-2.4,TX.pave,56);
-[[[150,2480],[690,2250]],[[828,2255],[1520,2480]],[[1520,2480],[1520,3235]],[[1520,3235],[990,3235]],[[860,3235],[150,3235]],[[150,3235],[150,2480]]].forEach(([a,b])=>{const dx=b[0]-a[0],dz=b[1]-a[1];kutu(8,24,Math.hypot(dx,dz),tas,X((a[0]+b[0])/2),-3,Z((a[1]+b[1])/2),g,Math.atan2(dx,dz))});
+YOLP.reduce((a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),w=25,ox=-dy/n*w,oy=dx/n*w,ex=dx/n*6,ey=dy/n*6;alan([[a[0]-ex+ox,a[1]-ey+oy],[b[0]+ex+ox,b[1]+ey+oy],[b[0]+ex-ox,b[1]+ey-oy],[a[0]-ex-ox,a[1]-ey-oy]],yol,-2.4,TX.pave,56);return b});
+[[[150,2480],[690,2250]],[[828,2255],[1520,2480]],[[1520,2480],[1520,GY]],[[1520,GY],[Math.round(GK[0])+65,GY]],[[Math.round(GK[0])-65,GY],[150,GY]],[[150,GY],[150,2480]]].concat([[[487,640],[480,950],[470,1040]],[[470,1040],[598,1048],[597,830]]].flatMap(l=>l.slice(1).map((q,i)=>[BI(...l[i]),BI(...q)]))).forEach(([a,b])=>{const dx=b[0]-a[0],dz=b[1]-a[1];kutu(8,24,Math.hypot(dx,dz),tas,X((a[0]+b[0])/2),-3,Z((a[1]+b[1])/2),g,Math.atan2(dx,dz))});
 const tac=new THREE.IcosahedronGeometry(1,1),yaprak=[mat(0x4d7b38),mat(0x35602b)],govde=mat(0x6b5239);let t=5;const r=()=>(t=(t*16807)%2147483647)/2147483647;
-for(let i=0,n=0;i<900&&n<130;i++){const x=180+r()*1310,y=2480+r()*720,yolX=735+(y-2262)*.17;if(x>yolX-40&&x<yolX+100)continue;if((x<660&&y<2960)||(x>1230&&x<1450&&y<2880)||(x>830&&x<1020&&y>3140))continue;n++;const s=13+r()*13;koy(g,sil,govde,X(x),s*.6,Z(y),2.5,s*1.2,2.5);koy(g,tac,yaprak[n%2],X(x),s*1.6,Z(y),s,s*.9,s)}
+for(let i=0,n=0;i<900&&n<130;i++){const x=180+r()*1310,y=2480+r()*720;if(DEN.uzk(x,y,YOLP)<52)continue;if((x<660&&y<2960)||(x>370&&x<625&&y>2880&&y<3055)||(x>770&&x<910&&y>2370&&y<2560)||(x>600&&x<830&&y>GY-100))continue;n++;const s=13+r()*13;koy(g,sil,govde,X(x),s*.6,Z(y),2.5,s*1.2,2.5);koy(g,tac,yaprak[n%2],X(x),s*1.6,Z(y),s,s*.9,s)}
+// yürüyüş yolunun iki yanındaki ağaç sırası
+YOLP.slice(1).forEach((q,i)=>{const a=YOLP[i],dx=q[0]-a[0],dy=q[1]-a[1],n=Math.hypot(dx,dy);for(let d=10;d<n;d+=46)for(const k of[-1,1]){const x=a[0]+dx/n*d+(-dy/n)*k*(56+r()*18),y=a[1]+dy/n*d+(dx/n)*k*(56+r()*18),s=13+r()*12;koy(g,sil,govde,X(x),s*.6,Z(y),2.5,s*1.2,2.5);koy(g,tac,yaprak[(i+d)%2|0],X(x),s*1.6,Z(y),s,s*.9,s)}});
 sc.add(g)}
 const bilinen=o=>o.k!==null?M[o.k]:null;
 const durum=o=>{if(!yy)return 2;const y=o.d&&o.d.y;if(y)return y<=yy?2:0;const r=bilinen(o);if(r)return +r[7][yy-15];if(o.dis&&V.BA[o.k])return V.BA[o.k][0]<=yy?2:0;return -1};
