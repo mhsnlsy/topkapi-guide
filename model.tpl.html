@@ -393,7 +393,7 @@ if(o.no>=59&&o.no<=114)h+=`<p><button id="hbtn">${Tt('hb')}</button></p>`;if(o.d
 let Haz=null,Hel=null,az=-.35,el=.82,uz=3100,hed=new THREE.Vector3(0,0,120),H1=null;
 function kam(){if(Haz!==null){const d=Haz-az;az+=Math.abs(d)<.004?d:d*.12;if(Math.abs(d)<.004)Haz=null}if(Hel!==null){const d=Hel-el;el+=Math.abs(d)<.003?d:d*.12;if(Math.abs(d)<.003)Hel=null}const D=iso?6000:uz;if(iso){const t=uz*.325,a=innerWidth/innerHeight;Object.assign(ocam,{left:-t*a,right:t*a,top:t,bottom:-t});ocam.updateProjectionMatrix()}cam.position.set(hed.x+D*Math.cos(el)*Math.sin(az),hed.y+D*Math.sin(el),hed.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(hed);cam.updateMatrixWorld();camDeg()}
 function git(v,u){H1={v:v.clone(),u}}
-function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(o.mer,Math.min(uz,1150));else if(!o&&uc)git(new THREE.Vector3(0,0,120),genel())}
+function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(o.mer,Math.max(220,uz*.94));else if(!o&&uc)git(new THREE.Vector3(0,0,120),genel())}
 const genel=()=>innerWidth<700?4300:3100;
 // etiketler
 const ONE=[1,6,8,12,22,33,43,46,47,52,57,97];let pins=[];
