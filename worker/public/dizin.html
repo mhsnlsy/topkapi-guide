@@ -246,8 +246,9 @@ liste.setAttribute('role','dialog');
 ['pointerdown','click','wheel','touchstart','touchmove'].forEach(t=>[bar,liste,ana].forEach(e=>e.addEventListener(t,x=>x.stopPropagation())));
 // 3D page: under the toolbar; plan index: bottom corner
 const ust=document.getElementById('top');
-function yerlestir(){for(const e of[ana,bar,liste]){if(ust){e.style.top=Math.round(ust.getBoundingClientRect().bottom+8)+'px';e.style.bottom='auto'}else{e.style.bottom='calc(12px + env(safe-area-inset-bottom,0px))';e.style.top='auto'}}
- liste.style.maxHeight=Math.max(220,innerHeight-(ust?ust.getBoundingClientRect().bottom+20:24))+'px'}
+const alt=()=>{const g=document.getElementById('gez');return Math.max(ust.getBoundingClientRect().bottom,g&&g.getClientRects().length?g.getBoundingClientRect().bottom:0)};
+function yerlestir(){for(const e of[ana,bar,liste]){if(ust){e.style.top=Math.round(alt()+8)+'px';e.style.bottom='auto'}else{e.style.bottom='calc(12px + env(safe-area-inset-bottom,0px))';e.style.top='auto'}}
+ liste.style.maxHeight=Math.max(220,innerHeight-(ust?alt()+20:24))+'px'}
 if(ust&&window.ResizeObserver)new ResizeObserver(yerlestir).observe(ust);else document.body.style.paddingBottom='72px';
 addEventListener('resize',yerlestir);
 function hizSec(){const s=document.createElement('select');s.setAttribute('aria-label',tr()?'Oynatma hızı':'Playback speed');HIZ.forEach(v=>s.add(new Option(v+'×',v,false,v===hiz)));
@@ -264,7 +265,7 @@ function isaretle(){if(aktif===isaretli)return;isaretli=aktif;if(window.tpVurgu)
 function kartta(){return[...document.querySelectorAll('.ses button')].some(b=>{if(b.dataset.f!==aktif||b.closest('.mini')||!b.getClientRects().length)return false;
  const r=(b.closest('#panel,#detay,#entp')||b).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})}
 function yenile(){isaretle();document.querySelectorAll('.ses button').forEach(b=>b.textContent='🎧 '+etiket(b.dataset.f));
- ana.textContent=tr()?'🎧 Dinle (İngilizce)':'🎧 Listen';ana.hidden=!!aktif||!liste.hidden;bar.hidden=!aktif||!liste.hidden;
+ ana.textContent=tr()?'🎧 Sesli rehber':'🎧 Audio guide';ana.hidden=!!aktif||!liste.hidden;bar.hidden=!aktif||!liste.hidden;
  if(aktif){const i=kuyruk.indexOf(aktif),k=KF[aktif];
   const eski=bar.querySelector('.mt'),kaydir=eski&&sonMetin===aktif?eski.scrollTop:0;if(sonMetin!==aktif)zorla=null;sonMetin=aktif;
   const kart=kartta();if(kart!==sonKart)zorla=null;sonKart=kart;acik=zorla!==null?zorla:metin&&!kart;
