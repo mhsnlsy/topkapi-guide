@@ -212,6 +212,48 @@ dal([0,4,0],[2,46,0],13,8.5);ekle(new THREE.SphereGeometry(1,10,8),koyu,-9.5,20,
 // Sarnıç kalıntısı (temsilî): alçak tuğla duvarlar ve karanlık açıklık
 (function(){const t=mat(0x9c6a4e),k=mat(0x2b2723),x=X(842),z=Z(1719);kutu(30,1,44,k,x,-.5,z);for(const s of[-1,1]){kutu(5,8,50,t,x+s*17,0,z);kutu(30,6,5,t,x,0,z+s*23)}for(const d of[-10,6])kutu(30,3,3,t,x,1,z+d)})();
 // yuvarlak taçlı ağaçlar: bahçe içinde ve sur dışındaki koruda (konumlar temsilîdir)
+// Sarayburnu ve deniz: kıyı çizgisi uydu görüntüsünden, Harem ve Aya İrini'ne oturtularak çıkarıldı (temsilî)
+const DEN=(()=>{const n0=sc.children.length,IM=(u,v)=>{const a=(u-613)*3.18,b=(v-800)*3.18;return[299+a*.8755+b*.4833,996-a*.4833+b*.8755]},
+ pip=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c},
+ uzk=(x,y,l)=>l.slice(1).reduce((m,b,i)=>{const a=l[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.min(m,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy))},1e9);
+ const KIY=[[0,180],[270,200],[440,205],[520,165],[600,118],[700,92],[800,82],[900,88],[960,84],[1005,102],[1038,155],[1062,210],[1076,285],[1100,385],[1130,485],[1160,585],[1184,700],[1194,800],[1186,900],[1170,1000],[1150,1100],[1120,1200],[1090,1300],[1060,1400],[1030,1500],[1000,1594],[930,1800],[850,2050],[760,2350],[650,2700]];
+ const dis=d=>KIY.map((p,i)=>{const a=KIY[Math.max(0,i-1)],b=KIY[Math.min(KIY.length-1,i+1)],du=b[0]-a[0],dv=b[1]-a[1],l=Math.hypot(du,dv);return[p[0]+dv/l*d,p[1]-du/l*d]});
+ const FAR=[[3200,3400],[3200,-1900],[-1600,-1900],[-1600,150]];
+ const poly=d=>dis(d).concat(FAR).map(p=>IM(...p));
+ const dtx=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#eef3f6';g.fillRect(0,0,256,256);let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<300;i++){const x=r()*256,y=r()*256,l=10+r()*28;g.strokeStyle=r()<.5?'rgba(255,255,255,.95)':'rgba(90,130,155,.2)';g.lineWidth=1+r()*1.2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l/2,y-2.5,x+l,y);g.stroke()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t})();
+ const su=(pts,col,y,k)=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));const ge=new THREE.ShapeGeometry(s);uvOl(ge,(a,b)=>[a/420,b/420]);
+  const o=new THREE.Mesh(ge,new THREE.MeshPhongMaterial({color:col,map:dtx,specular:0x6a8497,shininess:55,polygonOffset:true,polygonOffsetFactor:-k,polygonOffsetUnits:-k}));o.rotation.x=-Math.PI/2;o.position.y=y;sc.add(o)};
+ [[0,0x74b5c5],[22,0x5ea5ba],[60,0x4a93b0],[120,0x3b82a3],[240,0x2f6f90]].forEach(([d,c],i)=>su(poly(d),c,-6.6+i*.15,i+1));
+ // kıyı korkuluğu ve sahil yolu (Kennedy Caddesi)
+ const tas=mat(0xc2b8a4);for(let i=1;i<KIY.length;i++){const a=IM(...KIY[i-1]),b=IM(...KIY[i]),dx=b[0]-a[0],dz=b[1]-a[1];kutu(7,16,Math.hypot(dx,dz)+4,tas,X((a[0]+b[0])/2),-8,Z((a[1]+b[1])/2),null,Math.atan2(dx,dz))}
+ const YOLK=[[-200,325],[0,322],[300,300],[520,282],[700,258],[830,243],[920,262],[990,310],[1050,380],[1100,470],[1135,580],[1160,700],[1170,810],[1160,920],[1140,1030],[1110,1160],[1080,1290],[1050,1410],[1015,1540],[985,1660],[900,1900],[800,2200],[700,2500]].map(p=>IM(...p));
+ const serit=(l,w,c,y)=>l.reduce((a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),ox=-dy/n*w,oy=dx/n*w,ex=dx/n*w*.5,ey=dy/n*w*.5;alan([[a[0]-ex+ox,a[1]-ey+oy],[b[0]+ex+ox,b[1]+ey+oy],[b[0]+ex-ox,b[1]+ey-oy],[a[0]-ex-ox,a[1]-ey-oy]],c,y);return b});
+ // Sirkeci tarafındaki sahil düzlüğü (rıhtım, depolar) ve iskele
+ alan([[0,200],[270,205],[440,207],[520,168],[600,122],[700,96],[800,86],[900,92],[962,88],[940,150],[900,205],[850,232],[700,255],[520,282],[300,300],[0,322]].map(p=>IM(...p)),0xa7a49b,-1.6);
+ alan([[262,150],[298,150],[298,212],[262,212]].map(p=>IM(...p)),0x8f8c84,-1.4);
+ alan([[800,95],[940,95],[1000,120],[1040,170],[1066,262],[1040,300],[980,252],[930,178],[860,142]].map(p=>IM(...p)),0x8fb468,-1.3);
+ serit(YOLK,57,0x5d6168,-.9);serit(YOLK,2.2,0xd9d1b4,-.8);
+ const m1=malz(0xe8dcc0),dep=mat(0xb8b1a3),kir=mat(0x9a4a35);
+ const bina=(c,w,d,h,r,ma,ro)=>{const p=IM(...c);kutu(w,h,d,ma,X(p[0]),-2,Z(p[1]),null,r);kutu(w+6,3,d+6,ro,X(p[0]),h-2,Z(p[1]),null,r)};
+ const dir=Math.atan2(-.4833,.8755)+Math.PI/2;
+ [[[343,460],[430,440],26],[[630,375],[740,330],24],[[495,432],[560,410],20]].forEach(([a,b,w])=>{const A=IM(...a),B=IM(...b),dx=B[0]-A[0],dz=B[1]-A[1];kutu(w*3.2,34,Math.hypot(dx,dz),dep,X((A[0]+B[0])/2),-2,Z((A[1]+B[1])/2),null,Math.atan2(dx,dz));kutu(w*3.2+6,3,Math.hypot(dx,dz)+6,kir,X((A[0]+B[0])/2),32,Z((A[1]+B[1])/2),null,Math.atan2(dx,dz))});
+ bina([505,232],104,60,34,.5,m1.duvar,m1.kiremit); // Sepetçiler Kasrı (temsilî)
+ // Gotlar Sütunu ve Atatürk Anıtı
+ {const p=IM(884,568),g=new THREE.Group(),tm=mat(0xb8aa96),ek=(ge,x,y,z)=>{const o=new THREE.Mesh(ge,tm);o.position.set(x,y,z);o.castShadow=true;g.add(o)};g.position.set(X(p[0]),0,Z(p[1]));
+  ek(new THREE.BoxGeometry(30,10,30),0,5,0);ek(new THREE.BoxGeometry(22,8,22),0,14,0);ek(new THREE.CylinderGeometry(4,4.6,76,14),0,56,0);ek(new THREE.CylinderGeometry(7,5,8,14),0,98,0);sc.add(g)}
+ {const p=IM(965,262),g=new THREE.Group(),tm=mat(0xc9c0ad);g.position.set(X(p[0]),0,Z(p[1]));[[new THREE.CylinderGeometry(20,22,5,20),2.5],[new THREE.BoxGeometry(14,26,14),18],[new THREE.CylinderGeometry(3,4,17,8),40]].forEach(([ge,y])=>{const o=new THREE.Mesh(ge,tm);o.position.y=y;o.castShadow=true;g.add(o)});sc.add(g)}
+ // birkaç tekne
+ const tekne=(u,v,r,b,rn)=>{const p=IM(u,v),g=new THREE.Group();g.position.set(X(p[0]),-6,Z(p[1]));g.rotation.y=r;g.scale.setScalar(b);
+  [[[16,9,70],mat(0xf1efe8),0,4.5,0],[[16,2,70],mat(rn),0,9.5,0],[[11,9,38],mat(0xe9e6de),0,14,-4],[[7,5,16],mat(0x6a7078),0,20,-6]].forEach(([s,m,x,y,z])=>{const o=new THREE.Mesh(new THREE.BoxGeometry(...s),m);o.position.set(x,y,z);o.castShadow=true;g.add(o)});sc.add(g)};
+ tekne(1420,520,.9,1.5,0xb23a2c);tekne(1330,1180,.25,1.2,0x2d5f8a);tekne(1150,2050,.05,1.7,0xb23a2c);tekne(700,40,1.6,1.1,0x2d5f8a);
+ sc.children.slice(n0).forEach(o=>o.raycast=()=>{});
+ // parklardaki ağaçlar (Gülhane, Sarayburnu)
+ const PK=[[[640,520],[740,420],[800,360],[900,370],[950,430],[960,520],[940,600],[860,580],[780,560],[700,590]],[[180,640],[330,600],[480,560],[580,600],[520,720],[470,860],[400,930],[330,980],[240,940],[180,820]],[[990,560],[1030,560],[1040,760],[1030,950],[990,1000],[960,900],[975,700]],[[600,1120],[760,1090],[900,1150],[1000,1230],[1040,1330],[950,1420],[800,1380],[650,1300],[560,1220]],[[800,95],[940,95],[1000,120],[1040,170],[1066,262],[1040,300],[980,252],[930,178],[860,142]]].map(a=>a.map(p=>IM(...p)));
+ const agac=[];{let s=23;const r=()=>(s=(s*16807)%2147483647)/2147483647;PK.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/9000);for(let i=0;i<n*3&&agac.length<500;i++){const p=[x0+r()*(x1-x0),y0+r()*(y1-y0)];if(pip(p,a)&&r()<.5)agac.push(p)}})}
+ const yasak=(x,y)=>pip([x,y],poly(0))||uzk(x,y,YOLK)<75;
+ return{agac,yasak,pip,IM}})();
 (function(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const icn=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}});
 for(let i=0;i<3000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1128&&p[0]<1345&&p[1]>1230&&p[1]<1910)&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}
@@ -219,6 +261,7 @@ for(let i=yer.length-1;i>=0;i--){const[x,y]=yer[i];if(x>770&&x<1125&&y>1275&&y<1
 const yakin=(x,y)=>YOL2.some(l=>l.slice(1).some((b,i)=>{const a=l[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<30}))||Math.hypot(x-842,y-1719)<60;
 for(let i=yer.length-1;i>=0;i--)if(yakin(...yer[i]))yer.splice(i,1);
 for(let i=yer.length-1;i>=0;i--){const[x,y]=yer[i];if(x>985&&x<1145&&y>1290&&y<1720)yer.splice(i,1)}
+DEN.agac.forEach(p=>yer.push(p));for(let i=yer.length-1;i>=0;i--)if(DEN.yasak(yer[i][0],yer[i][1])||icn(yer[i],V.G.z)&&DEN.agac.indexOf(yer[i])>=0)yer.splice(i,1);
 const geo=(()=>{const pos=[],nor=[],col=[],uv=[];const hs=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
 [[0,0,0,.84],[.52,-.1,.28,.58],[-.5,.3,-.2,.6]].forEach(([cx,cy,cz,r],k)=>{const g=new THREE.IcosahedronGeometry(1,1),ps=g.attributes.position;
 for(let i=0;i<ps.count;i++){let x=ps.getX(i),y=ps.getY(i),z=ps.getZ(i);const l=Math.hypot(x,y,z);x/=l;y/=l;z/=l;const n=r*(1+(hs(Math.round(x*5)+k,Math.round(y*5),Math.round(z*5))-.5)*.24),px=cx+x*n,py=(cy+y*n)*.94,pz=cz+z*n;pos.push(px,py,pz);
