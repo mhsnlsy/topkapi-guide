@@ -39,3 +39,26 @@ M.setdefault(57,[]).extend([
  ("Yabancı konuklar da burada ağırlandı. Davet bölümünde geniş bir salon ve iki kabul odası bulunur; içi Avrupa tarzında döşenmiştir.", "Foreign guests were received here too. The reception side has a large hall and two reception rooms, furnished in the European manner."),
  ("Yanındaki Esvab Odası aynı dönemde ve aynı üslupta yapıldı.", "The Wardrobe Room beside it was built at the same time and in the same style."),
 ])
+
+# ---- added 2026-12-06: facts for entries that had only a one-line description ----
+def _ek(n,*p): M.setdefault(n,[]).extend(p)
+_ek(2,("Kapıcıların başı olan kapıcılar kethüdası, Bâb-ı Hümâyun ve Bâbüsselâm kapıcılarının âmiriydi; divan günlerinde İkinci Avlu'da en çok göreve sahip kişilerdendi.","The chief of the gatekeepers supervised the gatekeepers of both the Imperial Gate and the Gate of Salutation, and on Council days he was one of the officials with the most duties in the Second Courtyard."),
+ ("Kapının yanında kapıcılar için ayrıca bir koğuş bulunurdu.","Beside the gate there was also a dormitory for the gatekeepers."))
+_ek(4,("Aşçılar Mescidi iki katlıdır ve yağhanenin yanında yer alır.","The Cooks' Mosque has two floors and stands beside the oil store."))
+_ek(5,("Sarayın her çalışma bölümünde, mutfaklarda da olduğu gibi, bir mescit ve bir hamam bulunurdu.","Every working quarter of the palace, the kitchens included, had its own prayer room and bath."))
+_ek(7,("Helvahane, Kanuni Sultan Süleyman döneminde mutfaklara eklendi ve Mimar Sinan'a atfedilir.","The Helvahane was added to the kitchens in the time of Suleiman I and is attributed to the architect Sinan."),
+ ("İkinci Avlu revaklarından açılan üç mutfak kapısından Helvahane Kapısı, Bâbüssaâde'ye en yakın olanıdır.","Of the three kitchen gates opening from the arcades of the Second Courtyard, the Helvahane Gate is the one nearest the Gate of Felicity."))
+_ek(19,("Baltacılar Koğuşu 16. yüzyılın sonlarında genişletildi; bir avlu çevresinde cami, hamam, koğuş ve çubuk odası bulunan küçük bir mahalle gibidir.","The Halberdiers' Quarters were enlarged in the late 16th century and form a small neighbourhood around a courtyard, with a mosque, bath, dormitory and pipe room."),
+ ("Zülüflü baltacılar adlarını taşıdıkları uzun zülüflerden alırdı; Harem'e odun taşır, temizlik ve hizmet işlerini yapar, padişahın tahtını taşırdı.","The “halberdiers with locks” took their name from the long side-locks they wore; they carried firewood to the Harem, did cleaning and service work, and moved the sultan's throne."))
+_ek(21,("Padişah alay için saray dışına çıktığında, ahırlardaki atların bir kısmı yedek olarak yanında götürülürdü.","When the sultan left the palace for a procession, some of the horses from these stables went with him as spares."))
+_ek(25,("Mehter, namaz vakitlerine yakın zamanlarda günde beş defaya kadar çalardı; devlet törenleri ve arife divanı mehterle başlardı.","The mehter played near prayer times, up to five times a day, and state ceremonies and the Council on the eve of a holiday began with it."),
+ ("17. yüzyıl ortasında bir gezgin, İstanbul'daki saray mehterhanesinde yaklaşık üç yüz sanatçı saymıştır.","A traveller in the mid-17th century counted about three hundred musicians in the imperial mehterhane in Istanbul."))
+_ek(26,("Ak ağaların örgütü olan Bâbüssaâde teşkilatının Enderun'dan da eski olduğu kabul edilir.","The organisation of the white eunuchs, called the Babussaade service, is regarded as older than the Enderun itself."),
+ ("Divan günlerinde Bâbüssaâde Ağası ve öteki ağalar, kapının iki yanındaki halı serili sekilerde beklerdi.","On Council days the Chief White Eunuch and other senior aghas waited on the carpeted benches on either side of the gate."))
+_ek(62,("Padişahlar atla Perde Kapısı'ndan bu yola iner, Şal Kapısı'ndan şehre çıkardı; yol Adalet Kulesi'nin hemen yanındadır.","Sultans rode down this ramp from the Gate of the Curtain and left through the Gate of the Shawl into the city; it runs right beside the Tower of Justice."),
+ ("Padişahların zaman zaman derviş veya tüccar kılığında bu yoldan çıkıp halkın durumunu gözlediği anlatılır.","It is told that sultans sometimes went out this way disguised as a dervish or a merchant, to see how the people lived."))
+_ek(70,("Daire odalarında misafir odaları ve yatak odaları da vardı.","The apartment also had guest rooms and bedrooms."))
+_ek(80,("Hastane, Cariyeler Alt Taşlığı'nda, Harem'in ana yapılarının yaklaşık 12 metre altındadır; Harem kadınlarına hizmet verirdi.","The hospital stands in the Lower Courtyard of the Concubines, about 12 metres below the main Harem buildings, and served the women of the Harem."))
+_ek(85,("Bu kapıdan geçen yol sarayı şehre bağlar.","The road through this gate leads out of the palace into the city."))
+_ek(105,("Pertevniyal, II. Mahmud'un eşiydi; 9 Şubat 1830'da Abdülaziz'i doğurunca beşinci kadınefendi oldu. Oğlunun tahta çıktığı 25 Haziran 1861'den 1876'ya kadar valide sultandı.","Pertevniyal was a consort of Mahmud II; she became his fifth consort when she bore Abdulaziz on 9 February 1830. She was valide sultan from her son's accession on 25 June 1861 until 1876."),
+ ("1872'de Aksaray'daki Pertevniyal Valide Sultan Camii'ni ve bir lise kurdu.","In 1872 she founded the Pertevniyal Valide Sultan Mosque in Aksaray and a school."))
