@@ -411,7 +411,7 @@ if(d){const dt=F(d,'t'),db=F(d,'b'),dc=F(d,'c');if(dt)h+=`<p class="donem">${dt}
 if(o.no>=59&&o.no<=114)h+=`<p><button id="hbtn">${Tt('hb')}</button></p>`;if(o.dis)h+=`<p><button id="bcbtn">${Tt('bcb')}</button></p>`;p.innerHTML=h;if($('bcbtn'))$('bcbtn').onclick=()=>avluAc('BC');$('geri').onclick=()=>sec_(null);if($('hbtn'))$('hbtn').onclick=haremAc;if($('gbtn'))$('gbtn').onclick=()=>avluAc('GN');kartBar()}
 // kamera
 let Haz=null,Hel=null,az=-.35,el=.82,uz=3100,hed=new THREE.Vector3(0,0,120),H1=null;
-function kam(){if(Haz!==null){const d=Haz-az;az+=Math.abs(d)<.004?d:d*.12;if(Math.abs(d)<.004)Haz=null}if(Hel!==null){const d=Hel-el;el+=Math.abs(d)<.003?d:d*.12;if(Math.abs(d)<.003)Hel=null}const D=iso?6000:uz;if(iso){const t=uz*.325,a=innerWidth/innerHeight;Object.assign(ocam,{left:-t*a,right:t*a,top:t,bottom:-t});ocam.updateProjectionMatrix()}cam.position.set(hed.x+D*Math.cos(el)*Math.sin(az),hed.y+D*Math.sin(el),hed.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(hed);cam.updateMatrixWorld()}
+function kam(){if(Haz!==null){const d=Haz-az;az+=Math.abs(d)<.004?d:d*.12;if(Math.abs(d)<.004)Haz=null}if(Hel!==null){const d=Hel-el;el+=Math.abs(d)<.003?d:d*.12;if(Math.abs(d)<.003)Hel=null}const D=iso?6000:uz;if(iso){const t=uz*.325,a=innerWidth/innerHeight;Object.assign(ocam,{left:-t*a,right:t*a,top:t,bottom:-t});ocam.updateProjectionMatrix()}cam.position.set(hed.x+D*Math.cos(el)*Math.sin(az),hed.y+D*Math.sin(el),hed.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(hed);cam.updateMatrixWorld();camDeg()}
 function git(v,u){H1={v:v.clone(),u}}
 function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(o.mer,520);else if(!o&&uc)git(new THREE.Vector3(0,0,120),genel())}
 const genel=()=>innerWidth<700?4300:3100;
@@ -501,12 +501,13 @@ $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}ca
 dil();
 // 60 fps at most; lower resolution while the camera moves, full resolution once it rests
 const PR=Math.min(devicePixelRatio,2),PRH=Math.min(PR,1.25);let prS=PR,imza='',oynadi=-1e9,onceki=0;
+// any camera change (animation, drag, or a direct kam() call) redraws and moves the labels at once
+function camDeg(){const y=cam.matrixWorld.elements.join()+cam.projectionMatrix.elements.join();if(y!==imza){imza=y;oynadi=performance.now();kirli=true;pinYer()}}
 addEventListener('visibilitychange',()=>{kirli=true});ren.domElement.addEventListener('webglcontextrestored',()=>{kirli=ren.shadowMap.needsUpdate=true});
 (function kare(t=0){requestAnimationFrame(kare);if(t&&t-onceki<15)return;const adim=onceki?Math.min(3,(t-onceki)/16.7):1;onceki=t;
 if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
-const yeni=cam.matrixWorld.elements.join()+cam.projectionMatrix.elements.join();if(yeni!==imza){imza=yeni;oynadi=t;kirli=true}
 const pr=t-oynadi<250||(pt.size&&prS===PRH)?PRH:PR;if(pr!==prS){prS=pr;ren.setPixelRatio(pr);kirli=true}
-if(!kirli)return;kirli=false;ren.render(sc,cam);pinYer()})();
+if(!kirli)return;kirli=false;pinYer();ren.render(sc,cam)})();
 </script>
 <script>// Narration player (prerecorded English audio). A "Listen" button on every card that has a file,
 // a floating button with the whole list, and a player bar that keeps playing while you look around.
