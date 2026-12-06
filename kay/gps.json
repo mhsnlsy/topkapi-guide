@@ -1,0 +1,8 @@
+{"v":1,"note":"Default GPS calibration. Plan pixels (x,y of the numbered plan, y down) to WGS84. Values below are approximate public coordinates (error 20-60 m); replace them with points measured on site via the calibration panel (open the 3D page with ?kal=1, copy the data, paste it into this file as the pts array).","pts":[
+{"n":"Hagia Irene","x":448,"y":2975,"lat":41.009662,"lon":28.981161,"w":1},
+{"n":"Harem entrance","x":505,"y":1581,"lat":41.012191,"lon":28.983055,"w":1},
+{"n":"Baghdad Pavilion","x":544,"y":274,"lat":41.014276,"lon":28.984507,"w":1},
+{"n":"Gate of Salutation","x":727,"y":2278,"lat":41.01125,"lon":28.98312,"w":0.5},
+{"n":"Tiled Kiosk","x":115,"y":2325,"lat":41.011985,"lon":28.98131,"w":0.5},
+{"n":"Imperial Gate","x":716,"y":3284,"lat":41.008612,"lon":28.981477,"w":0.3}
+]}
