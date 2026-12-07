@@ -21,7 +21,17 @@ const RTX={
   stops:n=>`${n} durak`,note:'Süreler kabaca tahmindir. Açık günler, saatler ve hangi bölümlerin açık olduğu değişebilir; gezmeden önce müzenin resmî bilgilerine bakın.',
   close:'Kapat',rt:'Rota',stop:(i,n)=>`${i}. durak / ${n}`,prev:'Geri',next:'Sonraki durak',fin:'Bitir',listen:'Dinle',end:'Rotayı bitir',
   nx:n=>`Sıradaki: ${n}`,near:n=>`${n} yakınındasınız`,away:'uzaklıkta',done:'Rota bitti. Ziyaretiniz için teşekkürler!',
-  hos6:'ℹ️ Bazı bölümler bazı günler kapalı olabilir. Gezmeden önce müzenin resmî bilgilerine bakın.'}
+ hos6:'ℹ️ Bazı bölümler bazı günler kapalı olabilir. Gezmeden önce müzenin resmî bilgilerine bakın.'},
+ es:{bt:'🧭 Rutas',title:'Rutas sugeridas',intro:'Elija cuánto tiempo tiene. Puede saltarse cualquier parada. Con su ubicación activada, la ruta empieza en la parada más cercana a usted.',
+  n_h1:'Tengo aproximadamente 1 hora',d_h1:'Segundo Patio, la Puerta de la Felicidad, la Sala de Audiencias y el Tesoro',
+  n_h4:'Medio día (unas 3 horas)',d_h4:'Desde la Puerta Imperial por los cuatro patios, sin el Harén',
+  n_hh:'Medio día con el Harén (unas 4 horas)',d_hh:'Los cuatro patios y el Harén',
+  n_ho:'Solo el Harén (aprox. 1 hora)',d_ho:'Del Patio de los Eunucos Negros al Camino Dorado',
+  n_ha:'Solo paradas sin escalones',d_ha:'Solo las paradas marcadas como sin escalones',
+  stops:n=>`${n} paradas`,note:'Los tiempos son estimaciones aproximadas. Los días y horarios de apertura y las secciones abiertas pueden cambiar, así que consulte la información oficial del museo antes de su visita.',
+  close:'Cerrar',rt:'Ruta',stop:(i,n)=>`Parada ${i} de ${n}`,prev:'Atrás',next:'Siguiente parada',fin:'Terminar',listen:'Escuchar',end:'Terminar la ruta',
+  nx:n=>`Siguiente: ${n}`,near:n=>`Está cerca de ${n}`,away:'de distancia',done:'Ruta terminada. ¡Gracias por su visita!',
+  hos6:'ℹ️ Algunas zonas pueden estar cerradas un día determinado. Consulte la información oficial del museo antes de su visita.'}
 };
 const rtT=k=>(RTX[L]&&RTX[L][k])||RTX.en[k];
 const rtObj=s=>typeof s==='number'?Y.find(o=>o.no===s):Y.find(o=>o.dis&&o.k===+String(s).slice(1));
@@ -74,7 +84,7 @@ setInterval(()=>{if(RS.r)rtDraw()},2500);
 // ---- accessible-route markers (shown only when kay/rota.json "acc" has entries and the visitor turned them on) ----
 const rtAcc={on:false,sym:{ok:'♿',steps:'⚠'}};
 try{rtAcc.on=localStorage.getItem('tpAcc')==='1'}catch(e){}
-const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim'},steps:{en:'Steps on the way',tr:'Yolda basamak var'}}[RT.acc&&RT.acc[n]]||{})[L]||'';
+const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim',es:'Acceso sin escalones'},steps:{en:'Steps on the way',tr:'Yolda basamak var',es:'Hay escalones en el camino'}}[RT.acc&&RT.acc[n]]||{})[L]||'';
 function rtMark(){if(!rtAcc.on||!RT.acc)return;pins.forEach(([b,o])=>{const a=o&&o.no&&RT.acc[o.no];if(a&&!b.dataset.ac){b.dataset.ac=1;b.textContent=rtAcc.sym[a]+' '+b.textContent;b.setAttribute('aria-label',b.textContent+' — '+rtAccAd(o.no))}})}
 const rtPk=pinKur;pinKur=function(){rtPk.apply(this,arguments);rtMark()};
 const rtPa=panel;panel=function(){rtPa.apply(this,arguments);const a=rtAcc.on&&sec&&sec.no&&RT.acc&&RT.acc[sec.no];if(a){const h=document.querySelector('#panel h1');h&&h.insertAdjacentHTML('afterend','<p class="donem">'+rtAcc.sym[a]+' '+rtAccAd(sec.no)+'</p>')}};

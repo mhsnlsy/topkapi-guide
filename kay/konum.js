@@ -59,7 +59,7 @@ function konYerles(){const r=e=>e&&e.offsetHeight?e.getBoundingClientRect().bott
 addEventListener('resize',konYerles);
 const q$=i=>document.getElementById(i);
 // ---- text ----
-const fmtM=m=>m>=1000?(m/1000).toFixed(1).replace('.',L==='tr'?',':'.')+' km':Math.round(m/(m>200?10:1))*(m>200?10:1)+' m';
+const fmtM=m=>m>=1000?(m/1000).toFixed(1).replace('.',L==='en'?'.':',')+' km':Math.round(m/(m>200?10:1))*(m>200?10:1)+' m';
 function konCiz(){
  konYerles();
  q$('konOrt').textContent=Tt('kOrt');q$('konTak').textContent=Tt('kTak');q$('konYk').textContent=Tt('kYk');q$('konPus').textContent='🧭 '+Tt('kPus');q$('konKp').textContent=Tt('kKp');

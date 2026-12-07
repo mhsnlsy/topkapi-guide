@@ -71,7 +71,8 @@ details{margin-top:18px;font-size:13.5px}details p{padding-left:1.6em;text-inden
 const D=/*D*/,G=/*G*/,HGD=/*HG*/;
 const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const $=s=>document.getElementById(s),NS='http://www.w3.org/2000/svg';
-let L='en';try{L=localStorage.getItem('dil')==='tr'?'tr':'en'}catch(e){}
+let L='en';try{const q=localStorage.getItem('dil');L=q==='tr'||(q==='es'&&HGD.ES)?q:'en'}catch(e){}
+const X3=(e,t,s)=>L==='es'?s:L==='tr'?t:e,LNAME={en:'English',tr:'Türkçe',es:'Español'},LNEXT=()=>{const o=['en','tr'];if(HGD.ES)o.push('es');return o[(o.indexOf(L)+1)%o.length]};
 const I={en:{visit:'ℹ️ Some sections can be closed on a given day. Please check the official museum information before your visit.',yk3:'“Topkapı Sarayı,” “Dârüssaâde,” “Revan Köşkü,” “Bağdat Köşkü,” “Beşir Ağa Camii” and “Enderun.” TDV İslâm Ansiklopedisi. Accessed 5 December 2026. (Used for building details and encyclopedia entries.) Present exhibitions: National Palaces (millisaraylar.gov.tr) news on the Sacred Relics apartment and the Treasury; Anadolu Agency, “Restorasyonların ardından bayramda Topkapı Sarayı’na yoğun ilgi” (2023). Accessed 5 December 2026. First Courtyard, Mecidiye Pavilion and the palace after 1856: “Topkapı Sarayı Müzesi,” TDV İslâm Ansiklopedisi; “Topkapı Sarayı,” İstanbul Tarihi (istanbultarihi.ist); “Mecidiye Köşkü,” Kültür Elçisi (kulturelcisi.com); “Aya İrini,” Ministry of Culture and Tourism (ktb.gov.tr). Accessed 5 December 2026. Hagia Irene and Byzantion: “Hagia Eirene,” Columbia University (mcid.mcah.columbia.edu); “Hagia Eirene,” Lex, Den Store Danske (lex.dk); “Hagia Eirene (Constantinople),” OrthodoxWiki. Accessed 5 December 2026.',h1:'Topkapı Palace Plan Index',intro:'The numbered plan with 115 entries: tap a number on the plan or a name in the list to see its date, function and tiles.',
 q:'Search: number, name or word',fs:'Section',fy:'First built',fc:'Tiles',clear:'Clear',svg:'Numbered palace plan',zo:'Zoom out',zi:'Zoom in',
 hb:'About the Harem',oku:'Read',hint:'Tip: click an empty spot inside the Harem on the plan for an introduction.',ov:'← Overview',lg1:'tile information',lg2:'building information',lg3:'nothing yet',bibs:'Bibliography and method',
@@ -90,7 +91,8 @@ sec0:'Tüm bölümler',sy0:'Tüm yüzyıllar',sy:'İlk yapım: ',sy00:'Yapım y�
 how:'Nasıl kullanılır',howp:'Plandan bir numara seç ya da yukarıdan ara. Listede “çini” yazanlarda çini bilgisi var.',howm:'Kaynakların listesi sayfanın altındaki “Kaynakça” bölümündedir.',
 no:'planda no.',st:'Yapı',tile:'Çini',pan:'Çini panoları:',pan1:n=>` bu bölümde kataloglanmış ${n} pano`,p17:a=>`, ${a} tanesi 17. yy`,p18:b=>`, ${b} tanesi 18. yy`,pu:y=>`, ${y} tanesinin tarihi okunamadı`,
 none:'Bu bölüm hakkında henüz bilgi eklenmedi.',show:'Planda göster',cnt:n=>`${n} / 115 numara`,nm:'Eşleşen yok. “Temizle” ile filtreleri kaldır.',cen:y=>y+'. yy',tl:'çini',other:'English'}};
-const T=k=>I[L][k],F=(d,k)=>L==='en'?d[k+'E']:d[k];
+I.es=Object.assign({},I.en,{visit:'ℹ️ Algunas zonas pueden estar cerradas un día determinado. Consulte la información oficial del museo antes de su visita.',h1:'Índice del plano del Palacio de Topkapı',intro:'El plano numerado con 115 entradas: toque un número en el plano o un nombre en la lista para ver su fecha, su función y sus azulejos.',q:'Buscar: número, nombre o palabra',fs:'Sección',fy:'Construido por primera vez',fc:'Azulejos',clear:'Borrar',svg:'Plano numerado del palacio',zo:'Alejar',zi:'Acercar',hb:'Sobre el Harén',oku:'Leer',hint:'Consejo: haga clic en un lugar vacío dentro del Harén, en el plano, para ver una introducción.',ov:'← Resumen',lg1:'información de azulejos',lg2:'información del edificio',lg3:'nada todavía',bibs:'Bibliografía y método',meth:'Método: los números y los nombres proceden del plano de Yedikıta; las posiciones de los edificios se redibujaron a mano sobre una ampliación de ese plano (no es un levantamiento medido). Los textos son resúmenes redactados leyendo conjuntamente las fuentes citadas arriba. Cuando las fuentes discrepan sobre una fecha, se da la comúnmente aceptada o, si no la hay, el intervalo más probable. El filtro «construido por primera vez» se refiere al siglo en que se fundó por primera vez un edificio. Los recuentos de paneles proceden de la lectura del catálogo de Dumlupınar con reconocimiento óptico de caracteres. Los títulos de las fuentes se dan en su lengua original.',sec0:'Todas las secciones',sy0:'Todos los siglos',sy:'Construido por primera vez: ',sy00:'Siglo de la primera construcción desconocido',sc0:'Azulejos: todos',sc1:'Con información de azulejos',sc2:'Con paneles en el catálogo',how:'Cómo se usa',howp:'Elija un número en el plano o busque arriba. Las entradas marcadas con «azulejos» en la lista tienen información de azulejos.',howm:'La lista de fuentes está en la sección «Bibliografía» al final de la página.',no:'Plano n.º',st:'Edificio',tile:'Azulejos',pan:'Paneles de azulejos:',pan1:n=>` ${n} paneles catalogados en esta sección`,p17:a=>`, ${a} de ellos del s. XVII`,p18:b=>`, ${b} de ellos del s. XVIII`,pu:y=>`, ${y} sin fecha`,none:'Todavía no se ha añadido información para esta sección.',show:'Mostrar en el plano',cnt:n=>`${n} / 115 entradas`,nm:'Sin resultados. Use «Borrar» para quitar los filtros.',cen:y=>'s. '+({15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX'})[y],tl:'azulejos',other:'English'});
+const T=k=>I[L][k],F=(d,k)=>L==='en'?d[k+'E']:L==='es'?(d[k+'S']||d[k+'E']):d[k];
 
 const norm=s=>s.replace(/[İI]/g,'i').toLowerCase().replace(/ı/g,'i').replace(/[âá]/g,'a').replace(/[îí]/g,'i').replace(/[ûú]/g,'u').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[’']/g,"'");
 function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
@@ -123,7 +125,7 @@ nodes.forEach(n=>{const t=n.nodeValue;re.lastIndex=0;let last=0,f=null,r;while((
 if(f){f.append(t.slice(last));n.replaceWith(f)}})}
 function entKapat(){const p=document.getElementById('entp');if(p)p.hidden=true}
 function entAc(el){const k=el.dataset.e,d=EDATA[k][L];let p=document.getElementById('entp');if(!p){p=document.createElement('div');p.id='entp';p.setAttribute('role','dialog');document.body.appendChild(p)}
-p.innerHTML=`<button class="x" aria-label="${L==='en'?'Close':'Kapat'}">✕</button><h4>${d.t}</h4><div class="r">${d.r}</div><p>${d.s}</p><p><b>${L==='en'?'Key event':'Öne çıkan olay'}:</b> ${d.e}</p><p><b>${L==='en'?'At Topkapı':'Topkapı\'da'}:</b> ${d.p}</p>`;p.hidden=false;p.querySelector('.x').onclick=entKapat;
+p.innerHTML=`<button class="x" aria-label="${X3('Close','Kapat','Cerrar')}">✕</button><h4>${d.t}</h4><div class="r">${d.r}</div><p>${d.s}</p><p><b>${X3('Key event','Öne çıkan olay','Hecho clave')}:</b> ${d.e}</p><p><b>${X3('At Topkapı','Topkapı\'da','En Topkapı')}:</b> ${d.p}</p>`;p.hidden=false;p.querySelector('.x').onclick=entKapat;
 if(innerWidth>900){const r=el.getBoundingClientRect(),w=Math.min(340,innerWidth-16);p.style.cssText=`width:${w}px;left:${Math.max(8,Math.min(r.left,innerWidth-w-8))}px;top:${Math.min(r.bottom+6,innerHeight-p.offsetHeight-8)}px;bottom:auto`;const h=p.offsetHeight;if(r.bottom+6+h>innerHeight-8)p.style.top=Math.max(8,r.top-h-6)+'px'}else p.style.cssText=''}
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.ent');if(s){e.preventDefault();e.stopPropagation();entAc(s);return}if(!e.target.closest('#entp'))entKapat()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')entKapat();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ent')){e.preventDefault();entAc(e.target)}});
@@ -165,7 +167,7 @@ const set=new Set(L_.map(d=>d.n));for(const k in M)M[k].classList.toggle('soluk'
 /*ARA*/
 function goster(){const r=$('detay');r.scrollIntoView({block:'start',behavior:'smooth'})}
 function araOgeler(){const en=L==='en';
-const o=D.map(d=>({t:d.n+'. '+F(d,'a'),alt:d.a+' '+d.aE,k:en?'Building':'Yapı',n:d.n,x:[F(d,'t')||'',...F(d,'b').map(a=>a[0]),...F(d,'c').map(a=>a[0])],go:()=>sec(d.n,'ara')}));
+const o=D.map(d=>({t:d.n+'. '+F(d,'a'),alt:d.a+' '+d.aE+' '+(d.aS||''),k:X3('Building','Yapı','Edificio'),n:d.n,x:[F(d,'t')||'',...F(d,'b').map(a=>a[0]),...F(d,'c').map(a=>a[0])],go:()=>sec(d.n,'ara')}));
 return o.concat(window.tpAnsAra?window.tpAnsAra(L):[],araOrtak(L,['GN','BC','HG','AV','TC','FC'].map(k=>[k,HGD[k][L]]),EDATA,(k,h)=>{if(k==='HG')harem();else{secili=null;const g=HGD[k][L];$('detay').innerHTML=`<h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([a,p])=>`<h2>${a}</h2><p>${p}</p>`).join('');ent($('detay'))}
 const b=[...document.querySelectorAll('#detay h2')].find(e=>e.textContent===h);(b||$('detay')).scrollIntoView({block:'start'})},(k,el)=>entAc({dataset:{e:k},getBoundingClientRect:()=>el.getBoundingClientRect()})))}
 const ARAMA=araKur($('q'),()=>L,araOgeler);
@@ -181,11 +183,11 @@ $('fs').setAttribute('aria-label',T('fs'));$('fy').setAttribute('aria-label',T('
 so('fs',[T('sec0'),...['İkinci Avlu ve çevresi','Üçüncü Avlu (Enderun)','Dördüncü Avlu','Harem'].map(k=>F(D.find(d=>d.s===k),'s'))]);
 so('fy',[T('sy0'),...[15,16,17,18,19].map(y=>T('sy')+T('cen')(y)),T('sy00')]);so('fc',[T('sc0'),T('sc1'),T('sc2')]);
 svg.setAttribute('aria-label',T('svg'));$('ky').setAttribute('aria-label',T('zo'));$('by').setAttribute('aria-label',T('zi'));
-$('dil').textContent=T('other');
+$('dil').textContent=LNAME[LNEXT()];
 for(const n in M){const g=M[n],d=g.d;g.setAttribute('aria-label',d.n+' '+F(d,'a'));g.querySelector('title').textContent=d.n+'. '+F(d,'a')}
-ETX.forEach((e,i)=>e.textContent=L==='en'?G.eE[i]:G.e[i][0]);
+ETX.forEach((e,i)=>e.textContent=L==='en'?G.eE[i]:L==='es'?G.eS[i]:G.e[i][0]);
 detay();liste()}
-$('dil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
+$('dil').onclick=()=>{L=LNEXT();try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();
 if(innerWidth<821){olcek(2.2);const k=$('kay');k.scrollLeft=k.scrollWidth*.12;k.scrollTop=k.scrollHeight*.3}
 </script>

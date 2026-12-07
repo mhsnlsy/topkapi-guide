@@ -17,13 +17,13 @@ KART={'kasikci':[33],'hancer':[33]}
 def yer(veri):
     V=json.load(open(veri));O={};var=set()
     for i,n in AVLU.items():
-        g=V[i]['en']
-        for h,t in g['s']:
-            O['I|%s|%s'%(g['t'],h)]=dict(x=[t],n=BOLUM.get(i,{}).get(h,n));var.add((i,h))
+        g=V[i]['en'];ge=V[i].get('es') or g
+        for (h,t),(he,te) in zip(g['s'],ge['s']):
+            O['I|%s|%s'%(g['t'],h)]=dict(x=[t],n=BOLUM.get(i,{}).get(h,n),es=dict(x=[te],t=he,g=ge['t']));var.add((i,h))
     for i,m in BOLUM.items():
         for h in m: assert (i,h) in var,('unknown section',i,h)
-    for d in V['D']: O['B|'+d['aE']]=dict(x=[a[0] for a in d['bE']+d['cE']],n=[d['n']])
+    for d in V['D']: O['B|'+d['aE']]=dict(x=[a[0] for a in d['bE']+d['cE']],n=[d['n']],es=dict(x=[a[0] for a in d.get('bS',[])+d.get('cS',[])],t=d.get('aS',d['aE'])))
     for k,e in V['E'].items():
-        c=e['en'];O['E|'+c['t']]=dict(x=[c['s'],'Key event: '+c['e'],c['p']],n=KART.get(k,[]))
-    for k,v in V['BAE'].items(): O['B|'+V['BAN'][k]]=dict(x=v[1],n=['k'+k])
+        c=e['en'];ce=e.get('es') or c;O['E|'+c['t']]=dict(x=[c['s'],'Key event: '+c['e'],c['p']],n=KART.get(k,[]),es=dict(x=[ce['s'],'Hecho clave: '+ce['e'],ce['p']],t=ce['t']))
+    for k,v in V['BAE'].items(): O['B|'+V['BAN'][k]]=dict(x=v[1],n=['k'+k],es=dict(x=V.get('BAS',V['BAE'])[k][1],t=V.get('BANS',V['BAN'])[k]))
     return O

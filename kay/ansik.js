@@ -1,9 +1,11 @@
 // Linked encyclopedia + mind map, shared by the plan index and the 3D model.
 (function(D){
 const N=D.N,AL=D.A;
-const dil=()=>document.documentElement.lang==='tr'?'tr':'en';
+const dil=()=>{const l=document.documentElement.lang;return l==='tr'||l==='es'?l:'en'};
 const S={en:{ac:'Encyclopedia',ara:'Search the encyclopedia',kap:'Close',geri:'← Back',hep:'All entries',har:'Mind map',bag:'Connections',git3:'Show in the 3D model',git2:'Show on the plan',madde:'Read the entry',yok:'Not found',ip:'Tap a circle to move through the map.',fazla:n=>`+${n} more in the list`,bagla:'Connections in the encyclopedia →',say:n=>`${n} linked entries`,
  K:{place:'Places',building:'Plan entries',person:'People and ranks',institution:'Institutions',concept:'Ideas and building types',event:'Events',object:'Objects'}},
+es:{ac:'Enciclopedia',ara:'Buscar en la enciclopedia',kap:'Cerrar',geri:'← Atrás',hep:'Todas las entradas',har:'Mapa mental',bag:'Conexiones',git3:'Mostrar en el modelo 3D',git2:'Mostrar en el plano',madde:'Leer la entrada',yok:'No encontrado',ip:'Toca un círculo para moverte por el mapa.',fazla:n=>`+${n} más en la lista`,bagla:'Conexiones en la enciclopedia →',say:n=>`${n} entradas enlazadas`,
+ K:{place:'Lugares',building:'Entradas del plano',person:'Personas y cargos',institution:'Instituciones',concept:'Ideas y tipos de edificio',event:'Acontecimientos',object:'Objetos'}},
 tr:{ac:'Ansiklopedi',ara:'Ansiklopedide ara',kap:'Kapat',geri:'← Geri',hep:'Tüm maddeler',har:'Zihin haritası',bag:'Bağlantılar',git3:'3D modelde göster',git2:'Planda göster',madde:'Maddeyi oku',yok:'Bulunamadı',ip:'Haritada ilerlemek için bir daireye dokun.',fazla:n=>`+${n} madde daha listede`,bagla:'Ansiklopedideki bağlantıları →',say:n=>`${n} bağlantılı madde`,
  K:{place:'Mekânlar',building:'Plan numaraları',person:'Kişiler ve makamlar',institution:'Kurumlar',concept:'Kavramlar ve yapı türleri',event:'Olaylar',object:'Eserler'}}};
 const SIRA=['place','institution','person','concept','event','object','building'];
@@ -46,7 +48,7 @@ function harita(i,L){const g=N[i].g,kom=g.slice(0,12),W=360,H=360,cx=180,cy=180;
  return `<svg viewBox="-12 6 ${W+24} ${H}">${cizgi}${dugum}</svg>`+(g.length>kom.length?`<p class="tur">${S[L].fazla(g.length-kom.length)}</p>`:'')}
 const gruplu=(ids,L)=>SIRA.map(k=>{const a=ids.filter(i=>N[i].k===k);if(!a.length)return'';if(k==='building')a.sort((x,y)=>N[x].n-N[y].n);else a.sort((x,y)=>ad(x,L).localeCompare(ad(y,L),L));return `<h4>${S[L].K[k]}</h4><div class="cip">${a.map(i=>cip(i,L)).join('')}</div>`}).join('');
 function liste(L){const q=nz(sorgu).trim().split(/\s+/).filter(Boolean);
- const ids=Object.keys(N).filter(i=>{if(!q.length)return true;const m=nz(ad(i,L)+' '+N[i].t.en+' '+N[i].t.tr+' '+N[i].x[L].join(' '));return q.every(w=>m.includes(w))});
+ const ids=Object.keys(N).filter(i=>{if(!q.length)return true;const m=nz(ad(i,L)+' '+N[i].t.en+' '+N[i].t.tr+' '+(N[i].t.es||'')+' '+N[i].x[L].join(' '));return q.every(w=>m.includes(w))});
  return ids.length?gruplu(ids,L):`<p>${S[L].yok}</p>`}
 function ciz(){const L=dil(),T=S[L],{v,i}=simdi;
  let h=`<div class="bar"><button data-b="geri" ${gecmis.length?'':'disabled'}>${T.geri}</button><button data-b="liste">${T.hep}</button><button data-b="harita">${T.har}</button><button class="x" data-b="kapat">✕ ${T.kap}</button></div><div class="ic">`;
@@ -67,7 +69,7 @@ const btn=document.createElement('button');btn.id='ansAc';btn.type='button';btn.
 const yer=document.getElementById('dil');
 const yaz=()=>{btn.textContent=S[dil()].ac;if(!kutu.hidden)ciz()};
 // "connections" button at the end of the open card
-const BUL={};['en','tr'].forEach(L=>Object.keys(N).forEach(i=>{const t=N[i].t[L];if(!N[i].n)BUL[t]=BUL[t]||i}));
+const BUL={};['en','tr','es'].forEach(L=>Object.keys(N).forEach(i=>{const t=N[i].t[L];if(!N[i].n)BUL[t]=BUL[t]||i}));
 const bul=t=>{const m=t.match(/^(\d+)\.\s*/);if(m&&N['b'+m[1]])return'b'+m[1];const s=t.replace(/^\d+\.\s*/,'');return BUL[s]||AL[dil()][s.toLowerCase()]||AL[dil()][s.split(' (')[0].toLowerCase()]};
 function tara(){for(const id of['panel','detay','entp']){const k=document.getElementById(id);if(!k||k.hidden)continue;
  const bas=k.querySelector('h1,h3,h4');const no=id!=='entp'&&window.tpSecili&&window.tpSecili();const i=bas&&(no&&N['b'+no]?'b'+no:bul(bas.textContent.trim()));let b=k.querySelector(':scope .ans-bag');
@@ -78,7 +80,7 @@ function tara(){for(const id of['panel','detay','entp']){const k=document.getEle
 let bekle=0;new MutationObserver(()=>{if(!bekle)bekle=setTimeout(()=>{bekle=0;tara()},80)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 new MutationObserver(()=>{yaz();tara()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.tpAns={ac,kapat,N,dugme:btn};
-window.tpAnsAra=L=>Object.keys(N).filter(i=>!N[i].n&&!N[i].kart).map(i=>({t:N[i].t[L],alt:N[i].t.en+' '+N[i].t.tr,k:S[L].ac,x:N[i].x[L],n:null,go:()=>ac('madde',i)}));
+window.tpAnsAra=L=>Object.keys(N).filter(i=>!N[i].n&&!N[i].kart).map(i=>({t:N[i].t[L],alt:N[i].t.en+' '+N[i].t.tr+' '+(N[i].t.es||''),k:S[L].ac,x:N[i].x[L],n:null,go:()=>ac('madde',i)}));
 if(window.tpAnsYer)window.tpAnsYer(btn);else if(yer)yer.before(btn);
 yaz();tara();
 })
