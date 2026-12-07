@@ -3,6 +3,7 @@ import json,re,os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from ansik import ART
 from ent_data import ENT
+from ansik_ek import EK
 import es_tm
 LS=('en','tr','es')
 def kur(veri):
@@ -13,7 +14,7 @@ def kur(veri):
         for s in names:
             if len(s)>2: AL[L].setdefault(s.lower(),i)
     for a in ART:
-        N[a['id']]=dict(k=a['k'],t=dict(a['t'],es=es_tm.tr(a['t']['en'])),x=dict({L:[a['x'][L]] for L in ('en','tr')},es=[es_tm.tr(a['x']['en'])]),d=dict(en='',tr='',es=''))
+        N[a['id']]=dict(k=a['k'],t=dict(a['t'],es=es_tm.tr(a['t']['en'])),x=dict({L:[a['x'][L]]+[p[j] for p in a.get('xx',[])] for j,L in ((0,'en'),(1,'tr'))},es=[es_tm.tr(a['x']['en'])]+[p[2] for p in a.get('xx',[])]),d=dict(en='',tr='',es=''))
         for L in ('en','tr'): al(a['id'],L,a['a'][L])
         al(a['id'],'es',[es_tm.tr(x) for x in a['a']['en']])
         rel+=[(a['id'],j) for j in a['rel']]+[(a['id'],'b%d'%n) for n in a['nums']]
@@ -25,7 +26,7 @@ def kur(veri):
             continue
         x={};t={};d={}
         for L in LS:
-            c=V['E'][k][L] if L=='es' else v[L];t[L]=c['t'];d[L]=c['r'];x[L]=[c['s'],c['e'],c['p']];al(k,L,V['E'][k]['a']['es'] if L=='es' else v['a'][L])
+            c=V['E'][k][L] if L=='es' else v[L];t[L]=c['t'];d[L]=c['r'];x[L]=[c['s'],c['e'],c['p']]+[p[LS.index(L)] for p in EK.get(k,[])];al(k,L,V['E'][k]['a']['es'] if L=='es' else v['a'][L])
         N[k]=dict(k=KIND.get(k,'person'),t=t,x=x,d=d,kart=1)
     kisa=lambda s:s.split(' (')[0].strip()
     say={}
