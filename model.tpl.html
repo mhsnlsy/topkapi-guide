@@ -56,7 +56,7 @@ button:focus-visible,#ara:focus-visible,.pin:focus-visible{outline:2px solid var
 #entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
 @media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}
 #vin{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,rgba(255,255,255,0) 52%,rgba(18,30,48,.20) 100%),linear-gradient(180deg,rgba(255,244,222,.10),rgba(255,244,222,0) 35%)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}}:root[data-theme=dark] #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}
-.okn{color:#2f7d4f;font-weight:600}.okb{margin-left:8px;font-size:11px;letter-spacing:0;text-transform:none;background:rgba(47,125,79,.15);border-radius:999px;padding:1px 9px}.pin.okp::before{content:'✓ ';color:#2f7d4f;font-weight:700}
+.okn{color:#3f9a63;font-weight:600}h2.okd::after{content:attr(data-okt);margin-left:8px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#3f9a63;background:rgba(63,154,99,.18);border-radius:999px;padding:1px 9px;white-space:nowrap}.pin.okp::before{content:'✓ ';color:#2f7d4f;font-weight:700}
 </style>
 <div id="app"></div><div id="vin"></div><div id="pins"></div>
 <div id="top"><input id="ara" type="search">
@@ -424,16 +424,14 @@ if(sec===o){duvar=0xd9663f;kur=0xb04a2a;op=1}
 for(const k in m){m[k].transparent=op<1;m[k].opacity=op;m[k].depthWrite=op===1;m[k].needsUpdate=true}m.duvar.color.setHex(duvar);if(m.tas){m.tas.color.setHex(duvar===0xf8f1e3?0xeeeae0:duvar);m.koyu.color.setHex(kur===0x97a1ab?0x7b8592:kur)}{const RK=kur===0x97a1ab?0xa2acb6:kur;m.kursun.color.setHex(kur);m.kiremit.color.setHex(RK);m.kubbe.color.setHex(RK)}m.hat.transparent=true;m.hat.opacity=.30*op;m.hat.depthWrite=false;
 o.g.traverse(c=>{if(c.isMesh)c.castShadow=op===1})})}
 let mini=true,hg=false,ag=false;
-// ---- read marks: a card counts as read once it has been open on screen for 10 s ----
-let OKU=new Set();try{OKU=new Set(JSON.parse(localStorage.getItem('tpOku')||'[]'))}catch(e){}
+// ---- read marks: each section counts as read after 10 s on screen; the card after all its sections (kay/okuma.js) ----
 const kartAnahtar=()=>sec?'B'+(sec.no||sec.ad):hg?'HG':ag?ag:null;
-function pinOku(){pins.forEach(([b,o])=>b.classList.toggle('okp',!!(o&&o.mer&&OKU.has('B'+(o.no||o.ad)))))}
-function okuIsaret(){const p=$('panel'),k=kartAnahtar();p.querySelectorAll('.okn').forEach(e=>e.remove());
- if(k&&OKU.has(k)){const h=p.querySelector('h2');if(h)h.insertAdjacentHTML('beforeend','<span class="okn okb">✓ '+Tt('oku')+'</span>')}
- [['gbtn','GN'],['bcbtn','BC'],['hbtn','HG']].forEach(([i,a])=>{const b=$(i);if(b&&OKU.has(a))b.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>')});
- p.querySelectorAll('[data-av]').forEach(b=>{if(OKU.has(b.dataset.av))b.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>')})}
-const okSay={};setInterval(()=>{const k=kartAnahtar();if(!k||OKU.has(k)||$('panel').hidden||!$('hos').hidden||document.hidden||(innerWidth<=900&&mini))return;
- okSay[k]=(okSay[k]||0)+1;if(okSay[k]>=10){try{JSON.parse(localStorage.getItem('tpOku')||'[]').forEach(x=>OKU.add(x))}catch(e){}OKU.add(k);try{localStorage.setItem('tpOku',JSON.stringify([...OKU]))}catch(e){}okuIsaret();pinOku()}},1000);
+const okHas=k=>!!(window.tpOku&&tpOku.has(k));
+function pinOku(){pins.forEach(([b,o])=>b.classList.toggle('okp',!!(o&&o.mer&&okHas('B'+(o.no||o.ad)))))}
+function okuIsaret(){const p=$('panel'),ek=b=>b.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>');
+ [['gbtn','GN'],['bcbtn','BC'],['hbtn','HG']].forEach(([i,a])=>{const b=$(i);if(b&&!b.querySelector('.okn')&&okHas(a))ek(b)});
+ p.querySelectorAll('[data-av]').forEach(b=>{if(!b.querySelector('.okn')&&okHas(b.dataset.av))ek(b)});if(window.tpOku)tpOku.yenile()}
+window.tpOkuCfg={kok:()=>$('panel'),anahtar:kartAnahtar,bolumler:r=>[...r.querySelectorAll('h2')].slice(1),gorunum:()=>{const r=$('panel').getBoundingClientRect();return[Math.max(0,r.top),Math.min(innerHeight,r.bottom)]},etkin:()=>!$('panel').hidden&&$('hos').hidden&&!(innerWidth<=900&&mini),dil:()=>L,degisti:()=>{okuIsaret();pinOku()}};
 function kartBar(){const p=$('panel'),b=document.createElement('div');b.className='bar';p.classList.toggle('mini',mini&&!!(sec||hg||ag));
 if(sec||hg||ag){const g=document.createElement('button');g.className='genis';const yaz=()=>{g.textContent=mini?Tt('more'):Tt('less');g.setAttribute('aria-expanded',!mini)};yaz();g.onclick=()=>{mini=!mini;p.classList.toggle('mini',mini);p.scrollTop=0;yaz()};b.appendChild(g)}
 const x=document.createElement('button');x.className='kapat';x.textContent='✕';x.setAttribute('aria-label',Tt('close'));x.onclick=kartKapat;b.appendChild(x);p.prepend(b)}

@@ -35,7 +35,7 @@ details{margin-top:18px;font-size:13.5px}details p{padding-left:1.6em;text-inden
 #entp{box-sizing:border-box;position:fixed;z-index:60;background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 36px 12px 14px;font-size:13px;line-height:1.45;max-height:60vh;overflow:auto;-webkit-backdrop-filter:blur(6px)}
 #entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
 @media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}
-.okn{color:#2f7d4f;font-weight:600}.okb{margin-left:8px;font-size:11px;text-transform:none;background:rgba(47,125,79,.15);border-radius:999px;padding:1px 9px}#liste button.okp .ad::after{content:' ✓';color:#2f7d4f;font-weight:700}</style>
+.okn{color:#3f9a63;font-weight:600}h2.okd::after{content:attr(data-okt);margin-left:8px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#3f9a63;background:rgba(63,154,99,.18);border-radius:999px;padding:1px 9px;white-space:nowrap}#liste button.okp .ad::after{content:' ✓';color:#3f9a63;font-weight:700}</style>
 <div class="w">
 <div class="hd"><h1 data-i="h1"></h1><button id="dil" aria-label="Language / Dil"></button></div>
 <p class="mut" data-i="intro"></p>
@@ -127,15 +127,12 @@ if(innerWidth>900){const r=el.getBoundingClientRect(),w=Math.min(340,innerWidth-
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.ent');if(s){e.preventDefault();e.stopPropagation();entAc(s);return}if(!e.target.closest('#entp'))entKapat()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')entKapat();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ent')){e.preventDefault();entAc(e.target)}});
 
-// ---- read marks (same storage as the 3D page): a card counts as read after 10 s on screen ----
-let OKU=new Set();const okYukle=()=>{try{JSON.parse(localStorage.getItem('tpOku')||'[]').forEach(k=>OKU.add(k))}catch(e){}};okYukle();
+// ---- read marks: each section counts as read after 10 s on screen; the card after all its sections (kay/okuma.js) ----
 const okAnk=()=>secili==='h'?'HG':typeof secili==='number'?'B'+secili:null;
-function okuIsaret(){const el=$('detay'),k=okAnk();el.querySelectorAll('.okn').forEach(e=>e.remove());
- if(k&&OKU.has(k)){const m=el.querySelector('.mut');if(m)m.insertAdjacentHTML('beforeend','<span class="okn okb">✓ '+T('oku')+'</span>')}
- const hb=el.querySelector('[data-h]');if(hb&&OKU.has('HG'))hb.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>');
- document.querySelectorAll('#liste button').forEach(b=>b.classList.toggle('okp',OKU.has('B'+b.dataset.n)))}
-const okSay={};setInterval(()=>{const k=okAnk();if(!k||OKU.has(k)||document.hidden)return;const r=$('detay').getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return;
- okSay[k]=(okSay[k]||0)+1;if(okSay[k]>=10){okYukle();OKU.add(k);try{localStorage.setItem('tpOku',JSON.stringify([...OKU]))}catch(e){}okuIsaret()}},1000);
+function okuIsaret(){const el=$('detay'),has=k=>!!(window.tpOku&&tpOku.has(k));
+ const hb=el.querySelector('[data-h]');if(hb&&!hb.querySelector('.okn')&&has('HG'))hb.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>');
+ document.querySelectorAll('#liste button').forEach(b=>b.classList.toggle('okp',has('B'+b.dataset.n)));if(window.tpOku)tpOku.yenile()}
+window.tpOkuCfg={kok:()=>$('detay'),anahtar:okAnk,bolumler:r=>[...r.querySelectorAll('h2')],gorunum:()=>[0,innerHeight],etkin:()=>true,dil:()=>L,degisti:okuIsaret};
 function detay(){detay0();ent($('detay'));okuIsaret()}
 function detay0(){const d=D.find(d=>d.n===secili),el=$('detay');
 if(secili==='h'){const g=HGD.HG[L];el.innerHTML=`<p style="margin:0 0 8px"><button data-o="1">${T('ov')}</button></p><div class="mut">${T('hb')}</div><h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('');el.querySelector('[data-o]').onclick=()=>sec(0,'sira');return}

@@ -29,6 +29,7 @@ _man_=_J.load(open(_man)) if os.path.exists(_man) else {}
 _yer={k:v for k,v in yer('veri.json').items() if k in _man_}
 _ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+','+_J.dumps(_sira(),ensure_ascii=False).replace('</','<\\/')+','+_J.dumps(_yer,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+')</script>'
 _ses+='<script>'+open('kay/ansik.js').read()+'('+_g+')</script>'
+_ses+='<script>'+open('kay/okuma.js').read()+'</script>'
 t+=_ses
 open('model.html','w').write(t)
 _d=open('dizin.html').read()+_ses
