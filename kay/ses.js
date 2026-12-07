@@ -1,14 +1,21 @@
-// Narration player (prerecorded English audio). A "Listen" button on every card that has a file,
+// Narration player (prerecorded English and Spanish audio; the file list for each language is its own manifest). A "Listen" button on every card that has a file,
 // a floating button with the whole list, and a player bar that keeps playing while you look around.
-(function(M,SIRA,YER){
-if(!M||!Object.keys(M).length)return;
+(function(M0,SIRA,YER,MES){
+if(!M0||!Object.keys(M0).length)return;
+MES=MES||{};let M=M0;
 const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false,metin=true,isaretli=null,sonMetin=null,zorla=null,sonKart=false,acik=true;
 let P={};try{P=JSON.parse(localStorage.getItem('tpDinle')||'{}')}catch(e){}
 try{const v=+localStorage.getItem('tpHiz');if(HIZ.includes(v))hiz=v;metin=localStorage.getItem('tpMetin')!=='0'}catch(e){}
-const tr=()=>document.documentElement.lang==='tr';
-const ANAHTAR=SIRA.filter(k=>M[k]).concat(Object.keys(M).filter(k=>!SIRA.includes(k)));
-const KF={};ANAHTAR.forEach(k=>{KF[M[k]]=KF[M[k]]||k});
-const baslik=k=>{const p=k.split('|');return p[0]==='I'?p[2]:p[1]};
+const lg=()=>{const l=document.documentElement.lang;return l==='tr'?'tr':l==='es'?'es':'en'};
+const tr=()=>lg()==='tr',t3=(t,e,s)=>{const l=lg();return l==='tr'?t:l==='es'?s:e};
+// the Spanish text/title of a card (keys stay the English headings in every language)
+const gos=(k,l)=>{const y=YER[k];return l==='es'&&y&&y.es?y.es:null};
+const dkey=k=>{const e=gos(k,lg());if(!e)return k;const p=k.split('|');return p[0]==='I'?'I|'+e.g+'|'+e.t:p[0]+'|'+e.t};
+let ANAHTAR=[],KF={},LK={},cur='';
+function setLang(){const l=lg();if(l===cur)return;cur=l;if(typeof aktif!=='undefined'&&aktif){au.pause();aktif=null}
+ M=l==='es'?MES:M0;ANAHTAR=SIRA.filter(k=>M[k]).concat(Object.keys(M).filter(k=>!SIRA.includes(k)));KF={};ANAHTAR.forEach(k=>{KF[M[k]]=KF[M[k]]||k});LK={};ANAHTAR.forEach(k=>{LK[dkey(k)]=k});kuyruk=[]}
+const baslik=k=>{const e=gos(k,lg());if(e)return e.t;const p=k.split('|');return p[0]==='I'?p[2]:p[1]};
+const grupD=k=>{const e=gos(k,lg());return e&&k[0]==='I'?e.g:grup(k)};
 const grup=k=>{const p=k.split('|');return p[0]==='I'?p[1]:p[0]};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const st=document.createElement('style');
@@ -40,7 +47,7 @@ function yerlestir(){for(const e of[ana,bar,liste]){if(ust){e.style.top=Math.rou
  liste.style.maxHeight=Math.max(220,innerHeight-(ust?alt()+20:24))+'px'}
 if(ust&&window.ResizeObserver)new ResizeObserver(yerlestir).observe(ust);else document.body.style.paddingBottom='72px';
 addEventListener('resize',yerlestir);
-function hizSec(){const s=document.createElement('select');s.setAttribute('aria-label',tr()?'Oynatma hızı':'Playback speed');HIZ.forEach(v=>s.add(new Option(v+'×',v,false,v===hiz)));
+function hizSec(){const s=document.createElement('select');s.setAttribute('aria-label',t3('Oynatma hızı','Playback speed','Velocidad de reproducción'));HIZ.forEach(v=>s.add(new Option(v+'×',v,false,v===hiz)));
  s.onchange=()=>{hiz=+s.value;au.defaultPlaybackRate=au.playbackRate=hiz;try{localStorage.setItem('tpHiz',hiz)}catch(e){}document.querySelectorAll('.ses select,#sesBar select').forEach(x=>x.value=hiz)};return s}
 // listening progress: >=10 s heard -> "Resume m:ss"; >=90 % heard -> "Listened"
 const kay=()=>{try{localStorage.setItem('tpDinle',JSON.stringify(P))}catch(e){}};
@@ -55,34 +62,34 @@ function cal(f){if(aktif===f&&!au.paused)return au.pause();
  au.defaultPlaybackRate=au.playbackRate=hiz;au.play().catch(()=>{hata=true;yenile()});yenile()}
 const adim=n=>{const f=kuyruk[kuyruk.indexOf(aktif)+n];if(f)cal(f)};
 function durdur(){au.pause();aktif=null;yenile()}
-const etiket=f=>{if(f===aktif&&!au.paused)return tr()?'❚❚ Duraklat':'❚❚ Pause';const e=P[f];
- if(e&&e.k)return tr()?'✓ Dinlendi':'✓ Listened';if(e&&e.p>=10)return(tr()?'▶ Devam et ':'▶ Resume ')+dk(e.p);return tr()?'▶ Dinle':'▶ Listen'};
+const etiket=f=>{if(f===aktif&&!au.paused)return t3('❚❚ Duraklat','❚❚ Pause','❚❚ Pausar');const e=P[f];
+ if(e&&e.k)return t3('✓ Dinlendi','✓ Listened','✓ Escuchado');if(e&&e.p>=10)return t3('▶ Devam et ','▶ Resume ','▶ Reanudar ')+dk(e.p);return t3('▶ Dinle','▶ Listen','▶ Escuchar')};
 const bitti=f=>{const e=P[f];return!!(e&&e.k&&!(f===aktif&&!au.paused))};
 // mark the place being narrated on the model / plan
 function isaretle(){if(aktif===isaretli)return;isaretli=aktif;if(window.tpVurgu)window.tpVurgu(aktif?(YER[KF[aktif]]||{n:[]}).n:[])}
 // is the narrated text already readable in an open card? then the player stays small
 function kartta(){return[...document.querySelectorAll('.ses button')].some(b=>{if(b.dataset.f!==aktif||b.closest('.mini')||!b.getClientRects().length)return false;
  const r=(b.closest('#panel,#detay,#entp')||b).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})}
-function yenile(){isaretle();document.querySelectorAll('.ses button').forEach(b=>{b.textContent='🎧 '+etiket(b.dataset.f);b.classList.toggle('bitti',bitti(b.dataset.f))});
- ana.textContent=tr()?'🎧 Sesli rehber':'🎧 Audio guide';ana.hidden=!!aktif||!liste.hidden;bar.hidden=!aktif||!liste.hidden;
+function yenile(){setLang();isaretle();document.querySelectorAll('.ses button').forEach(b=>{b.textContent='🎧 '+etiket(b.dataset.f);b.classList.toggle('bitti',bitti(b.dataset.f))});
+ ana.textContent=t3('🎧 Sesli rehber','🎧 Audio guide','🎧 Audioguía');ana.hidden=!!aktif||!liste.hidden||!ANAHTAR.length;bar.hidden=!aktif||!liste.hidden;
  if(aktif){const i=kuyruk.indexOf(aktif),k=KF[aktif];
   const eski=bar.querySelector('.mt'),kaydir=eski&&sonMetin===aktif?eski.scrollTop:0;if(sonMetin!==aktif)zorla=null;sonMetin=aktif;
   const kart=kartta();if(kart!==sonKart)zorla=null;sonKart=kart;acik=zorla!==null?zorla:metin&&!kart;
-  const ad=hata?(tr()?'Ses yüklenemedi':'Audio unavailable'):esc((k[0]==='I'&&acik?grup(k).split(':')[0]+' · ':'')+baslik(k));
+  const ad=hata?t3('Ses yüklenemedi','Audio unavailable','Audio no disponible'):esc((k[0]==='I'&&acik?grupD(k).split(':')[0]+' · ':'')+baslik(k));
   const baslikD=`<button class="ad" data-a="mt" aria-expanded="${acik}"><span role="status">${ad}</span></button>`;
-  const oy=`<button data-a="oy" class="oy">${au.paused?'▶':'❚❚'}</button>`,kapat=`<button data-a="x" class="x" aria-label="${tr()?'Kapat':'Close'}">✕</button>`;
-  const katla=`<button data-a="mt" class="katla">${acik?(tr()?'▴ Küçült':'▴ Collapse'):(tr()?'▾ Metin':'▾ Text')}</button>`;
+  const oy=`<button data-a="oy" class="oy">${au.paused?'▶':'❚❚'}</button>`,kapat=`<button data-a="x" class="x" aria-label="${t3('Kapat','Close','Cerrar')}">✕</button>`;
+  const katla=`<button data-a="mt" class="katla">${acik?t3('▴ Küçült','▴ Collapse','▴ Contraer'):t3('▾ Metin','▾ Text','▾ Texto')}</button>`;
   bar.classList.toggle('kucuk',!acik);
   bar.innerHTML=!acik?`<div class="al">${oy}${baslikD}${katla}${kapat}</div>`
-   :`${baslikD}<div class="al"><button data-a="on" aria-label="${tr()?'Önceki':'Previous'}" ${i<1?'disabled':''}>⏮</button>${oy}<button data-a="so" aria-label="${tr()?'Sonraki':'Next'}" ${i<0||i>=kuyruk.length-1?'disabled':''}>⏭</button><button data-a="li">☰ ${tr()?'Bölümler':'Chapters'}</button>${kapat}</div><div class="al alt">${katla}</div>`;
-  if(acik){const d=document.createElement('div');d.className='mt';d.lang='en';d.innerHTML=(YER[k]?YER[k].x:[]).map(p=>'<p>'+esc(p.replace(/<[^>]*>/g,''))+'</p>').join('');bar.appendChild(d);d.scrollTop=kaydir;
+   :`${baslikD}<div class="al"><button data-a="on" aria-label="${t3('Önceki','Previous','Anterior')}" ${i<1?'disabled':''}>⏮</button>${oy}<button data-a="so" aria-label="${t3('Sonraki','Next','Siguiente')}" ${i<0||i>=kuyruk.length-1?'disabled':''}>⏭</button><button data-a="li">☰ ${t3('Bölümler','Chapters','Capítulos')}</button>${kapat}</div><div class="al alt">${katla}</div>`;
+  if(acik){const d=document.createElement('div');d.className='mt';d.lang=lg();d.innerHTML=(()=>{const y=YER[k],e=gos(k,lg());return y?(e?e.x:y.x):[]})().map(p=>'<p>'+esc(p.replace(/<[^>]*>/g,''))+'</p>').join('');bar.appendChild(d);d.scrollTop=kaydir;
    bar.querySelector('.alt').prepend(hizSec())}
-  bar.querySelector('.oy').setAttribute('aria-label',au.paused?'Play':'Pause')}
+  bar.querySelector('.oy').setAttribute('aria-label',au.paused?t3('Oynat','Play','Reproducir'):t3('Duraklat','Pause','Pausar'))}
  yerlestir()}
-function listeAc(){const t=tr();let h=`<div class="ust"><b>${t?'Sesli anlatım (İngilizce)':'Audio guide'}</b><button data-a="kapat">✕ ${t?'Kapat':'Close'}</button></div><p style="margin:2px 4px 4px;font-size:12px;opacity:.75">${t?'✓ dinlendi · ↻ kaldığın yerden devam':'✓ listened · ↻ resume where you left off'}</p>`,son=null;
+function listeAc(){setLang();let h=`<div class="ust"><b>${t3('Sesli anlatım (İngilizce)','Audio guide','Audioguía (español)')}</b><button data-a="kapat">✕ ${t3('Kapat','Close','Cerrar')}</button></div><p style="margin:2px 4px 4px;font-size:12px;opacity:.75">${t3('✓ dinlendi · ↻ kaldığın yerden devam','✓ listened · ↻ resume where you left off','✓ escuchado · ↻ continuar donde lo dejaste')}</p>`,son=null;
  const no=k=>{const N=window.tpAns&&window.tpAns.N,i=N&&Object.keys(N).find(i=>N[i].n&&N[i].t.en===k.slice(2));return i?N[i].n:999};
  const S=ANAHTAR.filter(k=>k[0]==='I').concat(ANAHTAR.filter(k=>k[0]==='B').sort((a,b)=>no(a)-no(b)),ANAHTAR.filter(k=>k[0]==='E'));
- S.forEach(k=>{const g=grup(k);if(g!==son){son=g;h+=`<h4>${esc(g==='B'?(t?'Yapılar':'Buildings'):g==='E'?(t?'Kişiler ve kavramlar':'People and terms'):g)}</h4>`}
+ S.forEach(k=>{const g=grup(k);if(g!==son){son=g;h+=`<h4>${esc(g==='B'?t3('Yapılar','Buildings','Edificios'):g==='E'?t3('Kişiler ve kavramlar','People and terms','Personas y términos'):grupD(k))}</h4>`}
   const e=P[M[k]],mk=e&&e.k?'✓':e&&e.p>=10?'↻':'▶';h+=`<button data-f="${M[k]}" aria-current="${M[k]===aktif}">${mk} ${esc(baslik(k))}${e&&!e.k&&e.p>=10?' · '+dk(e.p):''}</button>`});
  liste.innerHTML=h;liste.hidden=false;yenile();liste.scrollTop=0}
 ana.onclick=listeAc;
@@ -92,9 +99,9 @@ au.onplay=yenile;au.onpause=()=>{ilerle(true);yenile()};au.ontimeupdate=()=>iler
 function cubuk(f,bas){const d=document.createElement('div');d.className='ses'+(bas?' bas':'');
  const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent='🎧 '+etiket(f);b.classList.toggle('bitti',bitti(f));b.onclick=e=>{e.stopPropagation();cal(f)};
  d.append(b);return d}
-function tara(){for(const id of['panel','detay','entp']){const kok=document.getElementById(id);if(!kok||kok.hidden)continue;
+function tara(){setLang();for(const id of['panel','detay','entp']){const kok=document.getElementById(id);if(!kok||kok.hidden)continue;
   const bas=kok.querySelector('h1,h3,h4');if(!bas)continue;const t=bas.textContent.trim(),hedef=[];
-  if(id==='entp')hedef.push([M['E|'+t],bas]);else{hedef.push([M['B|'+t]||M['B|'+t.replace(/^\d+\.\s*/,'')],bas]);kok.querySelectorAll('h2').forEach(h=>hedef.push([M['I|'+t+'|'+h.textContent.trim()],h]))}
+  if(id==='entp')hedef.push([M[LK['E|'+t]],bas]);else{hedef.push([M[LK['B|'+t]]||M[LK['B|'+t.replace(/^\d+\.\s*/,'')]],bas]);kok.querySelectorAll('h2').forEach(h=>hedef.push([M[LK['I|'+t+'|'+h.textContent.trim()]],h]))}
   // in the 3D card the button for the building sits under the date line, so it also shows while collapsed
   for(let[f,h]of hedef){const ana_=h===bas;if(ana_&&id!=='entp')h=kok.querySelector('.donem')||h;
    const n=h.nextElementSibling,eski=n&&n.classList.contains('ses')?n:null;

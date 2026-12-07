@@ -6,8 +6,8 @@
  const A=window.TPAUD||{files:[],mb:0};
  const ok=!!(navigator.serviceWorker&&window.caches&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)));
  let reg=null;
- const lang=()=>document.documentElement.lang==='tr'?'tr':'en';
- const X={en:{off:'Offline — saved content still works.',on:'Back online.'},tr:{off:'Çevrimdışı — kayıtlı içerik çalışmaya devam eder.',on:'Yeniden çevrimiçi.'}};
+ const lang=()=>{const l=document.documentElement.lang;return l==='tr'||l==='es'?l:'en'};
+ const X={en:{off:'Offline — saved content still works.',on:'Back online.'},tr:{off:'Çevrimdışı — kayıtlı içerik çalışmaya devam eder.',on:'Yeniden çevrimiçi.'},es:{off:'Sin conexión: el contenido guardado sigue funcionando.',on:'De nuevo en línea.'}};
  if(ok){reg=navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>null)}
  const url=n=>new URL('/audio/'+n,location.origin).href;
  async function status(){

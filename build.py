@@ -27,12 +27,14 @@ def _sira():  # natural reading order of the narrated cards
     return k+['B|'+n for n in v['BAN'].values()]+['B|'+d['aE'] for d in v['D']]+['E|'+e['en']['t'] for e in v['E'].values()]
 from yer import yer
 _man_=_J.load(open(_man)) if os.path.exists(_man) else {}
-_yer={k:v for k,v in yer('veri.json').items() if k in _man_}
-_ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+','+_J.dumps(_sira(),ensure_ascii=False).replace('</','<\\/')+','+_J.dumps(_yer,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+')</script>'
+_manes=_man.replace('manifest.json','manifest-es.json')
+_mes_=_J.load(open(_manes)) if os.path.exists(_manes) and _J.load(open('veri.json')).get('ES')==1 else {}
+_yer={k:v for k,v in yer('veri.json').items() if k in _man_ or k in _mes_}
+_ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+','+_J.dumps(_sira(),ensure_ascii=False).replace('</','<\\/')+','+_J.dumps(_yer,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+','+_J.dumps(_mes_,ensure_ascii=False,separators=(',',':'))+')</script>'
 _ses+='<script>'+open('kay/ansik.js').read()+'('+_g+')</script>'
 _ses+='<script>'+open('kay/okuma.js').read()+'</script>'
 # comfort settings and offline mode (both pages); the settings card only on the 3D page
-_aud=sorted(_man_.values()) if _man_ else []
+_aud=sorted(set(_man_.values())|set(_mes_.values())) if _man_ else []
 _mb=round(sum(os.path.getsize('worker/public/audio/'+f) for f in _aud if os.path.exists('worker/public/audio/'+f))/1048576)
 _ses+='<script>window.TPAUD='+_J.dumps({'files':_aud,'mb':_mb})+'</script>'
 _ses+='<script>'+open('kay/erisim.js').read()+'</script><script>'+open('kay/cevrimdisi.js').read()+'</script>'

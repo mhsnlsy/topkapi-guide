@@ -31,7 +31,7 @@ html.rm *,html.rm *::before,html.rm *::after{transition:none!important;animation
  function apply(){R.classList.toggle('t1',a.t===1);R.classList.toggle('t2',a.t===2);R.classList.toggle('hc',!!a.c);R.classList.toggle('rm',!!a.m);window.tpRM=!!a.m;
   try{localStorage.setItem('tpA',JSON.stringify(a))}catch(e){}window.dispatchEvent(new Event('resize'));setTimeout(fit,60)}
  addEventListener('resize',()=>{if(a.t)fit()});addEventListener('load',()=>setTimeout(fit,300));
- const X={en:{h:'Reading',ts:'Text size',n:'Normal',l:'Large',xl:'Extra large',hc:'High contrast',rm:'Reduce motion'},tr:{h:'Okuma',ts:'Yazı boyutu',n:'Normal',l:'Büyük',xl:'Çok büyük',hc:'Yüksek karşıtlık',rm:'Hareketi azalt'}};
+ const X={en:{h:'Reading',ts:'Text size',n:'Normal',l:'Large',xl:'Extra large',hc:'High contrast',rm:'Reduce motion'},tr:{h:'Okuma',ts:'Yazı boyutu',n:'Normal',l:'Büyük',xl:'Çok büyük',hc:'Yüksek karşıtlık',rm:'Hareketi azalt'},es:{h:'Lectura',ts:'Tamaño del texto',n:'Normal',l:'Grande',xl:'Muy grande',hc:'Alto contraste',rm:'Reducir movimiento'}};
  const tx=k=>(X[R.lang]||X.en)[k];
  window.tpEris={get:()=>Object.assign({},a),set:(k,v)=>{a[k]=v;apply();all.forEach(f=>f())},tx,
   build(el){const draw=()=>{const g=(k)=>`<button data-k="${k}" aria-pressed="${k==='t0'?a.t===0:k==='t1'?a.t===1:k==='t2'?a.t===2:k==='c'?!!a.c:!!a.m}">`;
