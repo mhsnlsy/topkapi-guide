@@ -66,8 +66,8 @@ with sync_playwright() as p:
             assert g.evaluate("document.querySelectorAll('.bg.oku').length") == 1 and 'Circumcision' in g.inner_text('#sesBar .ad')
         else:
             g.evaluate("document.querySelector('#sesBar [data-a=x]').click()"); g.click('#sesAna')
-            g.locator('#sesListe button', has_text='The Baghdad Pavilion').click(); g.wait_for_timeout(2500)
-            assert 'Baghdad Pavilion' in g.inner_text('#pins')
+            g.locator('#sesListe button', has_text='The Baghdad Pavilion').click()
+            g.wait_for_function("document.querySelector('#pins').innerText.includes('Baghdad Pavilion')", timeout=15000)  # the camera flight is slow on CI
         assert g.evaluate('document.documentElement.scrollWidth') <= 400
         g.screenshot(path=f'/tmp/text-{page}.png')
         g.click('#sesBar .oy'); g.wait_for_timeout(200); assert g.inner_text('#sesBar .oy') == '▶'
