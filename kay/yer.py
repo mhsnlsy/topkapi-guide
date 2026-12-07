@@ -1,7 +1,7 @@
 # Text and place of every narratable card: key -> {x:[paragraphs], n:[plan numbers to highlight]}
 import json
 def R(a,b): return list(range(a,b+1))
-AVLU={'BC':['k%d'%k for k in R(29,34)],'AV':R(1,25),'TC':R(26,48),'FC':R(49,58),'HG':R(59,114),'GN':[]}
+AVLU={'BC':['k%d'%k for k in R(29,34)],'AV':R(1,25),'TC':R(26,48),'FC':R(49,58),'HG':R(59,114),'GN':[],'CN':[]}
 # sections that talk about particular buildings (English headings); others highlight their whole courtyard
 BOLUM={
  'BC':{'The Imperial Gate':['k29'],'Hagia Irene':['k30'],'The Mint and the service buildings':['k31','k33','k34']},

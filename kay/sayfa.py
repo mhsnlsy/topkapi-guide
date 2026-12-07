@@ -29,8 +29,12 @@ from avlu34_giris import TC,FC
 from genel_giris import GN
 from avlu1_giris import BC
 from ent_data import ENT
+import guncel
+CN=guncel.CN
+guncel.uygula(GN,BC,AV,HG)
 EDATA={k:dict(a=v["a"],en=v["en"],tr=v["tr"]) for k,v in ENT.items()}
 from ek_metin import M as EKM
+for _n,_l in guncel.EK.items(): EKM[_n]=list(EKM.get(_n,[]))+_l
 from adlar_en import N as NE,SEKE,ETE,BAN
 P_=json.load(open('pano.json'));used=set();pano={}
 for no,(ad,keys) in PANO.items():
@@ -71,15 +75,16 @@ print('numara',len(D),'koordinatlı',len(D),'kayıtlı',sum(1 for d in D if d['b
 from yazim import hepsi
 for d in D:
     for k in ('tE','bE','cE'): d[k]=hepsi(d[k])
-for g in (HG,AV,TC,FC,GN,BC): g['en']=hepsi(g['en'])
+for g in (HG,AV,TC,FC,GN,BC,CN): g['en']=hepsi(g['en'])
 for v in EDATA.values(): v['en']=hepsi(v['en'])
 BAE=hepsi(BAE)
 # ---- Spanish (translation memory in kay/es/, see es_tm.py) ----
-import es_tm
+import es_tm,yazim
+es_tm.TM.update({es_tm.H(yazim.yaz(k)):v for k,v in guncel.ES.items()})
 for d in D:
     d['aS']=es_tm.tr(d['aE']);d['sS']=es_tm.tr(d['sE']);d['tS']=es_tm.tr(d['tE'])
     for k in ('b','c'): d[k+'S']=[[es_tm.tr(x[0]),''] for x in d[k+'E']]
-for g in (HG,AV,TC,FC,GN,BC): g['es']=es_tm.deep(g['en'])
+for g in (HG,AV,TC,FC,GN,BC,CN): g['es']=es_tm.deep(g['en'])
 for v in EDATA.values():
     v['es']=es_tm.deep(v['en']);v['a']['es']=[es_tm.tr(s) for s in v['a']['en']]
 BAS={k:es_tm.deep(list(v)) for k,v in BAE.items()};BANS={k:es_tm.tr(v) for k,v in BAN.items()};ETS=[es_tm.tr(x) for x in ETE]
@@ -87,7 +92,7 @@ from ansik import ART as _ART
 for _a in _ART:
     es_tm.tr(_a['t']['en']);es_tm.tr(_a['x']['en']);[es_tm.tr(s) for s in _a['a']['en']]
 ES_OK=es_tm.report()
-t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(ES=int(ES_OK),HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS),ensure_ascii=False,separators=(',',':')))
+t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(ES=int(ES_OK),HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS),ensure_ascii=False,separators=(',',':')))
 open('../dizin.html','w').write(t)
 
-json.dump(dict(ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
