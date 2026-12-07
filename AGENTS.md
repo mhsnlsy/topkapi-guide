@@ -95,3 +95,6 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 - `kay/guncel.py` holds: the `CN` card (tile guide: İznik, Kütahya, dating by eye, where to look; opened by the 3D page's Tiles button, a "Tile guide" button in the general panel, and search on both pages), extra sections inserted into the AV, BC and HG intro cards (`uygula`), extra sentences for plan 6 and 22 (`EK`, merged into `ek_metin.M`), and the Spanish for all of it (`ES`, keyed by the English text, merged into the translation memory by `sayfa.py`).
 - Present-day facts (opening dates, object counts) change: re-check them against official sources before editing. Do not state which sections are open on a given day.
 - Settings has a Reset section (clears listened marks, all `tp*` localStorage keys and all caches; language kept). Tests: `tests/sifirla.py`, `tests/cini.py`.
+
+## Name popups (second batch)
+`kay/ent_ek.py` adds 34 more name/term cards (ENT2, EN+TR+ES, merged by `ent_data.py`); keys equal to an encyclopedia article id reuse that article's mind-map node, others need a `KIND` entry in `graf.py`. Popup labels per language are in `ELT` (`ent.js`). The mind map's centre node has a pulsing ring and an "i" to show it opens the entry. New cards are not narrated.

@@ -93,3 +93,6 @@ ENT={
  dict(t="Topkapı Dagger (Topkapı Hançeri)",r="Jewelled dagger · made in Istanbul, 1740s · Imperial Treasury",s="A gold dagger with three large emeralds on the hilt and a fourth on the pommel, which opens to show a small watch. The sheath is set with diamonds and enamel.",e="It was made as a gift from Mahmud I for Nadir Shah of Persia, but Nadir Shah was killed before it could be delivered, so it stayed in the palace.",p="Part of the palace's Imperial Treasury collection. The 1964 film “Topkapi”, about a plan to steal it from the palace, made it world famous.",el="Story",pl="At Topkapı"),
  dict(t="Topkapı Hançeri",r="Mücevherli hançer · İstanbul, 1740'lar · İmparatorluk Hazinesi",s="Kabzasında üç büyük zümrüt, kabzanın ucunda ise içinde küçük bir saat gizli dördüncü bir zümrüt bulunan altın hançerdir. Kını elmas ve mineyle süslüdür.",e="I. Mahmud'un İran Şahı Nadir Şah'a armağanı olarak yapıldı; ancak Nadir Şah teslimattan önce öldürüldüğü için hançer sarayda kaldı.",p="Sarayın İmparatorluk Hazinesi koleksiyonundadır. Saraydan çalınma planını anlatan 1964 tarihli “Topkapı” filmi onu dünyaca ünlü yaptı.",el="Hikâye",pl="Topkapı'da")),
 }
+
+import ent_ek
+ENT.update(ent_ek.ENT2)

@@ -18,7 +18,7 @@ def kur(veri):
         for L in ('en','tr'): al(a['id'],L,a['a'][L])
         al(a['id'],'es',[es_tm.tr(x) for x in a['a']['en']])
         rel+=[(a['id'],j) for j in a['rel']]+[(a['id'],'b%d'%n) for n in a['nums']]
-    KIND=dict(valide='person',kizlar='person',iznik='concept',kasikci='object',hancer='object')
+    KIND=dict(valide='person',kizlar='person',iznik='concept',kasikci='object',hancer='object',tanzimat='event',kutahya='place',kaaba='place',hagiasofya='place',tekfur='place')
     for k,v in ENT.items():
         if k in N:
             for L in ('en','tr'): al(k,L,v['a'][L])
