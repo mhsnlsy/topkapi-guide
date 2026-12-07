@@ -76,8 +76,8 @@ with sync_playwright() as p:
     # --- mobile
     ctx,pg,errs=page(b,400,800)
     ll=pg.evaluate("tpKon.toLatLon(544,274)");ctx.set_geolocation({'latitude':ll[0],'longitude':ll[1],'accuracy':8})
-    pg.click('#bKonum2');pg.wait_for_timeout(1500)
-    chk('location chip visible, toolbar button hidden on phone',pg.is_visible('#bKonum2') and not pg.is_visible('#bKonum'))
+    pg.evaluate('hosKapat()');pg.click('#bMenu');pg.click('#bKonum');pg.wait_for_timeout(1500)
+    chk('location button is inside the phone menu, not a chip',not pg.is_visible('#bKonum2'))
     box=pg.evaluate("(()=>{const r=document.getElementById('konDur').getBoundingClientRect();return [r.left,r.right,innerWidth,document.documentElement.scrollWidth]})()")
     chk('status pill fits 400 px',box[0]>=0 and box[1]<=box[2]+0.5 and box[3]==box[2],box)
     pg.screenshot(path='/tmp/k5.png');pg.click('#konYk');pg.wait_for_timeout(300);pg.screenshot(path='/tmp/k6.png')
