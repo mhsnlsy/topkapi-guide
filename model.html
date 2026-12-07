@@ -34,7 +34,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 #hosGo{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;width:100%;padding:10px 16px}
 #time .tlk{flex:0 0 auto;align-self:center;font-size:12px;color:var(--mut);padding:0 4px 0 6px;white-space:nowrap}
 @media(pointer:coarse){button{min-height:36px}.pin{padding:4px 10px;font-size:10px}.pin.n{padding:2px 6px;font-size:9px}}
-@media(max-width:900px){#gez{display:flex;position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(58px + env(safe-area-inset-top,0px));gap:6px;overflow-x:auto;z-index:2;scrollbar-width:none;padding:2px 0}#gez::-webkit-scrollbar{display:none}#gez button{flex:0 0 auto;white-space:nowrap;font-size:13px;box-shadow:0 1px 2px rgba(20,28,40,.14),0 3px 10px rgba(20,28,40,.1)}}
+@media(max-width:900px){#gez{display:flex;position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(58px + env(safe-area-inset-top,0px));gap:6px;overflow-x:auto;z-index:2;scrollbar-width:none;padding:2px 0}#gez::-webkit-scrollbar{display:none}#gez button{flex:0 0 auto;white-space:nowrap;font-size:11px;box-shadow:0 1px 2px rgba(20,28,40,.14),0 3px 10px rgba(20,28,40,.1)}}
 @media(max-width:640px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bBilgi):not(#bDil):not(#bMenu):not(#bKonum){display:none}#bYardim{order:5}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
 /* polish: depth, focus and motion; no blur filters so dragging stays cheap */
 :root{--sh:0 1px 2px rgba(20,28,40,.12),0 6px 18px rgba(20,28,40,.14)}
@@ -1305,7 +1305,7 @@ window.tpOku={has:k=>OKU.has(k),yenile};
  if(!saved){try{if(matchMedia('(prefers-contrast: more)').matches)a.c=1;if(matchMedia('(prefers-reduced-motion: reduce)').matches)a.m=1}catch(e){}}
  // selector, base size in px (the value the page uses today); phones that change the base are listed after the "@" rule
  const D3=!!document.getElementById('app');   // 3D page; otherwise the plan index
- const T=D3?[['body',14],['#panel h1',24],['#panel h2',11],['.w',12.5],['.k',12.5],['#bib',12.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#gez button',13],['#hos li',14],['.pin',9.5],['.pin.n',8],['#time small',11],['#time .tlk',12],
+ const T=D3?[['body',14],['#panel h1',24],['#panel h2',11],['.w',12.5],['.k',12.5],['#bib',12.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#gez button',11],['#hos li',14],['.pin',9.5],['.pin.n',8],['#time small',11],['#time .tlk',12],
   ['#konDur',13],['#konDur button',12],['#konYakin .r i',12],['#konYakin h4',11],['#rotBar',13],['#rotBar button',12.5],['#ayKart',13.5],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13]]
  :[['body',15],['h1',26],['h2',12],['h3',20],['.mut',13],['.at',12.5],['.et',11.5],['.uy',13.5],['.zum',12.5],['details',13.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13],['#aaP',13.5]];
  const sz=(k)=>T.map(([s,p])=>`html.${k} ${s}{font-size:calc(var(--ts)*${p}px)!important}`).join('');
