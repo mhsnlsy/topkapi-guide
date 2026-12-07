@@ -529,17 +529,18 @@ function dil(){document.documentElement.lang=L;donem=S[L].don;
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
 document.querySelectorAll('[data-sa]').forEach(e=>e.setAttribute('aria-label',Tt(e.dataset.sa)));document.querySelectorAll('[data-st]').forEach(e=>e.title=Tt(e.dataset.st));
 $('bSol').textContent='↺ '+Tt('left');$('bSag').textContent='↻ '+Tt('right');$('hos2').textContent=Tt(matchMedia('(pointer:coarse)').matches?'hos2m':'hos2d');$('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=Tt('other');$('bMenu').textContent=L==='en'?'☰ Menu':'☰ Menü';
-zamanKur();ARAMA.kapat();donemSec(yy);pinKur();if(window.tpKon)konDil()}
+zamanKur();ARAMA.kapat();donemSec(yy);pinKur();if(window.tpKon)konDil();if(window.tpRota)rtDil();if(window.tpAyDil)tpAyDil()}
 $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();
 /*KONUM*/
+/*ROTA*/
 // 60 fps at most; lower resolution while the camera moves, full resolution once it rests
 const PR=Math.min(devicePixelRatio,2),PRH=Math.min(PR,1.25);let prS=PR,imza='',oynadi=-1e9,onceki=0;
 // any camera change (animation, drag, or a direct kam() call) redraws and moves the labels at once
 function camDeg(){const y=cam.matrixWorld.elements.join()+cam.projectionMatrix.elements.join();if(y!==imza){imza=y;oynadi=performance.now();kirli=true;pinYer()}}
 addEventListener('visibilitychange',()=>{kirli=true});ren.domElement.addEventListener('webglcontextrestored',()=>{kirli=ren.shadowMap.needsUpdate=true});
 (function kare(t=0){requestAnimationFrame(kare);if(t&&t-onceki<15)return;const adim=onceki?Math.min(3,(t-onceki)/16.7):1;onceki=t;
-if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
+if(H1){{const ka=window.tpRM?1:.09;hed.lerp(H1.v,ka);uz+=(H1.u-uz)*ka}if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
 const pr=t-oynadi<250||(pt.size&&prS===PRH)?PRH:PR;if(pr!==prS){prS=pr;ren.setPixelRatio(pr);kirli=true}
 if(!kirli)return;kirli=false;pinYer();ren.render(sc,cam)})();
 </script>

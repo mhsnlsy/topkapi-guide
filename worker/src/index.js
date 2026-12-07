@@ -7,12 +7,21 @@ const cookieOf = (req, n) => (req.headers.get('Cookie') || '').split(/;\s*/).map
 const NO = lang => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Topkapı</title>
 <style>:root{--bg:#f6f1e7;--fg:#2b2620}@media(prefers-color-scheme:dark){:root{--bg:#1c1814;--fg:#efe7d8}}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif;text-align:center}div{max-width:320px;padding:16px}h1{font-size:20px}p{opacity:.75}</style></head>
 <body><div><h1>Topkapı Palace Guide</h1><p>${lang === 'tr' ? 'Bu bağlantı geçersiz veya süresi dolmuş. Lütfen yeni bir bağlantı isteyin.' : 'This link is invalid or has expired. Please ask for a new link.'}</p></div></body></html>`;
+const PUBLIC = {'/sw.js': 'text/javascript; charset=utf-8', '/manifest.webmanifest': 'application/manifest+json', '/icon-192.png': 'image/png', '/icon-512.png': 'image/png'};
 const html = (b, s) => new Response(b, {status: s, headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow'}});
 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), lang = (req.headers.get('Accept-Language') || '').startsWith('tr') ? 'tr' : 'en';
     if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n');
+    // not behind a link: they hold no guide content (offline helper, install files)
+    if (PUBLIC[url.pathname]) {
+      const a = await env.ASSETS.fetch(new Request(url, {method: 'GET'}));
+      if (a.status !== 200) return new Response('Not found', {status: 404});
+      const h = new Headers({'Content-Type': PUBLIC[url.pathname], 'Cache-Control': url.pathname === '/sw.js' ? 'no-cache' : 'public, max-age=86400', 'X-Robots-Tag': 'noindex, nofollow'});
+      if (url.pathname === '/sw.js') h.set('Service-Worker-Allowed', '/');
+      return new Response(a.body, {headers: h});
+    }
     const k = url.searchParams.get('k');
     if (k) {
       const c = await checkToken(env.LINK_SECRET, k);
@@ -20,7 +29,8 @@ export default {
       const age = Math.max(60, Math.floor(c.exp - Date.now() / 1000));
       return new Response(null, {status: 303, headers: {Location: url.pathname, 'Set-Cookie': `${COOKIE}=${k}; Max-Age=${age}; Path=/; HttpOnly; Secure; SameSite=Lax`, 'Cache-Control': 'no-store'}});
     }
-    if (!(await checkToken(env.LINK_SECRET, cookieOf(req, COOKIE)))) return html(NO(lang), 401);
+    const ck = await checkToken(env.LINK_SECRET, cookieOf(req, COOKIE));
+    if (!ck) return html(NO(lang), 401);
     // narration files; byte ranges are needed by iPhone Safari
     if (/^\/audio\/[0-9a-f]{16}\.mp3$/.test(url.pathname)) {
       const a = await env.ASSETS.fetch(new Request(url, {method: 'GET'}));
@@ -33,10 +43,16 @@ export default {
       if (from > to || from >= n) return new Response(null, {status: 416, headers: {'Content-Range': `bytes */${n}`}});
       return new Response(buf.slice(from, to + 1), {status: 206, headers: {...h, 'Content-Range': `bytes ${from}-${to}/${n}`, 'Content-Length': String(to - from + 1)}});
     }
+    // the 3D library is served from here so the pages also work offline
+    if (url.pathname === '/three.min.js') {
+      const a = await env.ASSETS.fetch(new Request(url, {method: 'GET'}));
+      if (a.status !== 200) return new Response('Not found', {status: 404});
+      return new Response(a.body, {headers: {'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex, nofollow'}});
+    }
     const path = url.pathname === '/' ? '/model.html' : url.pathname === '/dizin' ? '/dizin.html' : null;
     if (!path) return new Response('Not found', {status: 404});
     const r = await env.ASSETS.fetch(new Request(new URL(path, url), {method: 'GET'}));
-    const h = new Headers(r.headers); h.set('Cache-Control', 'private, no-store'); h.set('X-Robots-Tag', 'noindex, nofollow');
+    const h = new Headers(r.headers); h.set('Cache-Control', 'private, no-store'); h.set('X-Robots-Tag', 'noindex, nofollow'); h.set('X-Tp-Exp', String(ck.exp));
     return new Response(r.body, {status: r.status, headers: h});
   }
 };

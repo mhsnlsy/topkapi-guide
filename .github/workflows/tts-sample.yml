@@ -1,16 +1,30 @@
 name: Narration voice sample
-on: workflow_dispatch
+# Runs by hand, and once whenever the voice script changes. The samples are also saved in tts/samples/ so they can be played without opening the run.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tts/uret.py', '.github/workflows/tts-sample.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   sample:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tts/uret.py sample
+      - run: |
+          python3 tts/uret.py sample
+          python3 tts/uret.py sample es
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: voice-samples
           path: tts/out/*.mp3
+      - name: Save samples in the repository
+        run: |
+          mkdir -p tts/samples && cp tts/out/*.mp3 tts/samples/
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f tts/samples
+          git diff --cached --quiet || { git commit -m "Add narration voice samples"; git pull --rebase origin main && git push; }

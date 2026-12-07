@@ -8,7 +8,7 @@ with sync_playwright() as p:
         pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.route('**/three.min.js',lambda r:r.fulfill(body=three,content_type='application/javascript'))
         pg.route('http://x/',lambda r:r.fulfill(body=html,content_type='text/html'))
-        pg.goto('http://x/');pg.wait_for_timeout(2000)
+        pg.goto('http://x/');pg.wait_for_timeout(2000);pg.evaluate('hosKapat()')
         st=lambda:pg.evaluate("(()=>{const p=document.getElementById('panel'),r=p.getBoundingClientRect();return [p.hidden,!!sec,p.hidden?0:Math.round(r.height),p.hidden?0:Math.round(r.top),document.documentElement.scrollWidth]})()")
         sel=lambda:pg.evaluate("sec_(Y.find(o=>o.no===47),true)")
         print(w,h,'start',st())

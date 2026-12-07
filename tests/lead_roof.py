@@ -11,7 +11,7 @@ with sync_playwright() as p:
     page.route("**/three.min.js", lambda route: route.fulfill(body=three, content_type="application/javascript"))
     page.route("http://x/", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
     page.goto("http://x/")
-    page.wait_for_timeout(1800)
+    page.wait_for_timeout(1800); page.evaluate("hosKapat()")
 
     state = page.evaluate("""(() => {
       const o = Y.find(x => x.id === "cook-kitchen-service");

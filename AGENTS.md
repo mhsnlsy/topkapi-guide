@@ -69,3 +69,19 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 - Outside the palace (>~60 m beyond the plan) no dot is drawn; the pill says how far away the user is.
 - **The shipped calibration points are approximate public coordinates (rms ≈ 40 m) and the First Courtyard is schematic.** Replace them with points measured on site: open the 3D page with `?kal=1` at the palace, tap the building you stand next to, press "Record my position here" (averages 8 s of fixes), repeat at 5-8 spread-out places (gates, Harem entrance, Baghdad Pavilion, Treasury, Hagia Irene…), "Copy data", and paste the array into `pts` of `kay/gps.json`. Points recorded this way are also kept in the device's localStorage (`tpKal`) and override the shipped ones on that device.
 - Test: `python3 tests/konum.py` (uses Playwright geolocation; serves the page from `http://localhost/` because geolocation needs a secure context). `window.tpKon.fix(lat,lon,acc,heading,speed)` feeds a position without GPS.
+
+
+## Suggested routes (3D page)
+- Data: `kay/rota.json` (`routes`: id, rough minutes, stops = plan numbers or `k29`-`k34` for First Courtyard buildings). Code: `kay/rota.js` (injected at `/*ROTA*/`). Edit the stops on site, rebuild, run `python3 tests/rota.py`.
+- UI: "Routes" button (toolbar on wide screens, first chip on phones) -> card with the routes -> a route bar (back / next stop / listen / end). With location on, a route starts at the stop closest to you (<= 60 m) and the bar shows the distance to the next stop. A running route is remembered for 12 h (`tpRota` in localStorage).
+- Route texts are in `RTX` (EN+TR) at the top of `rota.js`; the "check opening information before your visit" note is in the routes card, the welcome card (`hos6`), the settings card and the index page (`visit`). Do not state which sections are open on a given day.
+
+## Settings: reading comfort, accessible markers, offline
+- `kay/erisim.js` (both pages): text size (Normal / Large / Extra large), high contrast, reduced motion; saved in `tpA`. The size tables list every font size the pages use: add a new selector there when you add text.
+- `kay/ayar.js` (3D page): settings card (reading, accessible-route markers, offline download, visit note).
+- Accessible-route markers: `kay/rota.json` -> `"acc": {"<plan no>": "ok" | "steps"}`. EMPTY on purpose: sources disagree and nothing was verified on site. When filled, the settings card shows the toggle, pins and cards get a marker, and a "Step-free stops only" route is added automatically (needs 4 `ok` stops from the half-day route). Fill it only with what was checked on site.
+- Offline: `kay/cevrimdisi.js` (both pages) + `worker/public/sw.js` (served by the Worker at `/sw.js`, no link needed). Pages are network-first with a saved fallback; narration is saved when played or by the "Download for offline use" button (about 18 MB, `window.TPAUD` is written by `build.py`). The Worker sends `X-Tp-Exp` on pages; the service worker refuses saved pages and audio after that time and clears them when the Worker answers 401, so the 3-day link rule also holds offline. The public mirror serves three.js itself (`worker/public/three.min.js`, copy of the npm `three@0.128.0` build) and a web app manifest + icons so it can be added to the home screen. Tests: `python3 tests/offline.py` (local stand-in for the Worker), `node worker/test.mjs`.
+- Bump nothing for sw.js changes: the browser re-fetches it on each visit (`Cache-Control: no-cache`).
+
+## Spanish (in progress)
+Google Chirp 3 HD has two Spanish locales: `es-ES` (Spain) and `es-US` (Latin American). `python3 tts/uret.py sample es` (workflow "Narration voice sample") makes 3 male voices in each; the samples are saved in `tts/samples/`. Pick an accent, then translate the cards (EN is the source) and generate with the same pipeline as English.

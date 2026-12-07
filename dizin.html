@@ -39,6 +39,7 @@ details{margin-top:18px;font-size:13.5px}details p{padding-left:1.6em;text-inden
 <div class="w">
 <div class="hd"><h1 data-i="h1"></h1><button id="dil" aria-label="Language / Dil"></button></div>
 <p class="mut" data-i="intro"></p>
+<p class="uy" data-i="visit"></p>
 <div class="arac">
 <input id="q" type="search">
 <select id="fs"><option value=""></option><option value="İkinci Avlu ve çevresi"></option><option value="Üçüncü Avlu (Enderun)"></option><option value="Dördüncü Avlu"></option><option value="Harem"></option></select>
@@ -71,7 +72,7 @@ const D=[{"aE":"Gate of Salutation (Bâbüsselâm)","sE":"Second Courtyard and s
 const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const $=s=>document.getElementById(s),NS='http://www.w3.org/2000/svg';
 let L='en';try{L=localStorage.getItem('dil')==='tr'?'tr':'en'}catch(e){}
-const I={en:{yk3:'“Topkapı Sarayı,” “Dârüssaâde,” “Revan Köşkü,” “Bağdat Köşkü,” “Beşir Ağa Camii” and “Enderun.” TDV İslâm Ansiklopedisi. Accessed 5 December 2026. (Used for building details and encyclopedia entries.) Present exhibitions: National Palaces (millisaraylar.gov.tr) news on the Sacred Relics apartment and the Treasury; Anadolu Agency, “Restorasyonların ardından bayramda Topkapı Sarayı’na yoğun ilgi” (2023). Accessed 5 December 2026. First Courtyard, Mecidiye Pavilion and the palace after 1856: “Topkapı Sarayı Müzesi,” TDV İslâm Ansiklopedisi; “Topkapı Sarayı,” İstanbul Tarihi (istanbultarihi.ist); “Mecidiye Köşkü,” Kültür Elçisi (kulturelcisi.com); “Aya İrini,” Ministry of Culture and Tourism (ktb.gov.tr). Accessed 5 December 2026. Hagia Irene and Byzantion: “Hagia Eirene,” Columbia University (mcid.mcah.columbia.edu); “Hagia Eirene,” Lex, Den Store Danske (lex.dk); “Hagia Eirene (Constantinople),” OrthodoxWiki. Accessed 5 December 2026.',h1:'Topkapı Palace Plan Index',intro:'The numbered plan with 115 entries: tap a number on the plan or a name in the list to see its date, function and tiles.',
+const I={en:{visit:'ℹ️ Some sections can be closed on a given day. Please check the official museum information before your visit.',yk3:'“Topkapı Sarayı,” “Dârüssaâde,” “Revan Köşkü,” “Bağdat Köşkü,” “Beşir Ağa Camii” and “Enderun.” TDV İslâm Ansiklopedisi. Accessed 5 December 2026. (Used for building details and encyclopedia entries.) Present exhibitions: National Palaces (millisaraylar.gov.tr) news on the Sacred Relics apartment and the Treasury; Anadolu Agency, “Restorasyonların ardından bayramda Topkapı Sarayı’na yoğun ilgi” (2023). Accessed 5 December 2026. First Courtyard, Mecidiye Pavilion and the palace after 1856: “Topkapı Sarayı Müzesi,” TDV İslâm Ansiklopedisi; “Topkapı Sarayı,” İstanbul Tarihi (istanbultarihi.ist); “Mecidiye Köşkü,” Kültür Elçisi (kulturelcisi.com); “Aya İrini,” Ministry of Culture and Tourism (ktb.gov.tr). Accessed 5 December 2026. Hagia Irene and Byzantion: “Hagia Eirene,” Columbia University (mcid.mcah.columbia.edu); “Hagia Eirene,” Lex, Den Store Danske (lex.dk); “Hagia Eirene (Constantinople),” OrthodoxWiki. Accessed 5 December 2026.',h1:'Topkapı Palace Plan Index',intro:'The numbered plan with 115 entries: tap a number on the plan or a name in the list to see its date, function and tiles.',
 q:'Search: number, name or word',fs:'Section',fy:'First built',fc:'Tiles',clear:'Clear',svg:'Numbered palace plan',zo:'Zoom out',zi:'Zoom in',
 hb:'About the Harem',oku:'Read',hint:'Tip: click an empty spot inside the Harem on the plan for an introduction.',ov:'← Overview',lg1:'tile information',lg2:'building information',lg3:'nothing yet',bibs:'Bibliography and method',
 yk2:'“Ottoman Imperial Harem” and “Cariye.” Wikipedia. Accessed 4 December 2026; “The Imperial Harem and Its Residents,” chapter, Cambridge University Press. (Used for the general introduction to the Harem: population figures, origin of the concubines, eunuchs.) “Imperial Council (Ottoman Empire).” Wikipedia. Accessed 4 December 2026; “The Second Court.” Archnet; “Kitchen Servants and Mensal Customs in the Ottoman Palace.” Republic of Turkey Ministry of Culture and Tourism. (Used for the Second Courtyard introduction: Council, pay-day session, ambassadors, kitchens.) “Topkapı Palace Museum: Third and Fourth Courtyards.” Republic of Turkey Ministry of Culture and Tourism; “Topkapı Palace.” Archnet; “Enderun” and “Tulip Period.” Wikipedia. Accessed 4 December 2026. (Used for the Third and Fourth Courtyard introductions.) “Topkapı Palace Museum.” Republic of Turkey Ministry of Culture and Tourism; “Topkapı Palace,” “Ottoman Empire” and “History of the Ottoman Empire.” Wikipedia; “Historic Areas of Istanbul.” UNESCO World Heritage Centre. Accessed 4 December 2026. (Used for the general introduction to the palace.)',yk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Accessed 4 December 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/.',
@@ -80,7 +81,7 @@ sec0:'All sections',sy0:'All centuries',sy:'First built: ',sy00:'Century of firs
 how:'How to use',howp:'Choose a number on the plan or search above. Entries marked “tiles” in the list have tile information.',howm:'The list of sources is in the “Bibliography” section at the bottom of the page.',
 no:'Plan no.',st:'Building',tile:'Tiles',pan:'Tile panels:',pan1:n=>` ${n} panels are catalogued in this section`,p17:a=>`, ${a} of them 17th c.`,p18:b=>`, ${b} of them 18th c.`,pu:y=>`, ${y} undated`,
 none:'No information has been added for this section yet.',show:'Show on plan',cnt:n=>`${n} / 115 entries`,nm:'No match. Use “Clear” to remove the filters.',cen:y=>y+'th c.',tl:'tiles',other:'Türkçe'},
-tr:{yk3:'“Topkapı Sarayı”, “Dârüssaâde”, “Revan Köşkü”, “Bağdat Köşkü”, “Beşir Ağa Camii” ve “Enderun”. TDV İslâm Ansiklopedisi. Erişim 5 Aralık 2026. (Yapı ayrıntıları ve ansiklopedi maddeleri için.) Güncel sergiler: Millî Saraylar (millisaraylar.gov.tr) Mukaddes Emanetler ve Hazine haberleri; Anadolu Ajansı, “Restorasyonların ardından bayramda Topkapı Sarayı’na yoğun ilgi” (2023). Erişim 5 Aralık 2026. Birinci Avlu, Mecidiye Köşkü ve 1856 sonrası saray: “Topkapı Sarayı Müzesi”, TDV İslâm Ansiklopedisi; “Topkapı Sarayı”, İstanbul Tarihi (istanbultarihi.ist); “Mecidiye Köşkü”, Kültür Elçisi (kulturelcisi.com); “Aya İrini”, Kültür ve Turizm Bakanlığı (ktb.gov.tr). Erişim 5 Aralık 2026. Aya İrini ve Byzantion: “Hagia Eirene”, Columbia Üniversitesi (mcid.mcah.columbia.edu); “Hagia Eirene”, Lex, Den Store Danske (lex.dk); “Hagia Eirene (Constantinople)”, OrthodoxWiki. Erişim 5 Aralık 2026.',h1:'Topkapı Sarayı Plan Dizini',intro:'115 numaralı plan: bir numaraya veya listedeki ada dokun. Yapım dönemi, işlevi ve çinileri açılır.',
+tr:{visit:'ℹ️ Bazı bölümler bazı günler kapalı olabilir. Gezmeden önce müzenin resmî bilgilerine bakın.',yk3:'“Topkapı Sarayı”, “Dârüssaâde”, “Revan Köşkü”, “Bağdat Köşkü”, “Beşir Ağa Camii” ve “Enderun”. TDV İslâm Ansiklopedisi. Erişim 5 Aralık 2026. (Yapı ayrıntıları ve ansiklopedi maddeleri için.) Güncel sergiler: Millî Saraylar (millisaraylar.gov.tr) Mukaddes Emanetler ve Hazine haberleri; Anadolu Ajansı, “Restorasyonların ardından bayramda Topkapı Sarayı’na yoğun ilgi” (2023). Erişim 5 Aralık 2026. Birinci Avlu, Mecidiye Köşkü ve 1856 sonrası saray: “Topkapı Sarayı Müzesi”, TDV İslâm Ansiklopedisi; “Topkapı Sarayı”, İstanbul Tarihi (istanbultarihi.ist); “Mecidiye Köşkü”, Kültür Elçisi (kulturelcisi.com); “Aya İrini”, Kültür ve Turizm Bakanlığı (ktb.gov.tr). Erişim 5 Aralık 2026. Aya İrini ve Byzantion: “Hagia Eirene”, Columbia Üniversitesi (mcid.mcah.columbia.edu); “Hagia Eirene”, Lex, Den Store Danske (lex.dk); “Hagia Eirene (Constantinople)”, OrthodoxWiki. Erişim 5 Aralık 2026.',h1:'Topkapı Sarayı Plan Dizini',intro:'115 numaralı plan: bir numaraya veya listedeki ada dokun. Yapım dönemi, işlevi ve çinileri açılır.',
 q:'Ara: numara, yapı adı veya kelime (ör. Sinan, çini, hamam)',fs:'Bölüm',fy:'İlk yapım yüzyılı',fc:'Çini',clear:'Temizle',svg:'Numaralı saray planı',zo:'Uzaklaştır',zi:'Yakınlaştır',
 hb:'Harem hakkında',oku:'Okundu',hint:'İpucu: planda Harem içinde boş bir yere tıklayın, tanıtım yazısı açılır.',ov:'← Genel görünüm',lg1:'çini bilgisi var',lg2:'yapı bilgisi var',lg3:'henüz yok',bibs:'Kaynakça ve yöntem',
 yk2:'“Ottoman Imperial Harem” ve “Cariye.” Wikipedia. Erişim 4 Aralık 2026; “The Imperial Harem and Its Residents,” bölüm, Cambridge University Press. (Harem genel tanıtımı için: nüfus verileri, cariyelerin kökeni, hadımlar.) “Imperial Council (Ottoman Empire).” Wikipedia. Erişim 4 Aralık 2026; “The Second Court.” Archnet; “Kitchen Servants and Mensal Customs in the Ottoman Palace.” T.C. Kültür ve Turizm Bakanlığı. (İkinci Avlu tanıtımı için: Divan, ulufe divanı, elçi kabulü, mutfaklar.) “Topkapı Sarayı Müzesi: Üçüncü ve Dördüncü Avlu.” T.C. Kültür ve Turizm Bakanlığı; “Topkapı Palace.” Archnet; “Enderun” ve “Lale Devri.” Wikipedia. Erişim 4 Aralık 2026. (Üçüncü ve Dördüncü Avlu tanıtımları için.) “Topkapı Sarayı Müzesi.” T.C. Kültür ve Turizm Bakanlığı; “Topkapı Palace,” “Ottoman Empire” ve “History of the Ottoman Empire.” Wikipedia; “Historic Areas of Istanbul.” UNESCO Dünya Mirası Merkezi. Erişim 4 Aralık 2026. (Sarayın genel tanıtımı için.)',yk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Erişim 4 Aralık 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/.',
@@ -566,5 +567,89 @@ setInterval(()=>{const t=performance.now(),dt=Math.min(1500,t-son)/1000;son=t;co
   if(!OKU.has(k)&&hs.every((h,i)=>OKU.has('S|'+k+'|'+i))){OKU.add(k);d=true}}
  if(d){kaydet();yenile();C.degisti&&C.degisti()}},1000);
 window.tpOku={has:k=>OKU.has(k),yenile};
+})();
+</script><script>window.TPAUD={"files": ["01214919fb2c8966.mp3", "045c7b9903715020.mp3", "04a2416f4e1274a9.mp3", "055448c677f20802.mp3", "05bf81729685f3a6.mp3", "07b013d3be4f6c51.mp3", "08f5f1663854ec0b.mp3", "0b8c0e20a1789b24.mp3", "0d2dea5001efd31b.mp3", "0d6bcdad8b4d0431.mp3", "0fa9872f003f0c68.mp3", "105a217a80470e9a.mp3", "14161ad23571eeea.mp3", "183e347773869f7c.mp3", "1aa9e4caf5067554.mp3", "1b75882a068c662d.mp3", "1bfb7b17d0d2ef4f.mp3", "1f043d064e1fbe4b.mp3", "1fe8f56103cb2134.mp3", "2025497fcea52a1a.mp3", "22164083f0474a74.mp3", "231edd92c689e070.mp3", "2457d67f6f6ca95b.mp3", "24be075df2204bed.mp3", "267151ecb397f844.mp3", "278895ea3deee721.mp3", "27ee72130e272bea.mp3", "287975c0e9c6c51b.mp3", "28f0d31d7f109396.mp3", "29db2b681f93680c.mp3", "2dc28097a0e5691a.mp3", "2f84d3ffbf2a4501.mp3", "2fa206f3b353824e.mp3", "31365cbb52e3d069.mp3", "324420fb86291617.mp3", "3412921c3705d017.mp3", "35c8bf830a164e14.mp3", "35e607b81548764f.mp3", "37a993852b7c4ea7.mp3", "37e1b80f73ab4500.mp3", "3b812d700b77f4a8.mp3", "3c346a0a24599c95.mp3", "3f6e169f1fa5f67c.mp3", "416c42f1272d13ea.mp3", "41a54de92f221f48.mp3", "42b067becbaa0b40.mp3", "44f027e38b1393c3.mp3", "4549c041af5fd815.mp3", "463d3befd82f270f.mp3", "465e031ec74d949f.mp3", "47b499d47ca5991e.mp3", "49567b25e77fb385.mp3", "4ac0c93981ededdb.mp3", "4cc94d40e5a3a589.mp3", "4f8d719b938771bd.mp3", "50c63773690c0500.mp3", "515f90b9ed9da5bd.mp3", "518322b3a392218a.mp3", "535bd4865bc2069c.mp3", "5af114a6db5b33ed.mp3", "5d016930da6d94cd.mp3", "5f09aa9f10aab565.mp3", "5f82ada1266069c3.mp3", "6065af7cdeac2fa8.mp3", "62893e2d640f4340.mp3", "635c9a35bcdb5004.mp3", "690bc21a894e20a4.mp3", "6cc5c4b244958ede.mp3", "6dad989bfe67a4b8.mp3", "6eee5083d0aa580f.mp3", "6f2fa377bf41e236.mp3", "6f78092a89966be7.mp3", "70f21275bc2e17f2.mp3", "7264d6f1bb090178.mp3", "7320ed10e51feb2c.mp3", "746f12f1acb6609b.mp3", "7496297e55e09c86.mp3", "757bf8242a62f904.mp3", "7822da31345c4cfb.mp3", "7b40ec431b7bb29a.mp3", "8163586326e375ee.mp3", "824bb7c27edc3986.mp3", "832afe542be1fbf3.mp3", "8fecd767c0521f82.mp3", "91b1273d0cee053f.mp3", "91c7fc825e873f74.mp3", "969b464107db290c.mp3", "96a7ee7afcebdef6.mp3", "96e2b1c0ed9b8368.mp3", "9c3b1369699cdf04.mp3", "a29b8a95dd2a2667.mp3", "a4a5a37fcd31d9fc.mp3", "a6a911fffd7b09ce.mp3", "a77b95a2424a586e.mp3", "a930a2c30aa88ce5.mp3", "aabe0a856249b3a4.mp3", "ab2e5c566f4111a9.mp3", "ac2c6942c2ec3b2a.mp3", "b5b26a7c1ef95b35.mp3", "b638433c52a09669.mp3", "b8d470db9f48c8fd.mp3", "b9f8feb30616c5bb.mp3", "bab0e01a0ae7ca60.mp3", "bb1c811547ebac08.mp3", "bce73ff716a05bb4.mp3", "be928e4268ba9d1a.mp3", "c2af03e16d9e61c2.mp3", "c4835dffcf48bb32.mp3", "c88bb652b4f71e58.mp3", "cc0839f2c7668671.mp3", "d0a8100d1ee258c5.mp3", "d15f1c2bde029780.mp3", "d41f47d2f3b1769c.mp3", "d4cf8296cb2513ff.mp3", "d5cc7101dfa618bd.mp3", "d9b65488138c5038.mp3", "da2fcb807b78ff30.mp3", "dce436d7500b7286.mp3", "dd873c75f533bfc3.mp3", "e14de549bb1e64db.mp3", "e31b2ebf78f5283f.mp3", "e620a59ed585d425.mp3", "e63fb6ce3ee46ea4.mp3", "e6ee4d5fcd1046c1.mp3", "e7dac6f3c915787f.mp3", "ea42fef95247a3e8.mp3", "f099d6b2244608cf.mp3", "f0af258dcb75fb2d.mp3", "f4c004bc60b1bfff.mp3", "f8a6ac4570020d92.mp3", "f9441beb6c18bf56.mp3", "f986ccf65192b5c7.mp3", "fa7be965134c39cc.mp3", "fb3848c7cf0ebd55.mp3", "fc3cdd49de4a945e.mp3", "fd47c03ee741d928.mp3", "fd4bf205422c6099.mp3", "ff9dfc8a800fd3b5.mp3"], "mb": 18}</script><script>// Reading comfort for both pages: text size, high contrast, reduced motion. Saved only on this device (localStorage "tpA").
+// tpEris.build(el) puts the three controls into any container (used by the 3D settings card and the index page).
+(function(){
+ let a={t:0,c:0,m:0},saved=false;
+ try{const s=JSON.parse(localStorage.getItem('tpA'));if(s&&typeof s==='object'){a=Object.assign(a,s);saved=true}}catch(e){}
+ // a visitor who never chose anything gets the system preferences
+ if(!saved){try{if(matchMedia('(prefers-contrast: more)').matches)a.c=1;if(matchMedia('(prefers-reduced-motion: reduce)').matches)a.m=1}catch(e){}}
+ // selector, base size in px (the value the page uses today); phones that change the base are listed after the "@" rule
+ const D3=!!document.getElementById('app');   // 3D page; otherwise the plan index
+ const T=D3?[['body',14],['#panel h1',24],['#panel h2',11],['.w',12.5],['.k',12.5],['#bib',12.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#gez button',13],['#hos li',14],['.pin',11.5],['.pin.n',10],['#time small',11],['#time .tlk',12],
+  ['#konDur',13],['#konDur button',12],['#konYakin .r i',12],['#konYakin h4',11],['#rotBar',13],['#rotBar button',12.5],['#ayKart',13.5],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13]]
+ :[['body',15],['h1',26],['h2',12],['h3',20],['.mut',13],['.at',12.5],['.et',11.5],['.uy',13.5],['.zum',12.5],['details',13.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13],['#aaP',13.5]];
+ const sz=(k)=>T.map(([s,p])=>`html.${k} ${s}{font-size:calc(var(--ts)*${p}px)!important}`).join('');
+ const css=`html.t1{--ts:1.2}html.t2{--ts:1.4}${sz('t1')}${sz('t2')}
+@media(max-width:900px){html.t1 #panel h1,html.t2 #panel h1{font-size:calc(var(--ts)*19px)!important}}
+html.t1 #top button,html.t2 #top button,html.t1 #ara,html.t2 #ara{padding:8px 14px}html.t2 #ara{width:230px}
+html.t1 #panel,html.t2 #panel{line-height:1.55}
+@media(min-width:901px){html.t1 #panel,html.t2 #panel{top:var(--tb,62px)}}@media(max-width:900px){html.t1 #gez,html.t2 #gez{top:var(--tb,58px)}}
+html.hc{--p:#fff;--ink:#000;--mut:#1c1c1c;--acc:#7a1f00;--line:#000;--warn:#fff1b8;--bg:#fff;--k:#fff;--yer:#f0f0f0;--yesil:#e8f5e8;color-scheme:light}
+html.hc[data-theme=dark]{--p:#000;--ink:#fff;--mut:#f2f2f2;--acc:#ffc2a8;--line:#fff;--warn:#332800;--bg:#000;--k:#000;--yer:#1a1a1a;--yesil:#0f2a12;color-scheme:dark}
+@media(prefers-color-scheme:dark){html.hc:not([data-theme=light]){--p:#000;--ink:#fff;--mut:#f2f2f2;--acc:#ffc2a8;--line:#fff;--warn:#332800;--bg:#000;--k:#000;--yer:#1a1a1a;--yesil:#0f2a12;color-scheme:dark}}
+html.hc button,html.hc input,html.hc select,html.hc #ara,html.hc #panel,html.hc #time,html.hc #bib,html.hc .pin,html.hc #entp,html.hc #konDur,html.hc #rotBar,html.hc #rotKart,html.hc #ayKart,html.hc #hos{border-width:2px}
+html.hc #vin{display:none}html.hc .okn,html.hc h2.okd::after{color:var(--ink)}html.hc button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-5px}
+html.hc :focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}html.hc .mut,html.hc .k{opacity:1}
+html.rm *,html.rm *::before,html.rm *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.tpe{display:grid;gap:8px}.tpe .r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tpe .r>span{flex:1 0 100%;font-weight:600}.tpe button{padding:6px 14px}.tpe button[aria-pressed=true]{background:var(--ink);color:var(--p)}`;
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ const R=document.documentElement;
+ // larger text makes the toolbar wrap onto more rows: keep the card and the place strip below it
+ function fit(){const t=D3&&document.getElementById('top');if(!t||!a.t){R.style.removeProperty('--tb');return}R.style.setProperty('--tb',Math.ceil(t.getBoundingClientRect().bottom+8)+'px')}
+ function apply(){R.classList.toggle('t1',a.t===1);R.classList.toggle('t2',a.t===2);R.classList.toggle('hc',!!a.c);R.classList.toggle('rm',!!a.m);window.tpRM=!!a.m;
+  try{localStorage.setItem('tpA',JSON.stringify(a))}catch(e){}window.dispatchEvent(new Event('resize'));setTimeout(fit,60)}
+ addEventListener('resize',()=>{if(a.t)fit()});addEventListener('load',()=>setTimeout(fit,300));
+ const X={en:{h:'Reading',ts:'Text size',n:'Normal',l:'Large',xl:'Extra large',hc:'High contrast',rm:'Reduce motion'},tr:{h:'Okuma',ts:'Yazı boyutu',n:'Normal',l:'Büyük',xl:'Çok büyük',hc:'Yüksek karşıtlık',rm:'Hareketi azalt'}};
+ const tx=k=>(X[R.lang]||X.en)[k];
+ window.tpEris={get:()=>Object.assign({},a),set:(k,v)=>{a[k]=v;apply();all.forEach(f=>f())},tx,
+  build(el){const draw=()=>{const g=(k)=>`<button data-k="${k}" aria-pressed="${k==='t0'?a.t===0:k==='t1'?a.t===1:k==='t2'?a.t===2:k==='c'?!!a.c:!!a.m}">`;
+   el.innerHTML=`<div class="tpe"><div class="r" role="group" aria-label="${tx('ts')}"><span>${tx('ts')}</span>${g('t0')}${tx('n')}</button>${g('t1')}${tx('l')}</button>${g('t2')}${tx('xl')}</button></div><div class="r">${g('c')}${tx('hc')}</button>${g('m')}${tx('rm')}</button></div></div>`;
+   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k[0]==='t')tpEris.set('t',+k[1]);else tpEris.set(k,a[k]?0:1)})};
+   draw();all.push(draw);return draw}};
+ const all=[];apply();
+ if(!D3){const hd=document.querySelector('.hd'),dl=document.getElementById('dil');if(hd&&dl){const b=document.createElement('button');b.id='aa';b.textContent='Aa';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
+  const pp=document.createElement('div');pp.id='aaP';pp.hidden=true;pp.setAttribute('role','dialog');pp.style.cssText='position:absolute;right:0;top:100%;margin-top:6px;z-index:50;background:var(--k,#fff);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.28);width:min(320px,calc(100vw - 32px));box-sizing:border-box';
+  hd.style.position='relative';dl.before(b);hd.append(pp);window.tpEris.build(pp);
+  const lab=()=>{b.setAttribute('aria-label',tx('h'))};lab();all.push(lab);b.onclick=()=>{pp.hidden=!pp.hidden;b.setAttribute('aria-expanded',!pp.hidden)};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){pp.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}})}}
+})();
+</script><script>// Offline mode (both pages). A service worker (/sw.js, served by the Worker) keeps the pages, the 3D library and the narration files,
+// so the guide keeps working inside the palace without a signal. Nothing is sent anywhere; saved files live in the browser's own storage.
+// window.TPAUD = {files:[...mp3 names], mb:total size} is written by build.py.
+(function(){
+ const SH='tp-shell',AU='tp-audio',PAGES=['/','/dizin','/three.min.js'];
+ const A=window.TPAUD||{files:[],mb:0};
+ const ok=!!(navigator.serviceWorker&&window.caches&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)));
+ let reg=null;
+ const lang=()=>document.documentElement.lang==='tr'?'tr':'en';
+ const X={en:{off:'Offline — saved content still works.',on:'Back online.'},tr:{off:'Çevrimdışı — kayıtlı içerik çalışmaya devam eder.',on:'Yeniden çevrimiçi.'}};
+ if(ok){reg=navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>null)}
+ const url=n=>new URL('/audio/'+n,location.origin).href;
+ async function status(){
+  if(!ok)return{ok:false};
+  const sh=await caches.open(SH),au=await caches.open(AU),keys=(await au.keys()).map(r=>r.url);
+  const have=A.files.filter(f=>keys.includes(url(f))).length;
+  const pages=(await Promise.all(PAGES.map(p=>sh.match(new URL(p,location.origin).href)))).every(Boolean);
+  return{ok:true,ctl:!!navigator.serviceWorker.controller,pages,have,total:A.files.length,mb:A.mb,ready:pages&&have===A.files.length}}
+ // prog(done,total) is called after every file; resolves with the number of files that failed
+ async function download(prog){
+  if(!ok)throw new Error('unsupported');
+  await reg;if(!navigator.serviceWorker.controller)await navigator.serviceWorker.ready;
+  const sh=await caches.open(SH),au=await caches.open(AU),have=new Set((await au.keys()).map(r=>r.url)),todo=A.files.filter(f=>!have.has(url(f)));
+  const total=PAGES.length+todo.length;let done=0,bad=0;const tick=()=>{done++;prog&&prog(done,total)};
+  for(const p of PAGES){try{const r=await fetch(p,{credentials:'same-origin',cache:'reload'});if(r.ok)await sh.put(new URL(p,location.origin).href,r.clone());else bad++}catch(e){bad++}tick()}
+  let i=0;await Promise.all([0,1,2].map(async()=>{while(i<todo.length){const f=todo[i++];try{const r=await fetch(url(f),{credentials:'same-origin'});if(r.status===200)await au.put(url(f),r);else bad++}catch(e){bad++}tick()}}));
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  return bad}
+ async function remove(){await Promise.all([caches.delete(SH),caches.delete(AU)])}
+ window.tpOff={ok,status,download,remove};
+ // small notice when the connection drops or returns
+ let pill=null;
+ function say(t){if(!pill){pill=document.createElement('div');pill.setAttribute('role','status');pill.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));z-index:70;background:var(--p,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:999px;padding:5px 14px;font:13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none';document.body.appendChild(pill)}
+  pill.textContent=t;pill.hidden=false;clearTimeout(say.t);if(navigator.onLine)say.t=setTimeout(()=>pill.hidden=true,3500)}
+ addEventListener('offline',()=>say(X[lang()].off));addEventListener('online',()=>say(X[lang()].on));
+ if(navigator.onLine===false)say(X[lang()].off);
 })();
 </script>
