@@ -34,6 +34,10 @@ with sync_playwright() as p:
             g.locator(lang).evaluate('e=>e.click()');g.wait_for_timeout(300)
             g.evaluate("tpAns.ac('madde','divan')");assert 'Bağlantılar' in g.inner_text('#ans')
             if w==400: g.screenshot(path=f'/tmp/a_{name}_{w}_tr.png')
+            if name=='dizin' and w==400:
+                # longer articles: every article and name card has extra paragraphs in all three languages
+                r=g.evaluate("()=>{const o=[];for(const[i,n]of Object.entries(tpAns.N)){if(/^b\\d/.test(i))continue;const c=['en','tr','es'].map(L=>n.x[L].length);if(c[0]<2||c[0]!==c[1]||c[1]!==c[2])o.push(i+':'+c)}return o}")
+                assert not r,r
             assert not errs,errs
             assert g.evaluate('document.documentElement.scrollWidth')<=w
             print(name,w,'encyclopedia OK');g.close()

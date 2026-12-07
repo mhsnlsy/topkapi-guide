@@ -72,7 +72,7 @@ A('elci','concept',"Receiving ambassadors","Elçi kabulü","ambassadors|ambassad
 A('arz','place',"Audience Chamber","Arz Odası","Audience Chamber","Arz Odası",
 "The throne room just behind the Gate of Felicity, where the sultan received officials and ambassadors.",
 "Bâbüssaâde'nin hemen ardındaki taht odası; padişah devlet büyüklerini ve elçileri burada kabul ederdi.","sadrazam elci avlu3",[47])
-A('alay','concept',"Processions and ceremonies","Alaylar ve törenler","processions|accession","alay|cülus|bayram töreni",
+A('alay','concept',"Processions and ceremonies","Alaylar ve törenler","processions","alay|bayram töreni",
 "Court life was shaped by ceremony: processions through the First Courtyard, the accession of a new sultan and the holiday greetings before the Gate of Felicity.",
 "Saray hayatı törenlerle biçimlenirdi: Birinci Avlu'dan geçen alaylar, yeni padişahın cülusu ve Bâbüssaâde önündeki bayramlaşma.","avlu1 avlu2",[8])
 
@@ -185,3 +185,8 @@ A('dolmabahce','event',"Move to Dolmabahçe","Dolmabahçe'ye taşınma","Dolmaba
 "19. yüzyılın ortasında Abdülmecid sarayı Boğaz kıyısındaki Dolmabahçe'ye taşıdı. Emanetler, hazineler ve bazı törenler Topkapı'da kaldı.","abdulmejid saray")
 A('muze','event',"From palace to museum","Saraydan müzeye","museum","müze",
 "In 1924, shortly after the Republic was founded, Topkapı became a museum.","Cumhuriyet'in kuruluşundan kısa süre sonra, 1924'te Topkapı müzeye dönüştürüldü.","saray ayairini dolmabahce")
+
+# ---- extra paragraphs and new articles (kay/ansik_ek.py + ansik_p1..p4.py; not narrated)
+import ansik_ek
+for _n in ansik_ek.NEW: A(*_n)
+for _a in ART: _a['xx']=ansik_ek.EK.get(_a['id'],[])

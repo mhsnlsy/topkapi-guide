@@ -511,7 +511,7 @@ bas('bUst',a=>{Hel=a?1.54:(iso?.6155:.82);if(a)Haz=Math.round(az/(Math.PI/2))*Ma
 bas('bIso',a=>{iso=a;cam=a?ocam:pcam;if(a){Hel=.6155;Haz=Math.round((az-Math.PI/4)/(Math.PI/2))*Math.PI/2+Math.PI/4}else Hel=.82;$('bUst').setAttribute('aria-pressed',false);kam();boyut()});
 $('gez').onclick=e=>{const b=e.target.closest('button');if(!b)return;tur(false);const g=b.dataset.g;if(g==='H')haremAc();else avluAc(g,true)};
 function hosKapat(){$('hos').hidden=true;$('bYardim').setAttribute('aria-pressed',false);}
-$('hosGo').onclick=()=>{hosKapat();avluAc('GN');mini=false;panel();pinKur()};['ara','gez','bTur','bKay'].forEach(i=>{const n=$(i);n&&n.addEventListener(i==='ara'?'focus':'click',()=>{if(!$('hos').hidden)hosKapat()},true)});$('bYardim').onclick=()=>{const a=$('hos').hidden;$('hos').hidden=!a;$('top').classList.remove('acik');$('bMenu').setAttribute('aria-expanded',false)};
+$('hosGo').onclick=()=>{hosKapat();avluAc('GN');mini=false;panel();pinKur()};['ara','gez','bTur','bKay','ansAc'].forEach(i=>{const n=$(i);n&&n.addEventListener(i==='ara'?'focus':'click',()=>{if(!$('hos').hidden)hosKapat()},true)});$('bYardim').onclick=()=>{const a=$('hos').hidden;$('hos').hidden=!a;$('top').classList.remove('acik');$('bMenu').setAttribute('aria-expanded',false)};
 $('hos').hidden=false
 $('bSol').onclick=()=>{Haz=(Haz??az)+Math.PI/2};$('bSag').onclick=()=>{Haz=(Haz??az)-Math.PI/2};bas('bTur',tur);bas('bKay',a=>$('bib').hidden=!a);
 $('bTam').onclick=()=>{const r=document.documentElement;(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen&&r.requestFullscreen())?.catch?.(()=>{})};
@@ -530,7 +530,7 @@ let kay_=0;
 function ortala(){const b=document.getElementById('sesBar');let d=0;if(innerWidth<700&&vurgu.size&&b&&b.offsetHeight){const alt=b.getBoundingClientRect().bottom;if(alt<innerHeight*.7)d=Math.round((alt+innerHeight-70)/2-innerHeight/2)}
 if(d===kay_)return;kay_=d;if(d)cam.setViewOffset(innerWidth,innerHeight,0,-d,innerWidth,innerHeight);else cam.clearViewOffset()}
 window.tpGit3=true;window.tpSecili=()=>sec&&sec.no||null;window.tpAnsYer=b=>$('bDil').before(b);
-window.tpGit=n=>{const y=Y.find(y=>y.no===n);if(!y)return;if(durum(y)===0)donemSec(0);sec_(y);$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)};
+window.tpGit=n=>{const y=Y.find(y=>y.no===n);if(!y)return;if(!$('hos').hidden)hosKapat();if(durum(y)===0)donemSec(0);sec_(y);$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const i=donem.findIndex(x=>x[0]===yy);if(e.key==='ArrowRight')donemSec(donem[(i+1)%6][0]);if(e.key==='ArrowLeft')donemSec(donem[(i+5)%6][0]);if(e.key==='Escape')kartKapat()});
 function boyut(){kirli=true;ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
  [pcam,ocam].forEach(c=>{if(innerWidth>900)c.setViewOffset(innerWidth,innerHeight,-170,0,innerWidth,innerHeight);else c.setViewOffset(innerWidth,innerHeight,0,innerHeight*.12,innerWidth,innerHeight);c.updateProjectionMatrix()})}
