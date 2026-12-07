@@ -469,7 +469,7 @@ function okuIsaret(){const p=$('panel'),k=kartAnahtar();p.querySelectorAll('.okn
  [['gbtn','GN'],['bcbtn','BC'],['hbtn','HG']].forEach(([i,a])=>{const b=$(i);if(b&&OKU.has(a))b.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>')});
  p.querySelectorAll('[data-av]').forEach(b=>{if(OKU.has(b.dataset.av))b.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>')})}
 const okSay={};setInterval(()=>{const k=kartAnahtar();if(!k||OKU.has(k)||$('panel').hidden||!$('hos').hidden||document.hidden||(innerWidth<=900&&mini))return;
- okSay[k]=(okSay[k]||0)+1;if(okSay[k]>=10){OKU.add(k);try{localStorage.setItem('tpOku',JSON.stringify([...OKU]))}catch(e){}okuIsaret();pinOku()}},1000);
+ okSay[k]=(okSay[k]||0)+1;if(okSay[k]>=10){try{JSON.parse(localStorage.getItem('tpOku')||'[]').forEach(x=>OKU.add(x))}catch(e){}OKU.add(k);try{localStorage.setItem('tpOku',JSON.stringify([...OKU]))}catch(e){}okuIsaret();pinOku()}},1000);
 function kartBar(){const p=$('panel'),b=document.createElement('div');b.className='bar';p.classList.toggle('mini',mini&&!!(sec||hg||ag));
 if(sec||hg||ag){const g=document.createElement('button');g.className='genis';const yaz=()=>{g.textContent=mini?Tt('more'):Tt('less');g.setAttribute('aria-expanded',!mini)};yaz();g.onclick=()=>{mini=!mini;p.classList.toggle('mini',mini);p.scrollTop=0;yaz()};b.appendChild(g)}
 const x=document.createElement('button');x.className='kapat';x.textContent='✕';x.setAttribute('aria-label',Tt('close'));x.onclick=kartKapat;b.appendChild(x);p.prepend(b)}
