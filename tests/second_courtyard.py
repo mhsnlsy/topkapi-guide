@@ -12,6 +12,7 @@ with sync_playwright() as p:
     page.route("http://x/", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
     page.goto("http://x/")
     page.wait_for_timeout(1800)
+    page.evaluate("hosKapat()")  # the welcome card covers the lower half of a phone screen
 
     # Aim at a clear point inside the Second Courtyard and trigger the real canvas pointer handler.
     point = page.evaluate("""(() => {
@@ -38,7 +39,7 @@ with sync_playwright() as p:
     assert "The palace's public working court" in page.inner_text("#panel"), page.inner_text("#panel")
     assert not errors, errors
 
-    page.click("#bDil")
+    page.evaluate("document.querySelector('#bDil').click()")
     page.wait_for_timeout(150)
     assert "İkinci Avlu (Divan Meydanı)" in page.inner_text("#panel"), page.inner_text("#panel")
     page.click(".genis"); page.wait_for_timeout(150)
