@@ -72,7 +72,7 @@ function rtGo(i){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
  RS.i=Math.max(0,i);RS.seen.add(RS.i);rtSave();const o=rtObj(r.stops[RS.i]);rotKart.hidden=true;if(o)rtSay(rtT('stop')(RS.i+1,r.stops.length)+': '+kisa(isim(o)));
  const cal_=!!(window.tpSesCalan&&window.tpSesCalan());
  if(o)konAcYapi(o);else if(RS.i<r.stops.length-1)return rtGo(RS.i+1);
- if(o&&cal_){let n=0;const dene=()=>{const b=document.querySelector('#panel .ses button');if(b)b.click();else if(++n<12)setTimeout(dene,150)};setTimeout(dene,250)}
+ if(o&&cal_){let n=0;const dene=()=>{const b=document.querySelector('#panel .ses button');if(b)b.click();else if(++n<12)setTimeout(dene,150);else window.tpSesDur&&window.tpSesDur()};setTimeout(dene,250)}
  rtDraw()}
 function rtStart(id){const r=rtDef().find(x=>x.id===id);if(!r)return;RS={r,i:0,seen:new Set()};
  if(KON.pos&&!KON.dis){let b=60,k=0;r.stops.forEach((s,j)=>{const d=rtDist(rtObj(s));if(d!==null&&d<b){b=d;k=j}});RS.i=k}

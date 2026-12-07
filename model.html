@@ -55,6 +55,10 @@ button:focus-visible,#ara:focus-visible,.pin:focus-visible{outline:2px solid var
 #entp{box-sizing:border-box;position:fixed;z-index:60;background:var(--k,var(--p));color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 36px 12px 14px;font-size:13px;line-height:1.45;max-height:60vh;overflow:auto;-webkit-backdrop-filter:blur(6px)}
 #entp[hidden]{display:none}#entp h4{margin:0 0 2px;font-size:15px}#entp .r{color:var(--mut);font-size:12px;margin-bottom:6px}#entp p{margin:5px 0}#entp .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px}
 @media (max-width:900px){#entp{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:55vh}}
+/* no overlaps: an open menu hides the place chips; a settings/route/welcome card hides the labels and the info panel behind it; cards stop below the chips */
+body:has(#hos:not([hidden])) .pin,body:has(#ayKart:not([hidden])) .pin,body:has(#rotKart:not([hidden])) .pin{visibility:hidden}
+body:has(#ayKart:not([hidden])) #panel,body:has(#rotKart:not([hidden])) #panel,body:has(#hos:not([hidden])) #panel{visibility:hidden}
+@media(max-width:900px){body:has(#top.acik) #gez{visibility:hidden}#ayKart,#rotKart,#hos{max-height:calc(100% - 215px)!important}}
 #vin{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,rgba(255,255,255,0) 52%,rgba(18,30,48,.20) 100%),linear-gradient(180deg,rgba(255,244,222,.10),rgba(255,244,222,0) 35%)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}}:root[data-theme=dark] #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}
 .okn{color:#3f9a63;font-weight:600}h2.okd::after{content:attr(data-okt);margin-left:8px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#3f9a63;background:rgba(63,154,99,.18);border-radius:999px;padding:1px 9px;white-space:nowrap}.pin.okp::before{content:'✓ ';color:#2f7d4f;font-weight:700}
 </style>
@@ -664,7 +668,8 @@ const konIpucu=ke('div');konIpucu.id='konIpucu';konIpucu.hidden=true;konIpucu.se
 const konSor=ke('div');konSor.id='konSor';konSor.hidden=true;konSor.setAttribute('role','dialog');konSor.setAttribute('aria-labelledby','konSorB');
 konSor.innerHTML='<h2 id="konSorB"></h2><p id="konSorT"></p><div class="a"><button class="p" id="konEv"></button><button id="konHay"></button></div>';
 const konBox=ke('div');konBox.id='konBox';konBox.append(konDur,konYakin);document.body.append(konBox,konIpucu,konSor);
-function konYerles(){const r=e=>e&&e.offsetHeight?e.getBoundingClientRect().bottom:0;let y=Math.max(r($('top')),innerWidth<=900?Math.max(r($('gez')),r(document.getElementById('sesAna'))):0);
+(function(){const f=()=>window.konYerles&&konYerles();const w=()=>{const b=document.getElementById('sesBar');if(b)new MutationObserver(f).observe(b,{attributes:true,childList:true,subtree:true});const t=document.getElementById('top');if(t)new MutationObserver(f).observe(t,{attributes:true,attributeFilter:['class']})};addEventListener('load',()=>setTimeout(w,1200))})();
+function konYerles(){const r=e=>e&&e.offsetHeight?e.getBoundingClientRect().bottom:0;let y=Math.max(r($('top')),innerWidth<=900?Math.max(r($('gez')),r(document.getElementById('sesAna'))):0);y=Math.max(y,r(document.getElementById('sesBar')));
  if(typeof kal!=='undefined'){kal.style.top=Math.round(Math.max(r($('top')),innerWidth<=900?r($('gez')):0)+6)+'px';if(!kal.hidden)y=Math.max(y,r(kal))}
  konBox.style.top=Math.round(y+6)+'px'}
 addEventListener('resize',konYerles);
@@ -800,7 +805,7 @@ window.tpKon={fix:(lat,lon,acc,hd,spd)=>{if(!KON.on){KON.on=true;konBtn(true);ko
 
 // Suggested routes on the 3D page: pick the time you have, then walk the stops one by one.
 // Runs after konum.js (uses Y, sec_, konAcYapi, KON, konM, fmtM, konBox, X, Z). Data: kay/rota.json. Everything stays on the device.
-const RT={"_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.", "routes": [{"id": "h1", "min": 60, "stops": [1, 6, 11, 8, 47, 33]}, {"id": "h4", "min": 180, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 47, 46, 33, 37, 40, 49, 50, 52, 57]}, {"id": "hh", "min": 240, "stops": [11, 77, 65, 79, 88, 92, 97, 98, 113, 110, 48, 47, 33, 57, 52, 49, 40, 46, 8, 6, 22]}, {"id": "ho", "min": 60, "stops": [64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110]}], "acc": {}};
+const RT={"_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.", "routes": [{"id": "h1", "min": 60, "stops": [1, 6, 11, 8, 47, 33]}, {"id": "h4", "min": 180, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 47, 46, 33, 37, 40, 49, 50, 52, 57]}, {"id": "hh", "min": 240, "stops": ["k29", 11, 77, 65, 79, 88, 92, 97, 98, 113, 110, 48, 47, 33, 57, 52, 49, 40, 46, 8, 6, 22]}, {"id": "ho", "min": 60, "stops": [64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110]}], "acc": {}};
 const RTX={
  en:{bt:'🧭 Routes',title:'Suggested routes',intro:'Choose how much time you have. You can skip any stop. With your location on, a route starts at the stop closest to you.',
   n_h1:'I have about 1 hour',d_h1:'Second Courtyard, the Gate of Felicity, the Audience Chamber and the Treasury',
@@ -872,7 +877,7 @@ function rtGo(i){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
  RS.i=Math.max(0,i);RS.seen.add(RS.i);rtSave();const o=rtObj(r.stops[RS.i]);rotKart.hidden=true;if(o)rtSay(rtT('stop')(RS.i+1,r.stops.length)+': '+kisa(isim(o)));
  const cal_=!!(window.tpSesCalan&&window.tpSesCalan());
  if(o)konAcYapi(o);else if(RS.i<r.stops.length-1)return rtGo(RS.i+1);
- if(o&&cal_){let n=0;const dene=()=>{const b=document.querySelector('#panel .ses button');if(b)b.click();else if(++n<12)setTimeout(dene,150)};setTimeout(dene,250)}
+ if(o&&cal_){let n=0;const dene=()=>{const b=document.querySelector('#panel .ses button');if(b)b.click();else if(++n<12)setTimeout(dene,150);else window.tpSesDur&&window.tpSesDur()};setTimeout(dene,250)}
  rtDraw()}
 function rtStart(id){const r=rtDef().find(x=>x.id===id);if(!r)return;RS={r,i:0,seen:new Set()};
  if(KON.pos&&!KON.dis){let b=60,k=0;r.stops.forEach((s,j)=>{const d=rtDist(rtObj(s));if(d!==null&&d<b){b=d;k=j}});RS.i=k}
@@ -1018,6 +1023,7 @@ function tara(){setLang();for(const id of['panel','detay','entp']){const kok=doc
 let bekle=0;new MutationObserver(()=>{if(!bekle)bekle=setTimeout(()=>{bekle=0;tara();if(aktif&&kartta()!==sonKart)yenile()},60)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
 new MutationObserver(()=>{tara();yenile();if(!liste.hidden)listeAc()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.tpSesSifirla=()=>{aktif=null;P={};try{au.pause()}catch(e){}};
+window.tpSesDur=()=>{try{au.pause()}catch(e){}};
 window.tpSesCalan=()=>!!aktif&&!au.paused;
 yenile();tara();
 })
