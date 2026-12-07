@@ -22,6 +22,12 @@ const old = await makeToken(secret, 'a', now - VALID - 10); if (await checkToken
 r = await get('/?k=' + old.token); if (r.status !== 401) throw 'expired link refused';
 r = await get('/', {Cookie: 'tp=' + (await makeToken('other', 'x')).token}); if (r.status !== 401) throw 'other secret';
 const t2 = await makeToken(secret, 'a', now + 3600); if (t2.exp <= exp) throw 'renewed link has a later expiry';
+r = await get('/sw.js'); if (r.status !== 200 || r.headers.get('Service-Worker-Allowed') !== '/' || !/javascript/.test(r.headers.get('Content-Type'))) throw 'sw.js must be served without a link';
+r = await get('/manifest.webmanifest'); if (r.status !== 200) throw 'manifest without a link';
+r = await get('/three.min.js'); if (r.status !== 401) throw 'three.min.js needs a link';
+r = await get('/three.min.js', {Cookie: c}); if (r.status !== 200 || !/javascript/.test(r.headers.get('Content-Type'))) throw 'three.min.js with a link';
+r = await get('/', {Cookie: c}); if (Number(r.headers.get('X-Tp-Exp')) !== exp) throw 'pages must carry the link expiry for the offline copy';
+r = await get('/dizin', {Cookie: c}); if (Number(r.headers.get('X-Tp-Exp')) !== exp) throw 'index page expiry';
 const A = '/audio/0123456789abcdef.mp3';
 env.ASSETS = {fetch: async () => new Response('0123456789')};
 r = await get(A); if (r.status !== 401) throw 'audio needs a link';

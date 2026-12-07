@@ -1,0 +1,10 @@
+{
+ "_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.",
+ "routes": [
+  {"id": "h1", "min": 60, "stops": [1, 6, 11, 8, 47, 33]},
+  {"id": "h4", "min": 180, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 47, 46, 33, 37, 40, 49, 50, 52, 57]},
+  {"id": "hh", "min": 240, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110, 48, 47, 46, 33, 37, 40, 49, 50, 52, 57]},
+  {"id": "ho", "min": 60, "stops": [64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110]}
+ ],
+ "acc": {}
+}

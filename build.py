@@ -10,6 +10,7 @@ t=open('model.tpl.html').read()
 import re as _r
 lt=open('kay/liste.tpl.html').read();bib=_r.findall(r'<p>((?:(?!</p>).)*?(?:Üniversitesi|Yayınları)(?:(?!</p>).)*?)</p>',lt)
 t=t.replace('/*KONUM*/',open('kay/konum.js').read().replace('/*GPS*/',open('kay/gps.json').read().strip()))
+t=t.replace('/*ROTA*/',open('kay/rota.js').read().replace('/*ROTJSON*/',open('kay/rota.json').read().strip()))
 t=t.replace('/*ARA*/',open('kay/ara.js').read()).replace('/*HELPERS*/',helpers).replace('/*M*/',M).replace('<!--BIB-->',''.join('<p>%s</p>'%x for x in bib))
 t=t.replace('/*V*/',open('veri.json').read())
 open('model.html','w').write(t)
@@ -30,17 +31,23 @@ _yer={k:v for k,v in yer('veri.json').items() if k in _man_}
 _ses='<script>'+open('kay/ses.js').read()+'('+(open(_man).read() if os.path.exists(_man) else '{}')+','+_J.dumps(_sira(),ensure_ascii=False).replace('</','<\\/')+','+_J.dumps(_yer,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+')</script>'
 _ses+='<script>'+open('kay/ansik.js').read()+'('+_g+')</script>'
 _ses+='<script>'+open('kay/okuma.js').read()+'</script>'
-t+=_ses
+# comfort settings and offline mode (both pages); the settings card only on the 3D page
+_aud=sorted(_man_.values()) if _man_ else []
+_mb=round(sum(os.path.getsize('worker/public/audio/'+f) for f in _aud if os.path.exists('worker/public/audio/'+f))/1048576)
+_ses+='<script>window.TPAUD='+_J.dumps({'files':_aud,'mb':_mb})+'</script>'
+_ses+='<script>'+open('kay/erisim.js').read()+'</script><script>'+open('kay/cevrimdisi.js').read()+'</script>'
+t+=_ses+'<script>'+open('kay/ayar.js').read()+'</script>'
 open('model.html','w').write(t)
 _d=open('dizin.html').read()+_ses
 open('dizin.html','w').write(_d)
 
 # ---- public mirror (PIN-gated Worker) and admin build -------------------------------------------------
 import os,json as _j
-SKEL='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>html,body{margin:0}</style></head><body>%s</body></html>'
+SKEL='<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#9c4a2f"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>html,body{margin:0}</style></head><body>%s</body></html>'
 os.makedirs('worker/public',exist_ok=True)
-open('worker/public/model.html','w').write(SKEL%t)
-open('worker/public/dizin.html','w').write(SKEL%open('dizin.html').read())
+CDN='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'  # the public mirror serves the library itself so it also works offline
+open('worker/public/model.html','w').write(SKEL%t.replace(CDN,'/three.min.js'))
+open('worker/public/dizin.html','w').write(SKEL%open('dizin.html').read().replace(CDN,'/three.min.js'))
 if os.path.exists('.admin_secret'):
     sec=open('.admin_secret').read().strip()
     url=open('.admin_url').read().strip() if os.path.exists('.admin_url') else ''

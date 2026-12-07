@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>html,body{margin:0}</style></head><body><title>Topkapı Palace Model</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#9c4a2f"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>html,body{margin:0}</style></head><body><title>Topkapı Palace Model</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{--p:rgba(255,255,255,.93);--ink:#1c2430;--mut:#566072;--acc:#9c4a2f;--line:#d9d2c3;--warn:#f6e9d8;--bg:#cfe0ee;color-scheme:light}
@@ -66,7 +66,7 @@ button:focus-visible,#ara:focus-visible,.pin:focus-visible{outline:2px solid var
 <nav id="gez" aria-label="Places"><button data-s="loc" id="bKonum2" class="konb" aria-pressed="false"></button><button data-s="gAll" data-g="GN"></button><button data-s="g1" data-g="BC"></button><button data-s="g2" data-g="AV"></button><button data-s="gH" data-g="H"></button><button data-s="g3" data-g="TC"></button><button data-s="g4" data-g="FC"></button></nav>
 <nav id="time"></nav>
 <div id="hos" role="dialog" aria-labelledby="hosT" hidden><h2 id="hosT" data-s="hosT"></h2><ul><li data-s="hos1"></li><li id="hos2"></li><li data-s="hos3"></li><li data-s="hos4"></li><li data-s="hos5"></li></ul><button id="hosGo" data-s="hosGo"></button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/three.min.js"></script>
 <script>
 const U=p=>"Uluköylü, “Cariyeler ve Karaağalar”, "+p+".",T=p=>"Torlaklı, “Çiniler”, "+p+".",H=p=>"Tokmak, “Hünkâr Sofası”, "+p+".",SG=p=>"Sağdıç, “İkinci Avlu”, "+p+".",O=b=>"Ortaylı, Osmanlı Sarayında Hayat; sayfa numarası okunamadı, PDF’de “"+b+"” diye ara.";
 
@@ -594,7 +594,7 @@ function dil(){document.documentElement.lang=L;donem=S[L].don;
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
 document.querySelectorAll('[data-sa]').forEach(e=>e.setAttribute('aria-label',Tt(e.dataset.sa)));document.querySelectorAll('[data-st]').forEach(e=>e.title=Tt(e.dataset.st));
 $('bSol').textContent='↺ '+Tt('left');$('bSag').textContent='↻ '+Tt('right');$('hos2').textContent=Tt(matchMedia('(pointer:coarse)').matches?'hos2m':'hos2d');$('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=Tt('other');$('bMenu').textContent=L==='en'?'☰ Menu':'☰ Menü';
-zamanKur();ARAMA.kapat();donemSec(yy);pinKur();if(window.tpKon)konDil()}
+zamanKur();ARAMA.kapat();donemSec(yy);pinKur();if(window.tpKon)konDil();if(window.tpRota)rtDil();if(window.tpAyDil)tpAyDil()}
 $('bDil').onclick=()=>{L=L==='en'?'tr':'en';try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();
 // Live location on the 3D model. Everything runs on the device: the position is never sent anywhere.
@@ -793,13 +793,107 @@ if(/[?&#]kal(=1|\b)/.test(location.search+location.hash)){kal.hidden=false;kalCi
 // test / demo hook: feed a position without the GPS
 window.tpKon={fix:(lat,lon,acc,hd,spd)=>{if(!KON.on){KON.on=true;konBtn(true);konDur.hidden=false}konFix(lat,lon,acc,hd,spd)},toPlan:konPlana,toLatLon:konEnlem,state:()=>({on:KON.on,pos:KON.pos,dis:KON.dis,dist:KON.dist,reg:KON.reg,rms:KON.fit&&KON.fit.rms,ppm:KON.fit&&KON.fit.ppm,hd:KON.hd,tak:KON.tak,vis:KG.visible,yerel:KON.yerel}),calibrate:y=>kalYaz(y)};
 
+// Suggested routes on the 3D page: pick the time you have, then walk the stops one by one.
+// Runs after konum.js (uses Y, sec_, konAcYapi, KON, konM, fmtM, konBox, X, Z). Data: kay/rota.json. Everything stays on the device.
+const RT={
+ "_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.",
+ "routes": [
+  {"id": "h1", "min": 60, "stops": [1, 6, 11, 8, 47, 33]},
+  {"id": "h4", "min": 180, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 47, 46, 33, 37, 40, 49, 50, 52, 57]},
+  {"id": "hh", "min": 240, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110, 48, 47, 46, 33, 37, 40, 49, 50, 52, 57]},
+  {"id": "ho", "min": 60, "stops": [64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110]}
+ ],
+ "acc": {}
+};
+const RTX={
+ en:{bt:'🧭 Routes',title:'Suggested routes',intro:'Choose how much time you have. You can skip any stop. With your location on, a route starts at the stop closest to you.',
+  n_h1:'I have about 1 hour',d_h1:'Second Courtyard, the Gate of Felicity, the Audience Chamber and the Treasury',
+  n_h4:'Half a day (about 3 hours)',d_h4:'From the Imperial Gate through all four courtyards, without the Harem',
+  n_hh:'Half a day with the Harem (about 4 hours)',d_hh:'All four courtyards and the Harem',
+  n_ho:'Harem only (about 1 hour)',d_ho:'From the Black Eunuchs’ Courtyard to the Golden Way',
+  n_ha:'Step-free stops only',d_ha:'Only stops marked as step-free',
+  stops:n=>`${n} stops`,note:'Times are rough estimates. Opening days, hours and which sections are open can change, so please check the official museum information before your visit.',
+  close:'Close',rt:'Route',stop:(i,n)=>`Stop ${i} of ${n}`,prev:'Back',next:'Next stop',fin:'Finish',listen:'Listen',end:'End route',
+  nx:n=>`Next: ${n}`,near:n=>`You are close to ${n}`,away:'away',done:'Route finished. Thank you for visiting!',
+  hos6:'ℹ️ Some sections can be closed on a given day. Please check the official museum information before your visit.'},
+ tr:{bt:'🧭 Rotalar',title:'Önerilen rotalar',intro:'Ne kadar vaktiniz olduğunu seçin. Dilediğiniz durağı atlayabilirsiniz. Konumunuz açıksa rota size en yakın duraktan başlar.',
+  n_h1:'Yaklaşık 1 saatim var',d_h1:'İkinci Avlu, Bâbüssaâde, Arz Odası ve Hazine',
+  n_h4:'Yarım gün (yaklaşık 3 saat)',d_h4:'Bâb-ı Hümâyûn’dan dört avluyu dolaşan rota, Harem hariç',
+  n_hh:'Harem dahil yarım gün (yaklaşık 4 saat)',d_hh:'Dört avlu ve Harem',
+  n_ho:'Yalnızca Harem (yaklaşık 1 saat)',d_ho:'Kara Ağalar Taşlığı’ndan Altınyol’a',
+  n_ha:'Yalnızca basamaksız duraklar',d_ha:'Yalnızca basamaksız işaretli duraklar',
+  stops:n=>`${n} durak`,note:'Süreler kabaca tahmindir. Açık günler, saatler ve hangi bölümlerin açık olduğu değişebilir; gezmeden önce müzenin resmî bilgilerine bakın.',
+  close:'Kapat',rt:'Rota',stop:(i,n)=>`${i}. durak / ${n}`,prev:'Geri',next:'Sonraki durak',fin:'Bitir',listen:'Dinle',end:'Rotayı bitir',
+  nx:n=>`Sıradaki: ${n}`,near:n=>`${n} yakınındasınız`,away:'uzaklıkta',done:'Rota bitti. Ziyaretiniz için teşekkürler!',
+  hos6:'ℹ️ Bazı bölümler bazı günler kapalı olabilir. Gezmeden önce müzenin resmî bilgilerine bakın.'}
+};
+const rtT=k=>(RTX[L]&&RTX[L][k])||RTX.en[k];
+const rtObj=s=>typeof s==='number'?Y.find(o=>o.no===s):Y.find(o=>o.dis&&o.k===+String(s).slice(1));
+const rtDef=()=>{const a=RT.routes.slice(),ok=n=>RT.acc&&RT.acc[n]==='ok';
+ const h4=RT.routes.find(r=>r.id==='h4');if(h4&&RT.acc){const s=h4.stops.filter(x=>typeof x==='number'&&ok(x));if(s.length>=4)a.push({id:'ha',min:120,stops:s})}return a};
+let RS={r:null,i:0,seen:new Set()};
+const rtSave=()=>{try{localStorage.setItem('tpRota',JSON.stringify(RS.r?{id:RS.r.id,i:RS.i,seen:[...RS.seen],ts:Date.now()}:null))}catch(e){}};
+(function(){const st=ke('style','',`#rotKart{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;width:min(430px,calc(100% - 24px));max-height:calc(100% - 170px);overflow:auto;box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 34px rgba(20,28,40,.3)}#rotKart[hidden],#rotBar[hidden]{display:none}
+#rotKart h2{margin:0 0 6px;font:700 20px/1.25 Georgia,serif}#rotKart p{margin:0 0 10px}#rotKart .rr{display:block;width:100%;text-align:left;border-radius:14px;padding:10px 14px;margin:0 0 8px}#rotKart .rr b{display:block}#rotKart .rr small{display:block;color:var(--mut);margin-top:2px;line-height:1.35}#rotKart .rr:hover small{color:inherit}#rotKart .k{margin:2px 0 10px}#rotKart .cl{width:100%;padding:8px 14px}
+#rotBar{max-width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:16px;padding:7px 10px;box-shadow:var(--sh);font-size:13px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(430px,100%)}#rotBar .tx{flex:1 0 100%;text-align:center;line-height:1.35}#rotBar .tx small{display:block;font-weight:400;color:var(--mut)}#rotBar.here .tx small{color:#2b6a4a;font-weight:600}#rotBar button{padding:4px 10px;font-size:12.5px;min-height:0}#rotBar .p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}@media(pointer:coarse){#rotBar button{min-height:34px}}
+#bRota2{flex:none}@media(max-width:900px){#bRota{display:none}}@media(min-width:901px){#bRota2{display:none}}`);document.head.appendChild(st)})();
+// ---- DOM ----
+const rotKart=ke('div');rotKart.id='rotKart';rotKart.hidden=true;rotKart.setAttribute('role','dialog');rotKart.setAttribute('aria-labelledby','rotH');
+rotKart.innerHTML='<h2 id="rotH"></h2><p id="rotI"></p><div id="rotL"></div><p class="k" id="rotN"></p><button class="cl" id="rotC"></button>';
+const rotBar=ke('div');rotBar.id='rotBar';rotBar.hidden=true;rotBar.setAttribute('role','region');
+const rtLive=ke('div');rtLive.setAttribute('aria-live','polite');rtLive.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';rotBar.append(rtLive);let rtSaid='';const rtSay=s=>{if(s&&s!==rtSaid){rtSaid=s;rtLive.textContent=s}};
+rotBar.insertAdjacentHTML('afterbegin','<div class="tx"><b id="rbT"></b><small id="rbN"></small></div><button id="rbP"></button><button id="rbX" class="p"></button><button id="rbL"></button><button id="rbE"></button>');
+document.body.append(rotKart);konBox.append(rotBar);
+// toolbar button (wide screens) and first chip of the place strip (phones)
+const rtB1=ke('button');rtB1.id='bRota';rtB1.setAttribute('aria-haspopup','dialog');$('bTur').after(rtB1);
+const rtB2=ke('button');rtB2.id='bRota2';rtB2.setAttribute('aria-haspopup','dialog');$('gez').prepend(rtB2);
+const li6=ke('li');li6.id='hos6';$('hos').querySelector('ul').append(li6);
+// ---- logic ----
+function rtDil(){const r=rtDef();
+ rtB1.textContent=rtB2.textContent=rtT('bt');$('rotH').textContent=rtT('title');$('rotI').textContent=rtT('intro');$('rotN').textContent=rtT('note');$('rotC').textContent=rtT('close');li6.textContent=rtT('hos6');
+ $('rotL').innerHTML='';r.forEach(x=>{const b=ke('button','rr','<b></b><small></small>');b.firstChild.textContent=rtT('n_'+x.id);b.lastChild.textContent=rtT('d_'+x.id)+' · '+rtT('stops')(x.stops.length);b.onclick=()=>rtStart(x.id);$('rotL').appendChild(b)});
+ q$('rbP').textContent='◀ '+rtT('prev');q$('rbL').textContent='🎧 '+rtT('listen');q$('rbE').textContent='✕';q$('rbE').setAttribute('aria-label',rtT('end'));q$('rbE').title=rtT('end');rtDraw()}
+const rtDist=o=>{if(!o||!o.mer||!KON.pos||KON.dis)return null;return konM(Math.hypot(o.mer.x-X(KON.pos[0]),o.mer.z-Z(KON.pos[1])))};
+function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
+ const n=r.stops.length,i=RS.i,nxS=r.stops[i+1],nx=nxS!==undefined?rtObj(nxS):null,last=nxS===undefined;
+ q$('rbT').textContent=rtT('n_'+r.id).replace(/ \(.*\)$/,'')+' · '+rtT('stop')(i+1,n);
+ let s='',here=false;
+ if(nx){const d=rtDist(nx);here=d!==null&&d<=25&&konPrecise();s=here?rtT('near')(kisa(isim(nx))):rtT('nx')(kisa(isim(nx)))+(d!==null?' · '+fmtM(d)+' '+rtT('away'):'')}
+ else s=rtT('done');
+ q$('rbN').textContent=s;rotBar.classList.toggle('here',here);if(here)rtSay(s);
+ q$('rbX').textContent=last?rtT('fin'):rtT('next')+' ▶';q$('rbP').disabled=i===0}
+function rtGo(i){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
+ RS.i=Math.max(0,i);RS.seen.add(RS.i);rtSave();const o=rtObj(r.stops[RS.i]);rotKart.hidden=true;if(o)rtSay(rtT('stop')(RS.i+1,r.stops.length)+': '+kisa(isim(o)));
+ if(o)konAcYapi(o);else if(RS.i<r.stops.length-1)return rtGo(RS.i+1);rtDraw()}
+function rtStart(id){const r=rtDef().find(x=>x.id===id);if(!r)return;RS={r,i:0,seen:new Set()};
+ if(KON.pos&&!KON.dis){let b=60,k=0;r.stops.forEach((s,j)=>{const d=rtDist(rtObj(s));if(d!==null&&d<b){b=d;k=j}});RS.i=k}
+ rotKart.hidden=true;rtGo(RS.i)}
+function rtEnd(){RS={r:null,i:0,seen:new Set()};rtSave();rtDraw()}
+function rtOpen(){const a=rotKart.hidden;rotKart.hidden=!a;if(a){const s=document.getElementById('ayKart');if(s)s.hidden=true;rtDil();const b=rotKart.querySelector('.rr');b&&b.focus()}}
+rtB1.onclick=rtB2.onclick=rtOpen;q$('rotC').onclick=()=>{rotKart.hidden=true;rtB1.focus()};
+q$('rbX').onclick=()=>rtGo(RS.i+1);q$('rbP').onclick=()=>rtGo(RS.i-1);q$('rbE').onclick=rtEnd;
+q$('rbL').onclick=()=>{const o=RS.r&&rtObj(RS.r.stops[RS.i]);if(o&&sec!==o)konAcYapi(o);setTimeout(()=>{const b=document.querySelector('#panel .ses button');b&&b.click()},250)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!rotKart.hidden){e.stopImmediatePropagation();rotKart.hidden=true;rtB1.focus()}},true);
+setInterval(()=>{if(RS.r)rtDraw()},2500);
+// ---- accessible-route markers (shown only when kay/rota.json "acc" has entries and the visitor turned them on) ----
+const rtAcc={on:false,sym:{ok:'♿',steps:'⚠'}};
+try{rtAcc.on=localStorage.getItem('tpAcc')==='1'}catch(e){}
+const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim'},steps:{en:'Steps on the way',tr:'Yolda basamak var'}}[RT.acc&&RT.acc[n]]||{})[L]||'';
+function rtMark(){if(!rtAcc.on||!RT.acc)return;pins.forEach(([b,o])=>{const a=o&&o.no&&RT.acc[o.no];if(a&&!b.dataset.ac){b.dataset.ac=1;b.textContent=rtAcc.sym[a]+' '+b.textContent;b.setAttribute('aria-label',b.textContent+' — '+rtAccAd(o.no))}})}
+const rtPk=pinKur;pinKur=function(){rtPk.apply(this,arguments);rtMark()};
+const rtPa=panel;panel=function(){rtPa.apply(this,arguments);const a=rtAcc.on&&sec&&sec.no&&RT.acc&&RT.acc[sec.no];if(a){const h=document.querySelector('#panel h1');h&&h.insertAdjacentHTML('afterend','<p class="donem">'+rtAcc.sym[a]+' '+rtAccAd(sec.no)+'</p>')}};
+window.tpRota={start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
+// restore a route that was running in the last 12 hours (without opening a card)
+try{const s=JSON.parse(localStorage.getItem('tpRota'));const r=s&&rtDef().find(x=>x.id===s.id);if(r&&Date.now()-s.ts<432e5){RS={r,i:Math.min(s.i,r.stops.length-1),seen:new Set(s.seen)}}}catch(e){}
+rtDil();
+
 // 60 fps at most; lower resolution while the camera moves, full resolution once it rests
 const PR=Math.min(devicePixelRatio,2),PRH=Math.min(PR,1.25);let prS=PR,imza='',oynadi=-1e9,onceki=0;
 // any camera change (animation, drag, or a direct kam() call) redraws and moves the labels at once
 function camDeg(){const y=cam.matrixWorld.elements.join()+cam.projectionMatrix.elements.join();if(y!==imza){imza=y;oynadi=performance.now();kirli=true;pinYer()}}
 addEventListener('visibilitychange',()=>{kirli=true});ren.domElement.addEventListener('webglcontextrestored',()=>{kirli=ren.shadowMap.needsUpdate=true});
 (function kare(t=0){requestAnimationFrame(kare);if(t&&t-onceki<15)return;const adim=onceki?Math.min(3,(t-onceki)/16.7):1;onceki=t;
-if(H1){hed.lerp(H1.v,.09);uz+=(H1.u-uz)*.09;if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
+if(H1){{const ka=window.tpRM?1:.09;hed.lerp(H1.v,ka);uz+=(H1.u-uz)*ka}if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
 const pr=t-oynadi<250||(pt.size&&prS===PRH)?PRH:PR;if(pr!==prS){prS=pr;ren.setPixelRatio(pr);kirli=true}
 if(!kirli)return;kirli=false;pinYer();ren.render(sc,cam)})();
 </script>
@@ -1152,5 +1246,136 @@ setInterval(()=>{const t=performance.now(),dt=Math.min(1500,t-son)/1000;son=t;co
   if(!OKU.has(k)&&hs.every((h,i)=>OKU.has('S|'+k+'|'+i))){OKU.add(k);d=true}}
  if(d){kaydet();yenile();C.degisti&&C.degisti()}},1000);
 window.tpOku={has:k=>OKU.has(k),yenile};
+})();
+</script><script>window.TPAUD={"files": ["01214919fb2c8966.mp3", "045c7b9903715020.mp3", "04a2416f4e1274a9.mp3", "055448c677f20802.mp3", "05bf81729685f3a6.mp3", "07b013d3be4f6c51.mp3", "08f5f1663854ec0b.mp3", "0b8c0e20a1789b24.mp3", "0d2dea5001efd31b.mp3", "0d6bcdad8b4d0431.mp3", "0fa9872f003f0c68.mp3", "105a217a80470e9a.mp3", "14161ad23571eeea.mp3", "183e347773869f7c.mp3", "1aa9e4caf5067554.mp3", "1b75882a068c662d.mp3", "1bfb7b17d0d2ef4f.mp3", "1f043d064e1fbe4b.mp3", "1fe8f56103cb2134.mp3", "2025497fcea52a1a.mp3", "22164083f0474a74.mp3", "231edd92c689e070.mp3", "2457d67f6f6ca95b.mp3", "24be075df2204bed.mp3", "267151ecb397f844.mp3", "278895ea3deee721.mp3", "27ee72130e272bea.mp3", "287975c0e9c6c51b.mp3", "28f0d31d7f109396.mp3", "29db2b681f93680c.mp3", "2dc28097a0e5691a.mp3", "2f84d3ffbf2a4501.mp3", "2fa206f3b353824e.mp3", "31365cbb52e3d069.mp3", "324420fb86291617.mp3", "3412921c3705d017.mp3", "35c8bf830a164e14.mp3", "35e607b81548764f.mp3", "37a993852b7c4ea7.mp3", "37e1b80f73ab4500.mp3", "3b812d700b77f4a8.mp3", "3c346a0a24599c95.mp3", "3f6e169f1fa5f67c.mp3", "416c42f1272d13ea.mp3", "41a54de92f221f48.mp3", "42b067becbaa0b40.mp3", "44f027e38b1393c3.mp3", "4549c041af5fd815.mp3", "463d3befd82f270f.mp3", "465e031ec74d949f.mp3", "47b499d47ca5991e.mp3", "49567b25e77fb385.mp3", "4ac0c93981ededdb.mp3", "4cc94d40e5a3a589.mp3", "4f8d719b938771bd.mp3", "50c63773690c0500.mp3", "515f90b9ed9da5bd.mp3", "518322b3a392218a.mp3", "535bd4865bc2069c.mp3", "5af114a6db5b33ed.mp3", "5d016930da6d94cd.mp3", "5f09aa9f10aab565.mp3", "5f82ada1266069c3.mp3", "6065af7cdeac2fa8.mp3", "62893e2d640f4340.mp3", "635c9a35bcdb5004.mp3", "690bc21a894e20a4.mp3", "6cc5c4b244958ede.mp3", "6dad989bfe67a4b8.mp3", "6eee5083d0aa580f.mp3", "6f2fa377bf41e236.mp3", "6f78092a89966be7.mp3", "70f21275bc2e17f2.mp3", "7264d6f1bb090178.mp3", "7320ed10e51feb2c.mp3", "746f12f1acb6609b.mp3", "7496297e55e09c86.mp3", "757bf8242a62f904.mp3", "7822da31345c4cfb.mp3", "7b40ec431b7bb29a.mp3", "8163586326e375ee.mp3", "824bb7c27edc3986.mp3", "832afe542be1fbf3.mp3", "8fecd767c0521f82.mp3", "91b1273d0cee053f.mp3", "91c7fc825e873f74.mp3", "969b464107db290c.mp3", "96a7ee7afcebdef6.mp3", "96e2b1c0ed9b8368.mp3", "9c3b1369699cdf04.mp3", "a29b8a95dd2a2667.mp3", "a4a5a37fcd31d9fc.mp3", "a6a911fffd7b09ce.mp3", "a77b95a2424a586e.mp3", "a930a2c30aa88ce5.mp3", "aabe0a856249b3a4.mp3", "ab2e5c566f4111a9.mp3", "ac2c6942c2ec3b2a.mp3", "b5b26a7c1ef95b35.mp3", "b638433c52a09669.mp3", "b8d470db9f48c8fd.mp3", "b9f8feb30616c5bb.mp3", "bab0e01a0ae7ca60.mp3", "bb1c811547ebac08.mp3", "bce73ff716a05bb4.mp3", "be928e4268ba9d1a.mp3", "c2af03e16d9e61c2.mp3", "c4835dffcf48bb32.mp3", "c88bb652b4f71e58.mp3", "cc0839f2c7668671.mp3", "d0a8100d1ee258c5.mp3", "d15f1c2bde029780.mp3", "d41f47d2f3b1769c.mp3", "d4cf8296cb2513ff.mp3", "d5cc7101dfa618bd.mp3", "d9b65488138c5038.mp3", "da2fcb807b78ff30.mp3", "dce436d7500b7286.mp3", "dd873c75f533bfc3.mp3", "e14de549bb1e64db.mp3", "e31b2ebf78f5283f.mp3", "e620a59ed585d425.mp3", "e63fb6ce3ee46ea4.mp3", "e6ee4d5fcd1046c1.mp3", "e7dac6f3c915787f.mp3", "ea42fef95247a3e8.mp3", "f099d6b2244608cf.mp3", "f0af258dcb75fb2d.mp3", "f4c004bc60b1bfff.mp3", "f8a6ac4570020d92.mp3", "f9441beb6c18bf56.mp3", "f986ccf65192b5c7.mp3", "fa7be965134c39cc.mp3", "fb3848c7cf0ebd55.mp3", "fc3cdd49de4a945e.mp3", "fd47c03ee741d928.mp3", "fd4bf205422c6099.mp3", "ff9dfc8a800fd3b5.mp3"], "mb": 18}</script><script>// Reading comfort for both pages: text size, high contrast, reduced motion. Saved only on this device (localStorage "tpA").
+// tpEris.build(el) puts the three controls into any container (used by the 3D settings card and the index page).
+(function(){
+ let a={t:0,c:0,m:0},saved=false;
+ try{const s=JSON.parse(localStorage.getItem('tpA'));if(s&&typeof s==='object'){a=Object.assign(a,s);saved=true}}catch(e){}
+ // a visitor who never chose anything gets the system preferences
+ if(!saved){try{if(matchMedia('(prefers-contrast: more)').matches)a.c=1;if(matchMedia('(prefers-reduced-motion: reduce)').matches)a.m=1}catch(e){}}
+ // selector, base size in px (the value the page uses today); phones that change the base are listed after the "@" rule
+ const D3=!!document.getElementById('app');   // 3D page; otherwise the plan index
+ const T=D3?[['body',14],['#panel h1',24],['#panel h2',11],['.w',12.5],['.k',12.5],['#bib',12.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#gez button',13],['#hos li',14],['.pin',11.5],['.pin.n',10],['#time small',11],['#time .tlk',12],
+  ['#konDur',13],['#konDur button',12],['#konYakin .r i',12],['#konYakin h4',11],['#rotBar',13],['#rotBar button',12.5],['#ayKart',13.5],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13]]
+ :[['body',15],['h1',26],['h2',12],['h3',20],['.mut',13],['.at',12.5],['.et',11.5],['.uy',13.5],['.zum',12.5],['details',13.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13],['#aaP',13.5]];
+ const sz=(k)=>T.map(([s,p])=>`html.${k} ${s}{font-size:calc(var(--ts)*${p}px)!important}`).join('');
+ const css=`html.t1{--ts:1.2}html.t2{--ts:1.4}${sz('t1')}${sz('t2')}
+@media(max-width:900px){html.t1 #panel h1,html.t2 #panel h1{font-size:calc(var(--ts)*19px)!important}}
+html.t1 #top button,html.t2 #top button,html.t1 #ara,html.t2 #ara{padding:8px 14px}html.t2 #ara{width:230px}
+html.t1 #panel,html.t2 #panel{line-height:1.55}
+@media(min-width:901px){html.t1 #panel,html.t2 #panel{top:var(--tb,62px)}}@media(max-width:900px){html.t1 #gez,html.t2 #gez{top:var(--tb,58px)}}
+html.hc{--p:#fff;--ink:#000;--mut:#1c1c1c;--acc:#7a1f00;--line:#000;--warn:#fff1b8;--bg:#fff;--k:#fff;--yer:#f0f0f0;--yesil:#e8f5e8;color-scheme:light}
+html.hc[data-theme=dark]{--p:#000;--ink:#fff;--mut:#f2f2f2;--acc:#ffc2a8;--line:#fff;--warn:#332800;--bg:#000;--k:#000;--yer:#1a1a1a;--yesil:#0f2a12;color-scheme:dark}
+@media(prefers-color-scheme:dark){html.hc:not([data-theme=light]){--p:#000;--ink:#fff;--mut:#f2f2f2;--acc:#ffc2a8;--line:#fff;--warn:#332800;--bg:#000;--k:#000;--yer:#1a1a1a;--yesil:#0f2a12;color-scheme:dark}}
+html.hc button,html.hc input,html.hc select,html.hc #ara,html.hc #panel,html.hc #time,html.hc #bib,html.hc .pin,html.hc #entp,html.hc #konDur,html.hc #rotBar,html.hc #rotKart,html.hc #ayKart,html.hc #hos{border-width:2px}
+html.hc #vin{display:none}html.hc .okn,html.hc h2.okd::after{color:var(--ink)}html.hc button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-5px}
+html.hc :focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}html.hc .mut,html.hc .k{opacity:1}
+html.rm *,html.rm *::before,html.rm *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.tpe{display:grid;gap:8px}.tpe .r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tpe .r>span{flex:1 0 100%;font-weight:600}.tpe button{padding:6px 14px}.tpe button[aria-pressed=true]{background:var(--ink);color:var(--p)}`;
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ const R=document.documentElement;
+ // larger text makes the toolbar wrap onto more rows: keep the card and the place strip below it
+ function fit(){const t=D3&&document.getElementById('top');if(!t||!a.t){R.style.removeProperty('--tb');return}R.style.setProperty('--tb',Math.ceil(t.getBoundingClientRect().bottom+8)+'px')}
+ function apply(){R.classList.toggle('t1',a.t===1);R.classList.toggle('t2',a.t===2);R.classList.toggle('hc',!!a.c);R.classList.toggle('rm',!!a.m);window.tpRM=!!a.m;
+  try{localStorage.setItem('tpA',JSON.stringify(a))}catch(e){}window.dispatchEvent(new Event('resize'));setTimeout(fit,60)}
+ addEventListener('resize',()=>{if(a.t)fit()});addEventListener('load',()=>setTimeout(fit,300));
+ const X={en:{h:'Reading',ts:'Text size',n:'Normal',l:'Large',xl:'Extra large',hc:'High contrast',rm:'Reduce motion'},tr:{h:'Okuma',ts:'Yazı boyutu',n:'Normal',l:'Büyük',xl:'Çok büyük',hc:'Yüksek karşıtlık',rm:'Hareketi azalt'}};
+ const tx=k=>(X[R.lang]||X.en)[k];
+ window.tpEris={get:()=>Object.assign({},a),set:(k,v)=>{a[k]=v;apply();all.forEach(f=>f())},tx,
+  build(el){const draw=()=>{const g=(k)=>`<button data-k="${k}" aria-pressed="${k==='t0'?a.t===0:k==='t1'?a.t===1:k==='t2'?a.t===2:k==='c'?!!a.c:!!a.m}">`;
+   el.innerHTML=`<div class="tpe"><div class="r" role="group" aria-label="${tx('ts')}"><span>${tx('ts')}</span>${g('t0')}${tx('n')}</button>${g('t1')}${tx('l')}</button>${g('t2')}${tx('xl')}</button></div><div class="r">${g('c')}${tx('hc')}</button>${g('m')}${tx('rm')}</button></div></div>`;
+   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k[0]==='t')tpEris.set('t',+k[1]);else tpEris.set(k,a[k]?0:1)})};
+   draw();all.push(draw);return draw}};
+ const all=[];apply();
+ if(!D3){const hd=document.querySelector('.hd'),dl=document.getElementById('dil');if(hd&&dl){const b=document.createElement('button');b.id='aa';b.textContent='Aa';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
+  const pp=document.createElement('div');pp.id='aaP';pp.hidden=true;pp.setAttribute('role','dialog');pp.style.cssText='position:absolute;right:0;top:100%;margin-top:6px;z-index:50;background:var(--k,#fff);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.28);width:min(320px,calc(100vw - 32px));box-sizing:border-box';
+  hd.style.position='relative';dl.before(b);hd.append(pp);window.tpEris.build(pp);
+  const lab=()=>{b.setAttribute('aria-label',tx('h'))};lab();all.push(lab);b.onclick=()=>{pp.hidden=!pp.hidden;b.setAttribute('aria-expanded',!pp.hidden)};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){pp.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}})}}
+})();
+</script><script>// Offline mode (both pages). A service worker (/sw.js, served by the Worker) keeps the pages, the 3D library and the narration files,
+// so the guide keeps working inside the palace without a signal. Nothing is sent anywhere; saved files live in the browser's own storage.
+// window.TPAUD = {files:[...mp3 names], mb:total size} is written by build.py.
+(function(){
+ const SH='tp-shell',AU='tp-audio',PAGES=['/','/dizin','/three.min.js'];
+ const A=window.TPAUD||{files:[],mb:0};
+ const ok=!!(navigator.serviceWorker&&window.caches&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)));
+ let reg=null;
+ const lang=()=>document.documentElement.lang==='tr'?'tr':'en';
+ const X={en:{off:'Offline — saved content still works.',on:'Back online.'},tr:{off:'Çevrimdışı — kayıtlı içerik çalışmaya devam eder.',on:'Yeniden çevrimiçi.'}};
+ if(ok){reg=navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>null)}
+ const url=n=>new URL('/audio/'+n,location.origin).href;
+ async function status(){
+  if(!ok)return{ok:false};
+  const sh=await caches.open(SH),au=await caches.open(AU),keys=(await au.keys()).map(r=>r.url);
+  const have=A.files.filter(f=>keys.includes(url(f))).length;
+  const pages=(await Promise.all(PAGES.map(p=>sh.match(new URL(p,location.origin).href)))).every(Boolean);
+  return{ok:true,ctl:!!navigator.serviceWorker.controller,pages,have,total:A.files.length,mb:A.mb,ready:pages&&have===A.files.length}}
+ // prog(done,total) is called after every file; resolves with the number of files that failed
+ async function download(prog){
+  if(!ok)throw new Error('unsupported');
+  await reg;if(!navigator.serviceWorker.controller)await navigator.serviceWorker.ready;
+  const sh=await caches.open(SH),au=await caches.open(AU),have=new Set((await au.keys()).map(r=>r.url)),todo=A.files.filter(f=>!have.has(url(f)));
+  const total=PAGES.length+todo.length;let done=0,bad=0;const tick=()=>{done++;prog&&prog(done,total)};
+  for(const p of PAGES){try{const r=await fetch(p,{credentials:'same-origin',cache:'reload'});if(r.ok)await sh.put(new URL(p,location.origin).href,r.clone());else bad++}catch(e){bad++}tick()}
+  let i=0;await Promise.all([0,1,2].map(async()=>{while(i<todo.length){const f=todo[i++];try{const r=await fetch(url(f),{credentials:'same-origin'});if(r.status===200)await au.put(url(f),r);else bad++}catch(e){bad++}tick()}}));
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  return bad}
+ async function remove(){await Promise.all([caches.delete(SH),caches.delete(AU)])}
+ window.tpOff={ok,status,download,remove};
+ // small notice when the connection drops or returns
+ let pill=null;
+ function say(t){if(!pill){pill=document.createElement('div');pill.setAttribute('role','status');pill.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));z-index:70;background:var(--p,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:999px;padding:5px 14px;font:13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none';document.body.appendChild(pill)}
+  pill.textContent=t;pill.hidden=false;clearTimeout(say.t);if(navigator.onLine)say.t=setTimeout(()=>pill.hidden=true,3500)}
+ addEventListener('offline',()=>say(X[lang()].off));addEventListener('online',()=>say(X[lang()].on));
+ if(navigator.onLine===false)say(X[lang()].off);
+})();
+</script><script>// Settings card on the 3D page: reading comfort, accessible-route markers (when data exists), offline download, visit note.
+// Loaded after erisim.js, cevrimdisi.js and rota.js (uses tpEris, tpOff, tpRota, konBox helpers ke/q$).
+(function(){
+ const D={en:{bt:'⚙ Settings',h:'Settings',acc:'Accessible-route markers',accOn:'Show markers on the map and cards',accNote:'♿ step-free access · ⚠ steps on the way. Please confirm on site.',
+   offH:'Offline use',offT:'Save the guide on this device so it works without a signal inside the palace.',offDo:'Download for offline use',offUp:'Update',offRm:'Remove saved copy',
+   offNo:'Offline use needs the visitor link (https) in a modern browser. It is not available here.',offCtl:'Reload the page once, then try again.',
+   offSz:(n,mb)=>`Narration: ${n} files, about ${mb} MB. Use Wi-Fi if you can.`,offHave:(a,b)=>`Saved: ${a} of ${b} narration files`,offReady:'Ready: the guide works without internet.',offProg:(a,b)=>`Saving… ${a} of ${b}`,offBad:n=>`${n} files could not be saved. Try again.`,
+   noteH:'Before you visit',note:'Opening days, hours and which sections are open can change. Please check the official museum information before your visit.',close:'Close'},
+  tr:{bt:'⚙ Ayarlar',h:'Ayarlar',acc:'Erişilebilir güzergâh işaretleri',accOn:'İşaretleri harita ve kartlarda göster',accNote:'♿ basamaksız erişim · ⚠ yolda basamak var. Lütfen yerinde doğrulayın.',
+   offH:'Çevrimdışı kullanım',offT:'Rehberi bu cihaza kaydedin; saray içinde sinyal olmasa da çalışır.',offDo:'Çevrimdışı için indir',offUp:'Güncelle',offRm:'Kayıtlı kopyayı sil',
+   offNo:'Çevrimdışı kullanım, güncel bir tarayıcıda ziyaretçi bağlantısıyla (https) çalışır. Burada kullanılamıyor.',offCtl:'Sayfayı bir kez yenileyin, sonra yeniden deneyin.',
+   offSz:(n,mb)=>`Anlatım: ${n} dosya, yaklaşık ${mb} MB. Mümkünse Wi-Fi kullanın.`,offHave:(a,b)=>`Kayıtlı: ${b} anlatım dosyasından ${a}`,offReady:'Hazır: rehber internet olmadan çalışır.',offProg:(a,b)=>`Kaydediliyor… ${a} / ${b}`,offBad:n=>`${n} dosya kaydedilemedi. Yeniden deneyin.`,
+   noteH:'Gezi öncesi',note:'Açık günler, saatler ve hangi bölümlerin açık olduğu değişebilir. Gezmeden önce müzenin resmî bilgilerine bakın.',close:'Kapat'}};
+ const t=k=>(D[L]||D.en)[k];
+ const st=ke('style','',`#ayKart{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:8;width:min(430px,calc(100% - 24px));max-height:calc(100% - 170px);overflow:auto;box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 34px rgba(20,28,40,.3)}#ayKart[hidden]{display:none}
+#ayKart h2{margin:0 0 8px;font:700 20px/1.25 Georgia,serif}#ayKart h3{margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}#ayKart p{margin:4px 0 8px}#ayKart .a{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#ayKart button{padding:6px 14px}#ayKart .pr{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}#ayKart progress{width:100%;height:10px}#ayKart .cl{width:100%;margin-top:12px;padding:8px 14px}#ayKart button[aria-pressed=true]{background:var(--ink);color:var(--p)}`);
+ document.head.appendChild(st);
+ const kart=ke('div');kart.id='ayKart';kart.hidden=true;kart.setAttribute('role','dialog');kart.setAttribute('aria-labelledby','ayH');
+ kart.innerHTML='<h2 id="ayH"></h2><div id="ayR"></div><div id="ayA"></div><h3 id="ayOH"></h3><div id="ayO"></div><h3 id="ayNH"></h3><p id="ayN"></p><button class="cl" id="ayC"></button>';
+ document.body.append(kart);
+ const b1=ke('button');b1.id='bAyar';b1.setAttribute('aria-haspopup','dialog');$('bYardim').before(b1);
+ const b2=ke('button');b2.id='bAyar2';b2.setAttribute('aria-haspopup','dialog');$('gez').append(b2);
+ const css2=ke('style','','@media(min-width:901px){#bAyar2{display:none}}@media(max-width:900px){#bAyar{display:none}}#bAyar2{flex:none}');document.head.appendChild(css2);
+ let redrawR=null,busy=false,msg='';
+ async function drawOff(){const o=q$('ayO');
+  if(!tpOff.ok){o.innerHTML='<p class="k"></p>';o.firstChild.textContent=t('offNo');return}
+  const s=await tpOff.status();
+  o.innerHTML='<p></p><p class="k" id="ayS"></p><progress id="ayP" hidden></progress><div class="a"><button class="pr" id="ayD"></button><button id="ayX"></button></div><p class="k" id="ayM" role="status"></p>';
+  o.children[0].textContent=t('offT');q$('ayS').textContent=s.ready?t('offReady'):t('offHave')(s.have,s.total)+' · '+t('offSz')(s.total,s.mb);
+  q$('ayD').textContent=s.have||s.pages?t('offUp'):t('offDo');q$('ayX').textContent=t('offRm');q$('ayX').hidden=!(s.have||s.pages);q$('ayM').textContent=msg;
+  q$('ayD').onclick=async()=>{if(busy)return;if(!s.ctl){msg=t('offCtl');q$('ayM').textContent=msg;return}
+   busy=true;msg='';const p=q$('ayP');p.hidden=false;q$('ayD').disabled=true;
+   const bad=await tpOff.download((a,b)=>{p.max=b;p.value=a;q$('ayM').textContent=t('offProg')(a,b)}).catch(()=>-1);
+   busy=false;msg=bad>0?t('offBad')(bad):'';drawOff()};
+  q$('ayX').onclick=async()=>{await tpOff.remove();msg='';drawOff()}}
+ function draw(){q$('ayH').textContent=t('h');b1.textContent=b2.textContent=t('bt');q$('ayOH').textContent=t('offH');q$('ayNH').textContent=t('noteH');q$('ayN').textContent=t('note');q$('ayC').textContent=t('close');
+  if(!redrawR)redrawR=tpEris.build(q$('ayR'));else redrawR();
+  const A=q$('ayA');A.innerHTML='';
+  if(window.tpRota&&tpRota.hasAcc()){A.innerHTML='<h3></h3><div class="a"><button id="ayAc"></button></div><p class="k"></p>';A.firstChild.textContent=t('acc');
+   const b=q$('ayAc');b.textContent=t('accOn');let on=false;try{on=localStorage.getItem('tpAcc')==='1'}catch(e){}b.setAttribute('aria-pressed',on);
+   b.onclick=()=>{on=!on;b.setAttribute('aria-pressed',on);tpRota.accOn(on)};A.lastChild.textContent=t('accNote')}
+  drawOff()}
+ function open(){const a=kart.hidden;kart.hidden=!a;if(a){const r=document.getElementById('rotKart');if(r)r.hidden=true;draw();q$('ayC').focus()}}
+ b1.onclick=b2.onclick=open;q$('ayC').onclick=()=>{kart.hidden=true;b1.focus()};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!kart.hidden){e.stopImmediatePropagation();kart.hidden=true;b1.focus()}},true);
+ window.tpAyDil=()=>{b1.textContent=b2.textContent=t('bt');if(!kart.hidden)draw()};tpAyDil();
 })();
 </script></body></html>

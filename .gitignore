@@ -8,3 +8,4 @@ sources/
 model.admin.html
 worker/node_modules/
 tts/out/
+!worker/public/icon-*.png
