@@ -168,7 +168,7 @@ const set=new Set(L_.map(d=>d.n));for(const k in M)M[k].classList.toggle('soluk'
 function goster(){const r=$('detay');r.scrollIntoView({block:'start',behavior:'smooth'})}
 function araOgeler(){const en=L==='en';
 const o=D.map(d=>({t:d.n+'. '+F(d,'a'),alt:d.a+' '+d.aE+' '+(d.aS||''),k:X3('Building','Yapı','Edificio'),n:d.n,x:[F(d,'t')||'',...F(d,'b').map(a=>a[0]),...F(d,'c').map(a=>a[0])],go:()=>sec(d.n,'ara')}));
-return o.concat(window.tpAnsAra?window.tpAnsAra(L):[],araOrtak(L,['GN','BC','HG','AV','TC','FC'].map(k=>[k,HGD[k][L]]),EDATA,(k,h)=>{if(k==='HG')harem();else{secili=null;const g=HGD[k][L];$('detay').innerHTML=`<h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([a,p])=>`<h2>${a}</h2><p>${p}</p>`).join('');ent($('detay'))}
+return o.concat(window.tpAnsAra?window.tpAnsAra(L):[],araOrtak(L,['GN','BC','HG','AV','TC','FC','CN'].map(k=>[k,HGD[k][L]]),EDATA,(k,h)=>{if(k==='HG')harem();else{secili=null;const g=HGD[k][L];$('detay').innerHTML=`<h3>${g.t}</h3><p class="donem">${g.d}</p>`+g.s.map(([a,p])=>`<h2>${a}</h2><p>${p}</p>`).join('');ent($('detay'))}
 const b=[...document.querySelectorAll('#detay h2')].find(e=>e.textContent===h);(b||$('detay')).scrollIntoView({block:'start'})},(k,el)=>entAc({dataset:{e:k},getBoundingClientRect:()=>el.getBoundingClientRect()})))}
 const ARAMA=araKur($('q'),()=>L,araOgeler);
 window.tpVurgu=ns=>{for(const k in SK)SK[k].classList.toggle('oku',ns.includes(+k));const a=ns.filter(n=>M[n]);if(!a.length)return;

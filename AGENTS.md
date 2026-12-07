@@ -60,7 +60,7 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 Prerecorded once with Google Chirp 3 HD `en-US-Chirp3-HD-Iapetus` at 1.05x (`tts/uret.py`); Hürrem is read as "Roxelana". Files + manifest: `worker/public/audio/`. Player: `kay/ses.js` (card button, floating "Listen" list, player bar that keeps playing while the user explores). After changing a long card's text, run the "Generate narration" workflow (only changed texts are generated), then `git pull`, `npm run build`, commit. The key is the repo secret GOOGLE_TTS_API_KEY; never commit it.
 
 ## Encyclopedia and mind map
-Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `kay/graf.py` builds the links (names found in texts + `related` + `nums`) and fails the build on a node without links. UI: `kay/ansik.js` (both pages). Test: `python3 tests/ansik.py`. Do not state present-day use of buildings, except where the owner asked for it: the Treasury (33) and Sacred Relics (37-40) exhibitions, the ticket office and the Harem visitor entrance/exit.
+Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `kay/graf.py` builds the links (names found in texts + `related` + `nums`) and fails the build on a node without links. UI: `kay/ansik.js` (both pages). Test: `python3 tests/ansik.py`. Do not state present-day use of buildings, except where the owner asked for it: the Treasury (33) and Sacred Relics (37-40) exhibitions, the ticket office, the Harem visitor entrance/exit, and the museums told in `kay/guncel.py` (kitchens and Şerbethane 6, Clock Museum in the Stables 22, the five Imperial Mint museums k31, Mabeyn tile gallery).
 
 ## Live location (GPS) on the 3D model
 - Code: `kay/konum.js` (injected into `model.tpl.html` at `/*KONUM*/` by `build.py`), default calibration `kay/gps.json`. 3D page only. Strings are `S.*.k*` / `kal*` / `loc` / `hos5` in the template.
@@ -90,3 +90,8 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 - Spanish style: "Harén", "Valide Sultan", "Roxelana" (Hürrem), "jenízaros", centuries as "siglo XVI" / "s. XVI", `h.` = hacia, `m.` = muerto en. Sources/bibliography stay in their original language (English).
 - Narration: voice `es-ES-Chirp3-HD-Iapetus` at 1.05x (`VOICE_ES` in `tts/uret.py`), chosen by the owner. `spoken_es()` writes out ordinals, Roman numerals, ranges and abbreviations. The "Generate narration" workflow makes English and Spanish (Spanish only when `ES = 1`); manifests `audio/manifest.json` (en) and `audio/manifest-es.json`; keys are the English headings in both. The player (`ses.js`) swaps manifest, titles and texts with the page language.
 - Tests: `python3 tests/es.py`.
+
+## Tile guide, today's museums, reset (`kay/guncel.py`)
+- `kay/guncel.py` holds: the `CN` card (tile guide: İznik, Kütahya, dating by eye, where to look; opened by the 3D page's Tiles button, a "Tile guide" button in the general panel, and search on both pages), extra sections inserted into the AV, BC and HG intro cards (`uygula`), extra sentences for plan 6 and 22 (`EK`, merged into `ek_metin.M`), and the Spanish for all of it (`ES`, keyed by the English text, merged into the translation memory by `sayfa.py`).
+- Present-day facts (opening dates, object counts) change: re-check them against official sources before editing. Do not state which sections are open on a given day.
+- Settings has a Reset section (clears listened marks, all `tp*` localStorage keys and all caches; language kept). Tests: `tests/sifirla.py`, `tests/cini.py`.

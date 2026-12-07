@@ -85,7 +85,7 @@ def cards(lang='en'):
     plain = lambda x: re.sub(r'<[^>]+>', '', str(x))
     end = lambda t: t if t.rstrip().endswith(('.', '!', '?', ':')) else t + '.'
     c = {}
-    for k in ('GN', 'BC', 'HG', 'AV', 'TC', 'FC'):
+    for k in ('GN', 'BC', 'HG', 'AV', 'TC', 'FC', 'CN'):
         g = d[k]['en']; ge = d[k]['es'] if es else g
         if len(plain(' '.join(p for _, p in g['s']))) >= MIN:
             for (h, p), (he, pe) in zip(g['s'], ge['s']):
