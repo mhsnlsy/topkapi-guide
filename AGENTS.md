@@ -64,7 +64,7 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 
 ## Live location (GPS) on the 3D model
 - Code: `kay/konum.js` (injected into `model.tpl.html` at `/*KONUM*/` by `build.py`), default calibration `kay/gps.json`. 3D page only. Strings are `S.*.k*` / `kal*` / `loc` / `hos5` in the template.
-- Everything runs on the device; the position is never sent or stored (the ask card says so). The "📍" button (toolbar on desktop, first chip of the courtyard strip on phones) asks first, then calls `watchPosition`. Needs https (the Worker is https; the Claude artifact sandbox may block it).
+- Everything runs on the device; the position is never sent or stored (the ask card says so). The "📍" button (toolbar on desktop, inside the ☰ Menu on phones) asks first, then calls `watchPosition`. Needs https (the Worker is https; the Claude artifact sandbox may block it).
 - Pipeline: fix -> metres -> plan pixels via a least-squares similarity transform (rotation + scale + shift) fitted to `gps.json` points -> scene (`X(x)`, `Z(y)`). A small Kalman filter smooths fixes and resets after a pause or a jump. Shown: dot + accuracy ring (GPS accuracy combined with the calibration error), heading cone (compass button, or movement direction), status pill (building/courtyard, ±m), Center / Follow (ends when the user touches the map) / Nearby list, and a non-modal "You are near X — Open / Listen" suggestion (only when the calibration is good, rms ≤ 22 m, once per place per 10 min, never while a card is open).
 - Outside the palace (>~60 m beyond the plan) no dot is drawn; the pill says how far away the user is.
 - **The shipped calibration points are approximate public coordinates (rms ≈ 40 m) and the First Courtyard is schematic.** Replace them with points measured on site: open the 3D page with `?kal=1` at the palace, tap the building you stand next to, press "Record my position here" (averages 8 s of fixes), repeat at 5-8 spread-out places (gates, Harem entrance, Baghdad Pavilion, Treasury, Hagia Irene…), "Copy data", and paste the array into `pts` of `kay/gps.json`. Points recorded this way are also kept in the device's localStorage (`tpKal`) and override the shipped ones on that device.
@@ -73,7 +73,7 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 
 ## Suggested routes (3D page)
 - Data: `kay/rota.json` (`routes`: id, rough minutes, stops = plan numbers or `k29`-`k34` for First Courtyard buildings). Code: `kay/rota.js` (injected at `/*ROTA*/`). Edit the stops on site, rebuild, run `python3 tests/rota.py`.
-- UI: "Routes" button (toolbar on wide screens, first chip on phones) -> card with the routes -> a route bar (back / next stop / listen / end). With location on, a route starts at the stop closest to you (<= 60 m) and the bar shows the distance to the next stop. A running route is remembered for 12 h (`tpRota` in localStorage).
+- UI: "Routes" button (toolbar on wide screens, inside the ☰ Menu on phones) -> card with the routes -> a route bar (back / next stop / listen / end). With location on, a route starts at the stop closest to you (<= 60 m) and the bar shows the distance to the next stop. A running route is remembered for 12 h (`tpRota` in localStorage).
 - Route texts are in `RTX` (EN+TR) at the top of `rota.js`; the "check opening information before your visit" note is in the routes card, the welcome card (`hos6`), the settings card and the index page (`visit`). Do not state which sections are open on a given day.
 
 ## Settings: reading comfort, accessible markers, offline
@@ -98,3 +98,10 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 
 ## Name popups (second batch)
 `kay/ent_ek.py` adds 34 more name/term cards (ENT2, EN+TR+ES, merged by `ent_data.py`); keys equal to an encyclopedia article id reuse that article's mind-map node, others need a `KIND` entry in `graf.py`. Popup labels per language are in `ELT` (`ent.js`). The mind map's centre node has a pulsing ring and an "i" to show it opens the entry. New cards are not narrated.
+
+## Model levels and merged buildings (3D)
+- `YUK` in `model.tpl.html` lifts buildings on a stone plinth: Black Eunuchs' area (63-71, +14) and the Twin Pavilions (101, 102, +22) stand higher than the Concubines' quarters and the Great Pool (owner: "very important"). Add numbers there; the base is drawn automatically.
+- A roofed portico joins the Gate of Felicity (8) and the Audience Chamber (47); convex-hull fillers join the Sultan's Bath, Imperial Hall, Valide's Bath and her apartment (93, 97, 92, 91, 88) so they read as one block. Both are children of building 8 / 93 so taps open that building.
+- Courtyard taps zoom like buildings (`max(220, uz*.94)`), never to a fixed distance.
+- Phones: Routes and My location live in the ☰ Menu, not in the chip strip.
+- Podima = pebble paving; Padişah Yolu in the Valide Courtyard ends at the mounting block, another podima road crosses the Black Eunuchs' Courtyard (texts on plan 64, 88).

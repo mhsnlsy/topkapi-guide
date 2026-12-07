@@ -11,7 +11,7 @@ with sync_playwright() as p:
         pg.route('http://x/',lambda r:r.fulfill(body=html,content_type='text/html'))
         pg.goto('http://x/');pg.wait_for_timeout(2500)
         # frame the harem
-        pg.evaluate("hed.set(X(300),0,Z(1100));uz=1500;H1=null");pg.wait_for_timeout(800)
+        pg.evaluate("hosKapat();(e=>e&&(e.style.display='none'))(document.getElementById('sesAna'));hed.set(X(300),0,Z(1100));uz=1500;H1=null");pg.wait_for_timeout(3500)
         tap=(pg.touchscreen.tap if touch else pg.mouse.click)
         st=lambda:pg.evaluate("[hg,!!sec,document.getElementById('panel').hidden,document.getElementById('panel').querySelector('h1')?.textContent]")
         ins=pg.evaluate(FIND+"(true)");outs=pg.evaluate(FIND+"(false)");print(w,'points',ins,outs)

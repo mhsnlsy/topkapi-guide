@@ -21,9 +21,10 @@ with sync_playwright() as p:
         ctx,pg,errs=page(b,w,h)
         chk(name+': pre-visit note in the welcome card','official museum information' in pg.inner_text('#hos'))
         pg.evaluate('hosKapat()')
-        btn='#bRota' if w>900 else '#bRota2'
+        btn='#bRota'
+        if w<=900: pg.click('#bMenu')
         chk(name+': routes button visible',pg.is_visible(btn))
-        pg.click(btn);pg.wait_for_timeout(300)
+        (pg.click('#bMenu') if w<=900 and not pg.is_visible(btn) else None);pg.click(btn);pg.wait_for_timeout(300)
         chk(name+': routes card lists the routes',len(pg.query_selector_all('#rotKart .rr'))==len(rot['routes']),pg.inner_text('#rotKart')[:80])
         chk(name+': note about checking opening info in the card','check the official museum information' in pg.inner_text('#rotKart'))
         pg.screenshot(path=f'/tmp/rota-{name}-1.png')
@@ -44,7 +45,7 @@ with sync_playwright() as p:
         pg.click('#rbX');pg.wait_for_timeout(200)
         chk(name+': finishing hides the bar',not pg.is_visible('#rotBar'))
         # back button and Turkish
-        pg.click(btn);pg.click('#rotKart .rr >> nth=1');pg.wait_for_timeout(600);pg.click('#rbX');pg.wait_for_timeout(300);pg.click('#rbP');pg.wait_for_timeout(300)
+        (pg.click('#bMenu') if w<=900 and not pg.is_visible(btn) else None);pg.click(btn);pg.click('#rotKart .rr >> nth=1');pg.wait_for_timeout(600);pg.click('#rbX');pg.wait_for_timeout(300);pg.click('#rbP');pg.wait_for_timeout(300)
         chk(name+': back goes to the previous stop',pg.evaluate('tpRota.state().i')==0)
         pg.click('#bDil');pg.wait_for_timeout(400)
         chk(name+': Turkish route bar','durak' in pg.inner_text('#rotBar'),pg.inner_text('#rotBar')[:60])
@@ -59,7 +60,7 @@ with sync_playwright() as p:
         # Harem route near the Golden Way
         pt=pg.evaluate("(()=>{const o=rtObj(110);return[Math.round(o.mer.x+690),Math.round(o.mer.z+1200)]})()")
         ll=pg.evaluate("tpKon.toLatLon(%d,%d)"%tuple(pt));pg.evaluate("tpKon.fix(%f,%f,4)"%tuple(ll));pg.wait_for_timeout(300)
-        pg.click(btn);pg.click('#rotKart .rr >> nth=3');pg.wait_for_timeout(700)
+        (pg.click('#bMenu') if w<=900 and not pg.is_visible(btn) else None);pg.click(btn);pg.click('#rotKart .rr >> nth=3');pg.wait_for_timeout(700)
         chk(name+': location-aware start (Harem route starts at the closest stop)',pg.evaluate('tpRota.state().i')==10,pg.evaluate('tpRota.state()'))
         pg.click('#rbE')
         chk(name+': no horizontal scroll',pg.evaluate('document.documentElement.scrollWidth')<=w,pg.evaluate('document.documentElement.scrollWidth'))
