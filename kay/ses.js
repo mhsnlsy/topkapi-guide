@@ -110,6 +110,7 @@ function tara(){setLang();for(const id of['panel','detay','entp']){const kok=doc
 let bekle=0;new MutationObserver(()=>{if(!bekle)bekle=setTimeout(()=>{bekle=0;tara();if(aktif&&kartta()!==sonKart)yenile()},60)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
 new MutationObserver(()=>{tara();yenile();if(!liste.hidden)listeAc()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.tpSesSifirla=()=>{aktif=null;P={};try{au.pause()}catch(e){}};
+window.tpSesDur=()=>{try{au.pause()}catch(e){}};
 window.tpSesCalan=()=>!!aktif&&!au.paused;
 yenile();tara();
 })

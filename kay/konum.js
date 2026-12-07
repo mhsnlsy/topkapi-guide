@@ -53,7 +53,8 @@ const konIpucu=ke('div');konIpucu.id='konIpucu';konIpucu.hidden=true;konIpucu.se
 const konSor=ke('div');konSor.id='konSor';konSor.hidden=true;konSor.setAttribute('role','dialog');konSor.setAttribute('aria-labelledby','konSorB');
 konSor.innerHTML='<h2 id="konSorB"></h2><p id="konSorT"></p><div class="a"><button class="p" id="konEv"></button><button id="konHay"></button></div>';
 const konBox=ke('div');konBox.id='konBox';konBox.append(konDur,konYakin);document.body.append(konBox,konIpucu,konSor);
-function konYerles(){const r=e=>e&&e.offsetHeight?e.getBoundingClientRect().bottom:0;let y=Math.max(r($('top')),innerWidth<=900?Math.max(r($('gez')),r(document.getElementById('sesAna'))):0);
+(function(){const f=()=>window.konYerles&&konYerles();const w=()=>{const b=document.getElementById('sesBar');if(b)new MutationObserver(f).observe(b,{attributes:true,childList:true,subtree:true});const t=document.getElementById('top');if(t)new MutationObserver(f).observe(t,{attributes:true,attributeFilter:['class']})};addEventListener('load',()=>setTimeout(w,1200))})();
+function konYerles(){const r=e=>e&&e.offsetHeight?e.getBoundingClientRect().bottom:0;let y=Math.max(r($('top')),innerWidth<=900?Math.max(r($('gez')),r(document.getElementById('sesAna'))):0);y=Math.max(y,r(document.getElementById('sesBar')));
  if(typeof kal!=='undefined'){kal.style.top=Math.round(Math.max(r($('top')),innerWidth<=900?r($('gez')):0)+6)+'px';if(!kal.hidden)y=Math.max(y,r(kal))}
  konBox.style.top=Math.round(y+6)+'px'}
 addEventListener('resize',konYerles);
