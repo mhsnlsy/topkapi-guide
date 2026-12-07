@@ -17,8 +17,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 #time{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;overflow-x:auto;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:8px;z-index:2}
 #time button{border-radius:12px;flex:1 0 128px;text-align:left}#time small{display:block;opacity:.7;font-size:11px;white-space:nowrap}
 #pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.pin{position:absolute;transform:translate(-50%,-100%);background:var(--p);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;white-space:nowrap;pointer-events:auto;cursor:pointer}
-.pin.n{padding:0 5px;font-size:10px}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--p);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:9.5px;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.pin.n{padding:0 5px;font-size:8px}
 #bib{position:absolute;inset:60px 12px 104px auto;width:min(460px,calc(100% - 24px));background:var(--p);border:1px solid var(--line);border-radius:18px;padding:14px 18px;overflow:auto;box-sizing:border-box;z-index:4;font-size:12.5px}
 #bib p{padding-left:1.6em;text-indent:-1.6em}
 .bar{position:sticky;top:0;float:right;display:flex;gap:6px;margin:-6px -8px 4px 8px;z-index:1}.bar .genis{display:none}.bar button{padding:5px 11px}.donem{color:var(--acc);font-weight:600}
@@ -30,9 +30,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 #gez{display:none}
 #hos{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 24px));box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:16px 18px;z-index:6;box-shadow:0 10px 34px rgba(20,28,40,.3)}
 #hos[hidden]{display:none}#hos h2{margin:0 0 8px;font:700 20px/1.25 Georgia,serif}#hos ul{margin:0 0 12px;padding:0;list-style:none}#hos li{margin:6px 0;font-size:14px;line-height:1.45}
+#hosDil{display:flex;gap:6px;margin:0 0 10px}#hosDil button{flex:1}#hosDil button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 #hosGo{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;width:100%;padding:10px 16px}
 #time .tlk{flex:0 0 auto;align-self:center;font-size:12px;color:var(--mut);padding:0 4px 0 6px;white-space:nowrap}
-@media(pointer:coarse){button{min-height:36px}.pin{padding:4px 10px;font-size:12px}.pin.n{padding:2px 6px;font-size:11px}}
+@media(pointer:coarse){button{min-height:36px}.pin{padding:4px 10px;font-size:10px}.pin.n{padding:2px 6px;font-size:9px}}
 @media(max-width:900px){#gez{display:flex;position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(58px + env(safe-area-inset-top,0px));gap:6px;overflow-x:auto;z-index:2;scrollbar-width:none;padding:2px 0}#gez::-webkit-scrollbar{display:none}#gez button{flex:0 0 auto;white-space:nowrap;font-size:13px;box-shadow:0 1px 2px rgba(20,28,40,.14),0 3px 10px rgba(20,28,40,.1)}}
 @media(max-width:640px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bBilgi):not(#bDil):not(#bMenu):not(#bKonum){display:none}#bYardim{order:5}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
 /* polish: depth, focus and motion; no blur filters so dragging stays cheap */
@@ -69,7 +70,7 @@ body:has(#ayKart:not([hidden])) #panel,body:has(#rotKart:not([hidden])) #panel,b
 <aside id="bib" hidden><h2 data-s="bibh"></h2><!--BIB--><p data-s="bibyk"></p><p data-s="bibyk2"></p><p data-s="bibyk3"></p><p class="k" data-s="bibn"></p></aside>
 <nav id="gez" aria-label="Places"><button data-s="loc" id="bKonum2" class="konb" aria-pressed="false"></button><button data-s="gAll" data-g="GN"></button><button data-s="g1" data-g="BC"></button><button data-s="g2" data-g="AV"></button><button data-s="gH" data-g="H"></button><button data-s="g3" data-g="TC"></button><button data-s="g4" data-g="FC"></button></nav>
 <nav id="time"></nav>
-<div id="hos" role="dialog" aria-labelledby="hosT" hidden><h2 id="hosT" data-s="hosT"></h2><ul><li data-s="hos1"></li><li id="hos2"></li><li data-s="hos3"></li><li data-s="hos4"></li><li data-s="hos5"></li></ul><button id="hosGo" data-s="hosGo"></button></div>
+<div id="hos" role="dialog" aria-labelledby="hosT" hidden><h2 id="hosT" data-s="hosT"></h2><ul><li data-s="hos1"></li><li id="hos2"></li><li data-s="hos3"></li><li data-s="hos4"></li><li data-s="hos5"></li></ul><div id="hosDil" role="group" aria-label="Language"></div><button id="hosGo" data-s="hosGo"></button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /*HELPERS*/
@@ -534,11 +535,12 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const i=done
 function boyut(){kirli=true;ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
  [pcam,ocam].forEach(c=>{if(innerWidth>900)c.setViewOffset(innerWidth,innerHeight,-170,0,innerWidth,innerHeight);else c.setViewOffset(innerWidth,innerHeight,0,innerHeight*.12,innerWidth,innerHeight);c.updateProjectionMatrix()})}
 addEventListener('resize',boyut);boyut();uz=genel();hed.copy(genelH());if(innerWidth<700)el=1.0;if(innerWidth<=900){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false)}
-function dil(){document.documentElement.lang=L;donem=S[L].don;
+function dil(){window.hosDilYap&&hosDilYap();document.documentElement.lang=L;donem=S[L].don;
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
 document.querySelectorAll('[data-sa]').forEach(e=>e.setAttribute('aria-label',Tt(e.dataset.sa)));document.querySelectorAll('[data-st]').forEach(e=>e.title=Tt(e.dataset.st));
 $('bSol').textContent='↺ '+Tt('left');$('bSag').textContent='↻ '+Tt('right');$('hos2').textContent=Tt(matchMedia('(pointer:coarse)').matches?'hos2m':'hos2d');$('ara').placeholder=Tt('ara');$('ara').setAttribute('aria-label',Tt('araA'));$('bDil').textContent=LNAME[LNEXT()];$('bMenu').textContent=X3('☰ Menu','☰ Menü','☰ Menú');
 zamanKur();ARAMA.kapat();donemSec(yy);pinKur();if(window.tpKon)konDil();if(window.tpRota)rtDil();if(window.tpAyDil)tpAyDil()}
+window.hosDilYap=()=>{const d=$('hosDil');d.innerHTML='';['en','tr',...(V.ES?['es']:[])].forEach(l=>{const b=document.createElement('button');b.textContent=LNAME[l];b.setAttribute('aria-pressed',L===l);b.onclick=()=>{L=l;try{localStorage.setItem('dil',L)}catch(e){}dil()};d.append(b)})};hosDilYap();
 $('bDil').onclick=()=>{L=LNEXT();try{localStorage.setItem('dil',L)}catch(e){}dil()};
 dil();
 /*KONUM*/
