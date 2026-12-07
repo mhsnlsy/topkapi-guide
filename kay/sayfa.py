@@ -74,7 +74,20 @@ for d in D:
 for g in (HG,AV,TC,FC,GN,BC): g['en']=hepsi(g['en'])
 for v in EDATA.values(): v['en']=hepsi(v['en'])
 BAE=hepsi(BAE)
-t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE),ensure_ascii=False,separators=(',',':')))
+# ---- Spanish (translation memory in kay/es/, see es_tm.py) ----
+import es_tm
+for d in D:
+    d['aS']=es_tm.tr(d['aE']);d['sS']=es_tm.tr(d['sE']);d['tS']=es_tm.tr(d['tE'])
+    for k in ('b','c'): d[k+'S']=[[es_tm.tr(x[0]),''] for x in d[k+'E']]
+for g in (HG,AV,TC,FC,GN,BC): g['es']=es_tm.deep(g['en'])
+for v in EDATA.values():
+    v['es']=es_tm.deep(v['en']);v['a']['es']=[es_tm.tr(s) for s in v['a']['en']]
+BAS={k:es_tm.deep(list(v)) for k,v in BAE.items()};BANS={k:es_tm.tr(v) for k,v in BAN.items()};ETS=[es_tm.tr(x) for x in ETE]
+from ansik import ART as _ART
+for _a in _ART:
+    es_tm.tr(_a['t']['en']);es_tm.tr(_a['x']['en']);[es_tm.tr(s) for s in _a['a']['en']]
+ES_OK=es_tm.report()
+t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(ES=int(ES_OK),HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS),ensure_ascii=False,separators=(',',':')))
 open('../dizin.html','w').write(t)
 
-json.dump(dict(BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
