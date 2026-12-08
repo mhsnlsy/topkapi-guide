@@ -106,5 +106,6 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 - Phones: Routes and My location live in the ☰ Menu, not in the chip strip.
 - Podima = pebble paving; Padişah Yolu in the Valide Courtyard ends at the mounting block, another podima road crosses the Black Eunuchs' Courtyard (texts on plan 64, 88).
 - Settings lives in the ☰ Menu on phones (no chip). Cards with long building text show a "In short" line (first sentence) above the rest (`kisaLi`). The Forty Steps (78) are a stepped ramp rising to the Black Eunuchs' level; the triangle between the Imperial Hall, the Valide's apartment and the Abdulhamid I Apartment (94) is filled by convex-hull blocks.
-- Concubines' yard is a real pit: `PIT`/`PD` in `model.tpl.html` cut a hole in the grass and paving planes, with retaining walls, a floor 10 units lower, buildings 75-77 sunk (`YUK` negative) and the Forty Steps (78) descending into it.
+- Lowered areas are real pits: `PITS`/`PD` in `model.tpl.html` cut a hole in the grass and paving planes, with retaining walls, a floor 10 units lower, buildings 75-77 sunk (`YUK` negative) and the Forty Steps (78) descending into it.
 - Gate of Salutation (1): present form from Suleiman I (iron door dated 1524–25); Baroque repairs under Mustafa III, 1758–59 (TDV İslâm Ansiklopedisi, Bâbüsselâm).
+- `PITS` now holds five pits (16 units: yard 75-77, west quarter 81-85, bath 74; 10 units: Royal Stables 22). A building in a pit needs the same negative value in `YUK`.
