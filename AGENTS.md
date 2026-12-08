@@ -54,7 +54,7 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 - `python3 build.py` writes `worker/public/*` (no secret). If a local `.admin_secret` file exists it also writes `model.admin.html` (gitignored) with a "Link" button that creates and copies visitor links. NEVER commit `.admin_secret` or `model.admin.html`.
 - Deploy: `.github/workflows/worker.yml` (repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, LINK_SECRET = contents of `.admin_secret`). Tests: `node worker/test.mjs <secret>`, `python3 tests/admin_link.py`.
 - A link cannot be revoked before it expires (stateless); to cut everyone off, change LINK_SECRET and rebuild the admin page.
-- GitHub Pages deploy is manual-only on purpose: Pages would publish the guide with no gate.
+- GitHub Pages publishes only the public 2D plan index (`dizin.html` as `index.html`). Never copy `model.html` or the 3D experience to Pages; the 3D model and protected directory remain exclusively on the PIN/personal-link-protected Cloudflare Worker.
 
 ## Narration (English)
 Prerecorded once with Google Chirp 3 HD `en-US-Chirp3-HD-Iapetus` at 1.05x (`tts/uret.py`); Hürrem is read as "Roxelana". Files + manifest: `worker/public/audio/`. Player: `kay/ses.js` (card button, floating "Listen" list, player bar that keeps playing while the user explores). After changing a long card's text, run the "Generate narration" workflow (only changed texts are generated), then `git pull`, `npm run build`, commit. The key is the repo secret GOOGLE_TTS_API_KEY; never commit it.
