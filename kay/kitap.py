@@ -209,7 +209,7 @@ def manifest(langs):
         for f in ('epub', 'pdf'):
             p = os.path.join(OUT, 'topkapi-guide-%s.%s' % (L, f))
             if os.path.exists(p): m.setdefault(L, {})[f] = os.path.getsize(p)
-    x = os.path.join(OUT, 'topkapi-four-centuries-hours-en.epub')  # the owner's own book (made elsewhere, English only)
+    x = os.path.join(OUT, 'topkapi-four-hours-en.epub')  # the merged four-hour tour (made by kay/tur4.py, English only)
     if os.path.exists(x): m['tur'] = {'epub': os.path.getsize(x)}
     os.makedirs(OUT, exist_ok=True)
     json.dump(m, open(os.path.join(OUT, 'manifest.json'), 'w'), separators=(',', ':'))
