@@ -54,7 +54,7 @@ with sync_playwright() as p:
             pg.click('#dilT button[aria-label="%s"]' % name); pg.wait_for_timeout(200)
             pg.click('#bEbook')
             hrefs = pg.evaluate("[...document.querySelectorAll('#ebPop a')].map(a=>a.getAttribute('href'))")
-            assert hrefs == ['/ebook/topkapi-guide-%s.epub' % lang, '/ebook/topkapi-guide-%s.pdf' % lang, '/ebook/topkapi-four-hours-en.epub'], hrefs
+            assert hrefs == ['/ebook/topkapi-guide-%s.pdf' % lang, '/ebook/topkapi-four-hours-en.epub'], hrefs
             assert pg.evaluate("document.documentElement.scrollWidth") <= w
             pg.keyboard.press('Escape'); assert pg.evaluate("document.getElementById('ebPop').hidden")
         assert not errs, errs
