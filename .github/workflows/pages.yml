@@ -10,11 +10,28 @@ jobs:
         with: {node-version: '20'}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Detect page-source changes
+        id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "run_tests=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE" "$SHA" | grep -Eq '^(kay/|model\\.tpl\\.html$|topkapi\\.html$|build\\.py$|veri\\.json$|tests/|package(-lock)?\\.json$|worker/public/|tts/)'; then
+            echo "run_tests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_tests=false" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci
-      - run: python3 -m pip install playwright
-      - run: python3 -m playwright install --with-deps chromium
+      - if: steps.changes.outputs.run_tests == 'true'
+        run: python3 -m pip install playwright
+      - if: steps.changes.outputs.run_tests == 'true'
+        run: python3 -m playwright install --with-deps chromium
       - run: npm run build
       - name: Run browser tests
+        if: steps.changes.outputs.run_tests == 'true'
         run: |
           set -e
           for test in tests/td.py tests/tdh.py tests/th.py tests/tm.py tests/tp.py tests/tk.py tests/tl.py tests/lead_roof.py tests/second_courtyard.py tests/search.py tests/audio.py tests/ansik.py tests/rota.py tests/offline.py tests/es.py tests/rotases.py tests/sifirla.py tests/cini.py tests/binme.py tests/hosdil.py; do
