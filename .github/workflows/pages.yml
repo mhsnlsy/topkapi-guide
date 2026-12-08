@@ -24,12 +24,12 @@ jobs:
           done
       - run: |
           mkdir _site
+          # Publish only the 2D plan index. The 3D model must stay behind the protected Cloudflare Worker.
           cp dizin.html _site/index.html
-          cp model.html _site/model.html
       - uses: actions/upload-pages-artifact@v3
   deploy:
-    # Manual only: the PIN-protected Cloudflare mirror is the public site. Enabling Pages would publish the guide without a PIN.
-    if: github.event_name == 'workflow_dispatch'
+    # Pushes publish the 2D index only; model.html is never deployed to public GitHub Pages.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     environment: {name: github-pages}
