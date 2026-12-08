@@ -19,7 +19,7 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "run_tests=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE" "$SHA" | grep -Eq '^(kay/|model\\.tpl\\.html$|topkapi\\.html$|build\\.py$|veri\\.json$|tests/|package(-lock)?\\.json$|worker/public/|tts/)'; then
+          elif git diff --name-only "$BEFORE" "$SHA" | grep -Eq '^(kay/|model\.tpl\.html$|topkapi\.html$|build\.py$|veri\.json$|tests/|package(-lock)?\.json$|worker/public/|tts/)'; then
             echo "run_tests=true" >> "$GITHUB_OUTPUT"
           else
             echo "run_tests=false" >> "$GITHUB_OUTPUT"
