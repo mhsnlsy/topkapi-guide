@@ -1,6 +1,6 @@
 # English guide texts. Same keys as rehber.R: n:(period line,[building sentences],[tile sentences])
 R={
-1:("Mehmed II period (15th c.); repaired with Baroque additions in the 18th c.",
+1:("Reached its present form under Suleiman I (iron door dated 1524–25); repaired with Baroque additions in the 18th c.",
  ["The monumental gate leading from the First Courtyard into the Second; it is flanked by two towers with pointed roofs.",
   "The rooms on either side belonged to the gatekeepers; one served for a time as a state prison.",
   "Viziers and dignitaries dismounted here and walked on to the Imperial Council.",

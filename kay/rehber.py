@@ -1,7 +1,7 @@
 # Rehber metinleri: kaynak adı geçmeden, ortak kanıyı veren sade anlatım.
 # n: (ilk yapım yüzyılı, dönem satırı, [yapı cümleleri], [çini cümleleri])
 R={
-1:(15,"Fatih dönemi (15. yüzyıl); 18. yüzyılda barok eklerle onarıldı.",
+1:(15,"Bugünkü biçimini I. Süleyman döneminde aldı (demir kapı kanadında 1524–25 tarihi var); 18. yüzyılda barok eklerle onarıldı.",
  ["Birinci Avlu'dan İkinci Avlu'ya geçilen anıtsal kapı; iki yanında sivri külahlı kuleler yükselir.",
   "Kapının iki yanındaki odalar kapıcılara aitti; biri bir dönem devlet hapishanesi gibi kullanıldı.",
   "Vezirler ve devlet büyükleri burada atlarından iner, Divan'a yürüyerek giderdi.",
