@@ -105,3 +105,4 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 - Courtyard taps zoom like buildings (`max(220, uz*.94)`), never to a fixed distance.
 - Phones: Routes and My location live in the ☰ Menu, not in the chip strip.
 - Podima = pebble paving; Padişah Yolu in the Valide Courtyard ends at the mounting block, another podima road crosses the Black Eunuchs' Courtyard (texts on plan 64, 88).
+- Settings lives in the ☰ Menu on phones (no chip). Cards with long building text show a "In short" line (first sentence) above the rest (`kisaLi`). The Forty Steps (78) are a stepped ramp rising to the Black Eunuchs' level; the triangle between the Imperial Hall, the Valide's apartment and the Abdulhamid I Apartment (94) is filled by convex-hull blocks.

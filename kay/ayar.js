@@ -28,7 +28,7 @@
  document.body.append(kart);
  const b1=ke('button');b1.id='bAyar';b1.setAttribute('aria-haspopup','dialog');$('bYardim').before(b1);
  const b2=ke('button');b2.id='bAyar2';b2.setAttribute('aria-haspopup','dialog');$('gez').append(b2);
- const css2=ke('style','','@media(min-width:901px){#bAyar2{display:none}}@media(max-width:900px){#bAyar{display:none}}#bAyar2{flex:none}');document.head.appendChild(css2);
+ const css2=ke('style','','#bAyar2{display:none!important}');document.head.appendChild(css2);
  let redrawR=null,busy=false,msg='';
  async function drawOff(){const o=q$('ayO');
   if(!tpOff.ok){o.innerHTML='<p class="k"></p>';o.firstChild.textContent=t('offNo');return}
