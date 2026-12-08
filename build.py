@@ -8,7 +8,7 @@ bib=re.findall(r'<(?:p|li)[^>]*>((?:(?!</(?:p|li)>).)*?(?:Üniversitesi|Universi
 print(len(bib))
 t=open('model.tpl.html').read()
 import re as _r
-lt=open('kay/liste.tpl.html').read();bib=_r.findall(r'<p>((?:(?!</p>).)*?(?:Üniversitesi|Yayınları|Wikimedia)(?:(?!</p>).)*?)</p>',lt)
+lt=open('kay/liste.tpl.html').read();bib=_r.findall(r'<p>((?:(?!</p>).)*?(?:Üniversitesi|Yayınları|Wikimedia|Ansiklopedisi|Aydın Gastronomy)(?:(?!</p>).)*?)</p>',lt)
 t=t.replace('/*KONUM*/',open('kay/konum.js').read().replace('/*GPS*/',open('kay/gps.json').read().strip()))
 t=t.replace('/*ROTA*/',open('kay/rota.js').read().replace('/*ROTJSON*/',open('kay/rota.json').read().strip()))
 t=t.replace('/*ARA*/',open('kay/ara.js').read()).replace('/*HELPERS*/',helpers).replace('/*M*/',M).replace('<!--BIB-->',''.join('<p>%s</p>'%x for x in bib))
