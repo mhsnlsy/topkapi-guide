@@ -202,12 +202,13 @@ function uvKutu(geo,w,h,d,m){const k=m.userData.k;if(!k)return;const u=geo.attri
 function hatEkle(g,geo,m){const h=m.userData.hat;if(!h)return;const l=new THREE.LineSegments(new THREE.EdgesGeometry(geo,32),h);l.raycast=()=>{};l.renderOrder=2;return l}
 
 function kutu(w,h,d,m,x,y,z,g,r){const ge=new THREE.BoxGeometry(w,h,d);uvKutu(ge,w,h,d,m);const o=new THREE.Mesh(ge,m);o.position.set(x,y+h/2,z);o.castShadow=o.receiveShadow=true;if(r)o.rotation.y=r;(g||sc).add(o);if(m.userData.k==='wall'&&h>8&&w>8&&d>8){const l=hatEkle(g,ge,m);l.position.copy(o.position);l.rotation.copy(o.rotation);(g||sc).add(l)}return o}
-function alan(pts,c,y,tx,sz,hole){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));if(hole)s.holes.push(new THREE.Path(hole.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1])))));const ge=new THREE.ShapeGeometry(s);if(tx)uvOl(ge,(a,b)=>[a/sz,b/sz]);const o=new THREE.Mesh(ge,mat(c,tx?{map:tx}:null));o.rotation.x=-Math.PI/2;o.position.y=y;o.receiveShadow=true;sc.add(o)}
+function pip(p,a){let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c}
+function alan(pts,c,y,tx,sz,holes){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));if(holes!==false&&y<0&&y>-9)for(const [h] of PITS)if(h.every(q=>pip(q,pts)))s.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1])))));const ge=new THREE.ShapeGeometry(s);if(tx)uvOl(ge,(a,b)=>[a/sz,b/sz]);const o=new THREE.Mesh(ge,mat(c,tx?{map:tx}:null));o.rotation.x=-Math.PI/2;o.position.y=y;o.receiveShadow=true;sc.add(o)}
 const P=(t,a)=>a.map(p=>[TL[t][0]+p[0]*TL[t][2],TL[t][1]+p[1]*TL[t][2]]);
-const PIT=[[212,1336],[374,1336],[374,1484],[212,1484]],PD=10;
-alan([[-4000,-3500],[5500,-3500],[5500,6500],[-4000,6500]],0x6c8c50,-8,TX.grass,140,PIT);
-alan(V.G.z,0xe2dfd6,-2,TX.pave,56,PIT);alan(PIT,0xd9d2c0,-2-PD-.2,TX.pave,56);
-{const m=malz(0xd8ccb0),cx=(PIT[0][0]+PIT[1][0])/2,cz=(PIT[0][1]+PIT[2][1])/2,w=PIT[1][0]-PIT[0][0],d=PIT[2][1]-PIT[0][1];for(const[dx,dz,ww,dd]of[[0,-d/2,w+6,3],[0,d/2,w+6,3],[-w/2,0,3,d],[w/2,0,3,d]])kutu(ww,PD+3,dd,m.sokel,X(cx)+dx,-PD-2,Z(cz)+dz)}
+const R4=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]],PITS=[[R4(212,1336,374,1484),16],[[[5,1228],[145,1228],[145,1456],[185,1456],[185,1598],[5,1598]],16],[R4(352,1246,412,1302),16],[[[74,1618],[250,1618],[250,1962],[208,1962],[208,2190],[74,2190]],10]],PD=16;
+alan([[-4000,-3500],[5500,-3500],[5500,6500],[-4000,6500]],0x6c8c50,-8,TX.grass,140);
+alan(V.G.z,0xe2dfd6,-2,TX.pave,56);
+PITS.forEach(([P,D])=>{alan(P,0xd2c9b4,-2-D-.2,TX.pave,56,false);const m=malz(0xd8ccb0);P.forEach((a,i)=>{const b=P[(i+1)%P.length],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,w=Math.abs(b[0]-a[0]),d=Math.abs(b[1]-a[1]);kutu(w+3,D+3,d+3,m.sokel,X(x),-D-2,Z(y))})})
 {const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,512,512);let q=5;const r=()=>(q=(q*16807)%2147483647)/2147483647;
  for(let i=0;i<190;i++){const x=r()*512,y=r()*512,R=18+r()*70,l=r()<.5;const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,l?'rgba(255,238,170,.55)':'rgba(60,95,35,.40)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill()}
  const t=new THREE.CanvasTexture(c);t.anisotropy=4;const ge=new THREE.PlaneGeometry(9500,10000);const o=new THREE.Mesh(ge,new THREE.MeshBasicMaterial({map:t,color:0xffffff,blending:THREE.MultiplyBlending,premultipliedAlpha:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));o.rotation.x=-Math.PI/2;o.position.set(X(750),-7.5,Z(1500));o.renderOrder=-1;o.raycast=()=>{};sc.add(o)}
@@ -303,7 +304,7 @@ const GOLGE=new THREE.MeshBasicMaterial({color:0x2a2112,transparent:true,opacity
 const GL=[[],[]];function otur(a){const s=new THREE.Shape(a.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));[2.5,6].forEach((b,i)=>{const e=new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelThickness:.02,bevelSize:b,bevelSegments:1});GL[i].push(e.index?e.toNonIndexed():e)})}
 const icinde=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 function cokgen(g,a,h,m,y0,sac){const s=new THREE.Shape(a.map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))));const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,sac?{depth:h,bevelEnabled:true,bevelThickness:1.2,bevelSize:sac,bevelSegments:1}:{depth:h,bevelEnabled:false}),m);o.rotation.x=-Math.PI/2;o.position.y=y0||0;o.castShadow=o.receiveShadow=true;g.add(o);const k=m.userData&&m.userData.k;if(k){const ge=o.geometry,ps=ge.attributes.position;if(k==='wall'){const nf=Math.max(1,Math.round(h/FLOOR));uvOl(ge,(u,v,i)=>[u/PITCH,ps.getZ(i)/h*nf])}else uvOl(ge,(u,v)=>[u/m.userData.sz,v/m.userData.sz]);if(k==='wall'&&h>8){const l=hatEkle(g,ge,m);l.rotation.copy(o.rotation);l.position.copy(o.position);g.add(l)}}return o}
-const YUK={75:-10,76:-10,77:-10,63:14,64:14,65:14,66:14,67:14,68:14,69:14,70:14,71:14,101:22,102:22};
+const YUK={74:-16,75:-16,76:-16,77:-16,81:-16,82:-16,83:-16,84:-16,85:-16,22:-10,63:14,64:14,65:14,66:14,67:14,68:14,69:14,70:14,71:14,101:22,102:22};
 const KUB=V.G.c.map(c=>({c,al:false}));
 const sirtG=new THREE.CylinderGeometry(1,1,1,5).toNonIndexed();
 // join many small parts into one mesh, to keep phones fast
@@ -414,7 +415,7 @@ sc.add(g);o.g=g;o.m=m;o.mer=new THREE.Vector3(g.position.x,h+D_,g.position.z);o.
 V.D.forEach(d=>{const xs=d.r.flat().map(p=>p[0]),ys=d.r.flat().map(p=>p[1]);const[tip,h]=TIP[d.n]||['f',24];
 const o={no:d.n,ad:d.a,adE:d.aE,adS:d.aS,k:kayit[d.n]!==undefined?kayit[d.n]:null,d,tip,h,x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys),y2:Math.max(...ys),cx:d.m[0],cy:d.m[1]};
 if(tip==='t'||tip==='i'||(tip==='k'&&d.n!==46&&d.n!==47))yapi(o);else yapiP(o)});
-(()=>{const T=Y.find(o=>o.no===78),g=new THREE.Group(),m=T.m,L=44,W=30,N=11;T.g.children.forEach(c=>c.visible=false);g.position.set(X(293),0,Z(1336+L/2));for(let i=0;i<N;i++){const top=-(i+1)*PD/N;kutu(W,top+PD+2,L/N+.3,m.sokel,0,-PD-2,-L/2+(i+.5)*L/N,g)}kutu(1.4,3,L,m.duvar,-W/2,0,0,g);kutu(1.4,3,L,m.duvar,W/2,0,0,g);T.g.add(g);g.traverse(c=>c.userData.o=T)})();
+(()=>{const T=Y.find(o=>o.no===78),g=new THREE.Group(),m=T.m,L=56,W=30,N=14;T.g.children.forEach(c=>c.visible=false);g.position.set(X(325),0,Z(1336+L/2));for(let i=0;i<N;i++){const top=-(i+1)*PD/N;kutu(W,top+PD+2,L/N+.3,m.sokel,0,-PD-2,-L/2+(i+.5)*L/N,g)}kutu(1.4,3,L,m.duvar,-W/2,0,0,g);kutu(1.4,3,L,m.duvar,W/2,0,0,g);T.g.add(g);g.traverse(c=>c.userData.o=T)})();
 (()=>{const T=Y.find(o=>o.no===8),g=new THREE.Group(),m=T.m,x0=893,x1=987,y0=1124,y1=1240,cx=X((x0+x1)/2),w=x1-x0,L=y1-y0,cz=Z((y0+y1)/2);
 kutu(w,1.2,L,m.duz,cx,0,cz,g);kutu(w+6,3.5,L,m.kursun,cx,25,cz,g);kutu(w+8,1.6,L,m.korn,cx,24,cz,g);
 for(const dx of[-w/2+4,w/2-4])for(let z=y0+8;z<y1;z+=19)koy(g,sil,m.duz,cx+dx,12.5,Z(z),1.7,25,1.7);
