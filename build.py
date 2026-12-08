@@ -4,11 +4,11 @@ a=src.index('const M=['); b=src.index('\n];',a) if '\n];' in src[a:a+30000] else
 e=src.index('null,2]];',a)+len('null,2]];')
 M=src[a:e]
 helpers=re.search(r'const U=p=>.*?;\n',src).group(0)
-bib=re.findall(r'<(?:p|li)[^>]*>((?:(?!</(?:p|li)>).)*?(?:Üniversitesi|University|Yayınları|Timaş|Press)(?:(?!</(?:p|li)>).)*?)</(?:p|li)>',src,re.S)
+bib=re.findall(r'<(?:p|li)[^>]*>((?:(?!</(?:p|li)>).)*?(?:Üniversitesi|University|Yayınları|Timaş|Press|Wikimedia)(?:(?!</(?:p|li)>).)*?)</(?:p|li)>',src,re.S)
 print(len(bib))
 t=open('model.tpl.html').read()
 import re as _r
-lt=open('kay/liste.tpl.html').read();bib=_r.findall(r'<p>((?:(?!</p>).)*?(?:Üniversitesi|Yayınları)(?:(?!</p>).)*?)</p>',lt)
+lt=open('kay/liste.tpl.html').read();bib=_r.findall(r'<p>((?:(?!</p>).)*?(?:Üniversitesi|Yayınları|Wikimedia)(?:(?!</p>).)*?)</p>',lt)
 t=t.replace('/*KONUM*/',open('kay/konum.js').read().replace('/*GPS*/',open('kay/gps.json').read().strip()))
 t=t.replace('/*ROTA*/',open('kay/rota.js').read().replace('/*ROTJSON*/',open('kay/rota.json').read().strip()))
 t=t.replace('/*ARA*/',open('kay/ara.js').read()).replace('/*HELPERS*/',helpers).replace('/*M*/',M).replace('<!--BIB-->',''.join('<p>%s</p>'%x for x in bib))
