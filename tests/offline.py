@@ -38,7 +38,7 @@ with sync_playwright() as p:
     pg.wait_for_function("navigator.serviceWorker.controller!==null", timeout=15000) if pg.evaluate("navigator.serviceWorker.controller===null") is False else (pg.reload(), pg.wait_for_timeout(2500))
     chk('service worker controls the page', pg.evaluate("!!navigator.serviceWorker.controller"))
     pg.evaluate('hosKapat()')
-    pg.click('#bAyar2'); pg.wait_for_timeout(500)
+    pg.evaluate("document.getElementById('bAyar').click()"); pg.wait_for_timeout(500)
     pg.wait_for_function("document.querySelector('#ayKart').innerText.includes('Saved: 0 of')", timeout=10000) if True else None
     chk('settings shows not saved yet', 'Saved: 0 of' in pg.inner_text('#ayKart'), pg.inner_text('#ayO')[:120])
     pg.click('#ayD'); pg.wait_for_function("document.getElementById('ayS')&&/Ready/.test(document.getElementById('ayS').textContent)", timeout=120000)

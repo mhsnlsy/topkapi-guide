@@ -69,7 +69,8 @@ with sync_playwright() as p:
     # --- settings and accessibility
     for w,h,name in ((400,800,'phone'),(1280,800,'desktop')):
         ctx,pg,errs=page(b,w,h);pg.evaluate('hosKapat()')
-        sb='#bAyar' if w>900 else '#bAyar2'
+        sb='#bAyar'
+        if w<=900: pg.click('#bMenu')
         pg.click(sb);pg.wait_for_timeout(300)
         chk(name+': settings card opens',pg.is_visible('#ayKart'))
         chk(name+': note and offline section','official museum information' in pg.inner_text('#ayKart') and 'offline' in pg.inner_text('#ayKart').lower())
