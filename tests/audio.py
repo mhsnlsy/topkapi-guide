@@ -1,4 +1,7 @@
 import json, os, mimetypes
+import json as _j
+_v = _j.load(open('veri.json'))
+MODEL_ONLY = {x['aE'] for x in _v.get('EKY', [])} | {_v['KISLA']['aE']}
 from playwright.sync_api import sync_playwright
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pub = root + '/worker/public'
@@ -21,7 +24,7 @@ with sync_playwright() as p:
         # one card of each kind: name card, building, introduction
         for kind, q, pick in (('E', 'Spoonmaker', 'Information card'), ('B', 'B', 'Building'), ('I', 'Harem', 'Introduction')):
             if kind == 'B':
-                q = next(k for k in man if k.startswith('B|'))[2:]
+                q = next(k for k in man if k.startswith('B|') and k[2:] not in MODEL_ONLY)[2:]  # model-only objects are not in the search
             g.fill(inp, q); g.wait_for_timeout(300)
             g.locator('#sonuc button', has=g.locator('small', has_text=pick)).first.click(); g.wait_for_timeout(700)
             box = '#entp' if kind == 'E' else ('#panel' if page == 'model.html' else '#detay')
