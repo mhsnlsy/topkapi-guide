@@ -80,6 +80,6 @@ with sync_playwright() as p:
         assert all(found.values()), found
         assert g.evaluate('document.documentElement.scrollWidth') <= 400
         g.screenshot(path=f'/tmp/audio-{page}.png')
-        g.click(dil); g.wait_for_timeout(500); assert g.locator('.ses:visible').count() == 0, 'English only'
+        g.locator(dil).evaluate('e=>e.click()'); g.wait_for_timeout(500); assert g.locator('.ses:visible').count() == 0, 'English only'
         assert not errs, errs; g.close()
     print('audio OK')

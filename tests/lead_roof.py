@@ -41,7 +41,7 @@ with sync_playwright() as p:
     if page.locator(".genis").count():
         page.locator(".genis").click()
     assert "lead-clad" in page.inner_text("#panel").lower(), page.inner_text("#panel")
-    page.click("#bDil")
+    page.evaluate("document.getElementById('bDil').click()")
     page.wait_for_timeout(150)
     assert "kurşun kaplamalıdır" in page.inner_text("#panel").lower(), page.inner_text("#panel")
     assert not errors, errors

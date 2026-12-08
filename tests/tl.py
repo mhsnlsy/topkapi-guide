@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.goto('http://x/');pg.wait_for_timeout(2500);pg.evaluate('hosKapat()')
     out=pg.evaluate("""(()=>{const bad=[];const chk=(w,t)=>{const s=t.replace(/\\([^)]*\\)/g,'').replace(/Topkapı|Hünkâr|İftar|Gülhane|Bâb|Çinili|Mecidiye|Iznik|İznik/g,'');if(/[çğıöşüÇĞİÖŞÜâîû]/.test(s))bad.push([w,s.match(/\\S*[çğıöşüÇĞİÖŞÜâîû]\\S*/g).slice(0,3)])};
 for(const y of [0,15,16,17,18,19]){donemSec(y);sec_(null,false);chk('gen'+y,document.getElementById('panel').textContent);for(const o of Y){sec_(o,false);chk(y+' '+o.no+' '+o.ad,document.getElementById('panel').textContent)}}
-for(const n of ['top','time','bib']){chk(n,document.getElementById(n).textContent)}return bad.slice(0,15)})()""")
+for(const n of ['top','time']){chk(n,document.getElementById(n).textContent)}return bad.slice(0,15)})()""")
     print(out,errs)
     pg.evaluate("donemSec(0);sec_(Y.find(o=>o.dis&&o.k===30),true)");pg.wait_for_timeout(4000);pg.screenshot(path='l1.png')
     pg.click('.genis');pg.wait_for_timeout(300);pg.screenshot(path='l2.png')

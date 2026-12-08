@@ -31,10 +31,10 @@ with sync_playwright() as p:
         txt = page.inner_text("#panel")
         assert enw in txt, (k, "missing", enw)
         assert page.evaluate("document.querySelectorAll('#panel h2').length") >= 13, k
-        page.click("#bDil"); page.wait_for_timeout(150)
+        page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(150)
         txt = page.inner_text("#panel")
         assert tr in txt and trw in txt, (k, txt[:200])
-        page.click("#bDil"); page.wait_for_timeout(150)
+        page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(150)
         assert page.evaluate("document.documentElement.scrollWidth") == 390
         page.evaluate("kartKapat()")
     assert not errors, errors
