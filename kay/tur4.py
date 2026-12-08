@@ -64,7 +64,8 @@ hm = lambda m: '%d:%02d' % (m // 60, m % 60)
 
 
 # ---------------------------------------------------------------- pieces from the owner's EPUB
-FIX = [('<p><i>At Topkapı.</i> Part of the palace’s Imperial Treasury collection.</p>', ''),
+FIX = [('; tap their names for a short note on each.', '.'),
+       ('<p><i>At Topkapı.</i> Part of the palace’s Imperial Treasury collection.</p>', ''),
        ('<i>At Topkapı.</i> Part of the palace’s Imperial Treasury collection. The 1964', '<i>At Topkapı.</i> The 1964'),
        (' “Queen Mother” was never an official title: she was simply the mother of the sultan.', ''),
        (' Sultans of this period generally did not take official wives; a favourite who bore the sultan a child became his consort. (Hürrem Sultan (Roxelana) is the famous exception: Suleiman I married her.)', ''),
@@ -168,10 +169,8 @@ def eky(i):
 
 def toc_box(b):
     bid, title, mins, area, items = b
-    rows = ''.join('<tr><td class="s">%s</td><td><a href="#%s">%s</a></td><td class="s">%s</td><td class="s">%d min</td></tr>' % (
-        hm(STARTS[bid] + sum(i[1] for i in items[:k])), it[3], e(it[0]), ('no. ' + it[2]) if it[2] else '', it[1]) for k, it in enumerate(items) for it in [it])
-    return ('<div class="kutu"><h2>What you will see · %d min</h2><table class="program"><tr><th>Time</th><th>Sight</th><th>Plan</th><th>Stay</th></tr>%s</table>'
-            '<p>Times are counted from the start of the tour and include a little walking.</p></div>') % (mins, rows)
+    rows = ''.join('<li><a href="#%s">%s</a>%s</li>' % (it[3], e(it[0]), (' · plan no. ' + it[2]) if it[2] else '') for it in items)
+    return '<div class="kutu"><h2>What you will see</h2><ul class="also">%s</ul></div>' % rows
 
 
 def head(b):
@@ -257,34 +256,28 @@ def block(bid):
 
 # ---------------------------------------------------------------- front matter, history, appendices
 def timetable():
-    rows = ''
-    for k, b in enumerate(BLOCKS):
-        rows += '<tr><td class="g">%d</td><td><a href="%s.xhtml">%s</a></td><td class="s">%d min</td><td class="s">%s</td></tr>' % (k + 1, b[0], e(b[1]), b[2], hm(STARTS[b[0]]))
-    rows += '<tr class="top"><td></td><td>Total</td><td class="s">240 min</td><td class="s">4:00</td></tr>'
-    return '<table class="program"><tr><th>#</th><th>Block</th><th>Time</th><th>Start</th></tr>%s</table>' % rows
+    rows = ''.join('<p class="yil"><b>%d.</b> <a href="%s.xhtml">%s</a> · %d min · starts at %s</p>' % (k + 1, b[0], e(b[1]), b[2], hm(STARTS[b[0]])) for k, b in enumerate(BLOCKS))
+    return rows + '<p class="yil"><b>Total</b> · 240 min · 4:00</p>'
 
 
 def giris():
     h = '<h1>How to use this book</h1><p class="sus">· · ·</p>'
     h += kitap.paras([
         'This book is a four-hour tour of Topkapı Palace, cut into seven blocks. After this introduction each block is independent: you can read one on the spot, skip one or do them in another order. The blocks follow the walk below, from the public courtyards inwards, through the Harem and the Third and Fourth Courtyards, and back to the kitchens and the stables.',
-        'Each block opens with a short table of what you will see, with the minutes to spend and the plan number of each building. Then come the sights in full, and last the smaller buildings you pass on the way.',
+        'Each block opens with a short list of what you will see, with the plan number of each building. Then come the sights in full, and last the smaller buildings you pass on the way.',
         'Dates. Where the sources disagree about a date, the book gives the commonly accepted one, or an estimate when there is none. The earliest buildings are the most uncertain.',
         'Names and numbers. Buildings are named in English with the Ottoman or Turkish name beside them. The plan number is the number of the building in the numbered plan of the interactive Topkapı guide (plan index and 3D model).',
-        'Times. The minutes are estimates and include a little walking; the blocks add up to exactly four hours. Opening days, hours and which sections are open can change, so please check the official museum information before your visit. The Harem and the Treasury are the busiest places; give them the full time.',
-        'Voice. The texts state the common view and do not name researchers; the sources are listed at the end of the book.'])
+        'Times. Each block has its own time and a little walking is included; the seven blocks add up to exactly four hours. Opening days, hours and which sections are open can change, so please check the official museum information before your visit. The Harem and the Treasury are the busiest places; give them the full time.',
+        'Voice. The texts state the common view and do not name researchers.'])
     h += '<h2 id="plan">The tour at a glance</h2>' + timetable()
     h += '<p>The route is a suggestion. The Imperial Mint museums in the First Courtyard are a visit of their own (one to two hours) and are not counted in the four hours.</p>'
     h += '<h2>A first orientation</h2>' + kitap.paras([
         'The three parts of the plan. The palace has three linked parts. The Birun, the outer service, held the Council, the treasury, the kitchens and the stables. The Enderun, the inner service, was the sultan’s private palace with the pages’ school and the Treasury. The Harem was the family quarter. Four courtyards connect them, each more private than the last. A visitor moving from the First Courtyard to the Third passed through a series of gates that marked rank and distance from the sultan.'])
-    h += ('<table class="program"><tr><th>Block</th><th>Part of the palace</th><th>Gate or threshold</th></tr>'
-          '<tr><td class="g">1</td><td>First Courtyard (Birun)</td><td class="s">Imperial Gate</td></tr>'
-          '<tr><td class="g">2</td><td>Second Courtyard (Birun)</td><td class="s">Gate of Salutation, Gate of Felicity</td></tr>'
-          '<tr><td class="g">3</td><td>Harem</td><td class="s">Carriage Gate, Gate of the Curtain</td></tr>'
-          '<tr><td class="g">4</td><td>Third Courtyard (Enderun)</td><td class="s">Gate of Felicity, Aviary Gate</td></tr>'
-          '<tr><td class="g">5</td><td>Fourth Courtyard (terraces)</td><td class="s">from the Third Courtyard</td></tr>'
-          '<tr><td class="g">6</td><td>Kitchens (Second Courtyard)</td><td class="s">Gate of Salutation</td></tr>'
-          '<tr><td class="g">7</td><td>Royal Stables (Second Courtyard)</td><td class="s">Gate of Salutation</td></tr></table>')
+    h += ''.join('<p class="yil"><b>Block %s</b> · %s · %s</p>' % x for x in [
+        ('1', 'First Courtyard (Birun)', 'Imperial Gate'), ('2', 'Second Courtyard (Birun)', 'Gate of Salutation, Gate of Felicity'),
+        ('3', 'Harem', 'Carriage Gate, Gate of the Curtain'), ('4', 'Third Courtyard (Enderun)', 'Gate of Felicity, Aviary Gate'),
+        ('5', 'Fourth Courtyard (terraces)', 'from the Third Courtyard'), ('6', 'Kitchens (Second Courtyard)', 'Gate of Salutation'),
+        ('7', 'Royal Stables (Second Courtyard)', 'Gate of Salutation')])
     h += intro_sec('GN', ['What the name means', 'Where it stands', 'When work began', 'From palace to museum']).replace('<h2>', '<h3>').replace('</h2>', '</h3>')
     h += '<p class="nav-alt"><a href="b1.xhtml">The First Courtyard →</a> · <a href="tarih.xhtml">The palace in time</a></p>'
     return h
@@ -348,22 +341,37 @@ h2.chap .kicker{display:block;margin:0 0 .3em}
 .stop{margin-top:1em}.ent{margin:1em 0}.ent h3{margin-top:1.2em}.pn{font-style:normal;font-weight:normal;font-size:.8em;color:#8a5f1f;letter-spacing:.03em}
 .d{font-style:italic;text-indent:0;margin:.1em 0 .5em}.tl{text-indent:0}
 ul.also{margin:.4em 0;padding-left:1.1em}ul.also li{margin:.35em 0;text-align:left}
-.kutu table.program{margin:.4em 0}
+.yil{text-indent:0;text-align:left;margin:.35em 0}
 '''
+
+
+def clean(h):
+    """reader-friendly markup: no tables, no stand-alone label lines, no ornament lines"""
+    h = h.replace('<p class="sus">· · ·</p>', '').replace('<p class="etiket">Story</p>', '')
+    def years(m):
+        return ''.join('<p class="yil"><b>%s</b> — %s</p>' % (a, b) for a, b in re.findall(r'<tr><td class="t">(.*?)</td><td>(.*?)</td></tr>', m.group(0), re.S))
+    h = re.sub(r'<table class="tarihler">.*?</table>', years, h, flags=re.S)
+    def rows(m):
+        out = ''
+        for r in re.findall(r'<tr>(.*?)</tr>', m.group(0), re.S):
+            c = re.findall(r'<td[^>]*>(.*?)</td>', r, re.S)
+            if len(c) == 3: out += '<p class="yil"><b>%s</b> · %s · %s</p>' % tuple(c)
+        return out
+    h = re.sub(r'<table(?! class="tarihler")[^>]*>.*?</table>', rows, h, flags=re.S)
+    return h
 
 
 def build():
     cssb = Z.read('OEBPS/css/kitap.css').decode('utf-8') + CSS_EXTRA
     pages = [('kapak', 'Cover', '<div class="kapak"><img src="../img/cover.jpg" alt="Cover: Topkapı. The Four-Hour Tour."/></div>', 'cover'),
-             ('baslik', 'Title page', '<div class="baslik"><p class="ust">· · ·</p><h1>TOPKAPI</h1><p class="alt">The Four-Hour Tour</p><p>Seven stops through the courtyards and the Harem, minute by minute</p><p class="kunye">Istanbul · 09.12.2026<br/>Texts follow the interactive Topkapı guide.</p></div>', 'titlepage'),
+             ('baslik', 'Title page', '<div class="baslik"><p class="ust">· · ·</p><h1>TOPKAPI</h1><p class="alt">The Four-Hour Tour</p><p>Seven blocks through the courtyards and the Harem, minute by minute</p><p class="kunye">Istanbul · 09.12.2026<br/>Texts follow the interactive Topkapı guide.</p></div>', 'titlepage'),
              ('giris', 'How to use this book', giris(), 'preface')]
     for b in BLOCKS: pages.append((b[0], '%d. %s · %d min' % ([x[0] for x in BLOCKS].index(b[0]) + 1, b[1], b[2]), block(b[0]), 'bodymatter chapter'))
     pages += [('tarih', 'The palace in time', tarih(), 'appendix'),
               ('sultanlar', 'The sultans at a glance', sultans(), 'appendix'),
               ('kimdir', 'Who’s who', appendix('kimdir', 'Who’s who'), 'appendix'),
               ('sozluk', 'Glossary', appendix('sozluk', 'Glossary'), 'glossary'),
-              ('cini', 'Tiles of the palace', appendix('cini', 'Tiles of the Palace (İznik and Kütahya)'), 'appendix'),
-              ('kaynakca', 'Sources and method', sources(), 'bibliography')]
+              ('cini', 'Tiles of the palace', appendix('cini', 'Tiles of the Palace (İznik and Kütahya)'), 'appendix')]
     def page(title, body, typ):
         return ('<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en"><head><meta charset="utf-8"/>'
                 '<title>%s</title><link rel="stylesheet" type="text/css" href="../css/kitap.css"/></head><body epub:type="%s">%s</body></html>') % (e(title), typ, body)
@@ -372,7 +380,7 @@ def build():
     nav += '<li><a href="giris.xhtml">How to use this book</a></li>'
     for k, b in enumerate(BLOCKS):
         nav += '<li><a href="%s.xhtml">%d. %s · %d min</a><ol>%s</ol></li>' % (b[0], k + 1, e(b[1]), b[2], ''.join('<li><a href="%s.xhtml#%s">%s</a></li>' % (b[0], i[3], e(i[0])) for i in b[4]))
-    nav += '<li><a href="tarih.xhtml">The palace in time</a></li>' + ''.join('<li><a href="%s.xhtml">%s</a></li>' % (p[0], e(p[1])) for p in pages if p[0] in ('sultanlar', 'kimdir', 'sozluk', 'cini', 'kaynakca')) + '</ol></nav>'
+    nav += '<li><a href="tarih.xhtml">The palace in time</a></li>' + ''.join('<li><a href="%s.xhtml">%s</a></li>' % (p[0], e(p[1])) for p in pages if p[0] in ('sultanlar', 'kimdir', 'sozluk', 'cini')) + '</ol></nav>'
     ident = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'https://github.com/mhsnlsy/topkapi-guide/four-hours-en'))
     items = ['<item id="nav" href="text/icindekiler.xhtml" media-type="application/xhtml+xml" properties="nav"/>', '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
              '<item id="css" href="css/kitap.css" media-type="text/css"/>', '<item id="kapakimg" href="img/cover.jpg" media-type="image/jpeg" properties="cover-image"/>']
@@ -402,7 +410,7 @@ def build():
         add(z, 'OEBPS/img/cover.jpg', open(COVER, 'rb').read())
         for f in ('Bold', 'Italic', 'Regular', 'SemiBold'): add(z, 'OEBPS/fonts/CrimsonText-%s.ttf' % f, Z.read('OEBPS/fonts/CrimsonText-%s.ttf' % f))
         add(z, 'OEBPS/text/icindekiler.xhtml', page('Contents', nav, 'toc'))
-        for p in pages: add(z, 'OEBPS/text/%s.xhtml' % p[0], page(p[1], p[2], p[3]))
+        for p in pages: add(z, 'OEBPS/text/%s.xhtml' % p[0], page(p[1], clean(p[2]), p[3]))
     return OUTF
 
 
