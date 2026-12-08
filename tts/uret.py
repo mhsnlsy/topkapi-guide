@@ -110,6 +110,14 @@ def cards(lang='en'):
             body = ' '.join(end(a) for a in ve[1])
             nm = d['BANS'][k] if es else d['BAN'][k]
             c['B|' + d['BAN'][k]] = end(nm) + ' ' + body
+    # model-only objects (EKY: Wikimedia plan items) and the merged Halberdiers' Barracks (KISLA)
+    for x in list(d.get('EKY', [])) + ([d['KISLA']] if d.get('KISLA') else []):
+        body0 = ' '.join(end(a[0]) for a in x['bE'])
+        body = ' '.join(end(a[0]) for a in x['bS']) if es else body0
+        if len(plain(body0)) >= MIN:
+            key = 'B|' + x['aE']
+            assert key not in c, 'two long buildings share a name: ' + key
+            c[key] = end(x['aS'] if es else x['aE']) + ' ' + body
     return c
 
 def name(text, lang='en'):
