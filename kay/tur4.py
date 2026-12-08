@@ -64,7 +64,11 @@ hm = lambda m: '%d:%02d' % (m // 60, m % 60)
 
 
 # ---------------------------------------------------------------- pieces from the owner's EPUB
-FIX = [('The the sultan’s mother’s bath', 'The sultan’s mother’s bath'),
+FIX = [('<p><i>At Topkapı.</i> Part of the palace’s Imperial Treasury collection.</p>', ''),
+       ('<i>At Topkapı.</i> Part of the palace’s Imperial Treasury collection. The 1964', '<i>At Topkapı.</i> The 1964'),
+       (' “Queen Mother” was never an official title: she was simply the mother of the sultan.', ''),
+       (' Sultans of this period generally did not take official wives; a favourite who bore the sultan a child became his consort. (Hürrem Sultan (Roxelana) is the famous exception: Suleiman I married her.)', ''),
+       ('The the sultan’s mother’s bath', 'The sultan’s mother’s bath'),
        ('About a hundred people worked here at the end of the 15th century, and some 160 at the start of the 16th century.', ''),
        ('After a great fire in the 16th century the architect Sinan reorganised the kitchens.', 'The architect Sinan rebuilt the kitchens after the fire of 1574.'),
        ('In the 15th century the kitchens cooked each day for about 5,000 to 6,000 people; by the 16th century the number had reached 12,000.',
@@ -92,11 +96,16 @@ def stop(n):
 
 
 def stage_sections(n, keep):
-    """h2 + paragraphs of the 'arka' sections of a stage page whose heading is in `keep`"""
+    """each h2 of the stage page's background text with its paragraphs, if the heading is in `keep` (one 'arka' section holds many h2)"""
     s = S('text/stage-%d.xhtml' % n); out = ''
-    for sec in s.find_all('section', class_='arka'):
-        if sec.find('h2').get_text() in keep: out += str(sec)
-    return out
+    for h in s.find_all('h2'):
+        if h.get_text() not in keep: continue
+        sec = '<h2>%s</h2>' % e(h.get_text())
+        for sib in h.find_next_siblings():
+            if sib.name == 'h2': break
+            if sib.name == 'p': sec += str(sib)
+        out += '<section class="arka">%s</section>' % sec
+    return fix(out)
 
 
 def chapter_links(n):
@@ -193,6 +202,7 @@ def story_box(n):
 
 def stop_full(n):
     t, alt, plan, lead, body = stop(n)
+    if n == 1: body = ''.join(str(x) for x in S('text/stop-01.xhtml').find_all('section', class_='govde')) + '<p>The gate stands opposite the royal entrance of Hagia Sophia, the mosque where the sultans usually attended Friday, tarawih and festival prayers. It was the only gate of the palace that could be passed on horseback, and it was guarded day and night.</p>'
     h = '<div class="stop" id="s%d"><h2 class="stopt">%s</h2><p class="alt">%s</p><p class="meta">Plan no. %s</p><p class="lead">%s</p>' % (n, e(t), e(alt), plan, e(lead))
     return h + body + story_box(n) + '</div>'
 
@@ -204,7 +214,7 @@ def block(bid):
     if bid == 'b1':
         h += stage_sections(1, ['A court open to the public', 'Byzantion and the Greek names'])
         h += stop_full(1)
-        h += ba_entry(30, 'h30')
+        h += ba_entry(30, 'h30').replace('</div>', '<p>Because arms and trophies were kept here it was also called the Armoury (Cebehane). The antiquities collected here later moved to the new Archaeological Museum, opened in 1891 next to the Tiled Pavilion.</p></div>', 1)
         h += '<div class="ent" id="h31"><h3>The Imperial Mint and its museums <span class="pn">Plan no. 31</span></h3>' + \
              kitap.paras([x for x in kitap.flat([s[1:] for s in V['BC']['en']['s'] if s[0] in ('The Mint and the service buildings',)])]) + '</div>'
         h += intro_sec('BC', ['The Imperial Mint Museums today', 'The Museum of Palace Porcelain', 'The Museum of Calligraphy',
