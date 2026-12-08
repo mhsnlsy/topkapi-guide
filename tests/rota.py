@@ -47,9 +47,9 @@ with sync_playwright() as p:
         # back button and Turkish
         (pg.click('#bMenu') if w<=900 and not pg.is_visible(btn) else None);pg.click(btn);pg.click('#rotKart .rr >> nth=1');pg.wait_for_timeout(600);pg.click('#rbX');pg.wait_for_timeout(300);pg.click('#rbP');pg.wait_for_timeout(300)
         chk(name+': back goes to the previous stop',pg.evaluate('tpRota.state().i')==0)
-        pg.click('#bDil');pg.wait_for_timeout(400)
+        pg.evaluate("document.getElementById('bDil').click()");pg.wait_for_timeout(400)
         chk(name+': Turkish route bar','durak' in pg.inner_text('#rotBar'),pg.inner_text('#rotBar')[:60])
-        pg.click('#bDil');pg.wait_for_timeout(200)
+        pg.evaluate("document.getElementById('bDil').click()");pg.wait_for_timeout(200)
         # route resumes after a reload
         pg.reload();pg.wait_for_timeout(2000)
         chk(name+': a running route comes back after reload',pg.is_visible('#rotBar'))

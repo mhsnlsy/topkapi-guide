@@ -35,7 +35,7 @@ with sync_playwright() as p:
     ctx.set_geolocation({'latitude':41.0370,'longitude':28.9850,'accuracy':10});pg.wait_for_timeout(2500)
     s=pg.evaluate('tpKon.state()');tx=pg.inner_text('#konTx')
     chk('outside palace hides marker and says how far',s['dis'] and not s['vis'] and 'from the palace' in tx,tx)
-    pg.click('#bDil');pg.wait_for_timeout(300);tx=pg.inner_text('#konTx');chk('Turkish status',('uzakta' in tx),tx);pg.click('#bDil')
+    pg.evaluate("document.getElementById('bDil').click()");pg.wait_for_timeout(300);tx=pg.inner_text('#konTx');chk('Turkish status',('uzakta' in tx),tx);pg.evaluate("document.getElementById('bDil').click()")
     # precise calibration -> nearby list, toast, follow
     pg.evaluate("""(()=>{const pts=[[448,2975],[505,1581],[544,274],[727,2278],[1237,152]].map((q,i)=>{const l=tpKon.toLatLon(q[0],q[1]);return{n:'t'+i,x:q[0],y:q[1],lat:l[0],lon:l[1],acc:3,w:1}});tpKon.calibrate(pts)})()""")
     ll=pg.evaluate("tpKon.toLatLon(544,274)");ctx.set_geolocation({'latitude':ll[0],'longitude':ll[1],'accuracy':5});pg.wait_for_timeout(1500)

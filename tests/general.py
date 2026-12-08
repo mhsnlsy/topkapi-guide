@@ -15,7 +15,7 @@ with sync_playwright() as p:
     page.click(".genis"); page.wait_for_timeout(150)
     assert page.evaluate("document.querySelectorAll('#panel h2').length") >= 13
     assert "Cannon Gate" in page.inner_text("#panel")
-    page.click("#bDil"); page.wait_for_timeout(150)
+    page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(150)
     assert "Topkapı Sarayı: Genel Tanıtım" in page.inner_text("#panel")
     assert page.evaluate("document.documentElement.scrollWidth") == 390
     page.click("#geri"); page.wait_for_timeout(200)

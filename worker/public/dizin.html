@@ -278,7 +278,14 @@ liste.setAttribute('role','dialog');
 const ust=document.getElementById('top');
 const alt=()=>{const g=document.getElementById('gez');return Math.max(ust.getBoundingClientRect().bottom,g&&g.getClientRects().length?g.getBoundingClientRect().bottom:0)};
 function yerlestir(){for(const e of[ana,bar,liste]){if(ust){e.style.top=Math.round(alt()+8)+'px';e.style.bottom='auto'}else{e.style.bottom='calc(12px + env(safe-area-inset-bottom,0px))';e.style.top='auto'}}
- liste.style.maxHeight=Math.max(220,innerHeight-(ust?alt()+20:24))+'px'}
+ liste.style.maxHeight=Math.max(220,innerHeight-(ust?alt()+20:24))+'px';kacin()}
+// the floating "Audio guide" badge must never sit on top of the bibliography panel: move it beside the panel, or hide it when there is no room
+function kacin(){const bib=document.getElementById('bib');ana.style.right='';ana.style.visibility='';
+ if(!ust||!bib||bib.hidden||!bib.getClientRects().length)return;
+ const w=bib.getBoundingClientRect(),r=Math.round(innerWidth-w.left+10),p=document.getElementById('panel'),
+  pr=p&&p.getClientRects().length&&getComputedStyle(p).visibility!=='hidden'?p.getBoundingClientRect().right:0;
+ ana.style.right=r+'px';ana.style.visibility=innerWidth-r-ana.offsetWidth<pr+8?'hidden':''}
+{const b=document.getElementById('bib');if(b&&window.MutationObserver)new MutationObserver(()=>{kacin()}).observe(b,{attributes:true,attributeFilter:['hidden','style','class']})}
 if(ust&&window.ResizeObserver)new ResizeObserver(yerlestir).observe(ust);else document.body.style.paddingBottom='72px';
 addEventListener('resize',yerlestir);
 function hizSec(){const s=document.createElement('select');s.setAttribute('aria-label',t3('Oynatma hızı','Playback speed','Velocidad de reproducción'));HIZ.forEach(v=>s.add(new Option(v+'×',v,false,v===hiz)));

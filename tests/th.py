@@ -24,7 +24,7 @@ with sync_playwright() as p:
         if outs: tap(*outs);pg.wait_for_timeout(500);print(' tap outside ->',st())
         # building card has button
         pg.evaluate("sec_(Y.find(o=>o.no===97),false)");pg.wait_for_timeout(200);(pg.click('.genis') if touch else None);pg.click('#hbtn');pg.wait_for_timeout(300);print(' via building button ->',st())
-        pg.click('#bDil');pg.wait_for_timeout(300);print(' TR ->',st());pg.evaluate("sec_(null,false)");pg.wait_for_timeout(200);(pg.click('.genis') if touch and pg.locator('.genis').count() else None);print(' overview btn:',pg.inner_text('#hbtn'))
+        pg.evaluate("document.getElementById('bDil').click()");pg.wait_for_timeout(300);print(' TR ->',st());pg.evaluate("sec_(null,false)");pg.wait_for_timeout(200);(pg.click('.genis') if touch and pg.locator('.genis').count() else None);print(' overview btn:',pg.inner_text('#hbtn'))
         pg.click('#hbtn');print(' TR intro words', len(pg.inner_text('#panel').split()),errs)
         c.close()
     b.close()

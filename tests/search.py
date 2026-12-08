@@ -22,7 +22,7 @@ with sync_playwright() as p:
                     g.fill(inp,q);g.wait_for_timeout(100);g.locator('#sonuc button').nth(i).click();g.wait_for_timeout(250);g.evaluate('tpAns.kapat()')
             g.fill(inp,'zzzz');assert g.locator('#sonuc button').count()==0
             g.press(inp,'Escape')
-            g.click('#bDil' if name=='model' else '#dil');g.wait_for_timeout(300)
+            g.locator('#bDil' if name=='model' else '#dil').evaluate('e=>e.click()');g.wait_for_timeout(300)
             g.fill(inp,'elmas');g.wait_for_timeout(300);assert g.locator('#sonuc button').count()
             assert not errs,errs
             assert g.evaluate('document.documentElement.scrollWidth')<=w

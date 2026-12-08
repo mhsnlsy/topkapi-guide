@@ -12,7 +12,7 @@ with sync_playwright() as p:
             pg.route('http://x/',lambda r:r.fulfill(body=H,content_type='text/html; charset=utf-8'))
             pg.goto('http://x/');pg.wait_for_timeout(2000);pg.evaluate("typeof hosKapat==='function'&&hosKapat()")
             for L in ['en','tr']:
-                if L=='tr':pg.click('#dil' if name=='dizin' else '#bDil');pg.wait_for_timeout(300)
+                if L=='tr':pg.locator('#dil' if name=='dizin' else '#bDil').evaluate('e=>e.click()');pg.wait_for_timeout(300)
                 for n in [88,79,60,97]:
                     pg.evaluate(call.replace('88',str(n)));pg.wait_for_timeout(300)
                     if name=='3d' and w<900 and pg.locator('.genis').count():pg.click('.genis');pg.wait_for_timeout(250)

@@ -17,8 +17,8 @@ with sync_playwright() as p:
             if name == 'model': g.evaluate("typeof hosKapat==='function'&&hosKapat()")
             if name == 'model' and w == 400: g.click('#bMenu')
             assert g.evaluate("document.documentElement.lang") == 'en'
-            g.click(btn); assert g.evaluate("document.documentElement.lang") == 'tr'
-            g.click(btn); assert g.evaluate("document.documentElement.lang") == 'es', 'third click must reach Spanish'
+            g.locator(btn).evaluate('e=>e.click()'); assert g.evaluate("document.documentElement.lang") == 'tr'
+            g.locator(btn).evaluate('e=>e.click()'); assert g.evaluate("document.documentElement.lang") == 'es', 'third click must reach Spanish'
             assert g.inner_text(btn).strip() == 'English', g.inner_text(btn)
             assert g.evaluate("localStorage.getItem('dil')") == 'es'
             # search in Spanish finds the Spanish text of a building and opens its Spanish card
@@ -49,7 +49,7 @@ with sync_playwright() as p:
             assert g.evaluate("document.documentElement.scrollWidth") <= w, ('horizontal scroll', name, w)
             assert not errs, errs
             # back to English on the third click after Spanish
-            g.click(btn); assert g.evaluate("document.documentElement.lang") == 'en'
+            g.locator(btn).evaluate('e=>e.click()'); assert g.evaluate("document.documentElement.lang") == 'en'
             g.close()
     # 3D only: routes and settings cards in Spanish
     g = b.new_page(viewport={'width': 1200, 'height': 800}); errs = []

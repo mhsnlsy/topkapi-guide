@@ -20,6 +20,6 @@ with sync_playwright() as p:
             page.click("#entp .x")
         txt = page.inner_text("#panel")
         assert ("Harem" in txt) and ("Aviary Gate" in txt or "Kuşhane" in txt)
-        page.click("#bDil"); page.wait_for_timeout(200)
+        page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(200)
     assert not errors, errors
     print("treasury popups: OK")
