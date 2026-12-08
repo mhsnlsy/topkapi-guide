@@ -100,12 +100,12 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 `kay/ent_ek.py` adds 34 more name/term cards (ENT2, EN+TR+ES, merged by `ent_data.py`); keys equal to an encyclopedia article id reuse that article's mind-map node, others need a `KIND` entry in `graf.py`. Popup labels per language are in `ELT` (`ent.js`). The mind map's centre node has a pulsing ring and an "i" to show it opens the entry. New cards are not narrated.
 
 ## Model levels and merged buildings (3D)
-- `YUK` in `model.tpl.html` lifts buildings on a stone plinth: Black Eunuchs' area (63-71, +14) and the Twin Pavilions (101, 102, +22) stand higher than the Concubines' quarters and the Great Pool (owner: "very important"). Add numbers there; the base is drawn automatically.
+- `YUK` in `model.tpl.html` lifts buildings on a stone plinth: Black Eunuchs' area (63-71, +22) and the Twin Pavilions (101, 102, +34) stand higher than the Concubines' quarters and the Great Pool (owner: "very important"). Add numbers there; the base is drawn automatically.
 - A roofed portico joins the Gate of Felicity (8) and the Audience Chamber (47); convex-hull fillers join the Sultan's Bath, Imperial Hall, Valide's Bath and her apartment (93, 97, 92, 91, 88) so they read as one block. Both are children of building 8 / 93 so taps open that building.
 - Courtyard taps zoom like buildings (`max(220, uz*.94)`), never to a fixed distance.
 - Phones: Routes and My location live in the ☰ Menu, not in the chip strip.
 - Podima = pebble paving; Padişah Yolu in the Valide Courtyard ends at the mounting block, another podima road crosses the Black Eunuchs' Courtyard (texts on plan 64, 88).
 - Settings lives in the ☰ Menu on phones (no chip). Cards with long building text show a "In short" line (first sentence) above the rest (`kisaLi`). The Forty Steps (78) are a stepped ramp rising to the Black Eunuchs' level; the triangle between the Imperial Hall, the Valide's apartment and the Abdulhamid I Apartment (94) is filled by convex-hull blocks.
-- Lowered areas are real pits: `PITS`/`PD` in `model.tpl.html` cut a hole in the grass and paving planes, with retaining walls, a floor 10 units lower, buildings 75-77 sunk (`YUK` negative) and the Forty Steps (78) descending into it.
+- Lowered areas are real pits: `PITS`/`PD` in `model.tpl.html` cut a hole in the grass and paving planes, with retaining walls, a floor `PD` units lower, buildings 75-77 sunk (`YUK` negative) and the Forty Steps (78) descending into it.
 - Gate of Salutation (1): present form from Suleiman I (iron door dated 1524–25); Baroque repairs under Mustafa III, 1758–59 (TDV İslâm Ansiklopedisi, Bâbüsselâm).
-- `PITS` now holds five pits (16 units: yard 75-77, west quarter 81-85, bath 74; 10 units: Royal Stables 22). A building in a pit needs the same negative value in `YUK`.
+- `PITS` now holds five pits (36 units: yard 75-77, west quarter 81-85, bath 74; 20 units: Royal Stables 22; owner repeatedly said level differences were not clear, so keep them deep). A building in a pit needs the same negative value in `YUK`.
