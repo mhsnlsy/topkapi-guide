@@ -220,8 +220,6 @@ def block(bid):
                               'The Museum of the Royal Armoury', 'The Museum of the Mint and Industrial Instruments', 'The Gallery of Cartography'])
         h += stage_sections(1, ['Petitions and the Deavi Pavilion', 'Processions and ambassadors'])
         h += eky('src-cellat')
-        h += '<div class="kutu"><h2>Also on the way</h2><ul class="also">' + ''.join(
-            '<li><b>%s</b> <span class="pn">no. %s</span>. %s</li>' % (e(V['BAN'][k]), k, e(V['BAE'][k][1][0])) for k in ('32', '33', '34')) + '</ul></div>'
     elif bid == 'b2':
         h += stage_sections(1, ['What the name means', 'A courtyard of silence'])
         h += d_entry(1, 'g1')
