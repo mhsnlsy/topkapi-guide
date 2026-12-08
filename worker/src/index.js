@@ -50,7 +50,7 @@ export default {
       return new Response(a.body, {headers: {'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex, nofollow'}});
     }
     // e-books (EPUB / PDF): only with a valid link, like the pages
-    const eb = /^\/ebook\/(topkapi-guide-(?:en|tr|es)\.(epub|pdf)|topkapi-four-centuries-hours-en\.epub)$/.exec(url.pathname);
+    const eb = /^\/ebook\/(topkapi-guide-(?:en|tr|es)\.(epub|pdf)|topkapi-four-(?:centuries-hours|hours)-en\.epub)$/.exec(url.pathname);
     if (eb) {
       const a = await env.ASSETS.fetch(new Request(url, {method: 'GET'}));
       if (a.status !== 200) return new Response('Not found', {status: 404});
