@@ -50,11 +50,11 @@ export default {
       return new Response(a.body, {headers: {'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex, nofollow'}});
     }
     // e-books (EPUB / PDF): only with a valid link, like the pages
-    const eb = /^\/ebook\/topkapi-guide-(en|tr|es)\.(epub|pdf)$/.exec(url.pathname);
+    const eb = /^\/ebook\/(topkapi-guide-(?:en|tr|es)\.(epub|pdf)|topkapi-four-centuries-hours-en\.epub)$/.exec(url.pathname);
     if (eb) {
       const a = await env.ASSETS.fetch(new Request(url, {method: 'GET'}));
       if (a.status !== 200) return new Response('Not found', {status: 404});
-      return new Response(a.body, {headers: {'Content-Type': eb[2] === 'pdf' ? 'application/pdf' : 'application/epub+zip', 'Content-Disposition': `attachment; filename="topkapi-guide-${eb[1]}.${eb[2]}"`, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'}});
+      return new Response(a.body, {headers: {'Content-Type': eb[2] === 'pdf' ? 'application/pdf' : 'application/epub+zip', 'Content-Disposition': `attachment; filename="${eb[1]}"`, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'}});
     }
     const path = url.pathname === '/' ? '/model.html' : url.pathname === '/dizin' ? '/dizin.html' : null;
     if (!path) return new Response('Not found', {status: 404});
