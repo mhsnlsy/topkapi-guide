@@ -8,7 +8,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route("**/three.min.js", lambda r: r.fulfill(body=three, content_type="application/javascript"))
     page.route("http://x/", lambda r: r.fulfill(body=html, content_type="text/html; charset=utf-8"))
-    page.goto("http://x/"); page.wait_for_timeout(1800)
+    page.goto("http://x/"); page.wait_for_timeout(1800); page.evaluate("hosKapat()")
     for lang in ("en", "tr"):
         page.evaluate("avluAc('TC')"); page.wait_for_timeout(200)
         page.click(".genis"); page.wait_for_timeout(150)

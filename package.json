@@ -1,1 +1,1 @@
-{"name":"topkapi-guide","private":true,"description":"Topkapı Palace plan index + 3D model","devDependencies":{"three":"0.128.0"},"scripts":{"build":"cd kay && python3 sayfa.py && cd .. && python3 build.py"}}
+{"name":"topkapi-guide","private":true,"description":"Topkapı Palace plan index + 3D model","devDependencies":{"three":"0.128.0"},"scripts":{"build":"cd kay && python3 sayfa.py && cd .. && python3 build.py","pdf":"python3 kay/kitap.py pdf && npm run build"}}
