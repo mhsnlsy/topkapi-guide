@@ -10,7 +10,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route("**/three.min.js", lambda r: r.fulfill(body=three, content_type="application/javascript"))
     page.route("http://x/", lambda r: r.fulfill(body=html, content_type="text/html; charset=utf-8"))
-    page.goto("http://x/"); page.wait_for_timeout(1800)
+    page.goto("http://x/"); page.wait_for_timeout(1800); page.evaluate("hosKapat()")
     for k, en, tr, g, enw, trw in CASES:
         # find a ground point in the polygon that no building covers, and click it for real
         pt = page.evaluate("""(g)=>{const poly=V.G[g];const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);
@@ -34,7 +34,9 @@ with sync_playwright() as p:
         page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(150)
         txt = page.inner_text("#panel")
         assert tr in txt and trw in txt, (k, txt[:200])
-        page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(150)
+        page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(150)  # Spanish
+        page.evaluate("document.getElementById('bDil').click()"); page.wait_for_timeout(150)  # back to English
+        assert page.evaluate("document.documentElement.lang") == "en"
         assert page.evaluate("document.documentElement.scrollWidth") == 390
         page.evaluate("kartKapat()")
     assert not errors, errors
