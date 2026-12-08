@@ -659,7 +659,7 @@ zamanKur();ARAMA.kapat();donemSec(yy);pinKur();if(window.tpKon)konDil();if(windo
 window.hosDilYap=()=>{const d=$('hosDil');d.innerHTML='';['en','tr',...(V.ES?['es']:[])].forEach(l=>{const b=document.createElement('button');b.textContent=LNAME[l];b.setAttribute('aria-pressed',L===l);b.onclick=()=>{L=l;try{localStorage.setItem('dil',L)}catch(e){}dil()};d.append(b)})};hosDilYap();
 $('bDil').onclick=()=>{L=LNEXT();try{localStorage.setItem('dil',L)}catch(e){}dil()};
 {const t=$('top'),f=()=>document.documentElement.style.setProperty('--tb2',Math.ceil(t.getBoundingClientRect().bottom+8)+'px');if(window.ResizeObserver)new ResizeObserver(f).observe(t);addEventListener('resize',f);f()}
-window.TPEB={"en": {"epub": 88781, "pdf": 403616}, "tr": {"epub": 89651, "pdf": 381799}, "es": {"epub": 94638, "pdf": 415441}, "tur": {"epub": 540220}};
+window.TPEB={"en": {"epub": 88781, "pdf": 403616}, "tr": {"epub": 89651, "pdf": 381799}, "es": {"epub": 94638, "pdf": 415441}, "tur": {"epub": 955437}};
 {const pop=$('ebPop'),bt=$('bEbook'),mb=n=>n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1).replace('.',L==='tr'?',':'.')+' MB';
  window.ebYap=()=>{const m=(window.TPEB||{})[L]||{},k=(window.TPEB||{}).tur;const fm=['pdf'].filter(f=>m[f]);bt.hidden=!fm.length&&!k;
   pop.innerHTML=`<button class="x" type="button" aria-label="${Tt('ebX')}">✕</button><h3 id="ebT">${Tt('ebT')}</h3><p>${Tt('ebN')}</p>`+fm.map(f=>`<a href="/ebook/topkapi-guide-${L}.${f}" download><span>${Tt(f==='epub'?'ebE':'ebP')}</span><small>${mb(m[f])}</small></a>`).join('')+(k?`<a href="/ebook/topkapi-four-hours-en.epub" download><span>${Tt('ebK')}</span><small>${mb(k.epub)}</small></a>`:'');
