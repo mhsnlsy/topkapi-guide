@@ -7,46 +7,42 @@
    "stops": [
     "k29",
     "k30",
-    "k31",
     1,
-    11,
     12,
-    9,
-    10,
-    8,
-    77,
+    11,
+    "c:HG",
+    14,
     65,
+    73,
+    74,
+    75,
+    77,
     79,
     88,
     92,
     97,
     98,
-    113,
+    99,
+    100,
+    "src-gozdeler-tasligi",
+    "src-mabeyn-yolu",
     110,
     48,
+    "c:TC",
     47,
     33,
+    57,
+    53,
+    52,
+    50,
+    49,
     40,
     46,
-    27,
-    29,
-    37,
-    57,
-    52,
-    49,
-    50,
-    51,
-    53,
-    54,
-    55,
-    56,
+    8,
     6,
-    7,
-    4,
     5,
-    22,
-    21,
-    3
+    24,
+    22
    ],
    "blocks": [
     [
@@ -56,19 +52,19 @@
      "Primer Patio · 15 min"
     ],
     [
-     3,
+     2,
      "Second Courtyard · 15 min",
      "İkinci Avlu · 15 dk",
      "Segundo Patio · 15 min"
     ],
     [
-     9,
+     5,
      "Harem · 60 min",
      "Harem · 60 dk",
      "Harén · 60 min"
     ],
     [
-     18,
+     23,
      "Third Courtyard · 60 min",
      "Üçüncü Avlu · 60 dk",
      "Tercer Patio · 60 min"
@@ -80,18 +76,72 @@
      "Cuarto Patio · 45 min"
     ],
     [
-     35,
+     31,
+     "Third Courtyard, west side",
+     "Üçüncü Avlu, batı tarafı",
+     "Tercer Patio, lado oeste"
+    ],
+    [
+     33,
+     "Gate of Felicity",
+     "Bâbüssaâde",
+     "Puerta de la Felicidad"
+    ],
+    [
+     34,
      "Kitchens · 30 min",
      "Mutfaklar · 30 dk",
      "Cocinas · 30 min"
     ],
     [
-     39,
+     36,
      "Clocks and Royal Stables · 15 min",
      "Saatler ve Has Ahırlar · 15 dk",
      "Relojes y Caballerizas · 15 min"
     ]
-   ]
+   ],
+   "notes": {
+    "22": {
+     "en": "Leave the Harem through the Aviary Gate (Kuşhane Kapısı) and step out into the Third Courtyard.",
+     "tr": "Harem'den Kuşhane Kapısı'ndan çıkıp Üçüncü Avlu'ya geçin.",
+     "es": "Salga del Harén por la Puerta de la Pajarera (Kuşhane Kapısı) al Tercer Patio."
+    },
+    "25": {
+     "en": "Walk along the east side of the Third Courtyard to the Fourth Courtyard.",
+     "tr": "Üçüncü Avlu'nun doğu cephesinden Dördüncü Avlu'ya doğru yürüyün.",
+     "es": "Camine por el lado este del Tercer Patio hacia el Cuarto Patio."
+    },
+    "30": {
+     "en": "Go down the stairs and re-enter the Third Courtyard from its west side.",
+     "tr": "Merdivenlerden inin ve Üçüncü Avlu'ya batı cephesinden geri girin.",
+     "es": "Baje las escaleras y vuelva a entrar en el Tercer Patio por su lado oeste."
+    },
+    "32": {
+     "en": "Leave by the door on the entrance side of the Audience Chamber and cross into the Second Courtyard.",
+     "tr": "Arz Odası'nın giriş tarafındaki kapıdan İkinci Avlu'ya geçin.",
+     "es": "Salga por la puerta del lado de entrada de la Sala de Audiencias y pase al Segundo Patio."
+    },
+    "33": {
+     "en": "Walk across the Second Courtyard to the kitchens; you can start from any exhibition.",
+     "tr": "İkinci Avlu'yu geçip mutfaklara gidin; herhangi bir sergiden başlayabilirsiniz.",
+     "es": "Cruce el Segundo Patio hacia las cocinas; puede empezar por cualquier exposición."
+    },
+    "35": {
+     "en": "Walk towards the Funeral Gate.",
+     "tr": "Cenaze Kapısı'na doğru yürüyün.",
+     "es": "Camine hacia la Puerta de los Funerales."
+    },
+    "36": {
+     "en": "Take the road that leads down to the old Royal Stables.",
+     "tr": "Aşağı inen yoldan eski Has Ahırlar'a gidin.",
+     "es": "Tome el camino que baja a las antiguas Caballerizas Reales."
+    },
+    "37": {
+     "en": "Return to the Funeral Gate, then leave the museum part of the palace into the First Courtyard on the west side.",
+     "tr": "Cenaze Kapısı'na geri dönün; sarayın müze bölümünden Birinci Avlu'ya batı cephesinden çıkın.",
+     "es": "Vuelva a la Puerta de los Funerales y salga de la parte museo del palacio al Primer Patio por el lado oeste."
+    }
+   }
   },
   {
    "id": "h1",

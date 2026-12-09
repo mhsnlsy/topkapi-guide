@@ -5,19 +5,33 @@ import json, math, os
 H = os.path.dirname(os.path.abspath(__file__))
 V = json.load(open(os.path.join(H, '..', 'veri.json')))
 C = {d['n']: d['m'] for d in V['D']}
-ROUTE = [['k29', 'k30', 'k31', 'src-cellat'], [1, 11, 12, 9, 10, 8], [77, 65, 79, 88, 92, 97, 98, 113, 110],
-         [48, 47, 33, 40, 46, 27, 29, 37], [57, 52, 49, 50, 51, 53, 54, 55, 56], [6, 7, 4, 5], [22, 21, 3]]
 H1 = [14, 15, 16, 17, 18, 19]
-EXTRA = [['k32', 'k33', 'k34'], [2, 13, 20, 23, 24, 25] + H1,
+# One segment per stretch of the Four-Hour Tour, in visiting order (kay/rota.json 't4'): route sights first, then the other buildings of the area.
+ROUTE = [['k29', 'k30'],                                                   # 0 First Courtyard
+         [1, 12, 11],                                                      # 1 Second Courtyard
+         H1 + [65, 73, 74, 75, 77, 79, 88, 92, 97, 98, 99, 100, 'src-gozdeler-tasligi', 'src-mabeyn-yolu', 110, 48],  # 2 Harem
+         [47, 33],                                                         # 3 Third Courtyard
+         [57, 53, 52, 50, 49],                                             # 4 Fourth Courtyard
+         [40, 46],                                                         # 5 Third Courtyard, west side
+         [8],                                                              # 6 Gate of Felicity
+         [6, 5],                                                           # 7 Kitchens
+         [24, 22]]                                                         # 8 Funeral Gate and Royal Stables
+EXTRA = [['k31', 'k32', 'k33', 'k34', 'src-cellat'],
+         [2, 9, 10, 13, 20, 23, 25],
          [n for n in range(59, 116) if n not in ROUTE[2]],
-         [26, 28, 30, 31, 32, 34, 35, 36, 38, 39, 41, 42, 43, 44, 45], [58], [], []]
+         [26, 27, 28, 29, 30, 31, 32, 34, 35, 36],
+         [51, 54, 55, 56, 58],
+         [37, 38, 39, 41, 42, 43, 44, 45],
+         [],
+         [7, 4],
+         [21, 3]]
 out, blk = [], {}
 for b, (r, e) in enumerate(zip(ROUTE, EXTRA)):
     cur = r[-1]; seq = list(r); pool = [x for x in e if x not in r]
     while pool:
         if isinstance(cur, str) or cur not in C: nxt = pool[0]
         else: nxt = min(pool, key=lambda p: math.dist(C[p], C[cur]))
-        if nxt in H1: seq += [x for x in H1 if x in pool]; [pool.remove(x) for x in H1 if x in pool]; cur = 19; continue
+        
         seq.append(nxt); pool.remove(nxt); cur = nxt
     for x in seq: blk[str(x)] = b
     out += seq

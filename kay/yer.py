@@ -19,11 +19,15 @@ def yer(veri):
     for i,n in AVLU.items():
         g=V[i]['en'];ge=V[i].get('es') or g
         for (h,t),(he,te) in zip(g['s'],ge['s']):
-            O['I|%s|%s'%(g['t'],h)]=dict(x=[t],n=BOLUM.get(i,{}).get(h,n),es=dict(x=[te],t=he,g=ge['t']));var.add((i,h))
+            O['I|%s|%s'%(g['t'],h)]=dict(x=[t],n=BOLUM.get(i,{}).get(h,n),c=i,es=dict(x=[te],t=he,g=ge['t']));var.add((i,h))
     for i,m in BOLUM.items():
         for h in m: assert (i,h) in var,('unknown section',i,h)
     for d in V['D']: O['B|'+d['aE']]=dict(x=[a[0] for a in d['bE']+d['cE']],n=[d['n']],es=dict(x=[a[0] for a in d.get('bS',[])+d.get('cS',[])],t=d.get('aS',d['aE'])))
     for k,e in V['E'].items():
         c=e['en'];ce=e.get('es') or c;O['E|'+c['t']]=dict(x=[c['s'],'Key event: '+c['e'],c['p']],n=KART.get(k,[]),es=dict(x=[ce['s'],'Hecho clave: '+ce['e'],ce['p']],t=ce['t']))
     for k,v in V['BAE'].items(): O['B|'+V['BAN'][k]]=dict(x=v[1],n=['k'+k],es=dict(x=V.get('BAS',V['BAE'])[k][1],t=V.get('BANS',V['BAN'])[k]))
+    # model-only objects and the merged Halberdiers' Barracks: stops of the tour need their narration key too
+    for e in V.get('EKY',[]): O['B|'+e['aE']]=dict(x=[a[0] for a in e['bE']],n=[e['id']],es=dict(x=[a[0] for a in e['bS']],t=e['aS']))
+    K=V.get('KISLA')
+    if K: O['B|'+K['aE']]=dict(x=[a[0] for a in K['bE']],n=[14],es=dict(x=[a[0] for a in K['bS']],t=K['aS']))
     return O

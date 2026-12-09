@@ -382,7 +382,7 @@ for(const e of[-1,1]){const x=e*52,z=7;
 function egim(g,n0){const sl=28/196;g.updateMatrixWorld(true);const inv=g.matrixWorld.clone().invert(),ms=[];for(let i=n0;i<g.children.length;i++)g.children[i].traverse(c=>{if(c.geometry)ms.push(c)});
 ms.forEach(c=>{c.updateMatrixWorld(true);const ge=c.geometry.clone();ge.applyMatrix4(inv.clone().multiply(c.matrixWorld));const p=ge.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,p.getY(k)+sl*(p.getX(k)+285));ge.computeBoundingSphere();c.geometry=ge;c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);c.updateMatrix();g.add(c)})}
 function anit(g,m,o,a){const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys),w=x2-x1,d=y2-y1,cx=X((x1+x2)/2),cz=Z((y1+y2)/2),h=o.h,id=o.id||'';
-if(id==='src-mutfak-alani'){kutu(w,h,d,m.duz,cx,0,cz,g);return}
+if(id==='src-mutfak-alani'||id==='src-gozdeler-tasligi'){kutu(w,h,d,m.duz,cx,0,cz,g);return}
 if(id==='src-sarnic'){kutu(w,h,d,m.sokel,cx,0,cz,g);koy(g,sil,m.kursun,cx,h+.4,cz,w*.34,.8,d*.34);return}
 if(id==='src-kuyu'){koy(g,sil,m.sokel,cx,h*.3,cz,w*.8,h*.6,d*.8);for(const s of[-1,1])koy(g,sil,m.duvar,cx+s*w*.38,h*.7+1,cz,1,h*1.4,1);kutu(w+1,.8,2,m.kursun,cx,h*1.4+1,cz,g);return}
 if(id==='src-cellat'){kutu(w,1.2,d,m.sokel,cx,0,cz,g);for(const a_ of[-1,1])for(const b_ of[-1,1])koy(g,sil,m.duvar,cx+a_*(w/2-1.6),h/2+1.2,cz+b_*(d/2-1.6),1.4,h,1.4);kutu(w+3,1.6,d+3,m.kursun,cx,h+1.2,cz,g);kubbe(g,m,cx,h+2.8,cz,Math.min(w,d)*.3);return}
@@ -429,7 +429,7 @@ for(const dx of[-w/2+4,w/2-4])for(let z=y0+8;z<y1;z+=19)koy(g,sil,m.duz,cx+dx,12
 T.g.add(g);g.traverse(c=>c.userData.o=T)})();
 (()=>{const hull=P=>{P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of P){while(lo.length>1&&c(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of P.slice().reverse()){while(up.length>1&&c(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))};
 const pts=n=>V.D.find(d=>d.n===n).r.flat(),T=Y.find(o=>o.no===93),m=T.m,g=new THREE.Group();
-[[97,93,28],[93,92,28],[92,91,28],[92,88,28],[88,91,28],[97,92,28],[97,88,28],[97,94,20],[94,88,20],[94,92,20]].forEach(([a,b,hh],i)=>{const h=hull(pts(a).concat(pts(b))),e=i*.04;otur(h);cokgen(g,h,hh,m.duvar);cokgen(g,h,3,m.sokel,0,1.0);cokgen(g,h,2+e,m.kursun,hh,1.8)});T.g.add(g);g.traverse(c=>c.userData.o=T)})();
+[[97,93,28],[92,91,28],[92,88,28],[88,91,28],[97,92,28],[97,88,28],[97,94,20],[94,88,20],[94,92,20]].forEach(([a,b,hh],i)=>{const h=hull(pts(a).concat(pts(b))),e=i*.04;otur(h);cokgen(g,h,hh,m.duvar);cokgen(g,h,3,m.sokel,0,1.0);cokgen(g,h,2+e,m.kursun,hh,1.8)});T.g.add(g);g.traverse(c=>c.userData.o=T)})();
 GL.forEach((L,i)=>{const o=new THREE.Mesh(birlestir(L),GOLGE);o.rotation.x=-Math.PI/2;o.position.y=-.8+i*.04;o.raycast=()=>{};sc.add(o)});
 // Aşçılar Hamamı hizasındaki yeni mutfak hizmet yapısı.
 // Konumu, mutfak bacalarıyla aynı kuzey-güney ekseninde; tarih bilinmediği için dönem verisi atanmaz.
@@ -457,7 +457,7 @@ yapiP({
 V.EKY.forEach(x=>{const xs=x.r.flat().map(p=>p[0]),ys=x.r.flat().map(p=>p[1]),d={n:null,a:x.a,aE:x.aE,aS:x.aS,y:null,t:"",tE:"",tS:"",b:x.b,bE:x.bE,bS:x.bS,c:[],cE:[],cS:[],p:[],r:x.r,m:[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2],u:""};
 yapiP({no:null,id:x.id,ad:x.a,adE:x.aE,adS:x.aS,k:null,d,ozel:2,kit:!!x.kut,baslik:x.sk,baslikE:x.skE,baslikS:x.skS,tip:x.tp[0],catim:"kursun",h:x.tp[1],x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys),y2:Math.max(...ys),cx:d.m[0],cy:d.m[1]})});
 // Bugünkü gezi güzergâhı: Harem'e İkinci Avlu'dan girilir, Üçüncü Avlu'ya çıkılır (plan no. 13 ve 48)
-const ROTA=[{ad:['Harem girişi','Harem entrance','Entrada al Harén'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit','Salida del Harén'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains','Restos de la cisterna'],x:842,y:1719,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office','Taquilla'],x:835,y:2465,top:26,k:33}];
+const ROTA=[{ad:['Harem girişi','Harem entrance','Entrada al Harén'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit','Salida del Harén'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains','Restos de la cisterna'],x:842,y:1719,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office','Taquilla'],x:835,y:2465,top:26,k:33},{ad:['🚻 Tuvalet','🚻 Toilets','🚻 Aseos'],x:1170,y:1900,top:16,no:5}];
 // bilet gişesi Has Fırın binasının içinde: yalnızca ön (yola bakan) yüzünde etiket
 ROTA.forEach(a=>{if(!a.yon){a.mer=new THREE.Vector3(X(a.x),a.top,Z(a.y));return}const s=new THREE.Shape([[-38,-8],[8,-8],[8,-20],[38,0],[8,20],[8,8],[-38,8]].map(p=>new THREE.Vector2(p[0]*a.yon,p[1])));a.g=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:6,bevelEnabled:false}),new THREE.MeshBasicMaterial({color:a.renk}));a.g.rotation.x=-Math.PI/2;a.g.position.set(X(a.x),70,Z(a.y));sc.add(a.g);a.mer=new THREE.Vector3(X(a.x),70,Z(a.y));a.top=92});
 
