@@ -160,7 +160,7 @@ Worker (`worker/src/stat.js`, KV binding `STATS` in wrangler.toml; everything is
 ## 2026-12 owner feedback pass (3D page)
 - Floating "Audio guide" badge removed (`#sesAna` stays hidden); narration starts from card Listen buttons / route bar.
 - Tour button/strip is named "Time travel" (TR "Zaman yolculuğu", ES "Viaje en el tiempo").
-- Century chips on cards are labeled pills (XV…XIX) with a legend; offline-save button is high-contrast (`#hosOff[hidden]` must stay display:none).
+- Century chips on cards are labeled pills (15…19) with a legend; offline-save button is high-contrast (`#hosOff[hidden]` must stay display:none).
 - Mobile menu (≤900px, `#top.acik`) is an opaque two-column scrollable panel; order set by CSS only.
 - Selecting a building zooms to 170–400 units and, on narrow screens, shifts the target so the building sits above the bottom card (`git(v,u,up)`).
 - Look: 2000 random trees (was 3000), smaller crowns, warmer/stronger sun.
