@@ -144,3 +144,6 @@ Every visible building number is a **tour number** (1–122) counted along the F
 
 ## 3D page simplification and the Four-Hour Tour route
 Phones: top bar is Search + Menu + language toggle; Info lives in the menu; place chips collapse into one "Places" button (`#gezT`); the time strip is hidden behind "Time travel" (`#tzT`, body class `tz`); overview labels are limited to `ONE_P`. Welcome card: three lines, primary button `#hosTur` starts (or continues) route `t4` (kay/rota.json, 42 stops in tour order with `blocks` names shown in the route bar), secondary button explores freely. Language is chosen only with the top toggle. Tests: tests/tour4.py, tests/hosdil.py.
+
+## Anonymous statistics and bulk links
+Worker (`worker/src/stat.js`, KV binding `STATS` in wrangler.toml; everything is a no-op if the binding is missing): counts opens per link label (`o:`, `t:`) and read cards (`r:`, `u:`). Clients send read card ids via `tpStat` (cevrimdisi.js, hooked in okuma.js) with `POST /__st` only when the page is served by the mirror. No IPs, names or locations are stored. `GET /__stats` needs the `X-Tp-Admin` proof (HMAC of the link secret, 5 min). The admin build (build.py, needs local `.admin_secret`) has an "İstatistik" button: bulk links (one name per line) and the stats table. Tests: `node worker/test.mjs`.

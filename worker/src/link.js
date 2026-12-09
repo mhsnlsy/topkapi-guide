@@ -21,3 +21,12 @@ export async function checkToken(secret, token, now = Date.now() / 1000) {
   let r = 0; for (let i = 0; i < 40; i++) r |= want.charCodeAt(i) ^ m[3].charCodeAt(i);
   return r === 0 ? {exp: Number(m[1]), label: m[2]} : null;
 }
+// Admin proof for reading the statistics: <unix-seconds>.<signature>, valid for 5 minutes; made in the admin page from the same secret.
+export async function adminProof(secret, now = Date.now() / 1000) { const m = String(Math.floor(now)); return m + '.' + await sig(secret, 'adm:' + m); }
+export async function checkAdmin(secret, proof, now = Date.now() / 1000) {
+  const m = /^(\d{9,11})\.([0-9a-f]{40})$/.exec(String(proof || ''));
+  if (!m || Math.abs(now - Number(m[1])) > 300) return false;
+  const want = await sig(secret, 'adm:' + m[1]);
+  let r = 0; for (let i = 0; i < 40; i++) r |= want.charCodeAt(i) ^ m[2].charCodeAt(i);
+  return r === 0;
+}

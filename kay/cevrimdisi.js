@@ -28,6 +28,11 @@
   return bad}
  async function remove(){await Promise.all([caches.delete(SH),caches.delete(AU)])}
  window.tpOff={ok,status,download,remove};
+ // anonymous reading counters: only when the page is served by the link-protected mirror (it answers with X-Tp-Exp); ids of read cards only
+ window.tpStat=(()=>{let on=null,q=[],t=null;
+  const flush=()=>{t=null;if(!on||!q.length)return;const b=q.splice(0).join(',');try{navigator.sendBeacon('/__st',new Blob([b],{type:'text/plain'}))}catch(e){}};
+  fetch('/',{method:'HEAD',credentials:'same-origin'}).then(r=>{on=!!r.headers.get('X-Tp-Exp');flush()}).catch(()=>{on=false});
+  return id=>{if(on===false)return;q.push(id);if(!t)t=setTimeout(flush,4000)}})();
  // small notice when the connection drops or returns
  let pill=null;
  function say(t){if(!pill){pill=document.createElement('div');pill.setAttribute('role','status');pill.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));z-index:70;background:var(--p,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:999px;padding:5px 14px;font:13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none';document.body.appendChild(pill)}
