@@ -24,6 +24,7 @@ export default {
       return new Response(a.body, {headers: h});
     }
     if (url.pathname === '/__stats') {
+      if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'X-Tp-Admin', 'Access-Control-Max-Age': '600'}});
       if (!await checkAdmin(env.LINK_SECRET, req.headers.get('X-Tp-Admin'))) return new Response('Not found', {status: 404});
       return new Response(JSON.stringify(await report(env)), {headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'X-Tp-Admin'}});
     }
