@@ -1,6 +1,7 @@
 // Link-protected mirror of the Topkapı guide. Visitors need a personal link (?k=TOKEN) made in the admin page.
 // A link is valid for 3 days from creation. A valid link sets an HttpOnly cookie, then the page opens at /.
-import {checkToken} from './link.js';
+import {checkToken, checkAdmin} from './link.js';
+import {bump, record, report} from './stat.js';
 
 const COOKIE = 'tp';
 const cookieOf = (req, n) => (req.headers.get('Cookie') || '').split(/;\s*/).map(x => x.split('=')).find(x => x[0] === n)?.[1] || '';
@@ -11,7 +12,7 @@ const PUBLIC = {'/sw.js': 'text/javascript; charset=utf-8', '/manifest.webmanife
 const html = (b, s) => new Response(b, {status: s, headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow'}});
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), lang = (req.headers.get('Accept-Language') || '').startsWith('tr') ? 'tr' : 'en';
     if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n');
     // not behind a link: they hold no guide content (offline helper, install files)
@@ -22,15 +23,22 @@ export default {
       if (url.pathname === '/sw.js') h.set('Service-Worker-Allowed', '/');
       return new Response(a.body, {headers: h});
     }
+    if (url.pathname === '/__stats') {
+      if (!await checkAdmin(env.LINK_SECRET, req.headers.get('X-Tp-Admin'))) return new Response('Not found', {status: 404});
+      return new Response(JSON.stringify(await report(env)), {headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'X-Tp-Admin'}});
+    }
     const k = url.searchParams.get('k');
     if (k) {
       const c = await checkToken(env.LINK_SECRET, k);
       if (!c) return html(NO(lang), 401);
       const age = Math.max(60, Math.floor(c.exp - Date.now() / 1000));
+      ctx && ctx.waitUntil(bump(env, c.label));
       return new Response(null, {status: 303, headers: {Location: url.pathname, 'Set-Cookie': `${COOKIE}=${k}; Max-Age=${age}; Path=/; HttpOnly; Secure; SameSite=Lax`, 'Cache-Control': 'no-store'}});
     }
     const ck = await checkToken(env.LINK_SECRET, cookieOf(req, COOKIE));
     if (!ck) return html(NO(lang), 401);
+    // anonymous counters (opens per link label, cards read); never stores IPs, names or locations
+    if (url.pathname === '/__st' && req.method === 'POST') { ctx && ctx.waitUntil(record(env, ck.label, await req.text())); return new Response(null, {status: 204}); }
     // narration files; byte ranges are needed by iPhone Safari
     if (/^\/audio\/[0-9a-f]{16}\.mp3$/.test(url.pathname)) {
       const a = await env.ASSETS.fetch(new Request(url, {method: 'GET'}));

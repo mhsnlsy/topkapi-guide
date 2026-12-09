@@ -1,5 +1,5 @@
 import worker from './src/index.js';
-import {makeToken, checkToken, VALID} from './src/link.js';
+import {makeToken, checkToken, VALID, adminProof} from './src/link.js';
 const secret = process.argv[2] || 'test-secret';
 const assets = {fetch: async r => new Response('<h1>' + new URL(r.url).pathname + '</h1>')};
 const env = {LINK_SECRET: secret, ASSETS: assets};
@@ -37,3 +37,22 @@ r = await get(A, {Cookie: c, Range: 'bytes=-3'}); if ((await r.text()) !== '789'
 r = await get(A, {Cookie: c, Range: 'bytes=20-'}); if (r.status !== 416) throw 'bad range';
 r = await get('/audio/manifest.json', {Cookie: c}); if (r.status !== 404) throw 'only mp3';
 console.log('worker OK');
+// ---- statistics (STATS KV is optional) ----
+{
+  const kv = new Map();
+  const STATS = {get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, list: async () => ({keys: [...kv.keys()].map(name => ({name})), list_complete: true})};
+  const env2 = {...env, STATS}, pend = [], ctx = {waitUntil: p => pend.push(p)};
+  const g2 = (path, headers = {}, init = {}) => worker.fetch(new Request('https://x' + path, {headers, ...init}), env2, ctx);
+  const t = await makeToken(secret, 'Ayse');
+  let r = await g2('/?k=' + t.token); await Promise.all(pend.splice(0)); if (r.status !== 303) throw 'stats: open';
+  const c2 = r.headers.get('Set-Cookie').split(';')[0];
+  r = await g2('/__st', {Cookie: c2}, {method: 'POST', body: 'S|b12|0,bad id!,S|b12|0'}); await Promise.all(pend.splice(0)); if (r.status !== 204) throw 'stats: post';
+  r = await g2('/__st', {}, {method: 'POST', body: 'x'}); if (r.status !== 401) throw 'stats: post needs a link';
+  r = await g2('/__stats'); if (r.status !== 404) throw 'stats: report hidden without proof';
+  r = await g2('/__stats', {'X-Tp-Admin': await adminProof('other')}); if (r.status !== 404) throw 'stats: wrong secret';
+  r = await g2('/__stats', {'X-Tp-Admin': await adminProof(secret)}); const j = await r.json();
+  if (j.links.ayse.o !== 1 || j.cards['S|b12|0'] !== 1 || j.links.ayse.u !== 1 || Object.keys(j.cards).length !== 1) throw 'stats: counts ' + JSON.stringify(j);
+  const r3 = await worker.fetch(new Request('https://x/?k=' + t.token), env); if (r3.status !== 303) throw 'works without KV';
+  const r4 = await worker.fetch(new Request('https://x/__st', {method: 'POST', body: 'a', headers: {Cookie: c2}}), env); if (r4.status !== 204) throw 'post without KV';
+}
+console.log('stats ok');

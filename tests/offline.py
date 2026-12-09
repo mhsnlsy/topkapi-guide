@@ -47,7 +47,7 @@ with sync_playwright() as p:
     chk('every narration file is saved', st['have'] == st['total'] and st['total'] > 50 and st['pages'], st)
     # ---- offline
     ctx.set_offline(True); pg.wait_for_timeout(300)
-    chk('offline notice shown', pg.is_visible('text=Offline'))
+    chk('offline notice shown', pg.is_visible('text=Offline — saved'))
     pg.reload(); pg.wait_for_timeout(2800)
     chk('page opens without network', pg.evaluate("typeof THREE!=='undefined'&&!!document.getElementById('panel')"))
     r = pg.evaluate("""fetch('/audio/%s').then(async r=>[r.status,(await r.arrayBuffer()).byteLength])""" % first)

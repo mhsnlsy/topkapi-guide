@@ -71,8 +71,27 @@ document.getElementById('bLink').onclick=()=>{
   $('lO').firstChild.textContent=link;
   $('lK').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('lK').textContent='Kopyalandı'}catch(e){const r=document.createRange();r.selectNodeContents($('lO').firstChild);getSelection().removeAllRanges();getSelection().addRange(r);$('lK').textContent='Metni seçtim, kopyalayın'}}}}
 """ % (_j.dumps(sec),_j.dumps(url))
-    adm="<script>(()=>{"+lj+js+"})()</script>"
-    a=t.replace('<button id="bSol"','<button id="bLink">Link</button><button id="bSol"',1)
+    js2=r"""
+document.getElementById('bStat').onclick=()=>{
+ const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(0,0,0,.55)';
+ d.innerHTML='<div style="background:#fff;color:#222;border-radius:14px;padding:18px;width:min(420px,calc(100vw - 32px));max-height:86vh;overflow:auto;font:14px system-ui;box-sizing:border-box"><b>Toplu link ve istatistik</b><div style="opacity:.7;margin:4px 0 8px">Her satıra bir isim yazın; her isim için 3 gün geçerli ayrı bir link üretilir.</div><textarea id="sN" rows="4" style="width:100%;box-sizing:border-box" placeholder="ayse&#10;mehmet&#10;grup-1"></textarea><button id="sG" style="margin:6px 0;padding:8px 12px">Linkleri üret</button><button id="sK" style="margin:6px 6px;padding:8px 12px" hidden>Hepsini kopyala</button><pre id="sO" style="white-space:pre-wrap;word-break:break-all;background:#f3efe6;border-radius:8px;padding:8px;font-size:12px" hidden></pre><hr><button id="sS" style="padding:8px 12px">İstatistikleri getir</button><div id="sT" style="margin-top:8px"></div><div style="margin-top:10px"><button id="sC" style="padding:8px 12px">Kapat</button></div></div>';
+ document.body.appendChild(d);const $=i=>d.querySelector('#'+i);d.onclick=e=>{if(e.target===d)d.remove()};$('sC').onclick=()=>d.remove();
+ const site=()=>{const u=(U||'').replace(/\/+$/,'');return /^https:\/\//.test(u)?u:null};
+ $('sG').onclick=async()=>{const u=site();if(!u){$('sO').hidden=false;$('sO').textContent='Önce "Link" ekranında site adresini bir kez yazın.';return}
+  const names=[...new Set($('sN').value.split(/\n+/).map(x=>x.trim()).filter(Boolean))].slice(0,60),out=[];
+  for(const n of names){const {token}=await makeToken(S,n);out.push(n+'\n'+u+'/?k='+token+'\n')}
+  $('sO').hidden=false;$('sO').textContent=out.join('\n')||'İsim yazın.';$('sK').hidden=!out.length;
+  $('sK').onclick=async()=>{try{await navigator.clipboard.writeText($('sO').textContent);$('sK').textContent='Kopyalandı'}catch(e){$('sK').textContent='Metni seçip kopyalayın'}}};
+ $('sS').onclick=async()=>{const u=site(),T=$('sT');if(!u){T.textContent='Önce "Link" ekranında site adresini bir kez yazın.';return}
+  T.textContent='Getiriliyor…';try{const r=await fetch(u+'/__stats',{headers:{'X-Tp-Admin':await adminProof(S)}});if(!r.ok)throw 0;const j=await r.json();
+   if(!j.ok){T.textContent='Sayaç henüz bağlı değil (KV).';return}
+   const f=t=>t?new Date(t*1000).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}):'-',L=Object.entries(j.links).sort((a,b)=>(b[1].t||0)-(a[1].t||0)),C=Object.entries(j.cards).sort((a,b)=>b[1]-a[1]).slice(0,12);
+   T.innerHTML='<b>Linkler</b><table id="sT1" style="width:100%;font-size:13px;border-collapse:collapse"><tr><th align=left>İsim</th><th>Açılış</th><th>Okunan kart</th><th align=left>Son</th></tr>'+L.map(([n,v])=>'<tr><td></td><td align=center>'+(v.o||0)+'</td><td align=center>'+(v.u||0)+'</td><td>'+f(v.t)+'</td></tr>').join('')+'</table><b style="display:block;margin-top:8px">En çok okunan bölümler</b><table id="sT2" style="width:100%;font-size:13px">'+C.map(([n,v])=>'<tr><td></td><td align=right>'+v+'</td></tr>').join('')+'</table>';
+   [...T.querySelectorAll('#sT1 tr')].slice(1).forEach((tr,i)=>tr.firstChild.textContent=L[i][0]);[...T.querySelectorAll('#sT2 tr')].forEach((tr,i)=>tr.firstChild.textContent=C[i][0])
+  }catch(e){T.textContent='İstatistik alınamadı (adres veya bağlantı).'}}};
+"""
+    adm="<script>(()=>{"+lj+js+js2+"})()</script>"
+    a=t.replace('<button id="bSol"','<button id="bLink">Link</button><button id="bStat">İstatistik</button><button id="bSol"',1)
     assert 'id="bLink"' in a
     open('model.admin.html','w').write(a+adm)
     print('admin build written')

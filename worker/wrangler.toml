@@ -7,3 +7,8 @@ directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
 html_handling = "none"
+
+# anonymous counters per link label (opens, cards read); the Worker works without it
+[[kv_namespaces]]
+binding = "STATS"
+id = "89b3f3683dd24e3abb5780c54ad7d091"
