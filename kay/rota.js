@@ -3,6 +3,7 @@
 const RT=/*ROTJSON*/;
 const RTX={
  en:{bt:'🧭 Routes',title:'Suggested routes',intro:'Choose how much time you have. You can skip any stop. With your location on, a route starts at the stop closest to you.',
+  n_t4:'The Four-Hour Tour',d_t4:'All seven blocks in order: courtyards, Harem, kitchens, clocks',
   n_h1:'I have about 1 hour',d_h1:'Second Courtyard, the Gate of Felicity, the Audience Chamber and the Treasury',
   n_h4:'Half a day (about 3 hours)',d_h4:'From the Imperial Gate through all four courtyards, without the Harem',
   n_hh:'Half a day with the Harem (about 4 hours)',d_hh:'All four courtyards and the Harem',
@@ -13,6 +14,7 @@ const RTX={
   nx:n=>`Next: ${n}`,near:n=>`You are close to ${n}`,away:'away',done:'Route finished. Thank you for visiting!',
   hos6:'ℹ️ Some sections can be closed on a given day. Please check the official museum information before your visit.'},
  tr:{bt:'🧭 Rotalar',title:'Önerilen rotalar',intro:'Ne kadar vaktiniz olduğunu seçin. Dilediğiniz durağı atlayabilirsiniz. Konumunuz açıksa rota size en yakın duraktan başlar.',
+  n_t4:'Dört Saatlik Tur',d_t4:'Yedi blok sırasıyla: avlular, Harem, mutfaklar, saatler',
   n_h1:'Yaklaşık 1 saatim var',d_h1:'İkinci Avlu, Bâbüssaâde, Arz Odası ve Hazine',
   n_h4:'Yarım gün (yaklaşık 3 saat)',d_h4:'Bâb-ı Hümâyûn’dan dört avluyu dolaşan rota, Harem hariç',
   n_hh:'Harem dahil yarım gün (yaklaşık 4 saat)',d_hh:'Dört avlu ve Harem',
@@ -23,6 +25,7 @@ const RTX={
   nx:n=>`Sıradaki: ${n}`,near:n=>`${n} yakınındasınız`,away:'uzaklıkta',done:'Rota bitti. Ziyaretiniz için teşekkürler!',
  hos6:'ℹ️ Bazı bölümler bazı günler kapalı olabilir. Gezmeden önce müzenin resmî bilgilerine bakın.'},
  es:{bt:'🧭 Rutas',title:'Rutas sugeridas',intro:'Elija cuánto tiempo tiene. Puede saltarse cualquier parada. Con su ubicación activada, la ruta empieza en la parada más cercana a usted.',
+  n_t4:'El recorrido de cuatro horas',d_t4:'Los siete bloques en orden: patios, Harén, cocinas, relojes',
   n_h1:'Tengo aproximadamente 1 hora',d_h1:'Segundo Patio, la Puerta de la Felicidad, la Sala de Audiencias y el Tesoro',
   n_h4:'Medio día (unas 3 horas)',d_h4:'Desde la Puerta Imperial por los cuatro patios, sin el Harén',
   n_hh:'Medio día con el Harén (unas 4 horas)',d_hh:'Los cuatro patios y el Harén',
@@ -62,7 +65,7 @@ function rtDil(){const r=rtDef();
 const rtDist=o=>{if(!o||!o.mer||!KON.pos||KON.dis)return null;return konM(Math.hypot(o.mer.x-X(KON.pos[0]),o.mer.z-Z(KON.pos[1])))};
 function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
  const n=r.stops.length,i=RS.i,nxS=r.stops[i+1],nx=nxS!==undefined?rtObj(nxS):null,last=nxS===undefined;
- q$('rbT').textContent=rtT('n_'+r.id).replace(/ \(.*\)$/,'')+' · '+rtT('stop')(i+1,n);
+ const bl=r.blocks&&r.blocks.filter(b=>b[0]<=i).pop();q$('rbT').textContent=(bl?bl[L==='tr'?2:L==='es'?3:1]:rtT('n_'+r.id).replace(/ \(.*\)$/,''))+' · '+rtT('stop')(i+1,n);
  let s='',here=false;
  if(nx){const d=rtDist(nx);here=d!==null&&d<=25&&konPrecise();s=here?rtT('near')(kisa(isim(nx))):rtT('nx')(kisa(isim(nx)))+(d!==null?' · '+fmtM(d)+' '+rtT('away'):'')}
  else s=rtT('done');
@@ -91,7 +94,7 @@ const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim',es:'Acceso
 function rtMark(){if(!rtAcc.on||!RT.acc)return;pins.forEach(([b,o])=>{const a=o&&o.no&&RT.acc[o.no];if(a&&!b.dataset.ac){b.dataset.ac=1;b.textContent=rtAcc.sym[a]+' '+b.textContent;b.setAttribute('aria-label',b.textContent+' — '+rtAccAd(o.no))}})}
 const rtPk=pinKur;pinKur=function(){rtPk.apply(this,arguments);rtMark()};
 const rtPa=panel;panel=function(){rtPa.apply(this,arguments);const a=rtAcc.on&&sec&&sec.no&&RT.acc&&RT.acc[sec.no];if(a){const h=document.querySelector('#panel h1');h&&h.insertAdjacentHTML('afterend','<p class="donem">'+rtAcc.sym[a]+' '+rtAccAd(sec.no)+'</p>')}};
-window.tpRota={start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
+window.tpRota={resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
 // restore a route that was running in the last 12 hours (without opening a card)
 try{const s=JSON.parse(localStorage.getItem('tpRota'));const r=s&&rtDef().find(x=>x.id===s.id);if(r&&Date.now()-s.ts<432e5){RS={r,i:Math.min(s.i,r.stops.length-1),seen:new Set(s.seen)}}}catch(e){}
 rtDil();

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     g.add_init_script("HTMLMediaElement.prototype.play=function(){this._p=1;window.__s=this.src;this.dispatchEvent(new Event('play'));return Promise.resolve()};Object.defineProperty(HTMLMediaElement.prototype,'paused',{get(){return !this._p}});HTMLMediaElement.prototype.pause=function(){this._p=0;this.dispatchEvent(new Event('pause'))}")
     g.goto('file://' + root + '/worker/public/model.html'); g.wait_for_timeout(2500)
     g.evaluate("typeof hosKapat==='function'&&hosKapat()")
-    g.evaluate("rtStart(rtDef()[0].id)"); g.wait_for_timeout(1500)
+    g.evaluate("rtStart('h1')"); g.wait_for_timeout(1500)
     g.click('#panel .ses button'); g.wait_for_timeout(500)
     a = g.evaluate('window.__s')
     g.click('#rbX'); g.wait_for_timeout(2500)

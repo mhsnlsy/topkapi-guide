@@ -11,10 +11,11 @@ with sync_playwright() as p:
     g.goto('file://' + root + '/worker/public/model.html'); g.wait_for_timeout(2500)
     g.evaluate("localStorage.clear()"); g.reload(); g.wait_for_timeout(2500)
     assert g.is_visible('#hos'), 'welcome card'
-    assert g.evaluate("[...document.querySelectorAll('#hosDil button')].map(b=>b.textContent).join()") == 'English,Türkçe,Español'
-    g.click('#hosDil button:nth-child(3)'); g.wait_for_timeout(500)
-    assert g.evaluate('L') == 'es' and 'Empezar' in g.inner_text('#hosGo') or g.evaluate('L') == 'es'
-    assert g.evaluate("document.querySelector('#hosDil button[aria-pressed=true]').textContent") == 'Español'
+    assert g.evaluate("[...document.querySelectorAll('#dilT button')].map(b=>b.textContent).join()") == 'EN,TR,ES'
+    assert not g.is_visible('#hosDil'), 'language buttons live in the top toggle only'
+    g.click('#dilT button:nth-child(3)'); g.wait_for_timeout(500)
+    assert g.evaluate('L') == 'es' and 'Empezar' in g.inner_text('#hosTur')
+    assert g.evaluate("document.querySelector('#dilT button[aria-pressed=true]').textContent") == 'ES'
     assert g.evaluate('document.documentElement.scrollWidth') <= 400
     fs = g.evaluate("parseFloat(getComputedStyle(document.querySelector('.pin')).fontSize)")
     assert fs <= 10, fs

@@ -29,7 +29,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 #panel h1{font-size:19px}.bar .genis{display:block}
 #panel.mini{max-height:none;overflow:hidden}#panel.mini>*:not(.bar):not(h1):not(.donem){display:none}#panel.mini .bar{float:none;position:static;justify-content:flex-end;margin:0 0 4px}
 #panel.mini h1{margin:0}#panel.mini .donem{margin:2px 0 0;font-size:13px}#time small{display:none}#time button{flex-basis:auto;white-space:nowrap}#panel{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
-#bMenu{display:none}@media(max-width:900px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bBilgi):not(#bDil):not(#bMenu){display:none}#bYardim{order:5}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}}.konb[aria-pressed=true]{background:#2f7bff;border-color:#2f7bff;color:#fff}#bKonum2{display:none!important}.kisa{border-left:3px solid var(--acc,#c8532b);padding:4px 10px;margin:10px 0;font-size:15px}
+#bMenu{display:none}@media(max-width:900px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bDil):not(#bMenu){display:none}#bYardim{order:5}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}}.konb[aria-pressed=true]{background:#2f7bff;border-color:#2f7bff;color:#fff}#bKonum2{display:none!important}.kisa{border-left:3px solid var(--acc,#c8532b);padding:4px 10px;margin:10px 0;font-size:15px}
 #gez{display:none}
 #hos{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 24px));box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:16px 18px;z-index:6;box-shadow:0 10px 34px rgba(20,28,40,.3)}
 #hos[hidden]{display:none}#hos h2{margin:0 0 8px;font:700 20px/1.25 Georgia,serif}#hos ul{margin:0 0 12px;padding:0;list-style:none}#hos li{margin:6px 0;font-size:14px;line-height:1.45}
@@ -38,7 +38,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--p)}
 #time .tlk{flex:0 0 auto;align-self:center;font-size:12px;color:var(--mut);padding:0 4px 0 6px;white-space:nowrap}
 @media(pointer:coarse){button{min-height:36px}.pin{padding:4px 10px;font-size:10px}.pin.n{padding:2px 6px;font-size:9px}}
 @media(max-width:900px){#gez{display:flex;position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(58px + env(safe-area-inset-top,0px));gap:6px;overflow-x:auto;z-index:2;scrollbar-width:none;padding:2px 0}#gez::-webkit-scrollbar{display:none}#gez button{flex:0 0 auto;white-space:nowrap;font-size:11px;box-shadow:0 1px 2px rgba(20,28,40,.14),0 3px 10px rgba(20,28,40,.1)}}
-@media(max-width:640px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bBilgi):not(#bDil):not(#bMenu):not(#bKonum){display:none}#bYardim{order:5}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
+@media(max-width:640px){#bMenu{display:inline-block;order:-1}#ara{order:-3}#bBilgi{order:-2}#top:not(.acik)>button:not(#bDil):not(#bMenu):not(#bKonum){display:none}#bYardim{order:5}#bTam{display:none}#top{justify-content:flex-start}#ara{width:130px}button{padding:5px 10px}}
 /* polish: depth, focus and motion; no blur filters so dragging stays cheap */
 :root{--sh:0 1px 2px rgba(20,28,40,.12),0 6px 18px rgba(20,28,40,.14)}
 #panel,#time{box-shadow:var(--sh)}
@@ -65,6 +65,15 @@ body:has(#ayKart:not([hidden])) #panel,body:has(#rotKart:not([hidden])) #panel,b
 @media(max-width:900px){body:has(#top.acik) #gez{visibility:hidden}#ayKart,#rotKart,#hos{max-height:calc(100% - 215px)!important}}
 #vin{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,rgba(255,255,255,0) 52%,rgba(18,30,48,.20) 100%),linear-gradient(180deg,rgba(255,244,222,.10),rgba(255,244,222,0) 35%)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}}:root[data-theme=dark] #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}
 .okn{color:#3f9a63;font-weight:600}h2.okd::after{content:attr(data-okt);margin-left:8px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#3f9a63;background:rgba(63,154,99,.18);border-radius:999px;padding:1px 9px;white-space:nowrap}.pin.okp::before{content:'✓ ';color:#2f7d4f;font-weight:700}
+
+/* simplification: welcome card, places menu, time strip, calmer labels */
+#hos li[data-s=hos3],#hos li[data-s=hos5],#hosDil{display:none}#hos li#hos6{font-size:12px;color:var(--mut)}
+#hosTur{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;width:100%;padding:11px 16px;margin-bottom:8px}
+#hosGo{background:var(--p)!important;color:var(--acc)!important;border-color:var(--acc)!important}
+#gezT{flex:0 0 auto;font-weight:600}
+@media(max-width:900px){#gez:not(.ac)>button:not(#gezT){display:none}body:not(.tz) #time{display:none}body:not(.tz) #panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))}#tzT{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2;box-shadow:var(--sh)}}
+@media(min-width:901px){#tzT,#gezT{display:none}}
+@media(max-width:900px){body.tz #tzT{display:none}#time .tlk{cursor:pointer}#time .tlk::after{content:' ✕'}}
 </style>
 <div id="app"></div><div id="vin"></div><div id="pins"></div>
 <div id="top"><input id="ara" type="search">
@@ -72,7 +81,7 @@ body:has(#ayKart:not([hidden])) #panel,body:has(#rotKart:not([hidden])) #panel,b
 <aside id="panel"></aside>
 <nav id="gez" aria-label="Places"><button data-s="loc" id="bKonum2" class="konb" aria-pressed="false"></button><button data-s="gAll" data-g="GN"></button><button data-s="g1" data-g="BC"></button><button data-s="g2" data-g="AV"></button><button data-s="gH" data-g="H"></button><button data-s="g3" data-g="TC"></button><button data-s="g4" data-g="FC"></button></nav>
 <nav id="time"></nav>
-<div id="hos" role="dialog" aria-labelledby="hosT" hidden><h2 id="hosT" data-s="hosT"></h2><ul><li data-s="hos1"></li><li id="hos2"></li><li data-s="hos3"></li><li data-s="hos4"></li><li data-s="hos5"></li></ul><div id="hosDil" role="group" aria-label="Language"></div><button id="hosGo" data-s="hosGo"></button></div>
+<div id="hos" role="dialog" aria-labelledby="hosT" hidden><h2 id="hosT" data-s="hosT"></h2><ul><li data-s="hos1"></li><li id="hos2"></li><li data-s="hos3"></li><li data-s="hos4"></li><li data-s="hos5"></li></ul><div id="hosDil" role="group" aria-label="Language"></div><button id="hosTur"></button><button id="hosGo" data-s="hosGo"></button></div>
 <script src="/three.min.js"></script>
 <script>
 const U=p=>"Uluköylü, “Cariyeler ve Karaağalar”, "+p+".",T=p=>"Torlaklı, “Çiniler”, "+p+".",H=p=>"Tokmak, “Hünkâr Sofası”, "+p+".",SG=p=>"Sağdıç, “İkinci Avlu”, "+p+".",O=b=>"Ortaylı, Osmanlı Sarayında Hayat; sayfa numarası okunamadı, PDF’de “"+b+"” diye ara.";
@@ -127,7 +136,7 @@ const $=s=>document.getElementById(s);
 let L='en';try{const q=localStorage.getItem('dil');L=q==='tr'||(q==='es'&&V.ES)?q:'en'}catch(e){}
 const X3=(e,t,s)=>L==='es'?s:L==='tr'?t:e,LNAME={en:'English',tr:'Türkçe',es:'Español'},LNEXT=()=>{const o=['en','tr'];if(V.ES)o.push('es');return o[(o.indexOf(L)+1)%o.length]};
 const S={en:{plan2d:'2D plan',eb:'E-book',ebT:'Download the guide as an e-book',ebN:'The whole guide: introductions, plan entries, encyclopedia and bibliography. Edition language: English.',ebE:'EPUB — phones, tablets and e-readers',ebP:'PDF — any device, fixed pages',ebX:'Close',ebK:'The Four-Hour Tour — 7 blocks: courtyards, Harem, kitchens, clocks (EPUB, English only)',cnb:'Tile guide',loc:'📍 My location',hos5:'📍 “My location” shows where you are standing on the model.',kSorB:'Show where you are on the model?',kSorT:'Your phone’s location is used only on this device, to place a dot on the model. It is never sent or stored anywhere.',kEv:'Allow',kHay:'Not now',kBekle:'Finding your position…',kSinyal:'Still looking for a GPS signal…',kYok2:'Your position is not available right now.',kSaray:'You are at the palace',kYakl:'approximate',kOrt:'Center',kTak:'Follow',kYk:'Nearby',kPus:'Direction',kKp:'Stop',kListe:'Near you',kYokY:'Nothing close by.',kAc:'Open',kDin:'Listen',kRed:'Location is blocked. Allow it for this site in your browser settings, then try again.',kYok:'Location needs a secure (https) page and a device with GPS.',kalB:'Location calibration',kalAd:'Stand next to a building, tap it in the model, then record your position. Repeat at 5-8 places across the palace.',kalKay:'Record my position here',kalSec:'Tap the building you are standing next to',kalKop:'Copy data',kalKopt:'Copied',kalSil:'Reset',kalKap:'Close',kalVar:'default points',kDisari:d=>`You are about ${d} from the palace.`,kYakin:n=>`Near: ${n}`,kAv:r=>`In: ${r}`,kIp:n=>`You are near ${n}`,kAvIp:r=>`You entered the ${r}.`,kalSur:n=>`Recording… (${n} readings)`,kalHata:n=>`average error ${n} m`,hb:'About the Harem',oku:'Read',avlu:'About the Second Courtyard',gb:'About the palace',hint:'Tip: you can also tap empty ground in the Harem or a courtyard for its introduction.',info:'Info',tiles:'Tile panels',nums:'Plan numbers',iso:'Isometric',isoT:'Parallel-projection isometric view (no perspective)',rotL:'Rotate 90° left',rotR:'Rotate 90° right',left:'Left',right:'Right',top:'From above',tour:'Play history',yard:'? Help',gAll:'Whole palace',g1:'1st Courtyard',g2:'2nd Courtyard',gH:'Harem',g3:'3rd Courtyard',g4:'4th Courtyard',tl:'Palace in:',hosT:'Welcome to Topkapı Palace',hos1:'👆 Tap any building to see what it is.',hos2m:'✌ Drag to move, pinch to zoom, twist two fingers to rotate.',hos2d:'🖱 Drag to turn, scroll to zoom, right-drag to move.',hos3:'⏳ The bar below shows the palace through the centuries.',hos4:'🎧 “Audio guide” reads the stories aloud (English).',hosGo:'Start exploring',full:'Fullscreen',src:'Sources',other:'Türkçe',
-ara:'🔍 Search',araA:'Search buildings by name or plan number',notfound:'Not found',nowebgl:'3D view (WebGL) could not be started on this device.',bibh:'Bibliography',
+ara:'🔍 Search',araA:'Search buildings by name or number',notfound:'Not found',nowebgl:'3D view (WebGL) could not be started on this device.',bibh:'Bibliography',
 bibyk3:'“Topkapı Sarayı,” “Dârüssaâde,” “Revan Köşkü,” “Bağdat Köşkü,” “Beşir Ağa Camii” and “Enderun.” TDV İslâm Ansiklopedisi. Accessed 5 December 2026. (Used for building details and encyclopedia entries.) Present exhibitions: National Palaces (millisaraylar.gov.tr) news on the Sacred Relics apartment and the Treasury; Anadolu Agency, “Restorasyonların ardından bayramda Topkapı Sarayı’na yoğun ilgi” (2023). Accessed 5 December 2026. First Courtyard, Mecidiye Pavilion and the palace after 1856: “Topkapı Sarayı Müzesi,” TDV İslâm Ansiklopedisi; “Topkapı Sarayı,” İstanbul Tarihi (istanbultarihi.ist); “Mecidiye Köşkü,” Kültür Elçisi (kulturelcisi.com); “Aya İrini,” Ministry of Culture and Tourism (ktb.gov.tr). Accessed 5 December 2026. Hagia Irene and Byzantion: “Hagia Eirene,” Columbia University (mcid.mcah.columbia.edu); “Hagia Eirene,” Lex, Den Store Danske (lex.dk); “Hagia Eirene (Constantinople),” OrthodoxWiki. Accessed 5 December 2026.',bibyk2:'“Ottoman Imperial Harem” and “Cariye.” Wikipedia. Accessed 4 December 2026; “The Imperial Harem and Its Residents,” chapter, Cambridge University Press. (Used for the general introduction to the Harem: population figures, origin of the concubines, eunuchs.) “Imperial Council (Ottoman Empire).” Wikipedia. Accessed 4 December 2026; “The Second Court.” Archnet; “Kitchen Servants and Mensal Customs in the Ottoman Palace.” Republic of Turkey Ministry of Culture and Tourism. (Used for the Second Courtyard introduction: Council, pay-day session, ambassadors, kitchens.) “Topkapı Palace Museum: Third and Fourth Courtyards.” Republic of Turkey Ministry of Culture and Tourism; “Topkapı Palace.” Archnet; “Enderun” and “Tulip Period.” Wikipedia. Accessed 4 December 2026. (Used for the Third and Fourth Courtyard introductions.) “Topkapı Palace Museum.” Republic of Turkey Ministry of Culture and Tourism; “Topkapı Palace,” “Ottoman Empire” and “History of the Ottoman Empire.” Wikipedia; “Historic Areas of Istanbul.” UNESCO World Heritage Centre. Accessed 4 December 2026. (Used for the general introduction to the palace.)',bibyk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Accessed 4 December 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/. (Numbered plan and building names.)',
 bibn:'Masses were placed by hand over the plan image; heights, domes and façade details are representative. This is not a measured survey or a restitution.',
 more:'Read more',kis:'In short',less:'Collapse',close:'Close card',back:'← Overview',pno:'No. ',first:'First Courtyard (approximate location)',bcb:'First Courtyard',av2:'Second Courtyard',av3:'Third Courtyard',av4:'Fourth Courtyard',rota:'Today’s visit: tickets are sold inside the Imperial Bakery building in the First Courtyard. The Harem is entered from the Second Courtyard (green arrow) and left into the Third (orange arrow).',harem:'Harem',
@@ -139,7 +148,7 @@ anlat:{0:'Tap a building or type its name or number above. Pick a century below 
 don:[[0,'Today','Whole plan'],[15,'15th c.','Founding, Mehmed II'],[16,'16th c.','Sinan; the Harem grows'],[17,'17th c.','After the fires; pavilions'],[18,'18th c.','Baroque renewals'],[19,'19th c.','Last additions']],
 sec:n=>n<=11&&n!==9||n>=22&&n<=25?'Around the Second Courtyard':(n>=26&&n<=47)?'Third Courtyard (Enderun)':n>=49&&n<=58?'Fourth Courtyard and gardens':n>=59?'Harem and surroundings':'Between the Council and the Harem'},
 tr:{plan2d:'2B plan',eb:'E-kitap',ebT:'Rehberi e-kitap olarak indirin',ebN:'Rehberin tamamı: girişler, plan maddeleri, ansiklopedi ve kaynakça. Baskı dili: Türkçe.',ebE:'EPUB — telefon, tablet ve e-okuyucular',ebP:'PDF — her cihazda, sabit sayfalar',ebX:'Kapat',ebK:'Dört Saatlik Tur — 7 blok: avlular, Harem, mutfaklar, saatler (EPUB, yalnızca İngilizce)',cnb:'Çini rehberi',loc:'📍 Konumum',hos5:'📍 “Konumum” modelde nerede durduğunuzu gösterir.',kSorB:'Bulunduğunuz yer modelde gösterilsin mi?',kSorT:'Telefonunuzun konumu yalnızca bu cihazda, modelde bir nokta koymak için kullanılır. Hiçbir yere gönderilmez veya kaydedilmez.',kEv:'İzin ver',kHay:'Şimdi değil',kBekle:'Konumunuz aranıyor…',kSinyal:'GPS sinyali hâlâ aranıyor…',kYok2:'Konumunuz şu anda alınamıyor.',kSaray:'Saraydasınız',kYakl:'yaklaşık',kOrt:'Ortala',kTak:'Takip',kYk:'Yakındakiler',kPus:'Yön',kKp:'Durdur',kListe:'Yakınınızda',kYokY:'Yakında yapı yok.',kAc:'Aç',kDin:'Dinle',kRed:'Konum izni engellenmiş. Tarayıcı ayarlarından bu site için izin verip tekrar deneyin.',kYok:'Konum için güvenli (https) bir sayfa ve GPS’li bir cihaz gerekir.',kalB:'Konum kalibrasyonu',kalAd:'Bir yapının yanında durun, modelde ona dokunun, sonra konumunuzu kaydedin. Sarayın 5-8 yerinde tekrarlayın.',kalKay:'Konumumu burada kaydet',kalSec:'Yanında durduğunuz yapıya dokunun',kalKop:'Veriyi kopyala',kalKopt:'Kopyalandı',kalSil:'Sıfırla',kalKap:'Kapat',kalVar:'varsayılan noktalar',kDisari:d=>`Saraydan yaklaşık ${d} uzaktasınız.`,kYakin:n=>`Yakınınızda: ${n}`,kAv:r=>`Şu an: ${r}`,kIp:n=>`Yakınınızdasınız: ${n}`,kAvIp:r=>`Girdiniz: ${r}.`,kalSur:n=>`Kaydediliyor… (${n} ölçüm)`,kalHata:n=>`ortalama hata ${n} m`,hb:'Harem hakkında',oku:'Okundu',avlu:'İkinci Avlu hakkında',gb:'Saray hakkında',hint:'İpucu: Harem’in veya bir avlunun boş zeminine dokunarak da tanıtımı açabilirsiniz.',info:'Bilgi',tiles:'Çini panoları',nums:'Plan numaraları',iso:'İzometrik',isoT:'Paralel izdüşümlü izometrik görünüm (perspektifsiz)',rotL:'Sola 90° döndür',rotR:'Sağa 90° döndür',left:'Sola',right:'Sağa',top:'Kuşbakışı',tour:'Tarihi oynat',yard:'? Yardım',gAll:'Tüm saray',g1:'1. Avlu',g2:'2. Avlu',gH:'Harem',g3:'3. Avlu',g4:'4. Avlu',tl:'Dönem:',hosT:'Topkapı Sarayı’na hoş geldiniz',hos1:'👆 Ne olduğunu görmek için herhangi bir yapıya dokunun.',hos2m:'✌ Kaydırarak gezin, iki parmakla yaklaştırın, iki parmağınızı çevirerek döndürün.',hos2d:'🖱 Sürükleyerek döndürün, tekerlekle yaklaştırın, sağ tuşla sürükleyerek kaydırın.',hos3:'⏳ Alttaki şerit sarayı yüzyıllar içinde gösterir.',hos4:'🎧 “Sesli rehber” hikâyeleri sesli okur (İngilizce).',hosGo:'Gezmeye başla',full:'Tam ekran',src:'Kaynaklar',other:'English',
-ara:'🔍 Ara',araA:'Yapı adı veya plan numarasıyla ara',notfound:'Bulunamadı',nowebgl:'Bu cihazda 3B görünüm (WebGL) açılamadı.',bibh:'Kaynakça',
+ara:'🔍 Ara',araA:'Yapı adı veya numarasıyla ara',notfound:'Bulunamadı',nowebgl:'Bu cihazda 3B görünüm (WebGL) açılamadı.',bibh:'Kaynakça',
 bibyk3:'“Topkapı Sarayı”, “Dârüssaâde”, “Revan Köşkü”, “Bağdat Köşkü”, “Beşir Ağa Camii” ve “Enderun”. TDV İslâm Ansiklopedisi. Erişim 5 Aralık 2026. (Yapı ayrıntıları ve ansiklopedi maddeleri için.) Güncel sergiler: Millî Saraylar (millisaraylar.gov.tr) Mukaddes Emanetler ve Hazine haberleri; Anadolu Ajansı, “Restorasyonların ardından bayramda Topkapı Sarayı’na yoğun ilgi” (2023). Erişim 5 Aralık 2026. Birinci Avlu, Mecidiye Köşkü ve 1856 sonrası saray: “Topkapı Sarayı Müzesi”, TDV İslâm Ansiklopedisi; “Topkapı Sarayı”, İstanbul Tarihi (istanbultarihi.ist); “Mecidiye Köşkü”, Kültür Elçisi (kulturelcisi.com); “Aya İrini”, Kültür ve Turizm Bakanlığı (ktb.gov.tr). Erişim 5 Aralık 2026. Aya İrini ve Byzantion: “Hagia Eirene”, Columbia Üniversitesi (mcid.mcah.columbia.edu); “Hagia Eirene”, Lex, Den Store Danske (lex.dk); “Hagia Eirene (Constantinople)”, OrthodoxWiki. Erişim 5 Aralık 2026.',bibyk2:'“Ottoman Imperial Harem” ve “Cariye.” Wikipedia. Erişim 4 Aralık 2026; “The Imperial Harem and Its Residents,” bölüm, Cambridge University Press. (Harem genel tanıtımı için: nüfus verileri, cariyelerin kökeni, hadımlar.) “Imperial Council (Ottoman Empire).” Wikipedia. Erişim 4 Aralık 2026; “The Second Court.” Archnet; “Kitchen Servants and Mensal Customs in the Ottoman Palace.” T.C. Kültür ve Turizm Bakanlığı. (İkinci Avlu tanıtımı için: Divan, ulufe divanı, elçi kabulü, mutfaklar.) “Topkapı Sarayı Müzesi: Üçüncü ve Dördüncü Avlu.” T.C. Kültür ve Turizm Bakanlığı; “Topkapı Palace.” Archnet; “Enderun” ve “Lale Devri.” Wikipedia. Erişim 4 Aralık 2026. (Üçüncü ve Dördüncü Avlu tanıtımları için.) “Topkapı Sarayı Müzesi.” T.C. Kültür ve Turizm Bakanlığı; “Topkapı Palace,” “Ottoman Empire” ve “History of the Ottoman Empire.” Wikipedia; “Historic Areas of Istanbul.” UNESCO Dünya Mirası Merkezi. Erişim 4 Aralık 2026. (Sarayın genel tanıtımı için.)',bibyk:'“Topkapı Sarayı Gezi Rehberi.” Yedikıta. Erişim 4 Aralık 2026. https://yedikita.com.tr/topkapi-sarayi-gezi-rehberi/. (Numaralı plan ve yapı adları.)',
 bibn:'Kütleler plan görseli üzerinden elle yerleştirildi; yükseklik, kubbe ve cephe ayrıntıları temsilîdir. Rölöve veya restitüsyon değildir.',
 more:'Devamını oku',kis:'Kısaca',less:'Küçült',close:'Kartı kapat',back:'← Genel görünüm',pno:'No. ',first:'Birinci Avlu (temsilî yer)',bcb:'Birinci Avlu',av2:'İkinci Avlu',av3:'Üçüncü Avlu',av4:'Dördüncü Avlu',rota:'Bugünkü gezi: biletler Birinci Avlu’daki Has Fırın binasının içinde satılır. Harem’e İkinci Avlu’dan girilir (yeşil ok), Üçüncü Avlu’ya çıkılır (turuncu ok).',harem:'Harem',
@@ -150,7 +159,7 @@ bu:'Yapı',ti:'Çini',pan:n=>`Bu bölümde kataloglanmış ${n} çini pano bulun
 anlat:{0:'Bir yapıya dokunun ya da yukarıdan adını veya numarasını yazın. Alttan yüzyıl seçerek sarayın nasıl büyüdüğünü izleyin.',15:'Fatih Sultan Mehmed döneminde saray kuruluyor; ana yapım 1460’larda başlar, 1478’de surlarla tamamlanır.',16:'Harem büyüyor; Mimar Sinan III. Murad Köşkü’nü yapıyor ve İznik çinileri öne çıkıyor.',17:'1665 yangını sonrasında Harem yenileniyor; Revan (1635–36) ve Bağdat (1639) köşkleri yapılıyor.',18:'III. Ahmed Kütüphanesi (1718), III. Osman Köşkü ve barok yenilemeler.',19:'Mecidiye Köşkü ve son onarımlar.'},
 don:[[0,'Bugün','Planın tamamı'],[15,'15. yüzyıl','Kuruluş, Fatih devri'],[16,'16. yüzyıl','Sinan, Harem büyüyor'],[17,'17. yüzyıl','Yangın sonrası, köşkler'],[18,'18. yüzyıl','Barok yenilemeler'],[19,'19. yüzyıl','Son ekler']],
 sec:n=>n<=11&&n!==9||n>=22&&n<=25?'İkinci Avlu çevresi':(n>=26&&n<=47)?'Üçüncü Avlu (Enderun)':n>=49&&n<=58?'Dördüncü Avlu ve bahçeler':n>=59?'Harem ve çevresi':'Divan / Harem sınırı'}};
-S.es=Object.assign({},S.en,{plan2d:'Plano 2D',eb:'E-book',ebT:'Descargue la guía como libro electrónico',ebN:'La guía completa: introducciones, entradas del plano, enciclopedia y bibliografía. Idioma de la edición: español.',ebE:'EPUB — móviles, tabletas y lectores',ebP:'PDF — cualquier dispositivo, páginas fijas',ebX:'Cerrar',ebK:'El recorrido de cuatro horas — 7 bloques: patios, Harén, cocinas, relojes (EPUB, solo en inglés)',kis:'En breve',cnb:'Guía de azulejos',loc:'📍 Mi ubicación',hos5:'📍 «Mi ubicación» muestra dónde estás en el modelo.',kSorB:'¿Mostrar dónde estás en el modelo?',kSorT:'La ubicación de tu teléfono se usa solo en este dispositivo, para colocar un punto en el modelo. Nunca se envía ni se guarda en ningún sitio.',kEv:'Permitir',kHay:'Ahora no',kBekle:'Buscando tu posición…',kSinyal:'Aún buscando señal GPS…',kYok2:'Tu posición no está disponible ahora mismo.',kSaray:'Estás en el palacio',kYakl:'aproximado',kOrt:'Centrar',kTak:'Seguir',kYk:'Cerca',kPus:'Dirección',kKp:'Parar',kListe:'Cerca de ti',kYokY:'No hay nada cerca.',kAc:'Abrir',kDin:'Escuchar',kRed:'La ubicación está bloqueada. Permítela para este sitio en los ajustes del navegador y vuelve a intentarlo.',kYok:'La ubicación necesita una página segura (https) y un dispositivo con GPS.',kalB:'Calibración de la ubicación',kalAd:'Ponte junto a un edificio, tócalo en el modelo y registra tu posición. Repítelo en 5-8 lugares del palacio.',kalKay:'Registrar mi posición aquí',kalSec:'Toca el edificio junto al que estás',kalKop:'Copiar datos',kalKopt:'Copiado',kalSil:'Restablecer',kalKap:'Cerrar',kalVar:'puntos por defecto',kDisari:d=>`Estás a unos ${d} del palacio.`,kYakin:n=>`Cerca: ${n}`,kAv:r=>`En: ${r}`,kIp:n=>`Estás cerca de ${n}`,kAvIp:r=>`Has entrado en ${r}.`,kalSur:n=>`Registrando… (${n} lecturas)`,kalHata:n=>`error medio ${n} m`,hb:'Sobre el Harén',oku:'Leer',avlu:'Sobre el Segundo Patio',gb:'Sobre el palacio',hint:'Consejo: también puedes tocar el suelo vacío en el Harén o en un patio para ver su introducción.',info:'Info',tiles:'Paneles de azulejos',nums:'Números del plano',iso:'Isométrica',isoT:'Vista isométrica en proyección paralela (sin perspectiva)',rotL:'Girar 90° a la izquierda',rotR:'Girar 90° a la derecha',left:'Izquierda',right:'Derecha',top:'Desde arriba',tour:'Ver la historia',yard:'? Ayuda',gAll:'Todo el palacio',g1:'1.er Patio',g2:'2.º Patio',gH:'Harén',g3:'3.er Patio',g4:'4.º Patio',tl:'El palacio en:',hosT:'Bienvenido al Palacio de Topkapı',hos1:'👆 Toca cualquier edificio para ver qué es.',hos2m:'✌ Arrastra para mover, pellizca para acercar, gira con dos dedos para rotar.',hos2d:'🖱 Arrastra para girar, usa la rueda para acercar, arrastra con el botón derecho para mover.',hos3:'⏳ La barra de abajo muestra el palacio a lo largo de los siglos.',hos4:'🎧 La «Audioguía» lee las historias en voz alta (español).',hosGo:'Empezar a explorar',full:'Pantalla completa',src:'Fuentes',other:'English',ara:'🔍 Buscar',araA:'Buscar edificios por nombre o por número del plano',notfound:'No encontrado',nowebgl:'No se pudo iniciar la vista 3D (WebGL) en este dispositivo.',bibh:'Bibliografía',bibn:'Los volúmenes se colocaron a mano sobre la imagen del plano; las alturas, las cúpulas y los detalles de las fachadas son representativos. No es un levantamiento medido ni una restitución.',more:'Leer más',less:'Contraer',close:'Cerrar la tarjeta',back:'← Resumen',pno:'N.º ',first:'Primer Patio (ubicación aproximada)',bcb:'Primer Patio',av2:'Segundo Patio',av3:'Tercer Patio',av4:'Cuarto Patio',rota:'Visita de hoy: las entradas se venden dentro del edificio de la Panadería Imperial, en el Primer Patio. Al Harén se entra desde el Segundo Patio (flecha verde) y se sale al Tercero (flecha naranja).',harem:'Harén',gen:'Palacio de Topkapı · fases de construcción',stat:n=>`En este siglo, sólidos o translúcidos: ${n} volúmenes. Sólido: en pie en ese siglo. Gris tenue: fecha de construcción desconocida.`,leg:'<span class="sw" style="background:#3f8f3a"></span>azulejos s. XVI<br><span class="sw" style="background:#2f5fb3"></span>s. XVII<br><span class="sw" style="background:#d08a12"></span>s. XVIII<br><span class="sw" style="background:#8b8f96"></span>con azulejos, sin fecha',note:'La disposición se redibujó ampliando el plano numerado; las alturas y las fachadas son representativas. El Primer Patio no figura en este plano; se colocó a partir de vistas aéreas y es aproximado.',bu:'Edificio',ti:'Azulejos',pan:n=>`Esta sección cataloga ${n} paneles de azulejos.`,none:'Todavía no se ha añadido información para esta sección.',anlat:{0:'Toca un edificio o escribe arriba su nombre o su número. Elige abajo un siglo para ver cómo crece el palacio.',15:'Mehmed II funda el palacio; el edificio principal se inicia en la década de 1460 y se completa con las murallas en 1478.',16:'El Harén crece; Sinan construye el Pabellón de Murad III y los azulejos de İznik cobran protagonismo.',17:'El Harén se renueva tras el incendio de 1665; se construyen los pabellones de Revan (1635–36) y de Bagdad (1639).',18:'La Biblioteca de Ahmed III (1718), el Pabellón de Osman III y las renovaciones barrocas.',19:'El Pabellón Mecidiye y las últimas reparaciones.'},don:[[0,'Hoy','Todo el plano'],[15,'s. XV','Fundación, Mehmed II'],[16,'s. XVI','Sinan; el Harén crece'],[17,'s. XVII','Tras los incendios; pabellones'],[18,'s. XVIII','Renovaciones barrocas'],[19,'s. XIX','Últimas adiciones']],sec:n=>n<=11&&n!==9||n>=22&&n<=25?'Alrededor del Segundo Patio':(n>=26&&n<=47)?'Tercer Patio (Enderun)':n>=49&&n<=58?'Cuarto Patio y jardines':n>=59?'Harén y alrededores':'Entre el Consejo y el Harén'});
+S.es=Object.assign({},S.en,{plan2d:'Plano 2D',eb:'E-book',ebT:'Descargue la guía como libro electrónico',ebN:'La guía completa: introducciones, entradas del plano, enciclopedia y bibliografía. Idioma de la edición: español.',ebE:'EPUB — móviles, tabletas y lectores',ebP:'PDF — cualquier dispositivo, páginas fijas',ebX:'Cerrar',ebK:'El recorrido de cuatro horas — 7 bloques: patios, Harén, cocinas, relojes (EPUB, solo en inglés)',kis:'En breve',cnb:'Guía de azulejos',loc:'📍 Mi ubicación',hos5:'📍 «Mi ubicación» muestra dónde estás en el modelo.',kSorB:'¿Mostrar dónde estás en el modelo?',kSorT:'La ubicación de tu teléfono se usa solo en este dispositivo, para colocar un punto en el modelo. Nunca se envía ni se guarda en ningún sitio.',kEv:'Permitir',kHay:'Ahora no',kBekle:'Buscando tu posición…',kSinyal:'Aún buscando señal GPS…',kYok2:'Tu posición no está disponible ahora mismo.',kSaray:'Estás en el palacio',kYakl:'aproximado',kOrt:'Centrar',kTak:'Seguir',kYk:'Cerca',kPus:'Dirección',kKp:'Parar',kListe:'Cerca de ti',kYokY:'No hay nada cerca.',kAc:'Abrir',kDin:'Escuchar',kRed:'La ubicación está bloqueada. Permítela para este sitio en los ajustes del navegador y vuelve a intentarlo.',kYok:'La ubicación necesita una página segura (https) y un dispositivo con GPS.',kalB:'Calibración de la ubicación',kalAd:'Ponte junto a un edificio, tócalo en el modelo y registra tu posición. Repítelo en 5-8 lugares del palacio.',kalKay:'Registrar mi posición aquí',kalSec:'Toca el edificio junto al que estás',kalKop:'Copiar datos',kalKopt:'Copiado',kalSil:'Restablecer',kalKap:'Cerrar',kalVar:'puntos por defecto',kDisari:d=>`Estás a unos ${d} del palacio.`,kYakin:n=>`Cerca: ${n}`,kAv:r=>`En: ${r}`,kIp:n=>`Estás cerca de ${n}`,kAvIp:r=>`Has entrado en ${r}.`,kalSur:n=>`Registrando… (${n} lecturas)`,kalHata:n=>`error medio ${n} m`,hb:'Sobre el Harén',oku:'Leer',avlu:'Sobre el Segundo Patio',gb:'Sobre el palacio',hint:'Consejo: también puedes tocar el suelo vacío en el Harén o en un patio para ver su introducción.',info:'Info',tiles:'Paneles de azulejos',nums:'Números del plano',iso:'Isométrica',isoT:'Vista isométrica en proyección paralela (sin perspectiva)',rotL:'Girar 90° a la izquierda',rotR:'Girar 90° a la derecha',left:'Izquierda',right:'Derecha',top:'Desde arriba',tour:'Ver la historia',yard:'? Ayuda',gAll:'Todo el palacio',g1:'1.er Patio',g2:'2.º Patio',gH:'Harén',g3:'3.er Patio',g4:'4.º Patio',tl:'El palacio en:',hosT:'Bienvenido al Palacio de Topkapı',hos1:'👆 Toca cualquier edificio para ver qué es.',hos2m:'✌ Arrastra para mover, pellizca para acercar, gira con dos dedos para rotar.',hos2d:'🖱 Arrastra para girar, usa la rueda para acercar, arrastra con el botón derecho para mover.',hos3:'⏳ La barra de abajo muestra el palacio a lo largo de los siglos.',hos4:'🎧 La «Audioguía» lee las historias en voz alta (español).',hosGo:'Empezar a explorar',full:'Pantalla completa',src:'Fuentes',other:'English',ara:'🔍 Buscar',araA:'Buscar edificios por nombre o por número',notfound:'No encontrado',nowebgl:'No se pudo iniciar la vista 3D (WebGL) en este dispositivo.',bibh:'Bibliografía',bibn:'Los volúmenes se colocaron a mano sobre la imagen del plano; las alturas, las cúpulas y los detalles de las fachadas son representativos. No es un levantamiento medido ni una restitución.',more:'Leer más',less:'Contraer',close:'Cerrar la tarjeta',back:'← Resumen',pno:'N.º ',first:'Primer Patio (ubicación aproximada)',bcb:'Primer Patio',av2:'Segundo Patio',av3:'Tercer Patio',av4:'Cuarto Patio',rota:'Visita de hoy: las entradas se venden dentro del edificio de la Panadería Imperial, en el Primer Patio. Al Harén se entra desde el Segundo Patio (flecha verde) y se sale al Tercero (flecha naranja).',harem:'Harén',gen:'Palacio de Topkapı · fases de construcción',stat:n=>`En este siglo, sólidos o translúcidos: ${n} volúmenes. Sólido: en pie en ese siglo. Gris tenue: fecha de construcción desconocida.`,leg:'<span class="sw" style="background:#3f8f3a"></span>azulejos s. XVI<br><span class="sw" style="background:#2f5fb3"></span>s. XVII<br><span class="sw" style="background:#d08a12"></span>s. XVIII<br><span class="sw" style="background:#8b8f96"></span>con azulejos, sin fecha',note:'La disposición se redibujó ampliando el plano numerado; las alturas y las fachadas son representativas. El Primer Patio no figura en este plano; se colocó a partir de vistas aéreas y es aproximado.',bu:'Edificio',ti:'Azulejos',pan:n=>`Esta sección cataloga ${n} paneles de azulejos.`,none:'Todavía no se ha añadido información para esta sección.',anlat:{0:'Toca un edificio o escribe arriba su nombre o su número. Elige abajo un siglo para ver cómo crece el palacio.',15:'Mehmed II funda el palacio; el edificio principal se inicia en la década de 1460 y se completa con las murallas en 1478.',16:'El Harén crece; Sinan construye el Pabellón de Murad III y los azulejos de İznik cobran protagonismo.',17:'El Harén se renueva tras el incendio de 1665; se construyen los pabellones de Revan (1635–36) y de Bagdad (1639).',18:'La Biblioteca de Ahmed III (1718), el Pabellón de Osman III y las renovaciones barrocas.',19:'El Pabellón Mecidiye y las últimas reparaciones.'},don:[[0,'Hoy','Todo el plano'],[15,'s. XV','Fundación, Mehmed II'],[16,'s. XVI','Sinan; el Harén crece'],[17,'s. XVII','Tras los incendios; pabellones'],[18,'s. XVIII','Renovaciones barrocas'],[19,'s. XIX','Últimas adiciones']],sec:n=>n<=11&&n!==9||n>=22&&n<=25?'Alrededor del Segundo Patio':(n>=26&&n<=47)?'Tercer Patio (Enderun)':n>=49&&n<=58?'Cuarto Patio y jardines':n>=59?'Harén y alrededores':'Entre el Consejo y el Harén'});
 const Tt=k=>S[L][k],F=(d,k)=>L==='en'?d[k+'E']:L==='es'?(d[k+'S']||d[k+'E']):d[k],isim=o=>L==='en'?(o.adE||o.ad):L==='es'?(o.adS||o.adE||o.ad):o.ad,kisa=s=>s.split(' (')[0];
 
 let donem=S[L].don;
@@ -568,9 +577,9 @@ function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('p
 const genel=()=>innerWidth<700?5800:3100,genelH=()=>new THREE.Vector3(0,0,innerWidth<700?470:120);
 // etiketler
 const TN=V.TN;Y.forEach(o=>{const k=o.no||(o.dis?"k"+o.k:o.id);o.tn=TN[k]||null;if(o.no===14)o.tn=TN[14]+"–"+TN[19]});
-const ONE=[1,6,8,12,22,33,43,46,47,52,57,97];let pins=[];
+const ONE=[1,6,8,12,22,33,43,46,47,52,57,97],ONE_P=[1,6,8,33,57];let pins=[];
 function sarnicAc(){avluAc('AV');mini=false;panel();pinKur();setTimeout(()=>{const h=[...$('panel').querySelectorAll('h2,h3,h4,summary,b')].find(e=>/cisterns under|altındaki sarnıçlar|cisternas bajo/i.test(e.textContent));if(h)h.scrollIntoView({block:'start'})},50)}
-function pinKur(){kirli=true;$('pins').innerHTML='';pins=[];if(!yy&&!no)ROTA.forEach(a=>{const b=document.createElement('div');b.className='pin';b.textContent=a.ad[L==='en'?1:L==='es'?2:0]||a.ad[1];if(a.renk){b.style.borderColor=b.style.color='#fff';b.style.background='#'+a.renk.toString(16).padStart(6,'0');b.style.fontSize='9.5px'}b.onclick=()=>a.git?sarnicAc():a.no?window.tpGit(a.no):sec_(Y.find(o=>o.dis&&o.k===a.k));$('pins').appendChild(b);pins.push([b,a])});Y.forEach(o=>{const f=sec===o||(vurgu.has(o)&&vurgu.size<=3)||(no&&o.tn&&uz<1900)||(!no&&(ONE.includes(o.no)||o.dis&&o.k===30||o.ozel===true));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.tn:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])});pinOlc();pinOku()}
+function pinKur(){kirli=true;$('pins').innerHTML='';pins=[];if(!yy&&!no)ROTA.forEach(a=>{const b=document.createElement('div');b.className='pin';b.textContent=(a.renk?(a.ad[1]&&/exit/i.test(a.ad[1])?'⬅ ':'➡ '):'')+(a.ad[L==='en'?1:L==='es'?2:0]||a.ad[1]);if(a.renk){b.style.borderColor=b.style.color='#fff';b.style.background='#'+a.renk.toString(16).padStart(6,'0');b.style.fontSize='9.5px'}b.onclick=()=>a.git?sarnicAc():a.no?window.tpGit(a.no):sec_(Y.find(o=>o.dis&&o.k===a.k));$('pins').appendChild(b);pins.push([b,a])});Y.forEach(o=>{const f=sec===o||(vurgu.has(o)&&vurgu.size<=3)||(no&&o.tn&&uz<1900)||(!no&&(innerWidth<=900?ONE_P.includes(o.no):(ONE.includes(o.no)||o.dis&&o.k===30||o.ozel===true)));if(!f||(durum(o)===0&&sec!==o))return;const b=document.createElement('div');b.className='pin'+(no&&sec!==o?' n':'');b.textContent=no&&sec!==o?o.tn:kisa(isim(o));b.onclick=()=>sec_(o);$('pins').appendChild(b);pins.push([b,o])});pinOlc();pinOku()}
 const v=new THREE.Vector3();
 function pinYer(){const dolu=[],W=innerWidth,Hh=innerHeight,ust=W<=900?100:64;
 // no layout reads inside the loop (widths are measured once, in pinOlc), one transform write per pin and only when it changed
@@ -873,9 +882,187 @@ window.tpKon={fix:(lat,lon,acc,hd,spd)=>{if(!KON.on){KON.on=true;konBtn(true);ko
 
 // Suggested routes on the 3D page: pick the time you have, then walk the stops one by one.
 // Runs after konum.js (uses Y, sec_, konAcYapi, KON, konM, fmtM, konBox, X, Z). Data: kay/rota.json. Everything stays on the device.
-const RT={"_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.", "routes": [{"id": "h1", "min": 60, "stops": [1, 6, 11, 8, 47, 33]}, {"id": "h4", "min": 180, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 47, 46, 33, 37, 40, 49, 50, 52, 57]}, {"id": "hh", "min": 240, "stops": ["k29", 11, 77, 65, 79, 88, 92, 97, 98, 113, 110, 48, 47, 33, 57, 52, 49, 40, 46, 8, 6, 22]}, {"id": "ho", "min": 60, "stops": [64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110]}], "acc": {}};
+const RT={
+ "_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.",
+ "routes": [
+  {
+   "id": "t4",
+   "min": 240,
+   "stops": [
+    "k29",
+    "k30",
+    "k31",
+    1,
+    11,
+    12,
+    9,
+    10,
+    8,
+    77,
+    65,
+    79,
+    88,
+    92,
+    97,
+    98,
+    113,
+    110,
+    48,
+    47,
+    33,
+    40,
+    46,
+    27,
+    29,
+    37,
+    57,
+    52,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    56,
+    6,
+    7,
+    4,
+    5,
+    22,
+    21,
+    3
+   ],
+   "blocks": [
+    [
+     0,
+     "First Courtyard · 15 min",
+     "Birinci Avlu · 15 dk",
+     "Primer Patio · 15 min"
+    ],
+    [
+     3,
+     "Second Courtyard · 15 min",
+     "İkinci Avlu · 15 dk",
+     "Segundo Patio · 15 min"
+    ],
+    [
+     9,
+     "Harem · 60 min",
+     "Harem · 60 dk",
+     "Harén · 60 min"
+    ],
+    [
+     18,
+     "Third Courtyard · 60 min",
+     "Üçüncü Avlu · 60 dk",
+     "Tercer Patio · 60 min"
+    ],
+    [
+     26,
+     "Fourth Courtyard · 45 min",
+     "Dördüncü Avlu · 45 dk",
+     "Cuarto Patio · 45 min"
+    ],
+    [
+     35,
+     "Kitchens · 30 min",
+     "Mutfaklar · 30 dk",
+     "Cocinas · 30 min"
+    ],
+    [
+     39,
+     "Clocks and Royal Stables · 15 min",
+     "Saatler ve Has Ahırlar · 15 dk",
+     "Relojes y Caballerizas · 15 min"
+    ]
+   ]
+  },
+  {
+   "id": "h1",
+   "min": 60,
+   "stops": [
+    1,
+    6,
+    11,
+    8,
+    47,
+    33
+   ]
+  },
+  {
+   "id": "h4",
+   "min": 180,
+   "stops": [
+    "k29",
+    "k30",
+    "k33",
+    1,
+    6,
+    11,
+    12,
+    8,
+    47,
+    46,
+    33,
+    37,
+    40,
+    49,
+    50,
+    52,
+    57
+   ]
+  },
+  {
+   "id": "hh",
+   "min": 240,
+   "stops": [
+    "k29",
+    11,
+    77,
+    65,
+    79,
+    88,
+    92,
+    97,
+    98,
+    113,
+    110,
+    48,
+    47,
+    33,
+    57,
+    52,
+    49,
+    40,
+    46,
+    8,
+    6,
+    22
+   ]
+  },
+  {
+   "id": "ho",
+   "min": 60,
+   "stops": [
+    64,
+    68,
+    73,
+    79,
+    88,
+    93,
+    97,
+    98,
+    99,
+    100,
+    110
+   ]
+  }
+ ],
+ "acc": {}
+};
 const RTX={
  en:{bt:'🧭 Routes',title:'Suggested routes',intro:'Choose how much time you have. You can skip any stop. With your location on, a route starts at the stop closest to you.',
+  n_t4:'The Four-Hour Tour',d_t4:'All seven blocks in order: courtyards, Harem, kitchens, clocks',
   n_h1:'I have about 1 hour',d_h1:'Second Courtyard, the Gate of Felicity, the Audience Chamber and the Treasury',
   n_h4:'Half a day (about 3 hours)',d_h4:'From the Imperial Gate through all four courtyards, without the Harem',
   n_hh:'Half a day with the Harem (about 4 hours)',d_hh:'All four courtyards and the Harem',
@@ -886,6 +1073,7 @@ const RTX={
   nx:n=>`Next: ${n}`,near:n=>`You are close to ${n}`,away:'away',done:'Route finished. Thank you for visiting!',
   hos6:'ℹ️ Some sections can be closed on a given day. Please check the official museum information before your visit.'},
  tr:{bt:'🧭 Rotalar',title:'Önerilen rotalar',intro:'Ne kadar vaktiniz olduğunu seçin. Dilediğiniz durağı atlayabilirsiniz. Konumunuz açıksa rota size en yakın duraktan başlar.',
+  n_t4:'Dört Saatlik Tur',d_t4:'Yedi blok sırasıyla: avlular, Harem, mutfaklar, saatler',
   n_h1:'Yaklaşık 1 saatim var',d_h1:'İkinci Avlu, Bâbüssaâde, Arz Odası ve Hazine',
   n_h4:'Yarım gün (yaklaşık 3 saat)',d_h4:'Bâb-ı Hümâyûn’dan dört avluyu dolaşan rota, Harem hariç',
   n_hh:'Harem dahil yarım gün (yaklaşık 4 saat)',d_hh:'Dört avlu ve Harem',
@@ -896,6 +1084,7 @@ const RTX={
   nx:n=>`Sıradaki: ${n}`,near:n=>`${n} yakınındasınız`,away:'uzaklıkta',done:'Rota bitti. Ziyaretiniz için teşekkürler!',
  hos6:'ℹ️ Bazı bölümler bazı günler kapalı olabilir. Gezmeden önce müzenin resmî bilgilerine bakın.'},
  es:{bt:'🧭 Rutas',title:'Rutas sugeridas',intro:'Elija cuánto tiempo tiene. Puede saltarse cualquier parada. Con su ubicación activada, la ruta empieza en la parada más cercana a usted.',
+  n_t4:'El recorrido de cuatro horas',d_t4:'Los siete bloques en orden: patios, Harén, cocinas, relojes',
   n_h1:'Tengo aproximadamente 1 hora',d_h1:'Segundo Patio, la Puerta de la Felicidad, la Sala de Audiencias y el Tesoro',
   n_h4:'Medio día (unas 3 horas)',d_h4:'Desde la Puerta Imperial por los cuatro patios, sin el Harén',
   n_hh:'Medio día con el Harén (unas 4 horas)',d_hh:'Los cuatro patios y el Harén',
@@ -935,7 +1124,7 @@ function rtDil(){const r=rtDef();
 const rtDist=o=>{if(!o||!o.mer||!KON.pos||KON.dis)return null;return konM(Math.hypot(o.mer.x-X(KON.pos[0]),o.mer.z-Z(KON.pos[1])))};
 function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
  const n=r.stops.length,i=RS.i,nxS=r.stops[i+1],nx=nxS!==undefined?rtObj(nxS):null,last=nxS===undefined;
- q$('rbT').textContent=rtT('n_'+r.id).replace(/ \(.*\)$/,'')+' · '+rtT('stop')(i+1,n);
+ const bl=r.blocks&&r.blocks.filter(b=>b[0]<=i).pop();q$('rbT').textContent=(bl?bl[L==='tr'?2:L==='es'?3:1]:rtT('n_'+r.id).replace(/ \(.*\)$/,''))+' · '+rtT('stop')(i+1,n);
  let s='',here=false;
  if(nx){const d=rtDist(nx);here=d!==null&&d<=25&&konPrecise();s=here?rtT('near')(kisa(isim(nx))):rtT('nx')(kisa(isim(nx)))+(d!==null?' · '+fmtM(d)+' '+rtT('away'):'')}
  else s=rtT('done');
@@ -964,7 +1153,7 @@ const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim',es:'Acceso
 function rtMark(){if(!rtAcc.on||!RT.acc)return;pins.forEach(([b,o])=>{const a=o&&o.no&&RT.acc[o.no];if(a&&!b.dataset.ac){b.dataset.ac=1;b.textContent=rtAcc.sym[a]+' '+b.textContent;b.setAttribute('aria-label',b.textContent+' — '+rtAccAd(o.no))}})}
 const rtPk=pinKur;pinKur=function(){rtPk.apply(this,arguments);rtMark()};
 const rtPa=panel;panel=function(){rtPa.apply(this,arguments);const a=rtAcc.on&&sec&&sec.no&&RT.acc&&RT.acc[sec.no];if(a){const h=document.querySelector('#panel h1');h&&h.insertAdjacentHTML('afterend','<p class="donem">'+rtAcc.sym[a]+' '+rtAccAd(sec.no)+'</p>')}};
-window.tpRota={start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
+window.tpRota={resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
 // restore a route that was running in the last 12 hours (without opening a card)
 try{const s=JSON.parse(localStorage.getItem('tpRota'));const r=s&&rtDef().find(x=>x.id===s.id);if(r&&Date.now()-s.ts<432e5){RS={r,i:Math.min(s.i,r.stops.length-1),seen:new Set(s.seen)}}}catch(e){}
 rtDil();
@@ -978,6 +1167,22 @@ addEventListener('visibilitychange',()=>{kirli=true});ren.domElement.addEventLis
 if(H1){{const ka=window.tpRM?1:.09;hed.lerp(H1.v,ka);uz+=(H1.u-uz)*ka}if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
 const pr=t-oynadi<250||(pt.size&&prS===PRH)?PRH:PR;if(pr!==prS){prS=pr;ren.setPixelRatio(pr);kirli=true}
 if(!kirli)return;kirli=false;pinYer();ren.render(sc,cam)})();
+// ---- simplification (phones): places menu, time strip, tour start ----
+(function(){const gT=document.createElement('button');gT.id='gezT';gT.type='button';$('gez').prepend(gT);
+const gezDil=()=>{gT.textContent='📍 '+X3('Places','Bölgeler','Zonas')+($('gez').classList.contains('ac')?' ▴':' ▾')};
+gT.onclick=e=>{e.stopPropagation();$('gez').classList.toggle('ac');gezDil()};
+$('gez').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b!==gT&&$('gez').classList.contains('ac')){$('gez').classList.remove('ac');gezDil()}});
+const tz=document.createElement('button');tz.id='tzT';tz.type='button';document.body.append(tz);
+const tzDil=()=>{const d=donem.find(x=>x[0]===yy);tz.textContent='⏳ '+X3('Time travel','Zaman yolculuğu','Viaje en el tiempo')+(yy&&d?' · '+d[1]:'')};
+tz.onclick=()=>{document.body.classList.toggle('tz')};$('time').addEventListener('click',e=>{if(e.target.closest('.tlk')&&innerWidth<=900)document.body.classList.remove('tz')});
+const ds=donemSec;donemSec=function(y){if(+y!==0)document.body.classList.add('tz');ds.apply(this,arguments);tzDil()};
+const hT=$('hosTur');
+const hosTurDil=()=>{const st=window.tpRota&&window.tpRota.state(),on=st&&st.id==='t4'&&st.i>0;hT.textContent=on?X3('Continue the tour · stop '+(st.i+1),'Tura devam et · '+(st.i+1)+'. durak','Continuar el recorrido · parada '+(st.i+1)):X3('Start the Four-Hour Tour','Dört Saatlik Turu başlat','Empezar el recorrido de cuatro horas');hT.dataset.on=on?1:''};
+hT.onclick=()=>{hosKapat();if(!window.tpRota)return;hT.dataset.on?window.tpRota.resume():window.tpRota.start('t4')};
+const bs=$('bYardim').onclick;$('bYardim').addEventListener('click',hosTurDil);
+const _d=dil;dil=function(){_d.apply(this,arguments);gezDil();tzDil();hosTurDil()};
+gezDil();tzDil();hosTurDil();window.hosTurDil=hosTurDil})();
+
 </script>
 <script>// Narration player (prerecorded English and Spanish audio; the file list for each language is its own manifest). A "Listen" button on every card that has a file,
 // a floating button with the whole list, and a player bar that keeps playing while you look around.

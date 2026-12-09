@@ -32,12 +32,12 @@ with sync_playwright() as p:
         miss=pg.evaluate("RT.routes.flatMap(r=>r.stops.filter(s=>!rtObj(s)).map(s=>r.id+':'+s))")
         chk(name+': all route stops exist',miss==[],miss)
         # 1-hour route
-        pg.click('#rotKart .rr >> nth=0');pg.wait_for_timeout(900)
+        pg.click('#rotKart .rr >> nth=1');pg.wait_for_timeout(900)
         st=pg.evaluate('tpRota.state()');chk(name+': route started at stop 1',st['id']=='h1' and st['i']==0,st)
         chk(name+': bar visible',pg.is_visible('#rotBar') and not pg.is_visible('#rotKart'))
         chk(name+': card of the first stop is the Gate of Salutation','Salutation' in pg.evaluate("document.querySelector('#panel h1')?document.querySelector('#panel h1').textContent:''"),pg.evaluate("document.querySelector('#panel h1')&&document.querySelector('#panel h1').textContent"))
         pg.screenshot(path=f'/tmp/rota-{name}-2.png')
-        n=len(rot['routes'][0]['stops'])
+        n=len(rot['routes'][1]['stops'])
         for i in range(n-1):
             pg.click('#rbX');pg.wait_for_timeout(250)
         st=pg.evaluate('tpRota.state()');chk(name+': next walks to the last stop',st['i']==n-1 and len(st['seen'])==n,st)
@@ -45,7 +45,7 @@ with sync_playwright() as p:
         pg.click('#rbX');pg.wait_for_timeout(200)
         chk(name+': finishing hides the bar',not pg.is_visible('#rotBar'))
         # back button and Turkish
-        (pg.click('#bMenu') if w<=900 and not pg.is_visible(btn) else None);pg.click(btn);pg.click('#rotKart .rr >> nth=1');pg.wait_for_timeout(600);pg.click('#rbX');pg.wait_for_timeout(300);pg.click('#rbP');pg.wait_for_timeout(300)
+        (pg.click('#bMenu') if w<=900 and not pg.is_visible(btn) else None);pg.click(btn);pg.click('#rotKart .rr >> nth=2');pg.wait_for_timeout(600);pg.click('#rbX');pg.wait_for_timeout(300);pg.click('#rbP');pg.wait_for_timeout(300)
         chk(name+': back goes to the previous stop',pg.evaluate('tpRota.state().i')==0)
         pg.evaluate("document.getElementById('bDil').click()");pg.wait_for_timeout(400)
         chk(name+': Turkish route bar','durak' in pg.inner_text('#rotBar'),pg.inner_text('#rotBar')[:60])
