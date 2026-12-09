@@ -71,11 +71,11 @@ function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
  else s=rtT('done');
  q$('rbN').textContent=s;rotBar.classList.toggle('here',here);if(here)rtSay(s);
  q$('rbX').textContent=last?rtT('fin'):rtT('next')+' ▶';q$('rbP').disabled=i===0}
-function rtGo(i){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
+function rtGo(i,auto){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
  RS.i=Math.max(0,i);RS.seen.add(RS.i);rtSave();const o=rtObj(r.stops[RS.i]);rotKart.hidden=true;if(o)rtSay(rtT('stop')(RS.i+1,r.stops.length)+': '+kisa(isim(o)));
- const cal_=!!(window.tpSesCalan&&window.tpSesCalan());
+ const cal_=auto===undefined?!!(window.tpSesCalan&&window.tpSesCalan()):!!auto;
  if(o)konAcYapi(o);else if(RS.i<r.stops.length-1)return rtGo(RS.i+1);
- if(o&&cal_){let n=0;const dene=()=>{const b=document.querySelector('#panel .ses button');if(b)b.click();else if(++n<12)setTimeout(dene,150);else window.tpSesDur&&window.tpSesDur()};setTimeout(dene,250)}
+ if(o&&cal_&&window.tpSesStop)window.tpSesStop(r.stops[RS.i]);
  rtDraw()}
 function rtStart(id){const r=rtDef().find(x=>x.id===id);if(!r)return;RS={r,i:0,seen:new Set()};
  if(KON.pos&&!KON.dis){let b=60,k=0;r.stops.forEach((s,j)=>{const d=rtDist(rtObj(s));if(d!==null&&d<b){b=d;k=j}});RS.i=k}
@@ -94,7 +94,7 @@ const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim',es:'Acceso
 function rtMark(){if(!rtAcc.on||!RT.acc)return;pins.forEach(([b,o])=>{const a=o&&o.no&&RT.acc[o.no];if(a&&!b.dataset.ac){b.dataset.ac=1;b.textContent=rtAcc.sym[a]+' '+b.textContent;b.setAttribute('aria-label',b.textContent+' — '+rtAccAd(o.no))}})}
 const rtPk=pinKur;pinKur=function(){rtPk.apply(this,arguments);rtMark()};
 const rtPa=panel;panel=function(){rtPa.apply(this,arguments);const a=rtAcc.on&&sec&&sec.no&&RT.acc&&RT.acc[sec.no];if(a){const h=document.querySelector('#panel h1');h&&h.insertAdjacentHTML('afterend','<p class="donem">'+rtAcc.sym[a]+' '+rtAccAd(sec.no)+'</p>')}};
-window.tpRota={resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
+window.tpRota={goto:rtGo,at:()=>RS.i,route:()=>RS.r?{id:RS.r.id,stops:RS.r.stops.slice(),blocks:RS.r.blocks||null}:null,resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
 // restore a route that was running in the last 12 hours (without opening a card)
 try{const s=JSON.parse(localStorage.getItem('tpRota'));const r=s&&rtDef().find(x=>x.id===s.id);if(r&&Date.now()-s.ts<432e5){RS={r,i:Math.min(s.i,r.stops.length-1),seen:new Set(s.seen)}}}catch(e){}
 rtDil();

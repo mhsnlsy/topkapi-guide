@@ -1131,11 +1131,11 @@ function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
  else s=rtT('done');
  q$('rbN').textContent=s;rotBar.classList.toggle('here',here);if(here)rtSay(s);
  q$('rbX').textContent=last?rtT('fin'):rtT('next')+' ▶';q$('rbP').disabled=i===0}
-function rtGo(i){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
+function rtGo(i,auto){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
  RS.i=Math.max(0,i);RS.seen.add(RS.i);rtSave();const o=rtObj(r.stops[RS.i]);rotKart.hidden=true;if(o)rtSay(rtT('stop')(RS.i+1,r.stops.length)+': '+kisa(isim(o)));
- const cal_=!!(window.tpSesCalan&&window.tpSesCalan());
+ const cal_=auto===undefined?!!(window.tpSesCalan&&window.tpSesCalan()):!!auto;
  if(o)konAcYapi(o);else if(RS.i<r.stops.length-1)return rtGo(RS.i+1);
- if(o&&cal_){let n=0;const dene=()=>{const b=document.querySelector('#panel .ses button');if(b)b.click();else if(++n<12)setTimeout(dene,150);else window.tpSesDur&&window.tpSesDur()};setTimeout(dene,250)}
+ if(o&&cal_&&window.tpSesStop)window.tpSesStop(r.stops[RS.i]);
  rtDraw()}
 function rtStart(id){const r=rtDef().find(x=>x.id===id);if(!r)return;RS={r,i:0,seen:new Set()};
  if(KON.pos&&!KON.dis){let b=60,k=0;r.stops.forEach((s,j)=>{const d=rtDist(rtObj(s));if(d!==null&&d<b){b=d;k=j}});RS.i=k}
@@ -1154,7 +1154,7 @@ const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim',es:'Acceso
 function rtMark(){if(!rtAcc.on||!RT.acc)return;pins.forEach(([b,o])=>{const a=o&&o.no&&RT.acc[o.no];if(a&&!b.dataset.ac){b.dataset.ac=1;b.textContent=rtAcc.sym[a]+' '+b.textContent;b.setAttribute('aria-label',b.textContent+' — '+rtAccAd(o.no))}})}
 const rtPk=pinKur;pinKur=function(){rtPk.apply(this,arguments);rtMark()};
 const rtPa=panel;panel=function(){rtPa.apply(this,arguments);const a=rtAcc.on&&sec&&sec.no&&RT.acc&&RT.acc[sec.no];if(a){const h=document.querySelector('#panel h1');h&&h.insertAdjacentHTML('afterend','<p class="donem">'+rtAcc.sym[a]+' '+rtAccAd(sec.no)+'</p>')}};
-window.tpRota={resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
+window.tpRota={goto:rtGo,at:()=>RS.i,route:()=>RS.r?{id:RS.r.id,stops:RS.r.stops.slice(),blocks:RS.r.blocks||null}:null,resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
 // restore a route that was running in the last 12 hours (without opening a card)
 try{const s=JSON.parse(localStorage.getItem('tpRota'));const r=s&&rtDef().find(x=>x.id===s.id);if(r&&Date.now()-s.ts<432e5){RS={r,i:Math.min(s.i,r.stops.length-1),seen:new Set(s.seen)}}}catch(e){}
 rtDil();
@@ -1200,7 +1200,7 @@ gezDil();tzDil();hosTurDil();window.hosTurDil=hosTurDil})();
 (function(M0,SIRA,YER,MES){
 if(!M0||!Object.keys(M0).length)return;
 MES=MES||{};let M=M0;
-const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false,metin=true,isaretli=null,sonMetin=null,zorla=null,sonKart=false,acik=true;
+const HIZ=[0.9,1,1.2,1.3,1.5,2],au=new Audio();au.preload='none';let hiz=1,aktif=null,kuyruk=[],hata=false,rk=false,metin=true,isaretli=null,sonMetin=null,zorla=null,sonKart=false,acik=true;
 let P={};try{P=JSON.parse(localStorage.getItem('tpDinle')||'{}')}catch(e){}
 try{const v=+localStorage.getItem('tpHiz');if(HIZ.includes(v))hiz=v;metin=localStorage.getItem('tpMetin')!=='0'}catch(e){}
 const lg=()=>{const l=document.documentElement.lang;return l==='tr'?'tr':l==='es'?'es':'en'};
@@ -1262,9 +1262,16 @@ function ilerle(zorla_){if(!aktif||au.readyState<1)return;const p=au.currentTime
  if(isFinite(d)&&d>0){e.d=d;if(p>=.9*d&&!e.k){e.k=1;kay()}}
  if(zorla_||au.paused||Math.abs(p-sonKay)>=2){e.p=p;sonKay=p;kay()}}
 function cal(f){if(aktif===f&&!au.paused)return au.pause();
- if(aktif!==f||hata){ilerle(true);aktif=f;hata=false;au.src='audio/'+f;sonKay=0;const b0=devam(f);if(b0)au.addEventListener('loadedmetadata',()=>{au.currentTime=b0},{once:true});const g=grup(KF[f]);kuyruk=ANAHTAR.filter(k=>grup(k)===g).map(k=>M[k])}
+ if(aktif!==f||hata){ilerle(true);aktif=f;hata=false;au.src='audio/'+f;sonKay=0;const b0=devam(f);if(b0)au.addEventListener('loadedmetadata',()=>{au.currentTime=b0},{once:true});const RL=rotaListe(),x=RL&&RL.find(x=>x.f===f);
+  if(x){rk=true;kuyruk=RL.map(x=>x.f);const R=window.tpRota;if(R.at()!==x.i)setTimeout(()=>R.goto(x.i,false),0)}
+  else{rk=false;const g=grup(KF[f]);kuyruk=ANAHTAR.filter(k=>grup(k)===g).map(k=>M[k])}}
  au.defaultPlaybackRate=au.playbackRate=hiz;au.play().catch(()=>{hata=true;yenile()});yenile()}
-const adim=n=>{const f=kuyruk[kuyruk.indexOf(aktif)+n];if(f)cal(f)};
+// Route mode: while a suggested route (e.g. the Four-Hour Tour) runs, the player follows the route's stops in route order, and the route bar follows the player
+const rotaR=()=>{const R=window.tpRota;return R&&R.route?R.route():null};
+const stopKey=st=>ANAHTAR.find(k=>k[0]==='B'&&YER[k]&&YER[k].n.length===1&&YER[k].n[0]===st);
+function rotaListe(){const r=rotaR();if(!r)return null;const L=[];r.stops.forEach((st,i)=>{const k=stopKey(st);if(k)L.push({i,f:M[k],k})});return L.length?L:null}
+const git=f=>{const RL=rk&&rotaListe(),x=RL&&RL.find(x=>x.f===f);if(x&&window.tpRota.goto)window.tpRota.goto(x.i,true);else cal(f)};
+const adim=n=>{const f=kuyruk[kuyruk.indexOf(aktif)+n];if(f)git(f)};
 function durdur(){au.pause();aktif=null;yenile()}
 const etiket=f=>{if(f===aktif&&!au.paused)return t3('❚❚ Duraklat','❚❚ Pause','❚❚ Pausar');const e=P[f];
  if(e&&e.k)return t3('✓ Dinlendi','✓ Listened','✓ Escuchado');if(e&&e.p>=10)return t3('▶ Devam et ','▶ Resume ','▶ Reanudar ')+dk(e.p);return t3('▶ Dinle','▶ Listen','▶ Escuchar')};
@@ -1291,6 +1298,11 @@ function yenile(){setLang();isaretle();document.querySelectorAll('.ses button').
   bar.querySelector('.oy').setAttribute('aria-label',au.paused?t3('Oynat','Play','Reproducir'):t3('Duraklat','Pause','Pausar'))}
  yerlestir()}
 function listeAc(){setLang();let h=`<div class="ust"><b>${t3('Sesli anlatım (İngilizce)','Audio guide','Audioguía (español)')}</b><button data-a="kapat">✕ ${t3('Kapat','Close','Cerrar')}</button></div><p style="margin:2px 4px 4px;font-size:12px;opacity:.75">${t3('✓ dinlendi · ↻ kaldığın yerden devam','✓ listened · ↻ resume where you left off','✓ escuchado · ↻ continuar donde lo dejaste')}</p>`,son=null;
+ const RL=rotaListe(),rr=RL&&rotaR();
+ if(rr){h=`<div class="ust"><b>${t3('Tur durakları','Tour stops','Paradas del recorrido')}</b><button data-a="kapat">✕ ${t3('Kapat','Close','Cerrar')}</button></div><p style="margin:2px 4px 4px;font-size:12px;opacity:.75">${t3('✓ dinlendi · ↻ kaldığın yerden devam','✓ listened · ↻ resume where you left off','✓ escuchado · ↻ continuar donde lo dejaste')}</p>`;let bg=-1;
+  RL.forEach(x=>{const b=rr.blocks&&rr.blocks.filter(b=>b[0]<=x.i).pop();if(b&&b[0]!==bg){bg=b[0];h+=`<h4>${esc(b[lg()==='tr'?2:lg()==='es'?3:1])}</h4>`}
+   const e=P[x.f],mk=e&&e.k?'✓':e&&e.p>=10?'↻':'▶';h+=`<button data-f="${x.f}" aria-current="${x.f===aktif}">${mk} ${esc(baslik(x.k))}${e&&!e.k&&e.p>=10?' · '+dk(e.p):''}</button>`});
+  liste.innerHTML=h;liste.hidden=false;yenile();liste.scrollTop=0;return}
  const no=k=>{const N=window.tpAns&&window.tpAns.N,i=N&&Object.keys(N).find(i=>N[i].n&&N[i].t.en===k.slice(2));return i?N[i].tn:999};
  const S=ANAHTAR.filter(k=>k[0]==='I').concat(ANAHTAR.filter(k=>k[0]==='B').sort((a,b)=>no(a)-no(b)),ANAHTAR.filter(k=>k[0]==='E'));
  S.forEach(k=>{const g=grup(k);if(g!==son){son=g;h+=`<h4>${esc(g==='B'?t3('Yapılar','Buildings','Edificios'):g==='E'?t3('Kişiler ve kavramlar','People and terms','Personas y términos'):grupD(k))}</h4>`}
@@ -1299,7 +1311,7 @@ function listeAc(){setLang();let h=`<div class="ust"><b>${t3('Sesli anlatım (İ
 ana.onclick=listeAc;
 liste.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;liste.hidden=true;if(b.dataset.f){if(b.dataset.f===aktif&&!au.paused)return yenile();cal(b.dataset.f)}else yenile()};
 bar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-a]')||(!e.target.closest('select,.mt,button,label')&&bar.querySelector('[data-a=mt]'));if(!b)return;({on:()=>adim(-1),so:()=>adim(1),oy:()=>cal(aktif),li:listeAc,x:durdur,mt:()=>{if(sonKart)zorla=!acik;else{metin=!acik;zorla=null;try{localStorage.setItem('tpMetin',metin?'1':'0')}catch(e){}}yenile()}})[b.dataset.a]()};
-au.onplay=yenile;au.onpause=()=>{ilerle(true);yenile()};au.ontimeupdate=()=>ilerle();au.onended=()=>{if(aktif){const e=P[aktif]||(P[aktif]={p:0,d:0,k:0});e.k=1;e.p=isFinite(au.duration)?au.duration:e.p;kay()}const f=kuyruk[kuyruk.indexOf(aktif)+1];if(f)cal(f);else yenile()};au.onerror=()=>{hata=true;yenile()};
+au.onplay=yenile;au.onpause=()=>{ilerle(true);yenile()};au.ontimeupdate=()=>ilerle();au.onended=()=>{if(aktif){const e=P[aktif]||(P[aktif]={p:0,d:0,k:0});e.k=1;e.p=isFinite(au.duration)?au.duration:e.p;kay()}const f=kuyruk[kuyruk.indexOf(aktif)+1];if(f)git(f);else yenile()};au.onerror=()=>{hata=true;yenile()};
 function cubuk(f,bas){const d=document.createElement('div');d.className='ses'+(bas?' bas':'');
  const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent='🎧 '+etiket(f);b.classList.toggle('bitti',bitti(f));b.onclick=e=>{e.stopPropagation();cal(f)};
  d.append(b);return d}
@@ -1315,6 +1327,8 @@ let bekle=0;new MutationObserver(()=>{if(!bekle)bekle=setTimeout(()=>{bekle=0;ta
 new MutationObserver(()=>{tara();yenile();if(!liste.hidden)listeAc()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.tpSesSifirla=()=>{aktif=null;P={};try{au.pause()}catch(e){}};
 window.tpSesDur=()=>{try{au.pause()}catch(e){}};
+window.tpSesStop=st=>{const k=stopKey(st);if(k){const f=M[k];if(aktif!==f||au.paused)cal(f)}else durdur()};
+window.tpSesEnd=()=>au.onended();
 window.tpSesCalan=()=>!!aktif&&!au.paused;
 yenile();tara();
 })
