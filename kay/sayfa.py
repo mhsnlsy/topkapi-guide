@@ -114,7 +114,7 @@ open('../dizin.html','w').write(t)
 
 # ---- 3D-only objects from the source plan (kay/kaynak_ek.py) ----
 def _y(x): return yazim.yaz(x)
-_REF={'src-gozdeler-tasligi':100,'src-mabeyn-yolu':113,'src-cellat':3,'src-tulumba-kapisi':3,'src-cenaze-ic':24,'src-yazicilar':10}
+_REF={'src-gozdeler-tasligi':100,'src-mabeyn-yolu':113,'src-gozdeler-dairesi':113,'src-cellat':3,'src-tulumba-kapisi':3,'src-cenaze-ic':24,'src-yazicilar':10}
 _L=lambda v: v if isinstance(v,list) else [v]
 EKY=[dict(sk=SEK[_REF.get(x['id'],13 if x['id'].split('-')[1] in ('selam','sarnic','kuyu','nisan','sohum','arabalar','revaklar') else 6)],id=x['id'],tp=list(x['tp']),kut=x.get('kut',0),r=x['r'],a=x['a']['tr'],aE=x['a']['en'],aS=x['a']['es'],b=[[t] for t in _L(x['b']['tr'])],bE=[[_y(t)] for t in _L(x['b']['en'])],bS=[[t] for t in _L(x['b']['es'])]) for x in kaynak_ek.X]
 _dd={d['n']:d for d in D}

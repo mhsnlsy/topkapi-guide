@@ -240,7 +240,7 @@ def eky(i, anchor='fnt'):
     return '<div class="ent" id="%s"><h3>%s</h3>%s</div>' % (anchor, e(F(x, 'a')), kitap.paras(kitap.flat(F(x, 'b'))))
 
 
-TOK = {'s1': ['k29'], 'h30': ['k30'], 'h31': ['k31'], 'fnt': ['x:src-cellat'], 'fav': ['x:src-gozdeler-tasligi'], 'gal': ['x:src-mabeyn-yolu']}
+TOK = {'s1': ['k29'], 'h30': ['k30'], 'h31': ['k31'], 'fnt': ['x:src-cellat'], 'fav': ['x:src-gozdeler-tasligi'], 'gal': ['x:src-mabeyn-yolu', 'x:src-gozdeler-dairesi']}
 
 
 def tokens(it):
@@ -326,7 +326,7 @@ def block(bid):
         h += d_entry(73, 'g73') + d_entry(74) + d_entry(75) + stop_full(3)
         h += stop_full(5) + stop_full(6) + stop_full(7) + d_entry(93)
         h += stop_full(8) + stop_full(9) + d_entry(99, 'g99') + d_entry(100)
-        h += eky('src-gozdeler-tasligi', 'fav') + eky('src-mabeyn-yolu', 'gal')
+        h += eky('src-gozdeler-tasligi', 'fav') + eky('src-mabeyn-yolu', 'gal') + eky('src-gozdeler-dairesi', 'gal2')
         h += d_entry(113, 's10')
         h += stop_full(11)
         h += also([59, 60, 62, 64, 67, 68, 71, 72, 94, 95, 96, 101, 102, 103, 106, 108, 109, 111, 114, 115],
