@@ -1,1 +1,178 @@
-{"_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.", "routes": [{"id": "h1", "min": 60, "stops": [1, 6, 11, 8, 47, 33]}, {"id": "h4", "min": 180, "stops": ["k29", "k30", "k33", 1, 6, 11, 12, 8, 47, 46, 33, 37, 40, 49, 50, 52, 57]}, {"id": "hh", "min": 240, "stops": ["k29", 11, 77, 65, 79, 88, 92, 97, 98, 113, 110, 48, 47, 33, 57, 52, 49, 40, 46, 8, 6, 22]}, {"id": "ho", "min": 60, "stops": [64, 68, 73, 79, 88, 93, 97, 98, 99, 100, 110]}], "acc": {}}
+{
+ "_not": "Stops are plan numbers (1-115) or 'k29'-'k34' for the First Courtyard buildings. Minutes are rough estimates. Edit here, then npm run build.",
+ "routes": [
+  {
+   "id": "t4",
+   "min": 240,
+   "stops": [
+    "k29",
+    "k30",
+    "k31",
+    1,
+    11,
+    12,
+    9,
+    10,
+    8,
+    77,
+    65,
+    79,
+    88,
+    92,
+    97,
+    98,
+    113,
+    110,
+    48,
+    47,
+    33,
+    40,
+    46,
+    27,
+    29,
+    37,
+    57,
+    52,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    56,
+    6,
+    7,
+    4,
+    5,
+    22,
+    21,
+    3
+   ],
+   "blocks": [
+    [
+     0,
+     "First Courtyard · 15 min",
+     "Birinci Avlu · 15 dk",
+     "Primer Patio · 15 min"
+    ],
+    [
+     3,
+     "Second Courtyard · 15 min",
+     "İkinci Avlu · 15 dk",
+     "Segundo Patio · 15 min"
+    ],
+    [
+     9,
+     "Harem · 60 min",
+     "Harem · 60 dk",
+     "Harén · 60 min"
+    ],
+    [
+     18,
+     "Third Courtyard · 60 min",
+     "Üçüncü Avlu · 60 dk",
+     "Tercer Patio · 60 min"
+    ],
+    [
+     26,
+     "Fourth Courtyard · 45 min",
+     "Dördüncü Avlu · 45 dk",
+     "Cuarto Patio · 45 min"
+    ],
+    [
+     35,
+     "Kitchens · 30 min",
+     "Mutfaklar · 30 dk",
+     "Cocinas · 30 min"
+    ],
+    [
+     39,
+     "Clocks and Royal Stables · 15 min",
+     "Saatler ve Has Ahırlar · 15 dk",
+     "Relojes y Caballerizas · 15 min"
+    ]
+   ]
+  },
+  {
+   "id": "h1",
+   "min": 60,
+   "stops": [
+    1,
+    6,
+    11,
+    8,
+    47,
+    33
+   ]
+  },
+  {
+   "id": "h4",
+   "min": 180,
+   "stops": [
+    "k29",
+    "k30",
+    "k33",
+    1,
+    6,
+    11,
+    12,
+    8,
+    47,
+    46,
+    33,
+    37,
+    40,
+    49,
+    50,
+    52,
+    57
+   ]
+  },
+  {
+   "id": "hh",
+   "min": 240,
+   "stops": [
+    "k29",
+    11,
+    77,
+    65,
+    79,
+    88,
+    92,
+    97,
+    98,
+    113,
+    110,
+    48,
+    47,
+    33,
+    57,
+    52,
+    49,
+    40,
+    46,
+    8,
+    6,
+    22
+   ]
+  },
+  {
+   "id": "ho",
+   "min": 60,
+   "stops": [
+    64,
+    68,
+    73,
+    79,
+    88,
+    93,
+    97,
+    98,
+    99,
+    100,
+    110
+   ]
+  }
+ ],
+ "acc": {}
+}
