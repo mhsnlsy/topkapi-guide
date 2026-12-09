@@ -68,6 +68,7 @@ body:has(#ayKart:not([hidden])) #panel,body:has(#rotKart:not([hidden])) #panel,b
 
 /* simplification: welcome card, places menu, time strip, calmer labels */
 #hos li[data-s=hos3],#hos li[data-s=hos5],#hosDil{display:none}#hos li#hos6{font-size:12px;color:var(--mut)}
+#hosOff{display:block;width:100%;margin-top:6px;border:0;background:none;color:var(--mut);font-size:12.5px;padding:6px;text-decoration:underline;cursor:pointer}#hosOff[disabled]{text-decoration:none;cursor:default}
 #hosTur{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;width:100%;padding:11px 16px;margin-bottom:8px}
 #hosGo{background:var(--p)!important;color:var(--acc)!important;border-color:var(--acc)!important}
 #gezT{flex:0 0 auto;font-weight:600}
@@ -81,7 +82,7 @@ body:has(#ayKart:not([hidden])) #panel,body:has(#rotKart:not([hidden])) #panel,b
 <aside id="panel"></aside>
 <nav id="gez" aria-label="Places"><button data-s="loc" id="bKonum2" class="konb" aria-pressed="false"></button><button data-s="gAll" data-g="GN"></button><button data-s="g1" data-g="BC"></button><button data-s="g2" data-g="AV"></button><button data-s="gH" data-g="H"></button><button data-s="g3" data-g="TC"></button><button data-s="g4" data-g="FC"></button></nav>
 <nav id="time"></nav>
-<div id="hos" role="dialog" aria-labelledby="hosT" hidden><h2 id="hosT" data-s="hosT"></h2><ul><li data-s="hos1"></li><li id="hos2"></li><li data-s="hos3"></li><li data-s="hos4"></li><li data-s="hos5"></li></ul><div id="hosDil" role="group" aria-label="Language"></div><button id="hosTur"></button><button id="hosGo" data-s="hosGo"></button></div>
+<div id="hos" role="dialog" aria-labelledby="hosT" hidden><h2 id="hosT" data-s="hosT"></h2><ul><li data-s="hos1"></li><li id="hos2"></li><li data-s="hos3"></li><li data-s="hos4"></li><li data-s="hos5"></li></ul><div id="hosDil" role="group" aria-label="Language"></div><button id="hosTur"></button><button id="hosGo" data-s="hosGo"></button><button id="hosOff" type="button" hidden></button></div>
 <script src="/three.min.js"></script>
 <script>
 const U=p=>"Uluköylü, “Cariyeler ve Karaağalar”, "+p+".",T=p=>"Torlaklı, “Çiniler”, "+p+".",H=p=>"Tokmak, “Hünkâr Sofası”, "+p+".",SG=p=>"Sağdıç, “İkinci Avlu”, "+p+".",O=b=>"Ortaylı, Osmanlı Sarayında Hayat; sayfa numarası okunamadı, PDF’de “"+b+"” diye ara.";
@@ -1182,6 +1183,16 @@ hT.onclick=()=>{hosKapat();if(!window.tpRota)return;hT.dataset.on?window.tpRota.
 const bs=$('bYardim').onclick;$('bYardim').addEventListener('click',hosTurDil);
 const _d=dil;dil=function(){_d.apply(this,arguments);gezDil();tzDil();hosTurDil()};
 gezDil();tzDil();hosTurDil();window.hosTurDil=hosTurDil})();
+
+// offline: one visible line in the welcome card (the full controls stay in Settings)
+(function(){const o=$('hosOff');let busy=false;
+ async function draw(){if(busy)return;if(!window.tpOff||!tpOff.ok){o.hidden=true;return}const st=await tpOff.status();o.hidden=false;
+  if(st.ready){o.disabled=true;o.textContent=X3('✓ Saved: the guide works without internet','✓ Kaydedildi: rehber internetsiz çalışır','✓ Guardado: la guía funciona sin internet')}
+  else{o.disabled=false;o.textContent=X3('⬇ Save for offline use (about '+st.mb+' MB, use Wi-Fi)','⬇ Çevrimdışı kullanım için kaydet (yaklaşık '+st.mb+' MB, Wi-Fi önerilir)','⬇ Guardar para uso sin conexión (unos '+st.mb+' MB, use Wi-Fi)')}}
+ o.onclick=async()=>{if(busy||!tpOff.ok)return;const st=await tpOff.status();if(!st.ctl){o.textContent=X3('Reload the page once, then try again.','Sayfayı bir kez yenileyin, sonra tekrar deneyin.','Recargue la página una vez y vuelva a intentarlo.');return}
+  busy=true;o.disabled=true;const bad=await tpOff.download((a,b)=>{o.textContent=X3('Saving… ','Kaydediliyor… ','Guardando… ')+Math.round(a/b*100)+'%'}).catch(()=>-1);busy=false;
+  if(bad!==0&&bad!==undefined){o.disabled=false;o.textContent=X3('Some files could not be saved. Tap to retry.','Bazı dosyalar kaydedilemedi. Tekrar denemek için dokunun.','Algunos archivos no se guardaron. Toque para reintentar.')}else draw()};
+ const h=window.hosTurDil;window.hosTurDil=()=>{h&&h();draw()};$('bYardim').addEventListener('click',()=>setTimeout(draw,50));const _d2=dil;dil=function(){_d2.apply(this,arguments);draw()};draw();setTimeout(draw,600);addEventListener("load",()=>setTimeout(draw,300))})();
 
 </script>
 <script>// Narration player (prerecorded English and Spanish audio; the file list for each language is its own manifest). A "Listen" button on every card that has a file,
