@@ -20,25 +20,30 @@ for L in ('en', 'tr', 'es'):
     assert pdf[:5] == b'%PDF-' and len(re.findall(rb'/Type\s*/Page[^s]', pdf)) > 100, L
     assert man[L]['epub'] == os.path.getsize(p)
     print(L, 'ok', man[L])
-# the merged four-hour tour: 7 blocks, 240 minutes, links resolve
-p = 'worker/public/ebook/topkapi-four-hours-en.epub'
-z = zipfile.ZipFile(p); n = z.namelist()
-assert n[0] == 'mimetype' and z.infolist()[0].compress_type == 0
-for f in n:
-    if f.endswith(('.xhtml', '.opf', '.ncx', '.xml')): M.parseString(z.read(f))
-ids = {(f.split('/')[-1], i) for f in n if f.endswith('.xhtml') for i in re.findall(r'id="([^"]+)"', z.read(f).decode())}
-for f in n:
-    if f.endswith('.xhtml'):
-        for h in re.findall(r'href="([^"#]*)(?:#([^"]*))?"', z.read(f).decode()):
-            if h[0].startswith(('http', '../')): continue
-            t = h[0] or f.split('/')[-1]
-            assert 'OEBPS/text/' + t in n, (f, h)
-            assert not h[1] or (t, h[1]) in ids, (f, h)
-mins = [int(m) for m in re.findall(r'Block \d of 7 · (\d+) min', ''.join(z.read('OEBPS/text/b%d.xhtml' % i).decode() for i in range(1, 8)))]
-assert mins == [15, 15, 60, 60, 45, 30, 15] and sum(mins) == 240, mins
-assert 'The the' not in ''.join(z.read(f).decode() for f in n if f.endswith('.xhtml'))
-assert man['tur']['epub'] == os.path.getsize(p)
-print('tour ok', mins)
+# the merged four-hour tour in three languages: 7 blocks, 240 minutes, links resolve, PDF present
+for L in ('en', 'tr', 'es'):
+    p = 'worker/public/ebook/topkapi-four-hours-%s.epub' % L
+    z = zipfile.ZipFile(p); n = z.namelist()
+    assert n[0] == 'mimetype' and z.infolist()[0].compress_type == 0
+    for f in n:
+        if f.endswith(('.xhtml', '.opf', '.ncx', '.xml')): M.parseString(z.read(f))
+    ids = {(f.split('/')[-1], i) for f in n if f.endswith('.xhtml') for i in re.findall(r'id="([^"]+)"', z.read(f).decode())}
+    for f in n:
+        if f.endswith('.xhtml'):
+            for h in re.findall(r'href="([^"#]*)(?:#([^"]*))?"', z.read(f).decode()):
+                if h[0].startswith(('http', '../')): continue
+                t = h[0] or f.split('/')[-1]
+                assert 'OEBPS/text/' + t in n, (L, f, h)
+                assert not h[1] or (t, h[1]) in ids, (L, f, h)
+    allt = ''.join(z.read(f).decode() for f in n if f.endswith('.xhtml'))
+    mins = [int(m) for m in re.findall(r'(?:of|de|/) 7 · (\d+) (?:min|dk)', ''.join(z.read('OEBPS/text/b%d.xhtml' % i).decode() for i in range(1, 8)))]
+    assert mins == [15, 15, 60, 60, 45, 30, 15] and sum(mins) == 240, (L, mins)
+    assert 'The the' not in allt and 'undefined' not in allt and '>None<' not in allt
+    assert 'dc:language>%s<' % L in z.read('OEBPS/content.opf').decode()
+    q = 'worker/public/ebook/topkapi-four-hours-%s.pdf' % L
+    pdf = open(q, 'rb').read(); assert pdf[:5] == b'%PDF-' and len(re.findall(rb'/Type\s*/Page[^s]', pdf)) > 100, L
+    assert man['tur'][L] == {'epub': os.path.getsize(p), 'pdf': os.path.getsize(q)}, L
+    print('tour', L, 'ok', mins)
 three = open('node_modules/three/build/three.min.js').read()
 page_html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' + open('model.html').read() + '</body></html>'
 with sync_playwright() as p:
@@ -54,7 +59,7 @@ with sync_playwright() as p:
             pg.click('#dilT button[aria-label="%s"]' % name); pg.wait_for_timeout(200)
             pg.click('#bEbook')
             hrefs = pg.evaluate("[...document.querySelectorAll('#ebPop a')].map(a=>a.getAttribute('href'))")
-            assert hrefs == ['/ebook/topkapi-guide-%s.pdf' % lang, '/ebook/topkapi-four-hours-en.epub'], hrefs
+            assert hrefs == ['/ebook/topkapi-guide-%s.pdf' % lang, '/ebook/topkapi-four-hours-%s.epub' % lang, '/ebook/topkapi-four-hours-%s.pdf' % lang], hrefs
             assert pg.evaluate("document.documentElement.scrollWidth") <= w
             pg.keyboard.press('Escape'); assert pg.evaluate("document.getElementById('ebPop').hidden")
         assert not errs, errs

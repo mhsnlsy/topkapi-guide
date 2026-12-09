@@ -72,7 +72,7 @@ def label(d, xy, text, f, col='#6d5f50'):
     w = d.textlength(text, font=f); d.text((xy[0] - w / 2, xy[1]), text, font=f, fill=col)
 
 
-def block_map(Z, title, items, color, S=2, link=None):
+def block_map(Z, title, items, color, S=2, link=None, here='YOU ARE HERE'):
     """items: [(n, [tokens])] -> PIL image: locator (left) + numbered detail (right)"""
     HH, WL, WD = 900 * S, 390 * S, 700 * S
     img = Image.new('RGB', (WL + WD + 30 * S, HH), '#f6f0e1'); d = ImageDraw.Draw(img)
@@ -89,10 +89,11 @@ def block_map(Z, title, items, color, S=2, link=None):
     do.rectangle([a, b, c, e], fill=(160, 40, 30, 55), outline=(150, 30, 25, 255), width=4 * S)
     loc = Image.alpha_composite(loc.convert('RGBA'), ov).convert('RGB'); dl = ImageDraw.Draw(loc)
     fb = font(Z, 'SemiBold', 22 * S)
-    cx, cy = min(max((a + c) / 2, 85 * S), WL - 85 * S), e + 8 * S
+    hw = max(85 * S, dl.textlength(here, font=fb) / 2 + 16 * S)
+    cx, cy = min(max((a + c) / 2, hw), WL - hw), e + 8 * S
     cy = cy if cy < HH - 70 * S else b - 64 * S
-    dl.rounded_rectangle([cx - 85 * S, cy, cx + 85 * S, cy + 38 * S], radius=8 * S, fill='#8b2a22')
-    label(dl, (cx, cy + 5 * S), 'YOU ARE HERE', fb, '#ffffff')
+    dl.rounded_rectangle([cx - hw, cy, cx + hw, cy + 38 * S], radius=8 * S, fill='#8b2a22')
+    label(dl, (cx, cy + 5 * S), here, fb, '#ffffff')
     img.paste(loc, (0, 0))
     d.line([(WL + 6 * S, 10 * S), (WL + 6 * S, HH - 10 * S)], fill='#d8c9a8', width=2 * S)
     # detail
