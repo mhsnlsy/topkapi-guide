@@ -171,6 +171,17 @@ X = [
        "Today the corridor holds a gallery of tile pieces from the palace's own stores; the work of matching and joining the fragments is still going on."],
       ["Un pasaje histórico que unía el Mabeyn, la sala de recepción del sultán, con el Harén. Estaba reservado al uso privado del sultán y permaneció cerrado durante mucho tiempo.",
        "Hoy el corredor alberga una galería de piezas de azulejo de los propios almacenes del palacio; el trabajo de emparejar y unir los fragmentos continúa."])),
+ dict(id='src-gozdeler-dairesi', a=U("Gözdeler Dairesi (Mabeyn Yolu üst katları)", "Favourites' Apartments (upper floors above the Mabeyn Road)", "Apartamentos de las Favoritas (pisos altos sobre el Camino del Mabeyn)"),
+  r=[[[556, 731], [570, 731], [570, 905], [556, 905]]], tp=('f', 36),
+  b=U(["I. Abdülhamid döneminde (1774–1789) Altın Yol'un ve Mabeyn yolundaki galerinin üst katlarına yapılan dairedir; padişahın gözdeleri burada kalırdı.",
+       "Yapı galerinin üstündedir; yüzü Gözdeler Taşlığı'na bakar. Alt kattaki koridordan ve I. Abdülhamid'in Mabeyn Dairesi'nden gizli bir merdivenle çıkılırdı.",
+       "Modelde galeri alt kat, daire ise onun üstündeki iki kat olarak ayrı gösterilir."],
+      ["The apartment was built in the time of Abdulhamid I (1774–1789) on the upper floors above the Golden Way and the gallery on the Mabeyn Road; the sultan's favourites lived here.",
+       "The building stands above the gallery and faces the Courtyard of the Favourites. It was reached from the corridor below and by a secret staircase from Abdulhamid I's Mabeyn Apartment.",
+       "In the model the gallery is the ground floor and the apartment is shown separately as the two floors above it."],
+      ["El apartamento se construyó en tiempos de Abdülhamid I (1774–1789) en los pisos altos sobre el Camino Dorado y la galería del Camino del Mabeyn; aquí vivían las favoritas del sultán.",
+       "El edificio se alza sobre la galería y da al Patio de las Favoritas. Se llegaba desde el corredor de abajo y por una escalera secreta desde el Apartamento del Mabeyn de Abdülhamid I.",
+       "En el modelo la galería es la planta baja y el apartamento se muestra aparte, como los dos pisos que hay encima."])),
 ]
 
 # Notes appended to numbered entries (tr, en, es). Merged into the texts by sayfa.py (Spanish through guncel.ES).

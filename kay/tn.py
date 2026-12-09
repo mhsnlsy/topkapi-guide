@@ -9,7 +9,7 @@ H1 = [14, 15, 16, 17, 18, 19]
 # One segment per stretch of the Four-Hour Tour, in visiting order (kay/rota.json 't4'): route sights first, then the other buildings of the area.
 ROUTE = [['k29', 'k30'],                                                   # 0 First Courtyard
          [1, 12, 11],                                                      # 1 Second Courtyard
-         H1 + [65, 73, 74, 75, 77, 79, 88, 92, 97, 98, 99, 100, 'src-gozdeler-tasligi', 'src-mabeyn-yolu', 110, 48],  # 2 Harem
+         H1 + [65, 73, 74, 75, 77, 79, 88, 92, 97, 98, 99, 100, 'src-gozdeler-tasligi', 'src-mabeyn-yolu', 'src-gozdeler-dairesi', 110, 48],  # 2 Harem
          [47, 33],                                                         # 3 Third Courtyard
          [57, 53, 52, 50, 49],                                             # 4 Fourth Courtyard
          [40, 46],                                                         # 5 Third Courtyard, west side

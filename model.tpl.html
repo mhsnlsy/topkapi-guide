@@ -383,6 +383,7 @@ function egim(g,n0){const sl=28/196;g.updateMatrixWorld(true);const inv=g.matrix
 ms.forEach(c=>{c.updateMatrixWorld(true);const ge=c.geometry.clone();ge.applyMatrix4(inv.clone().multiply(c.matrixWorld));const p=ge.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,p.getY(k)+sl*(p.getX(k)+285));ge.computeBoundingSphere();c.geometry=ge;c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);c.updateMatrix();g.add(c)})}
 function anit(g,m,o,a){const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys),w=x2-x1,d=y2-y1,cx=X((x1+x2)/2),cz=Z((y1+y2)/2),h=o.h,id=o.id||'';
 if(id==='src-mutfak-alani'||id==='src-gozdeler-tasligi'){kutu(w,h,d,m.duz,cx,0,cz,g);return}
+if(id==='src-gozdeler-dairesi'){kutu(w+.6,10.5,d+.6,m.duvar,cx,14,cz,g);kutu(w+1.2,.9,d+1.2,m.sokel,cx,24.5,cz,g);kutu(w+.6,10.5,d+.6,m.duvar,cx,25.4,cz,g);kutu(w+2,1.6,d+2,m.kursun,cx,35.9,cz,g);return}
 if(id==='src-sarnic'){kutu(w,h,d,m.sokel,cx,0,cz,g);koy(g,sil,m.kursun,cx,h+.4,cz,w*.34,.8,d*.34);return}
 if(id==='src-kuyu'){koy(g,sil,m.sokel,cx,h*.3,cz,w*.8,h*.6,d*.8);for(const s of[-1,1])koy(g,sil,m.duvar,cx+s*w*.38,h*.7+1,cz,1,h*1.4,1);kutu(w+1,.8,2,m.kursun,cx,h*1.4+1,cz,g);return}
 if(id==='src-cellat'){kutu(w,1.2,d,m.sokel,cx,0,cz,g);for(const a_ of[-1,1])for(const b_ of[-1,1])koy(g,sil,m.duvar,cx+a_*(w/2-1.6),h/2+1.2,cz+b_*(d/2-1.6),1.4,h,1.4);kutu(w+3,1.6,d+3,m.kursun,cx,h+1.2,cz,g);kubbe(g,m,cx,h+2.8,cz,Math.min(w,d)*.3);return}
