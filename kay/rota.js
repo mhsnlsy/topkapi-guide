@@ -66,7 +66,7 @@ function rtDil(){const r=rtDef();
  $('rotL').innerHTML='';r.forEach(x=>{const b=ke('button','rr','<b></b><small></small>');b.firstChild.textContent=rtT('n_'+x.id);b.lastChild.textContent=rtT('d_'+x.id)+' · '+rtT('stops')(x.stops.length);b.onclick=()=>rtStart(x.id);$('rotL').appendChild(b)});
  q$('rbP').textContent='◀ '+rtT('prev');q$('rbL').textContent='🎧 '+rtT('listen');q$('rbE').textContent='✕';q$('rbE').setAttribute('aria-label',rtT('end'));q$('rbE').title=rtT('end');rtDraw()}
 const rtDist=o=>{if(!o||!o.mer||!KON.pos||KON.dis)return null;return konM(Math.hypot(o.mer.x-X(KON.pos[0]),o.mer.z-Z(KON.pos[1])))};
-function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
+function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;q$('rbL').hidden=document.documentElement.lang==='tr';
  const n=r.stops.length,i=RS.i,nxS=r.stops[i+1],nx=nxS!==undefined?rtObj(nxS):null,last=nxS===undefined;
  const bl=r.blocks&&r.blocks.filter(b=>b[0]<=i).pop();q$('rbT').textContent=(bl?bl[L==='tr'?2:L==='es'?3:1]:rtT('n_'+r.id).replace(/ \(.*\)$/,''))+' · '+rtT('stop')(i+1,n);
  let s='',here=false;

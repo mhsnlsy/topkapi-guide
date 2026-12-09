@@ -1,7 +1,7 @@
 # "Topkapı Palace: The Four-Hour Tour": one English EPUB made by merging the owner's EPUB
 # (worker/public/ebook/topkapi-four-centuries-hours-en.epub, texts + history chapters + appendices)
 # with the guide data (veri.json: plan entries, courtyard introductions, First Courtyard buildings).
-# The tour is split into seven independent blocks (15+15+60+60+45+30+15 = 240 min).
+# The tour is split into eight independent blocks (15+15+60+36+45+24+30+15 = 240 min).
 # Needs beautifulsoup4 (not part of `npm run build`; the finished file is committed):  python3 kay/tur4.py
 import html, io, json, os, re, sys, uuid, zipfile
 from bs4 import BeautifulSoup
@@ -63,7 +63,7 @@ def S(name): return BeautifulSoup(src(name), 'html.parser')
 def inner(tag): return ''.join(str(c) for c in tag.contents)
 
 
-# ---------------------------------------------------------------- the seven blocks
+# ---------------------------------------------------------------- the eight blocks
 # (id, title, minutes, area line, items: (label, minutes, plan no. or '', anchor))
 BLOCKS = [
  ('b1', 'The First Courtyard', 15, 'Imperial Gate to the Gate of Salutation', [
@@ -71,32 +71,39 @@ BLOCKS = [
    ('The Imperial Mint and its five museums (a look from outside)', 3, '', 'h31'),
    ('Executioner’s Fountain', 4, '', 'fnt')]),
  ('b2', 'The Second Courtyard', 15, 'The courtyard of the Council, from gate to gate', [
-   ('Gate of Salutation', 2, '1', 'g1'), ('Imperial Council and Tower of Justice', 6, '11, 12', 's2'),
-   ('Outer Treasury, Grand Vizier’s Room and the courtyard’s other buildings', 3, '9, 10', 'g9'),
-   ('Gate of Felicity (seen across the court; you come back to it later)', 4, '8', 's20')]),
+   ('Gate of Salutation', 3, '1', 'g1'), ('Imperial Council, Tower of Justice and Scribes’ Chamber', 7, '11, 12', 's2'),
+   ('Outer Treasury, Grand Vizier’s Room and the courtyard’s other buildings', 5, '9, 10', 'g9')]),
  ('b3', 'The Harem', 60, 'The sultan’s private home', [
-   ('Concubines’ Dormitory', 7, '77', 's3'), ('Black Eunuchs’ Dormitory', 8, '65', 's4'),
-   ('Consorts’ Apartments', 7, '79', 's5'), ('Sultan’s Mother’s Hall', 9, '88', 's6'),
-   ('Sultan’s Mother’s Bath', 3, '92', 's7'), ('Imperial Hall', 10, '97', 's8'),
-   ('Murad III Pavilion', 8, '98', 's9'), ('Mabeyn Apartment', 4, '113', 's10'), ('Golden Way', 4, '110', 's11')]),
- ('b4', 'The Third Courtyard', 60, 'The Enderun: the sultan’s inner palace', [
-   ('Aviary Gate', 3, '48', 's12'), ('Audience Chamber', 8, '47', 's13'),
-   ('Conqueror’s Pavilion (Treasury)', 25, '33', 's14'), ('Privy Chamber (Holy Mantle)', 14, '40', 's18'),
-   ('Library of Ahmed III', 7, '46', 's19'), ('The pages’ rooms of the Enderun (a look)', 3, '27, 29, 37', 'g27')]),
+   ('Halberdiers with Tresses: the way in', 3, '14–19', 'g14'), ('Black Eunuchs’ Dormitory', 5, '65', 's4'),
+   ('Concubines’ Corridor, Bath, Pantry and Dormitory', 9, '73–75, 77', 'g73'),
+   ('Consorts’ Apartments', 6, '79', 's5'), ('Sultan’s Mother’s Hall', 8, '88', 's6'),
+   ('The Sultan’s Mother’s Bath and the Sultan’s Bath', 4, '92, 93', 's7'), ('Imperial Hall', 8, '97', 's8'),
+   ('Murad III Pavilion', 5, '98', 's9'), ('Ahmed I and Ahmed III Pavilions', 4, '99, 100', 'g99'),
+   ('Courtyard of the Favourites', 3, 'x:src-gozdeler-tasligi', 'fav'), ('Tile Gallery on the Mabeyn Road', 2, 'x:src-mabeyn-yolu', 'gal'),
+   ('Golden Way', 3, '110', 's11')]),
+ ('b4', 'The Third Courtyard, east side', 36, 'The Enderun: the sultan’s inner palace', [
+   ('Aviary Gate and the Third Courtyard', 3, '48', 's12'), ('Audience Chamber', 8, '47', 's13'),
+   ('Conqueror’s Pavilion (Treasury)', 25, '33', 's14')]),
  ('b5', 'The Fourth Courtyard', 45, 'The terraces, pools and garden pavilions', [
-   ('Mecidiye Pavilion', 8, '57', 's15'), ('Baghdad Pavilion', 12, '52', 's16'), ('Revan Pavilion', 8, '49', 's17'),
-   ('Circumcision Room, İftar Pavilion and the Tulip Garden', 10, '50, 51', 'g50'),
-   ('Sofa Pavilion, Sofa Mosque, Chief Physician’s and Wardrobe rooms', 7, '53–56', 'g53')]),
- ('b6', 'The Palace Kitchens', 30, 'Where the household was fed', [
-   ('Kitchen halls: cooking, coffee and porcelain', 18, '6', 's21'),
-   ('Confectionery and sherbet house', 6, '7', 'g7'), ('Cooks’ Mosque, Cooks’ Bath and the tinning workshop', 6, '4, 5', 'g4')]),
- ('b7', 'The Clock Collection', 15, 'The Royal Stables, today the Clock Museum', [
-   ('Clock Museum in the Royal Stables', 10, '22', 's22'), ('Saddle Treasury and the Master of the Horse’s hall', 3, '21', 'g21'),
-   ('Water Wheel Station and the way out', 2, '3', 'g3')]),
+   ('Mecidiye Pavilion', 8, '57', 's15'), ('Sofa Pavilion (not always open)', 7, '53', 'g53'),
+   ('Baghdad Pavilion', 12, '52', 's16'),
+   ('Circumcision Room, İftar Pavilion and the Tulip Garden', 10, '50, 51', 'g50'), ('Revan Pavilion', 8, '49', 's17')]),
+ ('b6', 'The Third Courtyard, west side', 24, 'The Sacred Relics, the Library and the way back to the Second Courtyard', [
+   ('Privy Chamber (Sacred Relics)', 14, '40', 's18'), ('Library of Ahmed III', 7, '46', 's19'),
+   ('The pages’ rooms of the Enderun (a look)', 3, '37, 38, 39', 'g37')]),
+ ('b7', 'The Gate of Felicity and the Kitchens', 30, 'Where the household was fed', [
+   ('Gate of Felicity (Bâbüssaâde)', 4, '8', 's20'),
+   ('Kitchen halls: cooking, coffee, porcelain and the cafeteria', 14, '6', 's21'),
+   ('Confectionery and sherbet house', 6, '7', 'g7'), ('Cooks’ Mosque, Cooks’ Bath (today’s toilets) and the tinning workshop', 6, '4, 5', 'g4')]),
+ ('b8', 'The Clock Collection', 15, 'The Royal Stables, today the Clock Museum', [
+   ('Funeral Gate and the way down', 2, '24', 'g24'), ('Clock Museum in the Royal Stables', 8, '22', 's22'),
+   ('Saddle Treasury and the Master of the Horse’s hall', 3, '21', 'g21'),
+   ('Water Wheel Station and the way out by the Funeral Gate', 2, '3', 'g3')]),
 ]
 assert sum(b[2] for b in BLOCKS) == 240 and all(sum(i[1] for i in b[4]) == b[2] for b in BLOCKS)
-STOPBLOCK = {1: 'b1', 2: 'b2', 20: 'b2', **{n: 'b3' for n in range(3, 12)}, 12: 'b4', 13: 'b4', 14: 'b4', 18: 'b4', 19: 'b4',
-             15: 'b5', 16: 'b5', 17: 'b5', 21: 'b6', 22: 'b7'}
+NB = len(BLOCKS)
+STOPBLOCK = {1: 'b1', 2: 'b2', **{n: 'b3' for n in range(3, 12)}, 12: 'b4', 13: 'b4', 14: 'b4', 15: 'b5', 16: 'b5', 17: 'b5',
+             18: 'b6', 19: 'b6', 20: 'b7', 21: 'b7', 22: 'b8'}
 BTITLE = {b[0]: b[1] for b in BLOCKS}
 STARTS, t = {}, 0
 for b in BLOCKS: STARTS[b[0]] = t; t += b[2]
@@ -182,6 +189,13 @@ def d_entry(n, anchor=None, tiles=True):
     return h + '</div>'
 
 
+import kaynak_ek
+def nots(n, have=''):
+    """extra sentences (kaynak_ek.NOT) of plan no. n in this language"""
+    i = {'tr': 0, 'en': 1, 'es': 2}[LANG]
+    return kitap.paras([t[i] for t in kaynak_ek.NOT.get(n, []) if t[i] not in have])
+
+
 def short(n):
     d = DD[n]; p = dp(n)[0] if dp(n) else ''
     if len(p) > 230:
@@ -221,12 +235,12 @@ def intro_sec(key, heads):
     return out
 
 
-def eky(i):
+def eky(i, anchor='fnt'):
     x = [y for y in V['EKY'] if y['id'] == i][0]
-    return '<div class="ent" id="fnt"><h3>%s</h3>%s</div>' % (e(F(x, 'a')), kitap.paras(kitap.flat(F(x, 'b'))))
+    return '<div class="ent" id="%s"><h3>%s</h3>%s</div>' % (anchor, e(F(x, 'a')), kitap.paras(kitap.flat(F(x, 'b'))))
 
 
-TOK = {'s1': ['k29'], 'h30': ['k30'], 'h31': ['k31'], 'fnt': ['x:src-cellat']}
+TOK = {'s1': ['k29'], 'h30': ['k30'], 'h31': ['k31'], 'fnt': ['x:src-cellat'], 'fav': ['x:src-gozdeler-tasligi'], 'gal': ['x:src-mabeyn-yolu']}
 
 
 def tokens(it):
@@ -249,13 +263,13 @@ def head(b):
     bid, title, mins, area, items = b
     k = [x[0] for x in BLOCKS].index(bid) + 1
     return ('<p class="kicker">%s</p><h1>%s</h1><p class="alt">%s</p><p class="sus">· · ·</p>' %
-            (X('Block %d of 7 · %d min · %s–%s') % (k, mins, hm(STARTS[bid]), hm(STARTS[bid] + mins)), X(title), X(area)))
+            (X('Block %d of %d · %d min · %s–%s') % (k, NB, mins, hm(STARTS[bid]), hm(STARTS[bid] + mins)), X(title), X(area)))
 
 
 def nxt(bid):
     ids = [x[0] for x in BLOCKS]; k = ids.index(bid)
     p = '<a href="%s.xhtml">← %s</a>' % (ids[k - 1], X(BTITLE[ids[k - 1]])) if k else '<a href="giris.xhtml">← %s</a>' % X('Introduction')
-    n = '<a href="%s.xhtml">%s →</a>' % (ids[k + 1], X(BTITLE[ids[k + 1]])) if k < 6 else '<a href="tarih.xhtml">%s →</a>' % X('The palace in time')
+    n = '<a href="%s.xhtml">%s →</a>' % (ids[k + 1], X(BTITLE[ids[k + 1]])) if k < NB - 1 else '<a href="tarih.xhtml">%s →</a>' % X('The palace in time')
     return '<p class="nav-alt">%s · <a href="giris.xhtml#plan">%s</a> · %s</p>' % (p, X('Timetable'), n)
 
 
@@ -275,6 +289,10 @@ def stop_full(n):
     t, alt, plan, lead, body = stop(n)
     if n == 1: body = own(''.join(str(x) for x in S('text/stop-01.xhtml').find_all('section', class_='govde'))) + '<p>%s</p>' % X('The gate stands opposite the royal entrance of Hagia Sophia, the mosque where the sultans usually attended Friday, tarawih and festival prayers. It was the only gate of the palace that could be passed on horseback, and it was guarded day and night.')
     h = '<div class="stop" id="s%d"><h2 class="stopt">%s</h2><p class="alt">%s</p><p class="meta">%s</p><p class="lead">%s</p>' % (n, t, alt, X('No. %s') % tnl(re.split(r',\s*', plan)) if plan else X('First Courtyard'), lead)
+    if plan:
+        for part in re.split(r',\s*', plan):
+            m = re.match(r'(\d+)[–-](\d+)$', part)
+            for q in (range(int(m.group(1)), int(m.group(2)) + 1) if m else [int(part)]): body += nots(q, body)
     return h + body + story_box(n) + '</div>'
 
 
@@ -298,32 +316,44 @@ def block(bid):
         h += stop_full(2)
         h += d_entry(12) + d_entry(9, 'g9') + d_entry(10)
         h += stage_sections(1, ['The cisterns under the palace'])
-        h += ('<div class="kutu"><h2>%s</h2><p>%s</p><p>%s</p></div>' % (
-              X('Where the Gate of Felicity is, and when you go to it'),
-              X('The Gate of Felicity stands on the north side of the court, roughly fifty metres to the north-east of the Tower of Justice (an estimate from the plan): ahead of the tower and to the right, across the open ground. On the plan the tower is no. 10 and the gate no. 13; the dashed line on the plan above joins them.'),
-              X('Do not walk to the gate now. You come up to it later, after the other courtyards: you pass through it on the way back from the Third and Fourth Courtyards, just before the kitchens (block 6).')))
-        h += stop_full(20)
+        h += '<p>%s</p>' % X('The Gate of Felicity you see across the court is not the next stop. You come to it later, on the way back from the Third and Fourth Courtyards (block 7). From here the tour goes through the Carriage Gate into the Harem.')
         h += also([2, 3, 13, 14, 20, 23, 24, 25], 'Also in the courtyard', 'Smaller buildings you will pass; none needs a stop.')
     elif bid == 'b3':
-        h += stage_sections(2, ['What the word means', 'When it was built', 'How many people lived here', 'Who lived here', 'Privacy and the way in'])
-        h += ''.join(stop_full(n) for n in range(3, 12))
-        h += also([59, 60, 62, 64, 67, 68, 71, 72, 73, 93, 94, 95, 96, 99, 100, 101, 102, 103, 106, 108, 109, 111, 114, 115],
+        h += '<p>%s</p>' % X('The Harem is entered from the Second Courtyard through the Carriage Gate. First comes the general introduction to the Harem, then the rooms in the order of the walk.')
+        h += intro_sec('HG', [en for en, hh, tx in intro_sections('HG')])
+        h += d_entry(14, 'g14') + also([15, 16, 17, 18, 19], 'Around the Halberdiers’ quarters')
+        h += stop_full(4)
+        h += d_entry(73, 'g73') + d_entry(74) + d_entry(75) + stop_full(3)
+        h += stop_full(5) + stop_full(6) + stop_full(7) + d_entry(93)
+        h += stop_full(8) + stop_full(9) + d_entry(99, 'g99') + d_entry(100)
+        h += eky('src-gozdeler-tasligi', 'fav') + eky('src-mabeyn-yolu', 'gal')
+        h += d_entry(113, 's10')
+        h += stop_full(11)
+        h += also([59, 60, 62, 64, 67, 68, 71, 72, 94, 95, 96, 101, 102, 103, 106, 108, 109, 111, 114, 115],
                   'Also in the Harem', 'Rooms and courts along the way. The numbers are those of the interactive guide and its 3D model.')
     elif bid == 'b4':
+        h += '<p>%s</p>' % X('You leave the Harem by the Aviary Gate and step out into the Third Courtyard. This block covers the east side of the court.')
         h += stage_sections(3, ['What the name means', 'When it was built', 'The Enderun School', 'The pages’ dormitories'])
-        h += ''.join(stop_full(n) for n in (12, 13, 14, 18, 19))
-        h += d_entry(37, 'g27') if 37 in DD else ''
-        h += also([26, 27, 29, 31, 34, 35, 36, 38, 41, 43, 44, 45], 'Also in the Third Courtyard', 'Rooms of the pages and of the Privy Chamber around the court.')
+        h += ''.join(stop_full(n) for n in (12, 13, 14))
+        h += also([26, 27, 28, 29, 30, 31, 32, 34, 35, 36], 'Also in the Third Courtyard', 'Rooms of the pages around the east side of the court.')
     elif bid == 'b5':
+        h += '<p>%s</p>' % X('You reach the Fourth Courtyard along the east side of the Third Courtyard.')
         h += stage_sections(4, ['What the name means', 'When it was built', 'The Tulip Garden and the Tulip Period', 'What visitors see today'])
-        h += ''.join(stop_full(n) for n in (15, 16, 17))
-        h += '<div id="g50"></div>' + d_entry(50) + d_entry(51)
-        h += '<div id="g53"></div>' + also([53, 54, 55, 56, 58], 'Also on the terraces')
+        h += stop_full(15) + '<div id="g53"></div>' + d_entry(53) + stop_full(16)
+        h += '<div id="g50"></div>' + d_entry(50) + d_entry(51) + stop_full(17)
+        h += also([54, 55, 56, 58], 'Also on the terraces')
     elif bid == 'b6':
-        h += '<p>%s</p>' % X('You come back into the Second Courtyard through the Gate of Felicity, which you saw across the court in block 2. The kitchens run along the east side of the court.')
+        h += '<p>%s</p>' % X('Go down the stairs and come back into the Third Courtyard from the west side. The Sacred Relics exhibition and the Library are here; then the door beside the Audience Chamber leads out to the Second Courtyard.')
+        h += ''.join(stop_full(n) for n in (18, 19))
+        h += d_entry(37, 'g37') + also([38, 39, 41, 42, 43, 44, 45], 'Also in the Third Courtyard', 'Rooms of the pages and of the Privy Chamber around the court.')
+    elif bid == 'b7':
+        h += '<p>%s</p>' % X('You come back into the Second Courtyard by the door beside the Audience Chamber and stand before the Gate of Felicity. The kitchens run along the east side of the court.')
+        h += stop_full(20)
         h += stop_full(21)
         h += '<div id="g7"></div>' + d_entry(7) + '<div id="g4"></div>' + d_entry(4) + d_entry(5)
-    elif bid == 'b7':
+    elif bid == 'b8':
+        h += '<p>%s</p>' % X('From the kitchens walk to the Funeral Gate and take the road down to the old stables, today the Clock Collection. When you have seen it, go back to the Funeral Gate and leave the museum part of the palace by the west side into the First Courtyard.')
+        h += d_entry(24, 'g24')
         h += stop_full(22)
         h += d_entry(21, 'g21') + d_entry(3, 'g3')
     return h + nxt(bid)
@@ -339,22 +369,22 @@ def giris():
     P = lambda items: ''.join('<p>%s</p>' % X(t) for t in items)
     h = '<h1>%s</h1><p class="sus">· · ·</p>' % X('How to use this book')
     h += P([
-        'This book is a four-hour tour of Topkapı Palace, cut into seven blocks. After this introduction each block is independent: you can read one on the spot, skip one or do them in another order. The blocks follow the walk below, from the public courtyards inwards, through the Harem and the Third and Fourth Courtyards, and back to the kitchens and the stables.',
+        'This book is a four-hour tour of Topkapı Palace, cut into eight blocks. After this introduction each block is independent: you can read one on the spot, skip one or do them in another order. The blocks follow the walk below, from the public courtyards inwards, through the Harem and the Third and Fourth Courtyards, and back to the kitchens and the stables.',
         'Each block opens with a short list of what you will see, with the number of each sight. Then come the sights in full, and last the smaller buildings you pass on the way.',
         'Dates. Where the sources disagree about a date, the book gives the commonly accepted one, or an estimate when there is none. The earliest buildings are the most uncertain.',
         'Names and numbers. Buildings are named in English with the Ottoman or Turkish name beside them. Each building has one number, counted along the tour; it is the same number as in the interactive Topkapı guide (plan index and 3D model).',
-        'Times. Each block has its own time and a little walking is included; the seven blocks add up to exactly four hours. Opening days, hours and which sections are open can change, so please check the official museum information before your visit. The Harem and the Treasury are the busiest places; give them the full time.',
+        'Times. Each block has its own time and a little walking is included; the eight blocks add up to exactly four hours. Opening days, hours and which sections are open can change, so please check the official museum information before your visit. The Harem and the Treasury are the busiest places; give them the full time.',
         'Voice. The texts state the common view and do not name researchers.'])
     h += '<h2 id="plan">%s</h2>' % X('The tour at a glance') + timetable()
-    h += '<figure><img src="../img/map_overview.png" alt="%s"/><figcaption>%s</figcaption></figure>' % (X('The seven blocks on the palace plan'), X('The seven blocks on the plan of the palace. The numbers are the block numbers.'))
+    h += '<figure><img src="../img/map_overview.png" alt="%s"/><figcaption>%s</figcaption></figure>' % (X('The eight blocks on the palace plan'), X('The eight blocks on the plan of the palace. The numbers are the block numbers.'))
     h += '<p>%s</p>' % X('The route is a suggestion. The Imperial Mint museums in the First Courtyard are a visit of their own (one to two hours) and are not counted in the four hours.')
     h += '<h2>%s</h2>' % X('A first orientation') + P([
         'The three parts of the plan. The palace has three linked parts. The Birun, the outer service, held the Council, the treasury, the kitchens and the stables. The Enderun, the inner service, was the sultan’s private palace with the pages’ school and the Treasury. The Harem was the family quarter. Four courtyards connect them, each more private than the last. A visitor moving from the First Courtyard to the Third passed through a series of gates that marked rank and distance from the sultan.'])
     h += ''.join('<p class="yil"><b>%s</b> · %s · %s</p>' % (X('Block %s') % x[0], X(x[1]), X(x[2])) for x in [
-        ('1', 'First Courtyard (Birun)', 'Imperial Gate'), ('2', 'Second Courtyard (Birun)', 'Gate of Salutation, Gate of Felicity'),
-        ('3', 'Harem', 'Carriage Gate, Gate of the Curtain'), ('4', 'Third Courtyard (Enderun)', 'Gate of Felicity, Aviary Gate'),
-        ('5', 'Fourth Courtyard (terraces)', 'from the Third Courtyard'), ('6', 'Kitchens (Second Courtyard)', 'Gate of Salutation'),
-        ('7', 'Royal Stables (Second Courtyard)', 'Gate of Salutation')])
+        ('1', 'First Courtyard (Birun)', 'Imperial Gate'), ('2', 'Second Courtyard (Birun)', 'Gate of Salutation'),
+        ('3', 'Harem', 'Carriage Gate, Gate of the Curtain'), ('4', 'Third Courtyard, east side (Enderun)', 'Aviary Gate'),
+        ('5', 'Fourth Courtyard (terraces)', 'from the Third Courtyard'), ('6', 'Third Courtyard, west side', 'back from the Fourth Courtyard'),
+        ('7', 'Gate of Felicity and the Kitchens', 'door beside the Audience Chamber'), ('8', 'Royal Stables and the Clock Collection', 'Funeral Gate')])
     h += intro_sec('GN', ['What the name means', 'Where it stands', 'When work began', 'From palace to museum']).replace('<h2>', '<h3>').replace('</h2>', '</h3>')
     h += '<p class="nav-alt"><a href="b1.xhtml">%s →</a> · <a href="tarih.xhtml">%s</a></p>' % (X('The First Courtyard'), X('The palace in time'))
     return h
@@ -406,7 +436,7 @@ def sources():
     s = S('text/kaynakca.xhtml'); body = s.find('body'); body.find('h1').extract()
     x = fix(inner(body))
     x = x.replace('Typeset in Crimson Text (SIL Open Font License).',
-                  'This book merges two books: “Topkapı Palace: Four Centuries, Four Hours” (the history chapters, the stop texts, the who’s who, the glossary and the tile guide) and the Topkapı guide (the introductions to the courtyards and the plan entries that fill the gaps: the First Courtyard buildings, the smaller buildings of each courtyard, the Fourth Courtyard pavilions). The stops were regrouped into seven blocks and the times were set to 240 minutes. Repeated passages were removed and the figures for the palace kitchens were made consistent.<br/>Typeset in Crimson Text (SIL Open Font License).')
+                  'This book merges two books: “Topkapı Palace: Four Centuries, Four Hours” (the history chapters, the stop texts, the who’s who, the glossary and the tile guide) and the Topkapı guide (the introductions to the courtyards and the plan entries that fill the gaps: the First Courtyard buildings, the smaller buildings of each courtyard, the Fourth Courtyard pavilions). The stops were regrouped into eight blocks and the times were set to 240 minutes. Repeated passages were removed and the figures for the palace kitchens were made consistent.<br/>Typeset in Crimson Text (SIL Open Font License).')
     return '<h1>Sources and method</h1>' + x
 
 
@@ -446,7 +476,7 @@ def maps():
     out = {}
     for k, b in enumerate(BLOCKS):
         items = [(tnl(tokens(it)), tokens(it)) for it in b[4]]
-        out['map_' + b[0]] = png(TM.block_map(Z, b[1], items, TM.PALETTE[k], link=('12', '8', html.unescape(X('about 50 m'))) if b[0] == 'b2' else None, here=html.unescape(X('YOU ARE HERE'))))
+        out['map_' + b[0]] = png(TM.block_map(Z, b[1], items, TM.PALETTE[k], link=None, here=html.unescape(X('YOU ARE HERE'))))
     out['map_overview'] = png(TM.overview(Z, [(k + 1, [t for it in b[4] for t in tokens(it)]) for k, b in enumerate(BLOCKS)]))
     return out
 
@@ -464,7 +494,7 @@ def build(L='en'):
     MAPS = maps()
     cssb = Z.read('OEBPS/css/kitap.css').decode('utf-8') + CSS_EXTRA
     pages = [('kapak', X('Cover'), '<div class="kapak"><img src="../img/cover.jpg" alt="%s"/></div>' % X('Cover: Topkapı. The Four-Hour Tour.'), 'cover'),
-             ('baslik', X('Title page'), '<div class="baslik"><p class="ust">· · ·</p><h1>TOPKAPI</h1><p class="alt">%s</p><p>%s</p><p class="kunye">Istanbul · 09.12.2026<br/>%s</p></div>' % (X('The Four-Hour Tour'), X('Seven blocks through the courtyards and the Harem, minute by minute'), X('Texts follow the interactive Topkapı guide.')), 'titlepage'),
+             ('baslik', X('Title page'), '<div class="baslik"><p class="ust">· · ·</p><h1>TOPKAPI</h1><p class="alt">%s</p><p>%s</p><p class="kunye">Istanbul · 09.12.2026<br/>%s</p></div>' % (X('The Four-Hour Tour'), X('Eight blocks through the courtyards and the Harem, minute by minute'), X('Texts follow the interactive Topkapı guide.')), 'titlepage'),
              ('giris', X('How to use this book'), giris(), 'preface')]
     for b in BLOCKS: pages.append((b[0], '%d. %s · %s' % ([x[0] for x in BLOCKS].index(b[0]) + 1, X(b[1]), X('%d min') % b[2]), block(b[0]), 'bodymatter chapter'))
     pages += [('tarih', X('The palace in time'), tarih(), 'appendix'),
@@ -500,7 +530,7 @@ def build(L='en'):
            '<dc:subject>%s</dc:subject><dc:subject>%s</dc:subject><dc:description>%s</dc:description>'
            '<dc:date>2026-12-09</dc:date><meta property="dcterms:modified">2026-12-09T00:00:00Z</meta><meta name="cover" content="kapakimg"/></metadata><manifest>%s</manifest><spine toc="ncx">%s</spine></package>') % (
                L, ident, X('Topkapı Palace: The Four-Hour Tour'), L, X('Topkapı Palace'), X('Istanbul'),
-               X('A four-hour tour of Topkapı Palace in seven blocks (First, Second, Third and Fourth Courtyards, the Harem, the Kitchens and the Clock Collection), with the history of the palace and the plan numbers of the interactive guide.'), ''.join(items), spine)
+               X('A four-hour tour of Topkapı Palace in eight blocks (First, Second, Third and Fourth Courtyards, the Harem, the Kitchens and the Clock Collection), with the history of the palace and the plan numbers of the interactive guide.'), ''.join(items), spine)
     toc = ('<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="%s"/></head><docTitle><text>%s</text></docTitle><navMap>%s</navMap></ncx>') % (ident, X('Topkapı Palace: The Four-Hour Tour'), ''.join(ncx))
     T = (2026, 12, 9, 0, 0, 0)
     def add(z, name, data, comp=zipfile.ZIP_DEFLATED):

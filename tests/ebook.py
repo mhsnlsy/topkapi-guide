@@ -36,8 +36,8 @@ for L in ('en', 'tr', 'es'):
                 assert 'OEBPS/text/' + t in n, (L, f, h)
                 assert not h[1] or (t, h[1]) in ids, (L, f, h)
     allt = ''.join(z.read(f).decode() for f in n if f.endswith('.xhtml'))
-    mins = [int(m) for m in re.findall(r'(?:of|de|/) 7 · (\d+) (?:min|dk)', ''.join(z.read('OEBPS/text/b%d.xhtml' % i).decode() for i in range(1, 8)))]
-    assert mins == [15, 15, 60, 60, 45, 30, 15] and sum(mins) == 240, (L, mins)
+    mins = [int(m) for m in re.findall(r'(?:of|de|/) 8 · (\d+) (?:min|dk)', ''.join(z.read('OEBPS/text/b%d.xhtml' % i).decode() for i in range(1, 9)))]
+    assert mins == [15, 15, 60, 36, 45, 24, 30, 15] and sum(mins) == 240, (L, mins)
     assert 'The the' not in allt and 'undefined' not in allt and '>None<' not in allt
     assert 'dc:language>%s<' % L in z.read('OEBPS/content.opf').decode()
     q = 'worker/public/ebook/topkapi-four-hours-%s.pdf' % L

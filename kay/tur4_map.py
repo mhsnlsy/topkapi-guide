@@ -1,6 +1,6 @@
 # Plan images for the Four-Hour Tour e-book, drawn from the guide's plan data (veri.json):
 # one picture per block (whole-palace locator "you are here" on the left, the block's sights numbered on the right)
-# and one overview with the seven blocks. Needs Pillow.
+# and one overview with the eight blocks. Needs Pillow.
 import io, json, os, re
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +13,7 @@ KR = {'k29': (651, 3248, 781, 3318), 'k30': (358, 2903, 538, 3047), 'k31': (100,
       'k32': (40, 2250, 190, 2400), 'k33': (790, 2385, 880, 2545), 'k34': (1270, 2500, 1310, 2540)}
 COURT = {'First Courtyard': (80, 2400, 1340, 3340), 'Second Courtyard': tuple(G['av'][0] + G['av'][2]) if False else (430, 1320, 1140, 2165),
          'Third Courtyard': (600, 556, 1335, 1180), 'Fourth Courtyard': (440, 60, 1335, 555)}
-PALETTE = ['#8b2a22', '#a6762c', '#2b4268', '#4a7a52', '#7b4a8c', '#c0612b', '#3a7f8c']
+PALETTE = ['#8b2a22', '#a6762c', '#2b4268', '#4a7a52', '#7b4a8c', '#c0612b', '#3a7f8c', '#8a7d2a']
 W_, H_ = 1400, 3380  # plan extent
 
 

@@ -674,7 +674,7 @@ zamanKur();ARAMA.kapat();donemSec(yy);pinKur();if(window.tpKon)konDil();if(windo
 window.hosDilYap=()=>{const d=$('hosDil');d.innerHTML='';['en','tr',...(V.ES?['es']:[])].forEach(l=>{const b=document.createElement('button');b.textContent=LNAME[l];b.setAttribute('aria-pressed',L===l);b.onclick=()=>{L=l;try{localStorage.setItem('dil',L)}catch(e){}dil()};d.append(b)})};hosDilYap();
 $('bDil').onclick=()=>{L=LNEXT();try{localStorage.setItem('dil',L)}catch(e){}dil()};
 {const t=$('top'),f=()=>document.documentElement.style.setProperty('--tb2',Math.ceil(t.getBoundingClientRect().bottom+8)+'px');if(window.ResizeObserver)new ResizeObserver(f).observe(t);addEventListener('resize',f);f()}
-window.TPEB={"en": {"epub": 89966, "pdf": 403616}, "tr": {"epub": 90804, "pdf": 381799}, "es": {"epub": 95901, "pdf": 415441}, "tur": {"en": {"epub": 959544, "pdf": 1662491}, "tr": {"epub": 932584, "pdf": 1581063}, "es": {"epub": 944355, "pdf": 1662855}}};
+window.TPEB={"en": {"epub": 89966, "pdf": 403616}, "tr": {"epub": 90804, "pdf": 381799}, "es": {"epub": 95901, "pdf": 415441}, "tur": {"en": {"epub": 1017738, "pdf": 1786368}, "tr": {"epub": 990811, "pdf": 1697640}, "es": {"epub": 1004044, "pdf": 1788307}}};
 {const pop=$('ebPop'),bt=$('bEbook'),mb=n=>n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1).replace('.',L==='tr'?',':'.')+' MB';
  window.ebYap=()=>{const m=(window.TPEB||{})[L]||{},k=((window.TPEB||{}).tur||{})[L]||{};const fm=['pdf'].filter(f=>m[f]);bt.hidden=!fm.length&&!k.epub&&!k.pdf;
   pop.innerHTML=`<button class="x" type="button" aria-label="${Tt('ebX')}">✕</button><h3 id="ebT">${Tt('ebT')}</h3><p>${Tt('ebN')}</p>`+fm.map(f=>`<a href="/ebook/topkapi-guide-${L}.${f}" download><span>${Tt(f==='epub'?'ebE':'ebP')}</span><small>${mb(m[f])}</small></a>`).join('')+['epub','pdf'].filter(f=>k[f]).map(f=>`<a href="/ebook/topkapi-four-hours-${L}.${f}" download><span>${Tt(f==='epub'?'ebK':'ebKP')}</span><small>${mb(k[f])}</small></a>`).join('');
@@ -1176,7 +1176,7 @@ function rtDil(){const r=rtDef();
  $('rotL').innerHTML='';r.forEach(x=>{const b=ke('button','rr','<b></b><small></small>');b.firstChild.textContent=rtT('n_'+x.id);b.lastChild.textContent=rtT('d_'+x.id)+' · '+rtT('stops')(x.stops.length);b.onclick=()=>rtStart(x.id);$('rotL').appendChild(b)});
  q$('rbP').textContent='◀ '+rtT('prev');q$('rbL').textContent='🎧 '+rtT('listen');q$('rbE').textContent='✕';q$('rbE').setAttribute('aria-label',rtT('end'));q$('rbE').title=rtT('end');rtDraw()}
 const rtDist=o=>{if(!o||!o.mer||!KON.pos||KON.dis)return null;return konM(Math.hypot(o.mer.x-X(KON.pos[0]),o.mer.z-Z(KON.pos[1])))};
-function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
+function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;q$('rbL').hidden=document.documentElement.lang==='tr';
  const n=r.stops.length,i=RS.i,nxS=r.stops[i+1],nx=nxS!==undefined?rtObj(nxS):null,last=nxS===undefined;
  const bl=r.blocks&&r.blocks.filter(b=>b[0]<=i).pop();q$('rbT').textContent=(bl?bl[L==='tr'?2:L==='es'?3:1]:rtT('n_'+r.id).replace(/ \(.*\)$/,''))+' · '+rtT('stop')(i+1,n);
  let s='',here=false;
