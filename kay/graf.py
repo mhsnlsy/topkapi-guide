@@ -35,7 +35,7 @@ def kur(veri):
     SEC={"İkinci Avlu ve çevresi":'avlu2',"Üçüncü Avlu (Enderun)":'avlu3',"Dördüncü Avlu":'avlu4',"Harem":'harem'}
     for d in V['D']:
         i='b%d'%d['n']
-        N[i]=dict(k='building',n=d['n'],t=dict(en=d['aE'],tr=d['a'],es=d['aS']),d=dict(en=d['tE'],tr=d['t'],es=d['tS']),
+        N[i]=dict(k='building',n=d['n'],tn=d['tn'],t=dict(en=d['aE'],tr=d['a'],es=d['aS']),d=dict(en=d['tE'],tr=d['t'],es=d['tS']),
                   x=dict(en=[a[0] for a in d['bE']+d['cE']],tr=[a[0] for a in d['b']+d['c']],es=[a[0] for a in d['bS']+d['cS']]))
         for L,key in (('en','aE'),('tr','a'),('es','aS')):
             if say[(L,kisa(d[key]).lower())]==1: al(i,L,[d[key],kisa(d[key])])

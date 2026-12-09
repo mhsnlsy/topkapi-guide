@@ -164,9 +164,9 @@ NOT = {
 
 # Halberdiers: in the model plan numbers 14-19 are drawn as ONE barracks.
 KISLA_AD = U("Zülüflü Baltacılar Kışlası", "Halberdiers' Barracks (Zülüflü Baltacılar Kışlası)", "Cuartel de los alabarderos de largos mechones (Zülüflü Baltacılar Kışlası)")
-KISLA_GIRIS = U("Planda 14–19 numaralı yapılar tek bir kışla topluluğudur: ocak, koğuş, mescit, külhan, hamam ve dinlenme salonu.",
-                "Plan numbers 14–19 together form one barracks complex: the quarters, dormitory, mosque, furnace, bath and staff room.",
-                "Los números 14–19 del plano forman un único complejo de cuartel: los aposentos, el dormitorio, la mezquita, el horno, el baño y la sala de descanso.")
+KISLA_GIRIS = U("Bu altı yapı birlikte tek bir kışla topluluğudur: ocak, koğuş, mescit, külhan, hamam ve dinlenme salonu.",
+                "These six buildings together form one barracks complex: the quarters, dormitory, mosque, furnace, bath and staff room.",
+                "Estos seis edificios forman un único complejo de cuartel: los aposentos, el dormitorio, la mezquita, el horno, el baño y la sala de descanso.")
 
 # Footprints of 14-19 merged for the model: the union of 14, 16, 17, 18 and 19 (precomputed; the build has no shapely) plus the slanted dormitory 15.
 # Walls follow this outline; the roofs are drawn on the original rectangles (see sayfa.py KISLA tavan).
