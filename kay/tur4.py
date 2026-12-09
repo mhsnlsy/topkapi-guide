@@ -16,6 +16,21 @@ e = kitap.e
 Z = zipfile.ZipFile(SRC)
 V = json.load(open(os.path.join(ROOT, 'veri.json'), encoding='utf-8'))
 DD = {d['n']: d for d in V['D']}
+TNM = V['TN']
+
+
+def tnl(keys):
+    """tour numbers of plan keys ('11', 'k29', 'x:src-cellat', '53–56') -> '9', '9–10' (a run) or '9, 12'"""
+    ns = []
+    for k in keys:
+        m = re.match(r'(\d+)[–-](\d+)$', k)
+        ns += [TNM[str(n)] for n in range(int(m.group(1)), int(m.group(2)) + 1)] if m else [TNM[k[2:] if k.startswith('x:') else k]]
+    ns.sort(); out, i = [], 0
+    while i < len(ns):
+        j = i
+        while j + 1 < len(ns) and ns[j + 1] == ns[j] + 1: j += 1
+        out.append('%d–%d' % (ns[i], ns[j]) if j > i else str(ns[i])); i = j + 1
+    return ', '.join(out)
 
 
 def src(name): return Z.read('OEBPS/' + name).decode('utf-8')
@@ -89,7 +104,7 @@ def stop(n):
     """-> (title, alt, plan no., lead, html of the body without header and navigation)"""
     s = S('text/stop-%02d.xhtml' % n)
     title = s.find('h1').get_text(); alt = s.find('p', class_='alt').get_text()
-    meta = s.find('p', class_='meta').get_text(); m = re.search(r'Plan no\. (\d+)', meta)
+    meta = s.find('p', class_='meta').get_text(); m = re.search(r'Plan no\. ([\d, –-]+\d)', meta)
     lead = s.find('p', class_='lead').get_text()
     body = ''.join(str(x) for x in s.find_all(['section']))
     body = fix(body)
@@ -117,7 +132,7 @@ def stop_html(n, extra=''):
     title, alt, plan, lead, body = stop(n)
     anchor = 's%d' % n
     h = '<div class="stop" id="%s"><h2 class="stopt">%s</h2><p class="alt">%s</p>' % (anchor, e(title), e(alt))
-    h += '<p class="meta">%s</p><p class="lead">%s</p>' % ('Plan no. %s' % plan if plan else '', e(lead))
+    h += '<p class="meta">%s</p><p class="lead">%s</p>' % ('No. %s' % tnl(re.split(r',\s*', plan)) if plan else '', e(lead))
     return h + body + extra + '</div>'
 
 
@@ -128,7 +143,7 @@ def dp(n):
 
 def d_entry(n, anchor=None, tiles=True):
     d = DD[n]
-    h = '<div class="ent"%s><h3>%s <span class="pn">Plan no. %d</span></h3>' % (' id="%s"' % anchor if anchor else '', e(d['aE']), n)
+    h = '<div class="ent"%s><h3>%s <span class="pn">No. %d</span></h3>' % (' id="%s"' % anchor if anchor else '', e(d['aE']), d['tn'])
     if d.get('tE'): h += '<p class="d">%s</p>' % e(d['tE'])
     h += kitap.paras(dp(n))
     c = kitap.flat(d.get('cE'))
@@ -146,7 +161,7 @@ def short(n):
 def also(nums, title='Also here', note=''):
     h = '<div class="kutu"><h2>%s</h2>%s<ul class="also">' % (e(title), '<p>%s</p>' % e(note) if note else '')
     for n in nums:
-        d = DD[n]; h += '<li><b>%s</b> <span class="pn">no. %d</span>. %s</li>' % (e(d['aE']), n, e(short(n)))
+        d = DD[n]; h += '<li><b>%s</b> <span class="pn">no. %d</span>. %s</li>' % (e(d['aE']), d['tn'], e(short(n)))
     return h + '</ul></div>'
 
 
@@ -181,7 +196,7 @@ def tokens(it):
 
 def toc_box(b):
     bid, title, mins, area, items = b
-    rows = ''.join('<p class="yil"><b>%d</b> · <a href="#%s">%s</a>%s</p>' % (k + 1, it[3], e(it[0]), (' · plan no. ' + it[2]) if it[2] else '') for k, it in enumerate(items))
+    rows = ''.join('<p class="yil"><b>%s</b> · <a href="#%s">%s</a></p>' % (tnl(tokens(it)), it[3], e(it[0])) for k, it in enumerate(items))
     fig = '<figure><img src="../img/map_%s.png" alt="Plan of the palace: you are here, %s"/><figcaption>You are here: %s. Left, the whole palace; right, the sights of this block, numbered as in the list.</figcaption></figure>' % (bid, e(title), e(title))
     return '<div class="kutu"><h2>What you will see</h2>%s</div>%s' % (rows, fig)
 
@@ -215,7 +230,7 @@ def story_box(n):
 def stop_full(n):
     t, alt, plan, lead, body = stop(n)
     if n == 1: body = ''.join(str(x) for x in S('text/stop-01.xhtml').find_all('section', class_='govde')) + '<p>The gate stands opposite the royal entrance of Hagia Sophia, the mosque where the sultans usually attended Friday, tarawih and festival prayers. It was the only gate of the palace that could be passed on horseback, and it was guarded day and night.</p>'
-    h = '<div class="stop" id="s%d"><h2 class="stopt">%s</h2><p class="alt">%s</p><p class="meta">%s</p><p class="lead">%s</p>' % (n, e(t), e(alt), 'Plan no. ' + plan if plan else 'First Courtyard', e(lead))
+    h = '<div class="stop" id="s%d"><h2 class="stopt">%s</h2><p class="alt">%s</p><p class="meta">%s</p><p class="lead">%s</p>' % (n, e(t), e(alt), 'No. ' + tnl(re.split(r',\s*', plan)) if plan else 'First Courtyard', e(lead))
     return h + body + story_box(n) + '</div>'
 
 
@@ -239,7 +254,7 @@ def block(bid):
         h += stop_full(2)
         h += d_entry(12) + d_entry(9, 'g9') + d_entry(10)
         h += stage_sections(1, ['The cisterns under the palace'])
-        h += ('<div class="kutu"><h2>Where the Gate of Felicity is, and when you go to it</h2><p>The Gate of Felicity stands on the north side of the court, roughly fifty metres to the north-east of the Tower of Justice (an estimate from the plan): ahead of the tower and to the right, across the open ground. On the plan the tower is no. 12 and the gate no. 8; the dashed line on the plan above joins them.</p>'
+        h += ('<div class="kutu"><h2>Where the Gate of Felicity is, and when you go to it</h2><p>The Gate of Felicity stands on the north side of the court, roughly fifty metres to the north-east of the Tower of Justice (an estimate from the plan): ahead of the tower and to the right, across the open ground. On the plan the tower is no. 10 and the gate no. 13; the dashed line on the plan above joins them.</p>'
               '<p>Do not walk to the gate now. You come up to it later, after the other courtyards: you pass through it on the way back from the Third and Fourth Courtyards, just before the kitchens (block 6).</p></div>')
         h += stop_full(20)
         h += also([2, 3, 13, 14, 20, 23, 24, 25], 'Also in the courtyard', 'Smaller buildings you will pass; none needs a stop.')
@@ -247,7 +262,7 @@ def block(bid):
         h += stage_sections(2, ['What the word means', 'When it was built', 'How many people lived here', 'Who lived here', 'Privacy and the way in'])
         h += ''.join(stop_full(n) for n in range(3, 12))
         h += also([59, 60, 62, 64, 67, 68, 71, 72, 73, 93, 94, 95, 96, 99, 100, 101, 102, 103, 106, 108, 109, 111, 114, 115],
-                  'Also in the Harem', 'Rooms and courts along the way. The numbers are those of the plan in the interactive guide.')
+                  'Also in the Harem', 'Rooms and courts along the way. The numbers are those of the interactive guide and its 3D model.')
     elif bid == 'b4':
         h += stage_sections(3, ['What the name means', 'When it was built', 'The Enderun School', 'The pages’ dormitories'])
         h += ''.join(stop_full(n) for n in (12, 13, 14, 18, 19))
@@ -278,9 +293,9 @@ def giris():
     h = '<h1>How to use this book</h1><p class="sus">· · ·</p>'
     h += kitap.paras([
         'This book is a four-hour tour of Topkapı Palace, cut into seven blocks. After this introduction each block is independent: you can read one on the spot, skip one or do them in another order. The blocks follow the walk below, from the public courtyards inwards, through the Harem and the Third and Fourth Courtyards, and back to the kitchens and the stables.',
-        'Each block opens with a short list of what you will see, with the plan number of each building. Then come the sights in full, and last the smaller buildings you pass on the way.',
+        'Each block opens with a short list of what you will see, with the number of each sight. Then come the sights in full, and last the smaller buildings you pass on the way.',
         'Dates. Where the sources disagree about a date, the book gives the commonly accepted one, or an estimate when there is none. The earliest buildings are the most uncertain.',
-        'Names and numbers. Buildings are named in English with the Ottoman or Turkish name beside them. The plan number is the number of the building in the numbered plan of the interactive Topkapı guide (plan index and 3D model).',
+        'Names and numbers. Buildings are named in English with the Ottoman or Turkish name beside them. Each building has one number, counted along the tour; it is the same number as in the interactive Topkapı guide (plan index and 3D model).',
         'Times. Each block has its own time and a little walking is included; the seven blocks add up to exactly four hours. Opening days, hours and which sections are open can change, so please check the official museum information before your visit. The Harem and the Treasury are the busiest places; give them the full time.',
         'Voice. The texts state the common view and do not name researchers.'])
     h += '<h2 id="plan">The tour at a glance</h2>' + timetable()
@@ -362,6 +377,7 @@ ul.also{margin:.4em 0;padding-left:1.1em}ul.also li{margin:.35em 0;text-align:le
 
 def clean(h):
     """reader-friendly markup: no tables, no stand-alone label lines, no ornament lines"""
+    h = re.sub(r'\(no\. (\d+)\)', lambda m: '(no. %d)' % TNM[m.group(1)], h)  # references in the owner's texts are old plan numbers
     h = h.replace('<p class="sus">· · ·</p>', '').replace('<p class="etiket">Story</p>', '')
     def years(m):
         return ''.join('<p class="yil"><b>%s</b> — %s</p>' % (a, b) for a, b in re.findall(r'<tr><td class="t">(.*?)</td><td>(.*?)</td></tr>', m.group(0), re.S))
@@ -383,7 +399,7 @@ def maps():
         o = io.BytesIO(); im.convert('P', palette=Image.ADAPTIVE, colors=48).save(o, 'PNG', optimize=True); return o.getvalue()
     out = {}
     for k, b in enumerate(BLOCKS):
-        items = [(i + 1, tokens(it)) for i, it in enumerate(b[4])]
+        items = [(tnl(tokens(it)), tokens(it)) for it in b[4]]
         out['map_' + b[0]] = png(TM.block_map(Z, b[1], items, TM.PALETTE[k], link=('12', '8', 'about 50 m') if b[0] == 'b2' else None))
     out['map_overview'] = png(TM.overview(Z, [(k + 1, [t for it in b[4] for t in tokens(it)]) for k, b in enumerate(BLOCKS)]))
     return out

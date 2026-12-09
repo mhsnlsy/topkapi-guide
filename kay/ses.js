@@ -94,7 +94,7 @@ function yenile(){setLang();isaretle();document.querySelectorAll('.ses button').
   bar.querySelector('.oy').setAttribute('aria-label',au.paused?t3('Oynat','Play','Reproducir'):t3('Duraklat','Pause','Pausar'))}
  yerlestir()}
 function listeAc(){setLang();let h=`<div class="ust"><b>${t3('Sesli anlatım (İngilizce)','Audio guide','Audioguía (español)')}</b><button data-a="kapat">✕ ${t3('Kapat','Close','Cerrar')}</button></div><p style="margin:2px 4px 4px;font-size:12px;opacity:.75">${t3('✓ dinlendi · ↻ kaldığın yerden devam','✓ listened · ↻ resume where you left off','✓ escuchado · ↻ continuar donde lo dejaste')}</p>`,son=null;
- const no=k=>{const N=window.tpAns&&window.tpAns.N,i=N&&Object.keys(N).find(i=>N[i].n&&N[i].t.en===k.slice(2));return i?N[i].n:999};
+ const no=k=>{const N=window.tpAns&&window.tpAns.N,i=N&&Object.keys(N).find(i=>N[i].n&&N[i].t.en===k.slice(2));return i?N[i].tn:999};
  const S=ANAHTAR.filter(k=>k[0]==='I').concat(ANAHTAR.filter(k=>k[0]==='B').sort((a,b)=>no(a)-no(b)),ANAHTAR.filter(k=>k[0]==='E'));
  S.forEach(k=>{const g=grup(k);if(g!==son){son=g;h+=`<h4>${esc(g==='B'?t3('Yapılar','Buildings','Edificios'):g==='E'?t3('Kişiler ve kavramlar','People and terms','Personas y términos'):grupD(k))}</h4>`}
   const e=P[M[k]],mk=e&&e.k?'✓':e&&e.p>=10?'↻':'▶';h+=`<button data-f="${M[k]}" aria-current="${M[k]===aktif}">${mk} ${esc(baslik(k))}${e&&!e.k&&e.p>=10?' · '+dk(e.p):''}</button>`});

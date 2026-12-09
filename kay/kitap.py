@@ -87,9 +87,9 @@ def book(L):
                 h += '<section id="k%s"><h3>%s</h3><p class="d">%s</p>%s</section>' % (n, e(V['BANS'][n] if L == 'es' else V['BAN'][n] if L == 'en' else V['BAN'][n]), e(rec[0]), paras(flat(rec[1:])))
         else:
             h += '<h2>%s</h2>' % e({'en': 'Entries', 'tr': 'Maddeler', 'es': 'Entradas'}[L])
-            for d in V['D']:
+            for d in sorted(V['D'], key=lambda d: d['tn']):
                 if d['sE'] != AREA_SEC[k]: continue
-                h += '<section id="b%d"><h3>%d. %s</h3>' % (d['n'], d['n'], e(F(d, 'a')))
+                h += '<section id="b%d"><h3>%d. %s</h3>' % (d['n'], d['tn'], e(F(d, 'a')))
                 if F(d, 't'): h += '<p class="d">%s</p>' % e(F(d, 't'))
                 h += paras(flat(F(d, 'b')))
                 c = flat(F(d, 'c'))

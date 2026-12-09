@@ -96,6 +96,19 @@ from ansik import ART as _ART
 for _a in _ART:
     es_tm.tr(_a['t']['en']);es_tm.tr(_a['x']['en']);[es_tm.tr(s) for s in _a['a']['en']]
 ES_OK=es_tm.report()
+# ---- tour numbering (kay/tn.py): display numbers follow the Four-Hour Tour; internal plan numbers (d['n']) never change ----
+import re as _re
+_TNJ=json.load(open('tn.json'))
+for d in D: d['tn']=_TNJ['tn'][str(d['n'])];d['tb']=_TNJ['blk'][str(d['n'])]
+def _tnref(o):
+    f=lambda m:'(%s %d)'%(m.group(1),_TNJ['tn'][m.group(2)])
+    if isinstance(o,dict):
+        for k in o: o[k]=_tnref(o[k])
+    elif isinstance(o,list):
+        for i in range(len(o)): o[i]=_tnref(o[i])
+    elif isinstance(o,str): return _re.sub(r'\((no\.|n\.º) (\d+)\)',f,o)
+    return o
+for _g in (HG,AV,TC,FC,GN,BC,CN,EDATA): _tnref(_g)
 t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(ES=int(ES_OK),HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS),ensure_ascii=False,separators=(',',':')))
 open('../dizin.html','w').write(t)
 
@@ -117,4 +130,4 @@ for _e in EKY:
     _e['skE']=SEKE[_e['sk']];_e['skS']=es_tm.tr(_e['skE'])
     if _e['id'] in ('src-cellat','src-tulumba-kapisi'): _e['sk'],_e['skE'],_e['skS']='Birinci Avlu','First Courtyard','Primer Patio'
 KISLA=dict(nums=list(range(14,20)),a=kaynak_ek.KISLA_AD['tr'],aE=kaynak_ek.KISLA_AD['en'],aS=kaynak_ek.KISLA_AD['es'],y=_dd[14]['y'],t=_dd[14]['t'],tE=_dd[14]['tE'],tS=_dd[14]['tS'],b=_kb,bE=_kbE,bS=_kbS,r=[kaynak_ek.KISLA_R,kaynak_ek.KISLA_R2],tavan=[q for n in range(14,20) for q in _dd[n]['r']],m=kaynak_ek.KISLA_M,h=kaynak_ek.KISLA_H)
-json.dump(dict(EKY=EKY,KISLA=KISLA,ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA,D=D,G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(EKY=EKY,KISLA=KISLA,ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA,D=D,TN=_TNJ['tn'],G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))

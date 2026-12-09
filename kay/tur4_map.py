@@ -62,10 +62,10 @@ class Tr:
 
 
 def marker(d, xy, n, col, f, r):
-    x, y = xy
-    d.ellipse([x - r - 3, y - r - 3, x + r + 3, y + r + 3], fill='#ffffff')
-    d.ellipse([x - r, y - r, x + r, y + r], fill=col)
-    w = d.textlength(str(n), font=f); d.text((x - w / 2, y - f.size * 0.62), str(n), font=f, fill='#ffffff')
+    x, y = xy; t = str(n); w = d.textlength(t, font=f); hw = max(r, w / 2 + r * 0.45)
+    d.rounded_rectangle([x - hw - 3, y - r - 3, x + hw + 3, y + r + 3], radius=r + 3, fill='#ffffff')
+    d.rounded_rectangle([x - hw, y - r, x + hw, y + r], radius=r, fill=col)
+    d.text((x - w / 2, y - f.size * 0.62), t, font=f, fill='#ffffff')
 
 
 def label(d, xy, text, f, col='#6d5f50'):
