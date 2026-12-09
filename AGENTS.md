@@ -138,3 +138,6 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 
 ## 3D pin performance (numbers mode)
 Pins are positioned with `transform: translate()` (not left/top), `contain: layout paint`, widths measured once in `pinOlc()`, and `display`/transform writes only when the value changes. Pins are hidden (`visibility:hidden`) while overlays are open. Style recalc in numbers mode dropped ~3.7 → ~0.2 ms/frame.
+
+## 3D tour numbering
+In the 3D model the visible numbers are tour numbers (`o.tn`, table `TN` in `model.tpl.html`): 1–117 along the Four-Hour Tour (block order, then the other buildings of each area by nearest neighbour). Cards show "Tour no. · Plan no."; search by number uses the tour number. Internal ids and the 2D index/e-books keep the original plan numbers.
