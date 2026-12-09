@@ -37,21 +37,24 @@ const RTX={
   hos6:'ℹ️ Algunas zonas pueden estar cerradas un día determinado. Consulte la información oficial del museo antes de su visita.'}
 };
 const rtT=k=>(RTX[L]&&RTX[L][k])||RTX.en[k];
-const rtObj=s=>typeof s==='number'?Y.find(o=>o.no===s):Y.find(o=>o.dis&&o.k===+String(s).slice(1));
+// stops: plan number | 'k29'..'k34' (First Courtyard) | 'src-...' (model-only object) | 'c:HG' / 'c:TC' (a courtyard introduction card)
+const rtIntro=c=>{const g=V[c];return g?{intro:c,ad:g.tr.t,adE:g.en.t,adS:(g.es||g.en).t}:null};
+const rtObj=s=>typeof s==='number'?Y.find(o=>o.no===s):/^c:/.test(s)?rtIntro(s.slice(2)):/^src-/.test(s)?Y.find(o=>o.id===s):Y.find(o=>o.dis&&o.k===+String(s).slice(1));
+function rtShow(o){if(o.intro){if(!$('hos').hidden)hosKapat();o.intro==='HG'?haremAc():avluAc(o.intro);mini=false;panel();pinKur()}else konAcYapi(o)}
 const rtDef=()=>{const a=RT.routes.slice(),ok=n=>RT.acc&&RT.acc[n]==='ok';
  const h4=RT.routes.find(r=>r.id==='h4');if(h4&&RT.acc){const s=h4.stops.filter(x=>typeof x==='number'&&ok(x));if(s.length>=4)a.push({id:'ha',min:120,stops:s})}return a};
 let RS={r:null,i:0,seen:new Set()};
 const rtSave=()=>{try{localStorage.setItem('tpRota',JSON.stringify(RS.r?{id:RS.r.id,i:RS.i,seen:[...RS.seen],ts:Date.now()}:null))}catch(e){}};
 (function(){const st=ke('style','',`#rotKart{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;width:min(430px,calc(100% - 24px));max-height:calc(100% - 170px);overflow:auto;box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 34px rgba(20,28,40,.3)}#rotKart[hidden],#rotBar[hidden]{display:none}
 #rotKart h2{margin:0 0 6px;font:700 20px/1.25 Georgia,serif}#rotKart p{margin:0 0 10px}#rotKart .rr{display:block;width:100%;text-align:left;border-radius:14px;padding:10px 14px;margin:0 0 8px}#rotKart .rr b{display:block}#rotKart .rr small{display:block;color:var(--mut);margin-top:2px;line-height:1.35}#rotKart .rr:hover small{color:inherit}#rotKart .k{margin:2px 0 10px}#rotKart .cl{width:100%;padding:8px 14px}
-#rotBar{max-width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:16px;padding:7px 10px;box-shadow:var(--sh);font-size:13px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(430px,100%)}#rotBar .tx{flex:1 0 100%;text-align:center;line-height:1.35}#rotBar .tx small{display:block;font-weight:400;color:var(--mut)}#rotBar.here .tx small{color:#2b6a4a;font-weight:600}#rotBar button{padding:4px 10px;font-size:12.5px;min-height:0}#rotBar .p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}@media(pointer:coarse){#rotBar button{min-height:34px}}
+#rotBar{max-width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--line);border-radius:16px;padding:7px 10px;box-shadow:var(--sh);font-size:13px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(430px,100%)}#rotBar .tx{flex:1 0 100%;text-align:center;line-height:1.35}#rotBar .tx small{display:block;font-weight:400;color:var(--mut)}#rotBar .tx #rbW{color:var(--acc);font-weight:600;margin-top:2px}#rotBar .tx #rbW:empty{display:none}#rotBar.here .tx small{color:#2b6a4a;font-weight:600}#rotBar button{padding:4px 10px;font-size:12.5px;min-height:0}#rotBar .p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}@media(pointer:coarse){#rotBar button{min-height:34px}}
 #bRota2{display:none!important}`);document.head.appendChild(st)})();
 // ---- DOM ----
 const rotKart=ke('div');rotKart.id='rotKart';rotKart.hidden=true;rotKart.setAttribute('role','dialog');rotKart.setAttribute('aria-labelledby','rotH');
 rotKart.innerHTML='<h2 id="rotH"></h2><p id="rotI"></p><div id="rotL"></div><p class="k" id="rotN"></p><button class="cl" id="rotC"></button>';
 const rotBar=ke('div');rotBar.id='rotBar';rotBar.hidden=true;rotBar.setAttribute('role','region');
 const rtLive=ke('div');rtLive.setAttribute('aria-live','polite');rtLive.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';rotBar.append(rtLive);let rtSaid='';const rtSay=s=>{if(s&&s!==rtSaid){rtSaid=s;rtLive.textContent=s}};
-rotBar.insertAdjacentHTML('afterbegin','<div class="tx"><b id="rbT"></b><small id="rbN"></small></div><button id="rbP"></button><button id="rbX" class="p"></button><button id="rbL"></button><button id="rbE"></button>');
+rotBar.insertAdjacentHTML('afterbegin','<div class="tx"><b id="rbT"></b><small id="rbN"></small><small id="rbW"></small></div><button id="rbP"></button><button id="rbX" class="p"></button><button id="rbL"></button><button id="rbE"></button>');
 document.body.append(rotKart);konBox.append(rotBar);
 // toolbar button (wide screens) and first chip of the place strip (phones)
 const rtB1=ke('button');rtB1.id='bRota';rtB1.setAttribute('aria-haspopup','dialog');$('bTur').after(rtB1);
@@ -69,12 +72,12 @@ function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;
  let s='',here=false;
  if(nx){const d=rtDist(nx);here=d!==null&&d<=25&&konPrecise();s=here?rtT('near')(kisa(isim(nx))):rtT('nx')(kisa(isim(nx)))+(d!==null?' · '+fmtM(d)+' '+rtT('away'):'')}
  else s=rtT('done');
- q$('rbN').textContent=s;rotBar.classList.toggle('here',here);if(here)rtSay(s);
+ const wn=r.notes&&r.notes[i];q$('rbN').textContent=s;q$('rbW').textContent=wn?'🚶 '+(wn[L]||wn.en):'';rotBar.classList.toggle('here',here);if(here)rtSay(s);
  q$('rbX').textContent=last?rtT('fin'):rtT('next')+' ▶';q$('rbP').disabled=i===0}
 function rtGo(i,auto){const r=RS.r;if(!r)return;if(i>=r.stops.length){rtEnd();return}
  RS.i=Math.max(0,i);RS.seen.add(RS.i);rtSave();const o=rtObj(r.stops[RS.i]);rotKart.hidden=true;if(o)rtSay(rtT('stop')(RS.i+1,r.stops.length)+': '+kisa(isim(o)));
  const cal_=auto===undefined?!!(window.tpSesCalan&&window.tpSesCalan()):!!auto;
- if(o)konAcYapi(o);else if(RS.i<r.stops.length-1)return rtGo(RS.i+1);
+ if(o)rtShow(o);else if(RS.i<r.stops.length-1)return rtGo(RS.i+1);
  if(o&&cal_&&window.tpSesStop)window.tpSesStop(r.stops[RS.i]);
  rtDraw()}
 function rtStart(id){const r=rtDef().find(x=>x.id===id);if(!r)return;RS={r,i:0,seen:new Set()};
@@ -84,7 +87,7 @@ function rtEnd(){RS={r:null,i:0,seen:new Set()};rtSave();rtDraw()}
 function rtOpen(){const a=rotKart.hidden;rotKart.hidden=!a;if(a){const s=document.getElementById('ayKart');if(s)s.hidden=true;rtDil();const b=rotKart.querySelector('.rr');b&&b.focus()}}
 rtB1.onclick=rtB2.onclick=rtOpen;q$('rotC').onclick=()=>{rotKart.hidden=true;rtB1.focus()};
 q$('rbX').onclick=()=>rtGo(RS.i+1);q$('rbP').onclick=()=>rtGo(RS.i-1);q$('rbE').onclick=rtEnd;
-q$('rbL').onclick=()=>{const o=RS.r&&rtObj(RS.r.stops[RS.i]);if(o&&sec!==o)konAcYapi(o);setTimeout(()=>{const b=document.querySelector('#panel .ses button');b&&b.click()},250)};
+q$('rbL').onclick=()=>{const o=RS.r&&rtObj(RS.r.stops[RS.i]);if(o&&(o.intro||sec!==o))rtShow(o);setTimeout(()=>{const b=document.querySelector('#panel .ses button');b&&b.click()},250)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!rotKart.hidden){e.stopImmediatePropagation();rotKart.hidden=true;rtB1.focus()}},true);
 setInterval(()=>{if(RS.r)rtDraw()},2500);
 // ---- accessible-route markers (shown only when kay/rota.json "acc" has entries and the visitor turned them on) ----
@@ -94,7 +97,7 @@ const rtAccAd=n=>({ok:{en:'Step-free access',tr:'Basamaksız erişim',es:'Acceso
 function rtMark(){if(!rtAcc.on||!RT.acc)return;pins.forEach(([b,o])=>{const a=o&&o.no&&RT.acc[o.no];if(a&&!b.dataset.ac){b.dataset.ac=1;b.textContent=rtAcc.sym[a]+' '+b.textContent;b.setAttribute('aria-label',b.textContent+' — '+rtAccAd(o.no))}})}
 const rtPk=pinKur;pinKur=function(){rtPk.apply(this,arguments);rtMark()};
 const rtPa=panel;panel=function(){rtPa.apply(this,arguments);const a=rtAcc.on&&sec&&sec.no&&RT.acc&&RT.acc[sec.no];if(a){const h=document.querySelector('#panel h1');h&&h.insertAdjacentHTML('afterend','<p class="donem">'+rtAcc.sym[a]+' '+rtAccAd(sec.no)+'</p>')}};
-window.tpRota={goto:rtGo,at:()=>RS.i,route:()=>RS.r?{id:RS.r.id,stops:RS.r.stops.slice(),blocks:RS.r.blocks||null}:null,resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
+window.tpRota={goto:rtGo,at:()=>RS.i,route:()=>RS.r?{id:RS.r.id,stops:RS.r.stops.slice(),blocks:RS.r.blocks||null,notes:RS.r.notes||null}:null,resume:()=>rtGo(RS.i),start:rtStart,end:rtEnd,state:()=>({id:RS.r&&RS.r.id,i:RS.i,seen:[...RS.seen]}),acc:RT.acc,accOn:v=>{rtAcc.on=!!v;try{localStorage.setItem('tpAcc',v?'1':'0')}catch(e){}pinKur();panel()},hasAcc:()=>!!(RT.acc&&Object.keys(RT.acc).length),redraw:rtDil};
 // restore a route that was running in the last 12 hours (without opening a card)
 try{const s=JSON.parse(localStorage.getItem('tpRota'));const r=s&&rtDef().find(x=>x.id===s.id);if(r&&Date.now()-s.ts<432e5){RS={r,i:Math.min(s.i,r.stops.length-1),seen:new Set(s.seen)}}}catch(e){}
 rtDil();

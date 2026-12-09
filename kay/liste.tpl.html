@@ -80,7 +80,7 @@ details{margin-top:18px;font-size:13.5px}details p{padding-left:1.6em;text-inden
 </details>
 </div>
 <script>
-const D=/*D*/,DS=D.slice().sort((a,b)=>a.tn-b.tn),BT=[['First Courtyard','Birinci Avlu','Primer Patio'],['Second Courtyard','İkinci Avlu','Segundo Patio'],['Harem','Harem','Harén'],['Third Courtyard','Üçüncü Avlu','Tercer Patio'],['Fourth Courtyard','Dördüncü Avlu','Cuarto Patio'],['Palace Kitchens','Saray Mutfakları','Cocinas del Palacio'],['Clock Collection and Royal Stables','Saat Koleksiyonu ve Has Ahırlar','Colección de relojes y Caballerizas Reales']],G=/*G*/,HGD=/*HG*/;
+const D=/*D*/,DS=D.slice().sort((a,b)=>a.tn-b.tn),BT=[['First Courtyard','Birinci Avlu','Primer Patio'],['Second Courtyard','İkinci Avlu','Segundo Patio'],['Harem','Harem','Harén'],['Third Courtyard','Üçüncü Avlu','Tercer Patio'],['Fourth Courtyard','Dördüncü Avlu','Cuarto Patio'],['Third Courtyard, west side','Üçüncü Avlu, batı tarafı','Tercer Patio, lado oeste'],['Gate of Felicity','Bâbüssaâde','Puerta de la Felicidad'],['Palace Kitchens','Saray Mutfakları','Cocinas del Palacio'],['Funeral Gate, Clock Collection and Royal Stables','Cenaze Kapısı, Saat Koleksiyonu ve Has Ahırlar','Puerta de los Funerales, colección de relojes y Caballerizas Reales']],G=/*G*/,HGD=/*HG*/;
 const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const $=s=>document.getElementById(s),NS='http://www.w3.org/2000/svg';
 let L='en';try{const q=localStorage.getItem('dil');L=q==='tr'||(q==='es'&&HGD.ES)?q:'en'}catch(e){}
