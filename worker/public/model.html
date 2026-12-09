@@ -530,7 +530,7 @@ for(const k in m){m[k].transparent=op<1;m[k].opacity=op;m[k].depthWrite=op===1;m
 o.g.traverse(c=>{if(c.isMesh)c.castShadow=op===1})})}
 let mini=true,hg=false,ag=false;
 // ---- read marks: each section counts as read after 10 s on screen; the card after all its sections (kay/okuma.js) ----
-const kartAnahtar=()=>sec?'B'+(sec.no||sec.ad):hg?'HG':ag?ag:null;
+const kartAnahtar=()=>sec?'B'+(sec.no||sec.id||sec.ad):hg?'HG':ag?ag:null;
 const okHas=k=>!!(window.tpOku&&tpOku.has(k));
 function pinOku(){pins.forEach(([b,o])=>b.classList.toggle('okp',!!(o&&o.mer&&okHas('B'+(o.no||o.ad)))))}
 function okuIsaret(){const p=$('panel'),ek=b=>b.insertAdjacentHTML('beforeend','<span class="okn"> ✓</span>');
