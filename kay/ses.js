@@ -86,7 +86,7 @@ function isaretle(){if(aktif===isaretli)return;isaretli=aktif;if(window.tpVurgu)
 function kartta(){return[...document.querySelectorAll('.ses button')].some(b=>{if(b.dataset.f!==aktif||b.closest('.mini')||!b.getClientRects().length)return false;
  const r=(b.closest('#panel,#detay,#entp')||b).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})}
 function yenile(){setLang();isaretle();document.querySelectorAll('.ses button').forEach(b=>{b.textContent='🎧 '+etiket(b.dataset.f);b.classList.toggle('bitti',bitti(b.dataset.f))});
- ana.textContent=t3('🎧 Sesli rehber','🎧 Audio guide','🎧 Audioguía');ana.hidden=!!aktif||!liste.hidden||!ANAHTAR.length;bar.hidden=!aktif||!liste.hidden;
+ ana.textContent=t3('🎧 Sesli rehber','🎧 Audio guide','🎧 Audioguía');ana.hidden=true;/* the floating badge was removed at the owner's request; narration starts from the Listen buttons on cards and the route bar */bar.hidden=!aktif||!liste.hidden;
  if(aktif){const i=kuyruk.indexOf(aktif),k=KF[aktif];
   const eski=bar.querySelector('.mt'),kaydir=eski&&sonMetin===aktif?eski.scrollTop:0;if(sonMetin!==aktif)zorla=null;sonMetin=aktif;
   const kart=kartta();if(kart!==sonKart)zorla=null;sonKart=kart;acik=zorla!==null?zorla:metin&&!kart;

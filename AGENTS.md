@@ -156,3 +156,11 @@ Worker (`worker/src/stat.js`, KV binding `STATS` in wrangler.toml; everything is
 - New model-only objects: `src-gozdeler-tasligi` (Courtyard of the Favourites / Mabeyn Courtyard) and `src-mabeyn-yolu` (tile gallery on the Mabeyn Road). **Their footprints are guesses** east of the Great Pool; replace them with shapes traced from the owner's Google Earth screenshots. A `🚻 Toilets` pin marks the Cooks' Bath (5). Extra sentences for 5, 6, 8, 11, 33, 40, 47, 49, 52, 53, 57, 73, 92, 93 are in `kaynak_ek.py` (`_n(...)`, with Spanish).
 - The Sultan's Bath (93) and the Valide Sultan's Bath (92) are no longer joined by a convex-hull filler (`[93,92,28]` was removed from the filler list).
 - New or changed long texts need narration: run the "Generate narration" workflow, then `git pull`, `npm run build`, commit. The Four-Hour Tour EPUB (`kay/tur4.py`) still follows the OLD order and must be regenerated separately.
+
+## 2026-12 owner feedback pass (3D page)
+- Floating "Audio guide" badge removed (`#sesAna` stays hidden); narration starts from card Listen buttons / route bar.
+- Tour button/strip is named "Time travel" (TR "Zaman yolculuğu", ES "Viaje en el tiempo").
+- Century chips on cards are labeled pills (XV…XIX) with a legend; offline-save button is high-contrast (`#hosOff[hidden]` must stay display:none).
+- Mobile menu (≤900px, `#top.acik`) is an opaque two-column scrollable panel; order set by CSS only.
+- Selecting a building zooms to 170–400 units and, on narrow screens, shifts the target so the building sits above the bottom card (`git(v,u,up)`).
+- Look: 2000 random trees (was 3000), smaller crowns, warmer/stronger sun.

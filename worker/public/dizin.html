@@ -320,7 +320,7 @@ function isaretle(){if(aktif===isaretli)return;isaretli=aktif;if(window.tpVurgu)
 function kartta(){return[...document.querySelectorAll('.ses button')].some(b=>{if(b.dataset.f!==aktif||b.closest('.mini')||!b.getClientRects().length)return false;
  const r=(b.closest('#panel,#detay,#entp')||b).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})}
 function yenile(){setLang();isaretle();document.querySelectorAll('.ses button').forEach(b=>{b.textContent='🎧 '+etiket(b.dataset.f);b.classList.toggle('bitti',bitti(b.dataset.f))});
- ana.textContent=t3('🎧 Sesli rehber','🎧 Audio guide','🎧 Audioguía');ana.hidden=!!aktif||!liste.hidden||!ANAHTAR.length;bar.hidden=!aktif||!liste.hidden;
+ ana.textContent=t3('🎧 Sesli rehber','🎧 Audio guide','🎧 Audioguía');ana.hidden=true;/* the floating badge was removed at the owner's request; narration starts from the Listen buttons on cards and the route bar */bar.hidden=!aktif||!liste.hidden;
  if(aktif){const i=kuyruk.indexOf(aktif),k=KF[aktif];
   const eski=bar.querySelector('.mt'),kaydir=eski&&sonMetin===aktif?eski.scrollTop:0;if(sonMetin!==aktif)zorla=null;sonMetin=aktif;
   const kart=kartta();if(kart!==sonKart)zorla=null;sonKart=kart;acik=zorla!==null?zorla:metin&&!kart;
@@ -692,7 +692,7 @@ window.tpOku={has:k=>OKU.has(k),yenile};
  // selector, base size in px (the value the page uses today); phones that change the base are listed after the "@" rule
  const D3=!!document.getElementById('app');   // 3D page; otherwise the plan index
  const T=D3?[['body',14],['#panel h1',24],['#panel h2',11],['.w',12.5],['.k',12.5],['#bib',12.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#gez button',11],['#hos li',14],['.pin',9.5],['.pin.n',8],['#time small',11],['#time .tlk',12],
-  ['#konDur',13],['#konDur button',12],['#konYakin .r i',12],['#konYakin h4',11],['#rotBar',13],['#rotBar button',12.5],['#ayKart',13.5],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13]]
+  ['#konDur',13],['#konDur button',12],['#konYakin .r i',12],['#konYakin h4',11],['#rotBar',13],['#rotBar button',12.5],['#ayKart',13.5],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13],['.yzc',12.5],['.yzn',12.5]]
  :[['body',15],['h1',26],['h2',12],['h3',20],['.mut',13],['.at',12.5],['.et',11.5],['.uy',13.5],['.zum',12.5],['details',13.5],['#entp',13],['#entp h4',15],['#entp .r',12],['#sesBar .mt p',14],['.ses button',14],['#sesBar button',13],['#ans .cip button',13],['#ans .tur',12.5],['#ans h4',12],['.ans-bag',13],['#aaP',13.5]];
  const sz=(k)=>T.map(([s,p])=>`html.${k} ${s}{font-size:calc(var(--ts)*${p}px)!important}`).join('');
  const css=`html.t1{--ts:1.2}html.t2{--ts:1.4}${sz('t1')}${sz('t2')}
