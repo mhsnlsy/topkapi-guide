@@ -71,9 +71,10 @@ function cal(f){if(aktif===f&&!au.paused)return au.pause();
  au.defaultPlaybackRate=au.playbackRate=hiz;au.play().catch(()=>{hata=true;yenile()});yenile()}
 // Route mode: while a suggested route (e.g. the Four-Hour Tour) runs, the player follows the route's stops in route order, and the route bar follows the player
 const rotaR=()=>{const R=window.tpRota;return R&&R.route?R.route():null};
-const stopKey=st=>ANAHTAR.find(k=>k[0]==='B'&&YER[k]&&YER[k].n.length===1&&YER[k].n[0]===st);
-function rotaListe(){const r=rotaR();if(!r)return null;const L=[];r.stops.forEach((st,i)=>{const k=stopKey(st);if(k)L.push({i,f:M[k],k})});return L.length?L:null}
-const git=f=>{const RL=rk&&rotaListe(),x=RL&&RL.find(x=>x.f===f);if(x&&window.tpRota.goto)window.tpRota.goto(x.i,true);else cal(f)};
+const stopKeys=st=>{const m=/^c:(.+)$/.exec(st);if(m)return ANAHTAR.filter(k=>YER[k]&&YER[k].c===m[1]);const f=ANAHTAR.filter(k=>k[0]==='B'&&YER[k]&&YER[k].n.length===1&&YER[k].n[0]===st);return f.length?[f[f.length-1]]:[]};
+const stopKey=st=>stopKeys(st)[0];
+function rotaListe(){const r=rotaR();if(!r)return null;const L=[];r.stops.forEach((st,i)=>stopKeys(st).forEach(k=>L.push({i,f:M[k],k})));return L.length?L:null}
+const git=f=>{const RL=rk&&rotaListe(),x=RL&&RL.find(x=>x.f===f),R=window.tpRota;if(x&&R.goto&&R.at()!==x.i)R.goto(x.i,true);else cal(f)};
 const adim=n=>{const f=kuyruk[kuyruk.indexOf(aktif)+n];if(f)git(f)};
 function durdur(){au.pause();aktif=null;yenile()}
 const etiket=f=>{if(f===aktif&&!au.paused)return t3('❚❚ Duraklat','❚❚ Pause','❚❚ Pausar');const e=P[f];

@@ -152,6 +152,25 @@ X = [
   b=U(["Mutfak sırasının yanında, mutfak hizmetlilerinin kullandığı açık alan."],
       ["The open ground beside the kitchen row used by the kitchen servants."],
       ["El terreno abierto junto a la hilera de cocinas que usaban los sirvientes de las cocinas."])),
+ dict(id='src-gozdeler-tasligi', a=U("Gözdeler Taşlığı (Mabeyn Taşlığı)", "Courtyard of the Favourites (Mabeyn Courtyard)", "Patio de las Favoritas (Patio del Mabeyn)"),
+  r=[[[452, 740], [552, 740], [552, 908], [452, 908]]], tp=('p', 1.2),
+  b=U(["Büyük Havuz'a bakan, Çifte Kasırlar'ın yanındaki açık avlu. Aslında bahçenin üstünde yükseltilmiş bir teras gibidir; kenarından aşağıdaki geniş havuza ve ötesine bakılır.",
+       "Ön tarafı açıktır, çevresini yapılar kuşatır. XVI. ve XVII. yüzyıllarda kenarları pek doldurulmamış, gözetim altında yaşayan şehzadelere ayrılmıştı; revakların üstündeki küçük pencereler onların odalarına aittir.",
+       "I. Abdülhamid (1774–1789) Altın Yol'un üzerine Gözdeler Dairesi'ni yaptırınca avlu kadınlara da açıldı; adını burada kalan gözdelerden alır. Avlunun doğusunda ayrıca Mabeyn Yolu uzanır."],
+      ["The open courtyard beside the Twin Pavilions, facing the Great Pool. It is really a raised terrace above the garden; from its edge you look down on the large pool and the view beyond.",
+       "It is open on one side and ringed by buildings. In the 16th and 17th centuries its sides were left mostly empty and kept for the princes, who lived under watch; the small windows above the porticoes belong to their rooms.",
+       "After Abdulhamid I (r. 1774–1789) built the Favourites' Apartments above the Golden Way, the courtyard was opened to the women as well, and it takes its name from the favourites who stayed there. To its east runs the Mabeyn Road."],
+      ["El patio abierto junto a los Pabellones Gemelos, frente al Gran Estanque. En realidad es una terraza elevada sobre el jardín; desde su borde se mira abajo hacia el gran estanque y el paisaje más allá.",
+       "Está abierto por un lado y rodeado de edificios. En los siglos XVI y XVII sus lados se dejaron casi vacíos y se reservaron a los príncipes, que vivían vigilados; las pequeñas ventanas sobre los pórticos pertenecen a sus habitaciones.",
+       "Cuando Abdülhamid I (r. 1774–1789) construyó los Apartamentos de las Favoritas sobre el Camino Dorado, el patio se abrió también a las mujeres, y recibe su nombre de las favoritas que se alojaban allí. Al este corre el Camino del Mabeyn."])),
+ dict(id='src-mabeyn-yolu', a=U("Mabeyn Yolu Çini Sanat Galerisi", "Tile Gallery on the Mabeyn Road", "Galería de azulejos del Camino del Mabeyn"),
+  r=[[[556, 731], [570, 731], [570, 905], [556, 905]]], tp=('f', 14),
+  b=U(["Eskiden padişahın kabul salonu olan Mabeyn ile Harem'i birbirine bağlayan tarihî bir geçit. Yalnızca padişahın özel kullanımına ayrılmıştı ve uzun süre kapalı kaldı.",
+       "Bugün bu koridorda sarayın kendi depolarındaki çini parçalarından oluşan bir galeri bulunur; parçaların eşleştirilip birleştirilmesi çalışması sürmektedir."],
+      ["A historic passage that once joined the Mabeyn, the sultan's reception hall, to the Harem. It was kept for the sultan's private use and stayed closed for a long time.",
+       "Today the corridor holds a gallery of tile pieces from the palace's own stores; the work of matching and joining the fragments is still going on."],
+      ["Un pasaje histórico que unía el Mabeyn, la sala de recepción del sultán, con el Harén. Estaba reservado al uso privado del sultán y permaneció cerrado durante mucho tiempo.",
+       "Hoy el corredor alberga una galería de piezas de azulejo de los propios almacenes del palacio; el trabajo de emparejar y unir los fragmentos continúa."])),
 ]
 
 # Notes appended to numbered entries (tr, en, es). Merged into the texts by sayfa.py (Spanish through guncel.ES).
@@ -161,6 +180,68 @@ NOT = {
  24: [("Bir planda iki Cenaze Kapısı gösterilir, biri iç biri dış kapıdır.", "One plan shows two Funeral Gates, an inner and an outer one.", "Un plano muestra dos Puertas de los Funerales, una interior y otra exterior.")],
  25: [("Başka bir planda bu kenar boyunca uzanan yükseltilmiş şerit yalnızca teras olarak işaretlidir.", "Another plan marks the raised strip along this side simply as a terrace.", "Otro plano señala la franja elevada a lo largo de este lado simplemente como una terraza.")],
 }
+
+def _n(n, tr, en, es): NOT.setdefault(n, []).append((tr, en, es))
+_n(73, "Saray mutfaklarından gelen yemekler Harem'in bu bölümünde, bu koridor boyunca dağıtılırdı.",
+ "Meals coming from the palace kitchens were handed out in this part of the Harem, along this corridor.",
+ "Las comidas que llegaban de las cocinas del palacio se repartían en esta parte del Harén, a lo largo de este corredor.")
+_n(92, "Valide Sultan Hamamı güneyde durur; kuzeyinde, ayrı bir yapı olarak Hünkâr Hamamı yer alır.",
+ "The Valide Sultan's Bath stands at the south end; to its north, as a separate building, is the Sultan's Bath.",
+ "El Baño de la Valide Sultán está al sur; al norte, como edificio aparte, se encuentra el Baño del Sultán.")
+_n(93, "Hünkâr Hamamı kuzeyde, Valide Sultan Hamamı güneyde durur; ikisi yan yana duran ayrı yapılardır.",
+ "The Sultan's Bath stands to the north and the Valide Sultan's Bath to the south: two separate buildings side by side.",
+ "El Baño del Sultán queda al norte y el de la Valide Sultán al sur: dos edificios distintos, uno junto a otro.")
+_n(8, "Üçüncü Avlu padişahın özel alanı olduğundan kapıda ak ağalar nöbet tutardı; izinsiz kimse geçemezdi.",
+ "Because the Third Courtyard was the sultan's private realm, white eunuchs (the ak ağalar) stood guard at the gate, and nobody passed without leave.",
+ "Como el Tercer Patio era el ámbito privado del sultán, los eunucos blancos (los ak ağalar) montaban guardia en la puerta y nadie pasaba sin permiso.")
+_n(8, "Önündeki geniş saçaklı revak, törenlerde padişahın tahta oturduğu yerdir.",
+ "The broad-eaved portico in front is where the sultan sat on his throne during ceremonies.",
+ "El amplio pórtico de aleros anchos que tiene delante es donde el sultán se sentaba en su trono durante las ceremonias.")
+_n(8, "Revağın ağaçlara bakan tarafındaki bir sütunun altında, bu kapının önünde yapılan bir töreni gösteren 1789 tarihli bir minyatür panosu vardır; törenlerin nasıl düzenlendiğini anlamak için çok işe yarar.",
+ "Under a column on the tree side of the portico is a panel dated 1789 with a miniature-style picture of a ceremony at this gate; it helps to understand how the ceremonies were arranged.",
+ "Bajo una columna del lado de los árboles del pórtico hay un panel fechado en 1789 con una imagen, al estilo de una miniatura, de una ceremonia ante esta puerta; ayuda a entender cómo se organizaban las ceremonias.")
+_n(8, "Kutsal Emanetler arasında saklanan Sancak-ı Şerif, büyük bir sefere çıkılırken Üçüncü Avlu'dan bu kapıdan geçirilip törenle dışarı çıkarılırdı.",
+ "The Holy Banner (Sancak-ı Şerif), kept with the sacred relics, was carried out of the Third Courtyard through this gate in a ceremony when the army set out on a great campaign.",
+ "La Santa Bandera (Sancak-ı Şerif), guardada con las reliquias sagradas, se sacaba del Tercer Patio por esta puerta en una ceremonia cuando el ejército partía a una gran campaña.")
+_n(47, "Adı, padişaha sunulan rapor ve dilekçe anlamına gelen «arz»dan gelir: Divan günlerinde sadrazam ve vezirler kurulun kararlarını burada padişaha sunardı.",
+ "Its name comes from arz, a report or petition presented to the sultan: on council days the grand vizier and the other viziers brought the Council's decisions here.",
+ "Su nombre viene de arz, el informe o petición que se presentaba al sultán: los días del Consejo, el gran visir y los demás visires traían aquí las decisiones del Consejo.")
+_n(47, "Padişah, üstü kubbeli tahtında oturur, huzura çıkanlar ayakta ve sessizce beklerdi.",
+ "The sultan sat on his canopied throne while those admitted to his presence stood and waited in silence.",
+ "El sultán se sentaba en su trono con dosel mientras quienes eran admitidos ante él esperaban de pie y en silencio.")
+_n(47, "Yapıyı çevreleyen, mermer sütunlarla taşınan geniş saçaklı revak onu dışarıdan bir köşk gibi gösterir.",
+ "The broad-eaved portico on marble columns around the building makes it look from outside like a pavilion.",
+ "El amplio pórtico de aleros anchos sobre columnas de mármol que rodea el edificio le da, desde fuera, aspecto de pabellón.")
+_n(33, "Bugün yapı İç Hazine (Enderun Hazinesi) adıyla bilinir.",
+ "Today the building is known as the Inner Treasury (Enderun Treasury).",
+ "Hoy el edificio se conoce como el Tesoro Interior (Tesoro del Enderun).")
+_n(40, "Kutsal Emanetler Sergisi Üçüncü Avlu'nun batı tarafındadır.",
+ "The Sacred Relics exhibition lies on the west side of the Third Courtyard.",
+ "La exposición de las Sagradas Reliquias está en el lado oeste del Tercer Patio.")
+_n(49, "İçeride I. Ahmed'in törenlerde kullanılan tahtı bulunur.",
+ "Inside is the throne of Ahmed I, which was used at ceremonies.",
+ "En el interior está el trono de Ahmed I, que se usaba en las ceremonias.")
+_n(57, "Köşkün kuzeydoğu dış tarafında şehre ve Boğaz'a bakan bir seyir yeri vardır.",
+ "Outside the north-eastern side of the pavilion there is a viewing place with a view of the city and the Bosphorus.",
+ "En el exterior del lado nordeste del pabellón hay un mirador con vistas a la ciudad y al Bósforo.")
+_n(53, "Köşk her zaman açık değildir; girişi merdivenlerden çıkınca yukarıdadır.",
+ "The pavilion is not always open; its entrance is at the top of the stairs.",
+ "El pabellón no siempre está abierto; su entrada está en lo alto de las escaleras.")
+_n(52, "Köşkün batı tarafında Süleymaniye Camii görülür.",
+ "To the west of the pavilion the Süleymaniye Mosque can be seen.",
+ "Al oeste del pabellón se ve la Mezquita de Solimán (Süleymaniye).")
+_n(52, "Süleymaniye, Mimar Sinan'ın Kanûnî Sultan Süleyman için yaptığı külliyedir; 1557'de tamamlandı. Şehrin üçüncü tepesinde yükselir; büyük kubbesi ve dört minaresiyle İstanbul'un en büyük Osmanlı külliyelerinden biridir. Bahçesindeki türbelerde Kanûnî ile Hürrem (Roxelana) yatar.",
+ "The Süleymaniye is the complex that the architect Sinan built for Suleiman the Magnificent; it was completed in 1557. It stands on the third hill of the city and, with its great dome and four minarets, is one of the largest Ottoman complexes in Istanbul. In the tombs in its garden lie Suleiman and Hürrem (Roxelana).",
+ "La Süleymaniye es el complejo que el arquitecto Sinan construyó para Solimán el Magnífico; se terminó en 1557. Se alza sobre la tercera colina de la ciudad y, con su gran cúpula y sus cuatro alminares, es uno de los mayores conjuntos otomanos de Estambul. En los mausoleos de su jardín reposan Solimán y Hürrem (Roxelana).")
+_n(5, "Bugün bu yapı ziyaretçiler için tuvalet olarak kullanılır.",
+ "Today this building is used as toilets for visitors.",
+ "Hoy este edificio se usa como aseos para los visitantes.")
+_n(6, "Mutfak bölümünde bugün bir kafeterya bulunur.",
+ "Today there is a cafeteria in the kitchen area.",
+ "Hoy hay una cafetería en la zona de las cocinas.")
+_n(11, "Yazıcılar Odası (divan kâtiplerinin bürosu) aynı yapının içindedir; ayrı bir yapı değildir.",
+ "The Scribes' Chamber, the office of the Council's clerks, is inside this same building; it is not a separate structure.",
+ "La Sala de los escribas, la oficina de los secretarios del Consejo, está dentro de este mismo edificio; no es una construcción aparte.")
 
 # Halberdiers: in the model plan numbers 14-19 are drawn as ONE barracks.
 KISLA_AD = U("Zülüflü Baltacılar Kışlası", "Halberdiers' Barracks (Zülüflü Baltacılar Kışlası)", "Cuartel de los alabarderos de largos mechones (Zülüflü Baltacılar Kışlası)")
