@@ -255,3 +255,18 @@ KISLA_R = [[319, 1578], [328, 1578], [328, 1548], [354, 1548], [354, 1578], [362
 KISLA_R2 = [[283, 1630], [423, 1673], [412, 1733], [273, 1706]]
 KISLA_M = [331, 1633]
 KISLA_H = 22
+
+# --- 2026-12-09: Sacred Relics exhibition (37-40 together) and the İftar Pavilion card
+for _k in (37, 38, 39, 40):
+    _n(_k, "Arzhane, Şadırvanlı Sofa, Has Oda Mescidi ve Has Oda bugün birbirine bağlı tek bir sergi oluşturur: Mukaddes Emanetler Sergisi.",
+       "The Petition House (Arzhane), the Fountain Hall, the Privy Chamber Mosque and the Privy Chamber itself together form one connected exhibition today: the Sacred Relics.",
+       "La Casa de las Peticiones (Arzhane), el Salón de la Fuente, la Mezquita de la Cámara Privada y la propia Cámara Privada forman hoy una sola exposición continua: las Sagradas Reliquias.")
+_n(51, "Kameriye 1640'ta Sultan İbrahim zamanında, Sünnet Odası ile Bağdat Köşkü arasındaki mermer terasın üzerine yapıldı; teras IV. Murad döneminde Haliç yönüne doğru genişletilmişti.",
+   "The bower was built in 1640 under Sultan Ibrahim on the marble terrace between the Circumcision Room and the Baghdad Pavilion; the terrace had been extended towards the Golden Horn in the time of Murad IV.",
+   "El cenador se construyó en 1640, bajo el sultán Ibrahim, en la terraza de mármol entre la Sala de la Circuncisión y el Pabellón de Bagdad; la terraza se había ampliado hacia el Cuerno de Oro en tiempos de Murad IV.")
+_n(51, "Terasın kenarında, yaldızlı bronz bir örtünün altında açık bir oturma yeridir; Haliç'e ve şehre bakar.",
+   "It is an open sitting place at the edge of the terrace under a gilded bronze canopy, facing the Golden Horn and the city.",
+   "Es un lugar de asiento abierto en el borde de la terraza, bajo un dosel de bronce dorado, frente al Cuerno de Oro y la ciudad.")
+_n(51, "Padişahın Ramazan'da iftar vaktini burada beklediği düşünülür; İftariye adı da buradan gelir.",
+   "It is thought that the sultan waited here for sunset to break the Ramadan fast, which is where the name İftariye (“place of breaking the fast”) comes from.",
+   "Se piensa que el sultán esperaba aquí la puesta del sol para romper el ayuno de Ramadán, de donde viene el nombre İftariye («lugar donde se rompe el ayuno»).")

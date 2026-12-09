@@ -10,7 +10,7 @@ const RTX={
   n_ho:'Harem only (about 1 hour)',d_ho:'From the Black Eunuchs’ Courtyard to the Golden Way',
   n_ha:'Step-free stops only',d_ha:'Only stops marked as step-free',
   stops:n=>`${n} stops`,note:'Times are rough estimates. Opening days, hours and which sections are open can change, so please check the official museum information before your visit.',
-  close:'Close',rt:'Route',stop:(i,n)=>`Stop ${i} of ${n}`,prev:'Back',next:'Next stop',fin:'Finish',listen:'Listen',end:'End route',
+  close:'Close',rt:'Route',stop:(i,n)=>`Stop ${i} of ${n}`,prev:'Back',next:'Next stop',fin:'Finish',listen:'Listen',cont:'Continue',end:'End route',
   nx:n=>`Next: ${n}`,near:n=>`You are close to ${n}`,away:'away',done:'Route finished. Thank you for visiting!',
   hos6:'ℹ️ Some sections can be closed on a given day. Please check the official museum information before your visit.'},
  tr:{bt:'🧭 Rotalar',title:'Önerilen rotalar',intro:'Ne kadar vaktiniz olduğunu seçin. Dilediğiniz durağı atlayabilirsiniz. Konumunuz açıksa rota size en yakın duraktan başlar.',
@@ -21,7 +21,7 @@ const RTX={
   n_ho:'Yalnızca Harem (yaklaşık 1 saat)',d_ho:'Kara Ağalar Taşlığı’ndan Altınyol’a',
   n_ha:'Yalnızca basamaksız duraklar',d_ha:'Yalnızca basamaksız işaretli duraklar',
   stops:n=>`${n} durak`,note:'Süreler kabaca tahmindir. Açık günler, saatler ve hangi bölümlerin açık olduğu değişebilir; gezmeden önce müzenin resmî bilgilerine bakın.',
-  close:'Kapat',rt:'Rota',stop:(i,n)=>`${i}. durak / ${n}`,prev:'Geri',next:'Sonraki durak',fin:'Bitir',listen:'Dinle',end:'Rotayı bitir',
+  close:'Kapat',rt:'Rota',stop:(i,n)=>`${i}. durak / ${n}`,prev:'Geri',next:'Sonraki durak',fin:'Bitir',listen:'Dinle',cont:'Devam et',end:'Rotayı bitir',
   nx:n=>`Sıradaki: ${n}`,near:n=>`${n} yakınındasınız`,away:'uzaklıkta',done:'Rota bitti. Ziyaretiniz için teşekkürler!',
  hos6:'ℹ️ Bazı bölümler bazı günler kapalı olabilir. Gezmeden önce müzenin resmî bilgilerine bakın.'},
  es:{bt:'🧭 Rutas',title:'Rutas sugeridas',intro:'Elija cuánto tiempo tiene. Puede saltarse cualquier parada. Con su ubicación activada, la ruta empieza en la parada más cercana a usted.',
@@ -32,7 +32,7 @@ const RTX={
   n_ho:'Solo el Harén (aprox. 1 hora)',d_ho:'Del Patio de los Eunucos Negros al Camino Dorado',
   n_ha:'Solo paradas sin escalones',d_ha:'Solo las paradas marcadas como sin escalones',
   stops:n=>`${n} paradas`,note:'Los tiempos son estimaciones aproximadas. Los días y horarios de apertura y las secciones abiertas pueden cambiar, así que consulte la información oficial del museo antes de su visita.',
-  close:'Cerrar',rt:'Ruta',stop:(i,n)=>`Parada ${i} de ${n}`,prev:'Atrás',next:'Siguiente parada',fin:'Terminar',listen:'Escuchar',end:'Terminar la ruta',
+  close:'Cerrar',rt:'Ruta',stop:(i,n)=>`Parada ${i} de ${n}`,prev:'Atrás',next:'Siguiente parada',fin:'Terminar',listen:'Escuchar',cont:'Continuar',end:'Terminar la ruta',
   nx:n=>`Siguiente: ${n}`,near:n=>`Está cerca de ${n}`,away:'de distancia',done:'Ruta terminada. ¡Gracias por su visita!',
   hos6:'ℹ️ Algunas zonas pueden estar cerradas un día determinado. Consulte la información oficial del museo antes de su visita.'}
 };
@@ -63,7 +63,7 @@ const li6=ke('li');li6.id='hos6';$('hos').querySelector('ul').append(li6);
 // ---- logic ----
 function rtDil(){const r=rtDef();
  rtB1.textContent=rtB2.textContent=rtT('bt');$('rotH').textContent=rtT('title');$('rotI').textContent=rtT('intro');$('rotN').textContent=rtT('note');$('rotC').textContent=rtT('close');li6.textContent=rtT('hos6');
- $('rotL').innerHTML='';r.forEach(x=>{const b=ke('button','rr','<b></b><small></small>');b.firstChild.textContent=rtT('n_'+x.id);b.lastChild.textContent=rtT('d_'+x.id)+' · '+rtT('stops')(x.stops.length);b.onclick=()=>rtStart(x.id);$('rotL').appendChild(b)});
+ $('rotL').innerHTML='';if(RS.r){const R=RS.r,b=ke('button','rr','<b></b><small></small>');b.firstChild.textContent='▶ '+rtT('cont')+': '+rtT('n_'+R.id);b.lastChild.textContent=rtT('stop')(RS.i+1,R.stops.length);b.onclick=()=>{rotKart.hidden=true;rtGo(RS.i)};$('rotL').appendChild(b)}r.forEach(x=>{const b=ke('button','rr','<b></b><small></small>');b.firstChild.textContent=rtT('n_'+x.id);b.lastChild.textContent=rtT('d_'+x.id)+' · '+rtT('stops')(x.stops.length);b.onclick=()=>rtStart(x.id);$('rotL').appendChild(b)});
  q$('rbP').textContent='◀ '+rtT('prev');q$('rbL').textContent='🎧 '+rtT('listen');q$('rbE').textContent='✕';q$('rbE').setAttribute('aria-label',rtT('end'));q$('rbE').title=rtT('end');rtDraw()}
 const rtDist=o=>{if(!o||!o.mer||!KON.pos||KON.dis)return null;return konM(Math.hypot(o.mer.x-X(KON.pos[0]),o.mer.z-Z(KON.pos[1])))};
 function rtDraw(){const r=RS.r;rotBar.hidden=!r;if(!r)return;q$('rbL').hidden=document.documentElement.lang==='tr';
