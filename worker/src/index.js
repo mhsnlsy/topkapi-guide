@@ -1,7 +1,7 @@
 // Link-protected mirror of the Topkapı guide. Visitors need a personal link (?k=TOKEN) made in the admin page.
 // A link is valid for 3 days from creation. A valid link sets an HttpOnly cookie, then the page opens at /.
 import {checkToken, checkAdmin} from './link.js';
-import {bump, record, report} from './stat.js';
+import {bump, record, report, PANEL} from './stat.js';
 
 const COOKIE = 'tp';
 const cookieOf = (req, n) => (req.headers.get('Cookie') || '').split(/;\s*/).map(x => x.split('=')).find(x => x[0] === n)?.[1] || '';
@@ -23,6 +23,7 @@ export default {
       if (url.pathname === '/sw.js') h.set('Service-Worker-Allowed', '/');
       return new Response(a.body, {headers: h});
     }
+    if (url.pathname === '/__panel') return new Response(PANEL, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer'}});
     if (url.pathname === '/__stats') {
       if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'X-Tp-Admin', 'Access-Control-Max-Age': '600'}});
       if (!await checkAdmin(env.LINK_SECRET, req.headers.get('X-Tp-Admin'))) return new Response('Not found', {status: 404});

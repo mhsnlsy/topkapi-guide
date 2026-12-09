@@ -52,6 +52,8 @@ console.log('worker OK');
   r = await g2('/__stats', {'X-Tp-Admin': await adminProof('other')}); if (r.status !== 404) throw 'stats: wrong secret';
   r = await g2('/__stats', {'X-Tp-Admin': await adminProof(secret)}); const j = await r.json();
   if (j.links.ayse.o !== 1 || j.cards['S|b12|0'] !== 1 || j.links.ayse.u !== 1 || Object.keys(j.cards).length !== 1) throw 'stats: counts ' + JSON.stringify(j);
+  r = await g2('/__panel'); if (r.status !== 200 || !(await r.text()).includes('/__stats')) throw 'stats: panel page';
+  r = await g2('/__stats', {}, {method: 'OPTIONS'}); if (r.status !== 204 || r.headers.get('Access-Control-Allow-Origin') !== '*') throw 'stats: preflight';
   const r3 = await worker.fetch(new Request('https://x/?k=' + t.token), env); if (r3.status !== 303) throw 'works without KV';
   const r4 = await worker.fetch(new Request('https://x/__st', {method: 'POST', body: 'a', headers: {Cookie: c2}}), env); if (r4.status !== 204) throw 'post without KV';
 }
