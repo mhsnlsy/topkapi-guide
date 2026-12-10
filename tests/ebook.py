@@ -39,6 +39,14 @@ for L in ('en', 'tr', 'es'):
     mins = [int(m) for m in re.findall(r'(?:of|de|/) 8 · (\d+) (?:min|dk)', ''.join(z.read('OEBPS/text/b%d.xhtml' % i).decode() for i in range(1, 9)))]
     assert mins == [15, 15, 60, 36, 45, 24, 30, 15] and sum(mins) == 240, (L, mins)
     assert 'The the' not in allt and 'undefined' not in allt and '>None<' not in allt
+    # every tour number 1..N appears in the book, stop headings carry their number, no stand-alone "No. N" / area label lines
+    tnmax = max(json.load(open('kay/tn.json'))['tn'].values()); seen = set()
+    for a, b in re.findall(r'(?:No\. |N\.º |no\. |n\.º |<b>)(\d+)(?:–(\d+))?', allt): seen.update(range(int(a), int(b or a) + 1))
+    assert not [i for i in range(1, tnmax + 1) if i not in seen], (L, [i for i in range(1, tnmax + 1) if i not in seen])
+    assert 'class="meta"' not in allt and len(re.findall(r'<h2 class="stopt">[^<]*<span class="pn">', allt)) == allt.count('<h2 class="stopt">') > 0, L
+    for i in range(1, 9):
+        box = re.search(r'<div class="kutu">(.*?)</div>', z.read('OEBPS/text/b%d.xhtml' % i).decode()).group(1)
+        first = [int(x) for x in re.findall(r'<b>(\d+)', box)]; assert first == sorted(first), (L, i, first)
     assert 'dc:language>%s<' % L in z.read('OEBPS/content.opf').decode()
     q = 'worker/public/ebook/topkapi-four-hours-%s.pdf' % L
     pdf = open(q, 'rb').read(); assert pdf[:5] == b'%PDF-' and len(re.findall(rb'/Type\s*/Page[^s]', pdf)) > 100, L
@@ -59,7 +67,7 @@ with sync_playwright() as p:
             pg.click('#dilT button[aria-label="%s"]' % name); pg.wait_for_timeout(200)
             pg.click('#bEbook')
             hrefs = pg.evaluate("[...document.querySelectorAll('#ebPop a')].map(a=>a.getAttribute('href'))")
-            assert hrefs == ['/ebook/topkapi-guide-%s.pdf' % lang, '/ebook/topkapi-four-hours-%s.epub' % lang, '/ebook/topkapi-four-hours-%s.pdf' % lang], hrefs
+            assert hrefs == ['/ebook/topkapi-four-hours-%s.epub' % lang, '/ebook/topkapi-four-hours-%s.pdf' % lang, '/ebook/topkapi-guide-%s.pdf' % lang], hrefs
             assert pg.evaluate("document.documentElement.scrollWidth") <= w
             pg.keyboard.press('Escape'); assert pg.evaluate("document.getElementById('ebPop').hidden")
         assert not errs, errs

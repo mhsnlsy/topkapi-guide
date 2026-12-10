@@ -625,7 +625,7 @@ $('bDil').onclick=()=>{L=LNEXT();try{localStorage.setItem('dil',L)}catch(e){}dil
 window.TPEB=/*EBOOK*/;
 {const pop=$('ebPop'),bt=$('bEbook'),mb=n=>n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1).replace('.',L==='tr'?',':'.')+' MB';
  window.ebYap=()=>{const m=(window.TPEB||{})[L]||{},k=((window.TPEB||{}).tur||{})[L]||{};const fm=['pdf'].filter(f=>m[f]);bt.hidden=!fm.length&&!k.epub&&!k.pdf;
-  pop.innerHTML=`<button class="x" type="button" aria-label="${Tt('ebX')}">✕</button><h3 id="ebT">${Tt('ebT')}</h3><p>${Tt('ebN')}</p>`+fm.map(f=>`<a href="/ebook/topkapi-guide-${L}.${f}" download><span>${Tt(f==='epub'?'ebE':'ebP')}</span><small>${mb(m[f])}</small></a>`).join('')+['epub','pdf'].filter(f=>k[f]).map(f=>`<a href="/ebook/topkapi-four-hours-${L}.${f}" download><span>${Tt(f==='epub'?'ebK':'ebKP')}</span><small>${mb(k[f])}</small></a>`).join('');
+  pop.innerHTML=`<button class="x" type="button" aria-label="${Tt('ebX')}">✕</button><h3 id="ebT">${Tt('ebT')}</h3><p>${Tt('ebN')}</p>`+['epub','pdf'].filter(f=>k[f]).map(f=>`<a href="/ebook/topkapi-four-hours-${L}.${f}" download><span>${Tt(f==='epub'?'ebK':'ebKP')}</span><small>${mb(k[f])}</small></a>`).join('')+fm.map(f=>`<a href="/ebook/topkapi-guide-${L}.${f}" download><span>${Tt(f==='epub'?'ebE':'ebP')}</span><small>${mb(m[f])}</small></a>`).join('');
   pop.querySelector('.x').onclick=()=>ebKapa()};
  const ebKapa=()=>{pop.hidden=true;bt.setAttribute('aria-expanded','false')};
  bt.onclick=e=>{e.stopPropagation();const a=pop.hidden;pop.hidden=!a;bt.setAttribute('aria-expanded',a);if(a)pop.querySelector('a,button').focus()};
