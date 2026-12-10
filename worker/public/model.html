@@ -587,7 +587,7 @@ if(o.no>=59&&o.no<=114)h+=`<p><button id="hbtn">${Tt('hb')}</button></p>`;if(o.d
 // kamera
 let Haz=null,Hel=null,az=-.35,el=.82,uz=3100,hed=new THREE.Vector3(0,0,120),H1=null;
 function kam(){if(Haz!==null){const d=Haz-az;az+=Math.abs(d)<.004?d:d*.12;if(Math.abs(d)<.004)Haz=null}if(Hel!==null){const d=Hel-el;el+=Math.abs(d)<.003?d:d*.12;if(Math.abs(d)<.003)Hel=null}const D=iso?6000:uz;sis(D);if(iso){const t=uz*.325,a=innerWidth/innerHeight;Object.assign(ocam,{left:-t*a,right:t*a,top:t,bottom:-t});ocam.updateProjectionMatrix()}cam.position.set(hed.x+D*Math.cos(el)*Math.sin(az),hed.y+D*Math.sin(el),hed.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(hed);cam.updateMatrixWorld();camDeg()}
-function git(v,u,up,k){v=v.clone();if(up&&innerWidth<=900){v.x+=u*.12*Math.sin(az);v.z+=u*.12*Math.cos(az)}H1={v,u,k}}
+function git(v,u,up,k){H1={v:v.clone(),u,k}}
 function sec_(o,uc=true){const U=uc&&typeof uc==='object'?uc:null;if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(SRG.includes(o.no)?(()=>{const q=SRG.map(n=>Y.find(y=>y.no===n).mer);return new THREE.Vector3(q.reduce((a,b)=>a+b.x,0)/4,q[0].y,q.reduce((a,b)=>a+b.z,0)/4)})():o.mer,U?U.u:Math.max(170,Math.min(uz*.94,400)),true,U&&U.k);else if(!o&&uc)git(genelH(),genel())}
 const genel=()=>innerWidth<700?5800:3100,genelH=()=>new THREE.Vector3(0,0,innerWidth<700?470:120);
 // etiketler
@@ -613,7 +613,7 @@ if(m>40){const q=Math.atan2(b[1]-a[1],b[0]-a[0]);if(aci!==null){let d=q-aci;if(d
 if(cm)el=Math.max(.08,Math.min(1.54,el+(my-cm[1])*.004));cm=[mx,my]}
 else if(e.shiftKey||e.buttons===2||e.pointerType==='touch'){const k=uz/900;hed.x-=(dx*Math.cos(az)+dy*Math.sin(az))*k;hed.z-=(-dx*Math.sin(az)+dy*Math.cos(az))*k}
 else{Haz=Hel=null;az-=dx*.005;el=Math.max(.08,Math.min(1.54,el+dy*.004))}};
-const birak=e=>{const tek=pt.size===1;pt.delete(e.pointerId);cimd=0;cm=null;aci=null;if(tek&&hareket<(e.pointerType==='touch'?12:6)&&e.type==='pointerup'){const rc=new THREE.Raycaster();rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-e.clientY/innerHeight*2+1},cam);const h=rc.intersectObjects(Y.map(o=>o.g),true).find(h=>durum(h.object.userData.o)!==0);if(h)sec_(h.object.userData.o,false);else{const q=new THREE.Vector3();const ok=rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),q);if(ok){const p=[q.x+690,q.z+1200];if(inP(p,V.HP)){if(!hg)haremAc()}else if(inP(p,V.G.tc)){if(ag!=='TC')avluAc('TC')}else if(inP(p,V.G.fc)){if(ag!=='FC')avluAc('FC')}else if(inP(p,[[0,2215],[1440,2215],[1440,3300],[0,3300]])){if(ag!=='BC')avluAc('BC')}else if(inP(p,V.G.av)){if(ag!=='AV')avluAc('AV')}else kartKapat()}else kartKapat()}}};
+const birak=e=>{const tek=pt.size===1;pt.delete(e.pointerId);cimd=0;cm=null;aci=null;if(tek&&hareket<(e.pointerType==='touch'?12:6)&&e.type==='pointerup'){const rc=new THREE.Raycaster();rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-e.clientY/innerHeight*2+1},cam);const h=rc.intersectObjects(Y.map(o=>o.g),true).find(h=>durum(h.object.userData.o)!==0);if(h)sec_(h.object.userData.o,{u:uz});else{const q=new THREE.Vector3();const ok=rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),q);if(ok){const p=[q.x+690,q.z+1200];if(inP(p,V.HP)){if(!hg)haremAc()}else if(inP(p,V.G.tc)){if(ag!=='TC')avluAc('TC')}else if(inP(p,V.G.fc)){if(ag!=='FC')avluAc('FC')}else if(inP(p,[[0,2215],[1440,2215],[1440,3300],[0,3300]])){if(ag!=='BC')avluAc('BC')}else if(inP(p,V.G.av)){if(ag!=='AV')avluAc('AV')}else kartKapat()}else kartKapat()}}};
 el_.onpointerup=el_.onpointercancel=birak;el_.oncontextmenu=e=>e.preventDefault();
 let oncekiBant=true;
 function zum(k){uz=Math.max(220,Math.min(innerWidth<700?6200:5000,uz*k));const b=uz<1900;if(b!==oncekiBant){oncekiBant=b;if(no)pinKur()}}
@@ -670,15 +670,20 @@ const ARAMA=araKur($('ara'),()=>L,araOgeler);
 window.tpVurgu=ns=>{vurgu=new Set(Y.filter(y=>y.no?ns.includes(y.no):y.dis&&ns.includes('k'+y.k)));boya();pinKur();if([...vurgu].some(y=>durum(y)===0))donemSec(0);
 const a=[...vurgu].filter(y=>y.mer);
 if(!a.length)return;const c=new THREE.Vector3();a.forEach(y=>c.add(y.mer));c.divideScalar(a.length);const r=Math.max(...a.map(y=>c.distanceTo(y.mer)));tur(false);git(c,Math.min(genel(),Math.max(1100,r*3.4)))};
-// on narrow screens keep the camera target in the free area below the player
-let kay_=0;
-function ortala(){const b=document.getElementById('sesBar');let d=0;if(innerWidth<700&&vurgu.size&&b&&b.offsetHeight){const alt=b.getBoundingClientRect().bottom;if(alt<innerHeight*.7)d=Math.round((alt+innerHeight-70)/2-innerHeight/2)}
-if(d===kay_)return;kay_=d;if(d)cam.setViewOffset(innerWidth,innerHeight,0,-d,innerWidth,innerHeight);else cam.clearViewOffset()}
+// keep the camera target (the chosen building) in the middle of the screen area that cards and bars leave free
+const ORT=['top','gez','dilT','panel','time','tzT','sesBar','rotBar'];let ofs=null,ofH=[0,0],ofN=0;
+function serbest(){const W=innerWidth,H=innerHeight,f=[0,0,W,H];for(const id of ORT){const e=document.getElementById(id);if(!e||!e.getClientRects().length)continue;const st=getComputedStyle(e);if(st.visibility==='hidden'||st.display==='none')continue;
+ const r=e.getBoundingClientRect(),x0=Math.max(r.left,f[0]),y0=Math.max(r.top,f[1]),x1=Math.min(r.right,f[2]),y1=Math.min(r.bottom,f[3]);if(x1-x0<4||y1-y0<4||r.width*r.height<W*H*.004)continue;
+ // cut the free area on the side that loses the least of it, never leaving less than a third of the screen
+ const w=f[2]-f[0],h=f[3]-f[1],k=[[(r.right-f[0])*h,0,Math.min(r.right,f[2]-W/3)],[(f[2]-r.left)*h,2,Math.max(r.left,f[0]+W/3)],[(r.bottom-f[1])*w,1,Math.min(r.bottom,f[3]-H/3)],[(f[3]-r.top)*w,3,Math.max(r.top,f[1]+H/3)]].sort((p,q)=>p[0]-q[0])[0];if((k[1]<2)===(k[2]>f[k[1]]))f[k[1]]=k[2]}
+ return[W/2-(f[0]+f[2])/2,H/2-(f[1]+f[3])/2]}
+function ortala(){if(ofN--<=0){ofN=5;ofH=serbest()}if(!ofs)ofs=ofH.slice();const k=window.tpRM?1:.12;let d=0;for(let i=0;i<2;i++){const s=ofH[i]-ofs[i];if(Math.abs(s)>.3){ofs[i]+=Math.abs(s)<1?s:s*k;d=1}}
+if(!d&&ortala.w===innerWidth+'x'+innerHeight)return;ortala.w=innerWidth+'x'+innerHeight;[pcam,ocam].forEach(c=>{c.setViewOffset(innerWidth,innerHeight,Math.round(ofs[0]),Math.round(ofs[1]),innerWidth,innerHeight);c.updateProjectionMatrix()})}
 window.tpGit3=true;window.tpSecili=()=>sec&&sec.no||null;window.tpAnsYer=b=>$('bDil').before(b);
 window.tpGit=n=>{const y=Y.find(y=>y.no===(n>14&&n<20?14:n));if(!y)return;if(!$('hos').hidden)hosKapat();if(durum(y)===0)donemSec(0);sec_(y);$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const i=donem.findIndex(x=>x[0]===yy);if(e.key==='ArrowRight')donemSec(donem[(i+1)%6][0]);if(e.key==='ArrowLeft')donemSec(donem[(i+5)%6][0]);if(e.key==='Escape')kartKapat()});
 function boyut(){kirli=true;ren.setSize(innerWidth,innerHeight);pcam.aspect=innerWidth/innerHeight;
- [pcam,ocam].forEach(c=>{if(innerWidth>900)c.setViewOffset(innerWidth,innerHeight,-170,0,innerWidth,innerHeight);else c.setViewOffset(innerWidth,innerHeight,0,innerHeight*.12,innerWidth,innerHeight);c.updateProjectionMatrix()})}
+ ofN=0;ortala.w='';ortala()}
 addEventListener('resize',boyut);boyut();uz=genel();hed.copy(genelH());if(innerWidth<700)el=1.0;if(innerWidth<=900){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false)}
 function dil(){window.hosDilYap&&hosDilYap();window.dilTYap&&dilTYap();window.ebYap&&ebYap();document.documentElement.lang=L;donem=S[L].don;
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=Tt(e.dataset.s));
