@@ -94,7 +94,7 @@ BLOCKS = [
  ('b7', 'The Gate of Felicity and the Kitchens', 30, 'Where the household was fed', [
    ('Gate of Felicity (Bâbüssaâde)', 4, '8', 's20'),
    ('Kitchen halls: cooking, coffee, porcelain and the cafeteria', 14, '6', 's21'),
-   ('Confectionery and sherbet house', 6, '7', 'g7'), ('Cooks’ Mosque, Cooks’ Bath (today’s toilets) and the tinning workshop', 6, '4, 5', 'g4')]),
+   ('Cooks’ Mosque, Cooks’ Bath (today’s toilets) and the tinning workshop', 6, '4, 5', 'g4'), ('Confectionery and sherbet house', 6, '7', 'g7')]),
  ('b8', 'The Clock Collection', 15, 'The Royal Stables, today the Clock Museum', [
    ('Funeral Gate and the way down', 2, '24', 'g24'), ('Clock Museum in the Royal Stables', 8, '22', 's22'),
    ('Saddle Treasury and the Master of the Horse’s hall', 3, '21', 'g21'),
@@ -169,8 +169,7 @@ def chapter_links(n):
 def stop_html(n, extra=''):
     title, alt, plan, lead, body = stop(n)
     anchor = 's%d' % n
-    h = '<div class="stop" id="%s"><h2 class="stopt">%s</h2><p class="alt">%s</p>' % (anchor, e(title), e(alt))
-    h += '<p class="meta">%s</p><p class="lead">%s</p>' % ('No. %s' % tnl(re.split(r',\s*', plan)) if plan else '', e(lead))
+    h = stop_head(n, e(title), e(alt), plan or STOPNO.get(n, ''), e(lead))
     return h + body + extra + '</div>'
 
 
@@ -205,7 +204,7 @@ def short(n):
 
 def also(nums, title='Also here', note=''):
     h = '<div class="kutu"><h2>%s</h2>%s<ul class="also">' % (X(title), '<p>%s</p>' % X(note) if note else '')
-    for n in nums:
+    for n in sorted(nums, key=lambda n: DD[n]['tn']):
         d = DD[n]; h += '<li><b>%s</b> <span class="pn">%s</span>. %s</li>' % (e(F(d, 'a')), X('no. %d') % d['tn'], e(short(n)))
     return h + '</ul></div>'
 
@@ -285,10 +284,20 @@ def story_box(n):
     return '<div class="rota-kutu">%s</div>' % own(inner(b))
 
 
+STOPNO = {1: 'k29', 20: '8', 21: '6'}   # owner's stops without "Plan no.": Imperial Gate, Gate of Felicity, Kitchens
+
+
+def stop_head(n, t, alt, no, lead):
+    """heading with the tour number in it (like the other entries), the Turkish name only when the title does not already give it"""
+    pn = ' <span class="pn">%s</span>' % (X('No. %s') % tnl(re.split(r',\s*', no))) if no else ''
+    a = '' if html.unescape(alt).lower() in html.unescape(t).lower() else '<p class="alt">%s</p>' % alt
+    return '<div class="stop" id="s%d"><h2 class="stopt">%s%s</h2>%s<p class="lead">%s</p>' % (n, t, pn, a, lead)
+
+
 def stop_full(n):
     t, alt, plan, lead, body = stop(n)
     if n == 1: body = own(''.join(str(x) for x in S('text/stop-01.xhtml').find_all('section', class_='govde'))) + '<p>%s</p>' % X('The gate stands opposite the royal entrance of Hagia Sophia, the mosque where the sultans usually attended Friday, tarawih and festival prayers. It was the only gate of the palace that could be passed on horseback, and it was guarded day and night.')
-    h = '<div class="stop" id="s%d"><h2 class="stopt">%s</h2><p class="alt">%s</p><p class="meta">%s</p><p class="lead">%s</p>' % (n, t, alt, X('No. %s') % tnl(re.split(r',\s*', plan)) if plan else X('First Courtyard'), lead)
+    h = stop_head(n, t, alt, plan or STOPNO.get(n, ''), lead)
     if plan:
         for part in re.split(r',\s*', plan):
             m = re.match(r'(\d+)[–-](\d+)$', part)
@@ -329,8 +338,9 @@ def block(bid):
         h += eky('src-gozdeler-tasligi', 'fav') + eky('src-mabeyn-yolu', 'gal') + eky('src-gozdeler-dairesi', 'gal2')
         h += d_entry(113, 's10')
         h += stop_full(11)
-        h += also([59, 60, 62, 64, 67, 68, 71, 72, 94, 95, 96, 101, 102, 103, 106, 108, 109, 111, 114, 115],
-                  'Also in the Harem', 'Rooms and courts along the way. The numbers are those of the interactive guide and its 3D model.')
+        h += also([59, 60, 61, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, 76, 78, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 94, 95, 96,
+                   101, 102, 103, 104, 105, 106, 107, 108, 109, 111, 112, 114, 115],
+                  'Also in the Harem', 'The other rooms and courts of the Harem. The numbers are those of the interactive guide and its 3D model.')
     elif bid == 'b4':
         h += '<p>%s</p>' % X('You leave the Harem by the Aviary Gate and step out into the Third Courtyard. This block covers the east side of the court.')
         h += stage_sections(3, ['What the name means', 'When it was built', 'The Enderun School', 'The pages’ dormitories'])
@@ -350,7 +360,7 @@ def block(bid):
         h += '<p>%s</p>' % X('You come back into the Second Courtyard by the door beside the Audience Chamber and stand before the Gate of Felicity. The kitchens run along the east side of the court.')
         h += stop_full(20)
         h += stop_full(21)
-        h += '<div id="g7"></div>' + d_entry(7) + '<div id="g4"></div>' + d_entry(4) + d_entry(5)
+        h += '<div id="g4"></div>' + d_entry(5) + d_entry(4) + '<div id="g7"></div>' + d_entry(7)
     elif bid == 'b8':
         h += '<p>%s</p>' % X('From the kitchens walk to the Funeral Gate and take the road down to the old stables, today the Clock Collection. When you have seen it, go back to the Funeral Gate and leave the museum part of the palace by the west side into the First Courtyard.')
         h += d_entry(24, 'g24')
@@ -530,7 +540,7 @@ def build(L='en'):
            '<dc:subject>%s</dc:subject><dc:subject>%s</dc:subject><dc:description>%s</dc:description>'
            '<dc:date>2026-12-09</dc:date><meta property="dcterms:modified">2026-12-09T00:00:00Z</meta><meta name="cover" content="kapakimg"/></metadata><manifest>%s</manifest><spine toc="ncx">%s</spine></package>') % (
                L, ident, X('Topkapı Palace: The Four-Hour Tour'), L, X('Topkapı Palace'), X('Istanbul'),
-               X('A four-hour tour of Topkapı Palace in eight blocks (First, Second, Third and Fourth Courtyards, the Harem, the Kitchens and the Clock Collection), with the history of the palace and the plan numbers of the interactive guide.'), ''.join(items), spine)
+               X('A four-hour tour of Topkapı Palace in eight blocks (First, Second, Third and Fourth Courtyards, the Harem, the Kitchens and the Clock Collection), with the history of the palace and the building numbers of the interactive guide.'), ''.join(items), spine)
     toc = ('<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="%s"/></head><docTitle><text>%s</text></docTitle><navMap>%s</navMap></ncx>') % (ident, X('Topkapı Palace: The Four-Hour Tour'), ''.join(ncx))
     T = (2026, 12, 9, 0, 0, 0)
     def add(z, name, data, comp=zipfile.ZIP_DEFLATED):
