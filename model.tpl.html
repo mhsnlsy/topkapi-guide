@@ -551,8 +551,8 @@ if(o.no>=59&&o.no<=114)h+=`<p><button id="hbtn">${Tt('hb')}</button></p>`;if(o.d
 // kamera
 let Haz=null,Hel=null,az=-.35,el=.82,uz=3100,hed=new THREE.Vector3(0,0,120),H1=null;
 function kam(){if(Haz!==null){const d=Haz-az;az+=Math.abs(d)<.004?d:d*.12;if(Math.abs(d)<.004)Haz=null}if(Hel!==null){const d=Hel-el;el+=Math.abs(d)<.003?d:d*.12;if(Math.abs(d)<.003)Hel=null}const D=iso?6000:uz;sis(D);if(iso){const t=uz*.325,a=innerWidth/innerHeight;Object.assign(ocam,{left:-t*a,right:t*a,top:t,bottom:-t});ocam.updateProjectionMatrix()}cam.position.set(hed.x+D*Math.cos(el)*Math.sin(az),hed.y+D*Math.sin(el),hed.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(hed);cam.updateMatrixWorld();camDeg()}
-function git(v,u,up){v=v.clone();if(up&&innerWidth<=900){v.x+=u*.12*Math.sin(az);v.z+=u*.12*Math.cos(az)}H1={v,u}}
-function sec_(o,uc=true){if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(SRG.includes(o.no)?(()=>{const q=SRG.map(n=>Y.find(y=>y.no===n).mer);return new THREE.Vector3(q.reduce((a,b)=>a+b.x,0)/4,q[0].y,q.reduce((a,b)=>a+b.z,0)/4)})():o.mer,Math.max(170,Math.min(uz*.94,400)),true);else if(!o&&uc)git(genelH(),genel())}
+function git(v,u,up,k){v=v.clone();if(up&&innerWidth<=900){v.x+=u*.12*Math.sin(az);v.z+=u*.12*Math.cos(az)}H1={v,u,k}}
+function sec_(o,uc=true){const U=uc&&typeof uc==='object'?uc:null;if(o!==sec)mini=true;sec=o;hg=false;ag=false;if(o){$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}boya();panel();pinKur();if(o&&uc&&o.mer)git(SRG.includes(o.no)?(()=>{const q=SRG.map(n=>Y.find(y=>y.no===n).mer);return new THREE.Vector3(q.reduce((a,b)=>a+b.x,0)/4,q[0].y,q.reduce((a,b)=>a+b.z,0)/4)})():o.mer,U?U.u:Math.max(170,Math.min(uz*.94,400)),true,U&&U.k);else if(!o&&uc)git(genelH(),genel())}
 const genel=()=>innerWidth<700?5800:3100,genelH=()=>new THREE.Vector3(0,0,innerWidth<700?470:120);
 // etiketler
 const TN=V.TN;Y.forEach(o=>{const k=o.no||(o.dis?"k"+o.k:o.id);o.tn=TN[k]||null;if(o.no===14)o.tn=TN[14]+"–"+TN[19]});
@@ -641,7 +641,7 @@ const PR=Math.min(devicePixelRatio,2),PRH=Math.min(PR,1.25);let prS=PR,imza='',o
 function camDeg(){const y=cam.matrixWorld.elements.join()+cam.projectionMatrix.elements.join();if(y!==imza){imza=y;oynadi=performance.now();kirli=true;pinYer()}}
 addEventListener('visibilitychange',()=>{kirli=true});ren.domElement.addEventListener('webglcontextrestored',()=>{kirli=ren.shadowMap.needsUpdate=true});
 (function kare(t=0){requestAnimationFrame(kare);if(t&&t-onceki<15)return;const adim=onceki?Math.min(3,(t-onceki)/16.7):1;onceki=t;
-if(H1){{const ka=window.tpRM?1:.09;hed.lerp(H1.v,ka);uz+=(H1.u-uz)*ka}if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
+if(H1){{const ka=window.tpRM?1:(H1.k||.09);hed.lerp(H1.v,ka);uz+=(H1.u-uz)*ka}if(hed.distanceTo(H1.v)<2&&Math.abs(uz-H1.u)<3){H1=null;if(no)pinKur()}}if(ZT)az+=.0012*adim;kam();ortala();
 const pr=t-oynadi<250||(pt.size&&prS===PRH)?PRH:PR;if(pr!==prS){prS=pr;ren.setPixelRatio(pr);kirli=true}
 if(!kirli)return;kirli=false;pinYer();ren.render(sc,cam)})();
 // ---- simplification (phones): places menu, time strip, tour start ----

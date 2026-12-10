@@ -73,7 +73,7 @@ Articles: `kay/ansik.py`; extra sentences for plan entries: `kay/ek_metin.py`. `
 
 ## Suggested routes (3D page)
 - Data: `kay/rota.json` (`routes`: id, rough minutes, stops = plan numbers or `k29`-`k34` for First Courtyard buildings). Code: `kay/rota.js` (injected at `/*ROTA*/`). Edit the stops on site, rebuild, run `python3 tests/rota.py`.
-- UI: "Routes" button (toolbar on wide screens, inside the ☰ Menu on phones) -> card with the routes -> a route bar (back / next stop / listen / end). With location on, a route starts at the stop closest to you (<= 60 m) and the bar shows the distance to the next stop. A running route is remembered for 12 h (`tpRota` in localStorage).
+- UI: "Routes" button (toolbar on wide screens, inside the ☰ Menu on phones) -> card with the routes -> a route bar (back / next stop / listen / end). With location on, a route starts at the stop closest to you (<= 60 m) and the bar shows the distance to the next stop. A running route is remembered for 12 h (`tpRota` in localStorage). Route stops keep the camera farther out than a plain building tap and glide more slowly (owner, 2026-12-10: less zoom-in on each stop): `RT_KAM` = [nearest, farthest distance, speed] at the top of `rtShow` in `rota.js`; `sec_(o,{u,k})` / `git(v,u,up,k)` take the distance and speed.
 - Route texts are in `RTX` (EN+TR) at the top of `rota.js`; the "check opening information before your visit" note is in the routes card, the welcome card (`hos6`), the settings card and the index page (`visit`). Do not state which sections are open on a given day.
 
 ## Settings: reading comfort, accessible markers, offline

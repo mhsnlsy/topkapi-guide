@@ -88,7 +88,7 @@ function konListe(){
  konYakin.innerHTML='<h4>'+Tt('kListe')+'</h4>'+(L2.length?'':'<p>'+Tt('kYokY')+'</p>');
  L2.forEach(({o,m})=>{const b=ke('button','r','<b></b><span></span><i></i>');b.firstChild.textContent=o.no||'·';b.children[1].textContent=kisa(isim(o));b.children[2].textContent=fmtM(m);
   b.onclick=()=>{konYakin.hidden=true;konCiz();konAcYapi(o)};konYakin.appendChild(b)})}
-function konAcYapi(o){if(durum(o)===0)donemSec(0);sec_(o);$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}
+function konAcYapi(o,uc){if(durum(o)===0)donemSec(0);sec_(o,uc);$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true)}
 // ---- toast ----
 let kIpT=0;
 function konIpucuGoster(tx,acts,ms=14000,tur=''){clearTimeout(kIpT);konIpucu.dataset.t=tur;konIpucu.innerHTML='<div></div><div class="a"></div>';konIpucu.firstChild.textContent=tx;
