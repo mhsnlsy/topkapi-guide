@@ -1,5 +1,5 @@
 # E-books: EPUB structure for all languages, PDFs present, and the 3D page's E-book button/popover.
-import json, os, re, sys, zipfile, xml.dom.minidom as M
+import json, os, re, sys, zipfile, zlib, xml.dom.minidom as M
 from playwright.sync_api import sync_playwright
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(root)
@@ -49,7 +49,9 @@ for L in ('en', 'tr', 'es'):
         first = [int(x) for x in re.findall(r'<b>(\d+)', box)]; assert first == sorted(first), (L, i, first)
     assert 'dc:language>%s<' % L in z.read('OEBPS/content.opf').decode()
     q = 'worker/public/ebook/topkapi-four-hours-%s.pdf' % L
-    pdf = open(q, 'rb').read(); assert pdf[:5] == b'%PDF-' and len(re.findall(rb'/Type\s*/Page[^s]', pdf)) > 100, L
+    pdf = open(q, 'rb').read(); assert pdf[:5] == b'%PDF-', L
+    objs = pdf + b''.join(zlib.decompress(m) for m in re.findall(rb'/Type\s*/ObjStm.*?stream\r?\n(.*?)\r?\nendstream', pdf, re.S))  # WeasyPrint packs pages in object streams
+    assert len(re.findall(rb'/Type\s*/Page[^s]', objs)) > 100, L
     assert man['tur'][L] == {'epub': os.path.getsize(p), 'pdf': os.path.getsize(q)}, L
     print('tour', L, 'ok', mins)
 three = open('node_modules/three/build/three.min.js').read()
