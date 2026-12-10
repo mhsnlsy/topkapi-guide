@@ -229,8 +229,8 @@ function oyuk(m){m.onBeforeCompile=sh=>{sh.uniforms.uPR=PRU;sh.vertexShader=sh.v
 const P=(t,a)=>a.map(p=>[TL[t][0]+p[0]*TL[t][2],TL[t][1]+p[1]*TL[t][2]]);
 const R4=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]],PD=28,
 // A: the whole lowered Concubines' area (courtyard, dormitory, west quarter, hospital) as ONE sunken ground, with the trench of the Forty Steps ramp on its north side
-// B: the bath (74); S: Royal Stables (22). Every building whose centre falls inside a pit is lowered by the pit depth (see yuk()).
-PITS=[[[[5,1228],[209,1228],[209,1503],[405,1503],[405,1519],[209,1519],[209,1527],[320,1527],[320,1549],[430,1549],[430,1732],[242,1732],[242,1962],[212,1962],[212,2192],[74,2192],[74,1612],[74,1598],[5,1598]],PD],[R4(338,1252,406,1306),PD]],
+// The Concubines' Bath (74) stands at the level of the buildings around it, with no pit of its own (owner, 2026-12-10). Every building whose centre falls inside a pit is lowered by the pit depth (see yuk()).
+PITS=[[[[5,1228],[209,1228],[209,1503],[405,1503],[405,1519],[209,1519],[209,1527],[320,1527],[320,1549],[430,1549],[430,1732],[242,1732],[242,1962],[212,1962],[212,2192],[74,2192],[74,1612],[74,1598],[5,1598]],PD]],
 PSK=[[405,1511]];
 {const rc=[];PITS.forEach(([P])=>{const ys=[...new Set(P.map(p=>p[1]))].sort((a,b)=>a-b),xs=[...new Set(P.map(p=>p[0]))].sort((a,b)=>a-b);for(let j=0;j<ys.length-1;j++){let st=null;for(let i=0;i<xs.length-1;i++){const inn=pip([(xs[i]+xs[i+1])/2,(ys[j]+ys[j+1])/2],P);if(inn&&st===null)st=xs[i];if(st!==null&&(!inn||i===xs.length-2)){rc.push([st,ys[j],inn?xs[i+1]:xs[i],ys[j+1]]);st=null}}}});rc.forEach((r,i)=>PRU.value[i].set(Math.min(X(r[0]),X(r[2])),Math.min(Z(r[1]),Z(r[3])),Math.max(X(r[0]),X(r[2])),Math.max(Z(r[1]),Z(r[3]))))}
 const pitD=(x,y)=>{for(const[P,D]of PITS)if(pip([x,y],P))return D;return 0};
