@@ -129,5 +129,6 @@ for _n in range(14,20):
 for _e in EKY:
     _e['skE']=SEKE[_e['sk']];_e['skS']=es_tm.tr(_e['skE'])
     if _e['id'] in ('src-cellat','src-tulumba-kapisi'): _e['sk'],_e['skE'],_e['skS']='Birinci Avlu','First Courtyard','Primer Patio'
+    if _e['id'] in ('src-gotlar-sutunu','src-gulhane-parki'): _e['sk'],_e['skE'],_e['skS']='Sarayın aşağısı (Gülhane)','Below the palace (Gülhane)','Bajo el palacio (Gülhane)'
 KISLA=dict(nums=list(range(14,20)),a=kaynak_ek.KISLA_AD['tr'],aE=kaynak_ek.KISLA_AD['en'],aS=kaynak_ek.KISLA_AD['es'],y=_dd[14]['y'],t=_dd[14]['t'],tE=_dd[14]['tE'],tS=_dd[14]['tS'],b=_kb,bE=_kbE,bS=_kbS,r=[kaynak_ek.KISLA_R,kaynak_ek.KISLA_R2],tavan=[q for n in range(14,20) for q in _dd[n]['r']],m=kaynak_ek.KISLA_M,h=kaynak_ek.KISLA_H)
 json.dump(dict(EKY=EKY,KISLA=KISLA,ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA,D=D,TN=_TNJ['tn'],G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
