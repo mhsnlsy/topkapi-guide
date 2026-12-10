@@ -67,7 +67,7 @@ function ilerle(zorla_){if(!aktif||au.readyState<1)return;const p=au.currentTime
 function cal(f){if(aktif===f&&!au.paused)return au.pause();
  if(aktif!==f||hata){ilerle(true);aktif=f;hata=false;au.src='audio/'+f;sonKay=0;const b0=devam(f);if(b0)au.addEventListener('loadedmetadata',()=>{au.currentTime=b0},{once:true});const RL=rotaListe(),x=RL&&RL.find(x=>x.f===f);
   if(x){rk=true;kuyruk=RL.map(x=>x.f);const R=window.tpRota;if(R.at()!==x.i)setTimeout(()=>R.goto(x.i,false),0)}
-  else{rk=false;const g=grup(KF[f]);kuyruk=ANAHTAR.filter(k=>grup(k)===g).map(k=>M[k])}}
+  else{rk=false;const qe=document.querySelector('#panel [data-sesq]'),qq=qe?qe.dataset.sesq.split('~').map(k=>M[k]).filter(Boolean):[];if(qq.includes(f))kuyruk=qq;else{const g=grup(KF[f]);kuyruk=ANAHTAR.filter(k=>grup(k)===g).map(k=>M[k])}}}
  au.defaultPlaybackRate=au.playbackRate=hiz;au.play().catch(()=>{hata=true;yenile()});yenile()}
 // Route mode: while a suggested route (e.g. the Four-Hour Tour) runs, the player follows the route's stops in route order, and the route bar follows the player
 const rotaR=()=>{const R=window.tpRota;return R&&R.route?R.route():null};
@@ -121,9 +121,9 @@ function cubuk(f,bas){const d=document.createElement('div');d.className='ses'+(b
  d.append(b);return d}
 function tara(){setLang();for(const id of['panel','detay','entp']){const kok=document.getElementById(id);if(!kok||kok.hidden)continue;
   const bas=kok.querySelector('h1,h3,h4');if(!bas)continue;const t=bas.textContent.trim(),hedef=[];
-  if(id==='entp')hedef.push([M[LK['E|'+t]],bas]);else{hedef.push([M[LK['B|'+t]]||M[LK['B|'+t.replace(/^\d+\.\s*/,'')]],bas]);kok.querySelectorAll('h2').forEach(h=>hedef.push([M[LK['I|'+t+'|'+h.textContent.trim()]],h]))}
+  if(id==='entp')hedef.push([M[LK['E|'+t]],bas]);else{hedef.push([(bas.dataset.ses&&M[bas.dataset.ses])||M[LK['B|'+t]]||M[LK['B|'+t.replace(/^\d+\.\s*/,'')]],bas]);kok.querySelectorAll('h2').forEach(h=>hedef.push([h.dataset.ses?M[h.dataset.ses]:M[LK['I|'+t+'|'+h.textContent.trim()]],h]))}
   // in the 3D card the button for the building sits under the date line, so it also shows while collapsed
-  for(let[f,h]of hedef){const ana_=h===bas;if(ana_&&id!=='entp')h=kok.querySelector('.donem')||h;
+  for(let[f,h]of hedef){const ana_=h===bas;if(ana_&&id!=='entp')h=bas.dataset.ses!==undefined?(bas.nextElementSibling&&bas.nextElementSibling.classList.contains('donem')?bas.nextElementSibling:bas):kok.querySelector('.donem')||h;
    const n=h.nextElementSibling,eski=n&&n.classList.contains('ses')?n:null;
    if(!f||tr()){if(eski)eski.remove();continue}
    if(!eski)h.after(cubuk(f,ana_));else if(eski.firstChild.dataset.f!==f)eski.replaceWith(cubuk(f,ana_))}}}
