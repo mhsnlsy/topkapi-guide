@@ -1,0 +1,39 @@
+name: Render Four-Hour Tour PDFs
+# Renders the tour PDFs from the committed tour EPUBs (kay/tur4_pdf.py needs Chromium,
+# which only CI has), rebuilds the pages so the e-book menu shows the new sizes,
+# commits the result to main and redeploys the Worker and Pages.
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: write
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: npm ci
+      - run: python3 -m pip install playwright
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 kay/tur4_pdf.py
+      - run: npm run build
+      - name: Commit PDFs and rebuilt pages
+        id: commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A worker/public/ebook model.html dizin.html worker/public/model.html worker/public/dizin.html
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Re-render Four-Hour Tour PDFs"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy Worker and Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run worker.yml --ref main
+          gh workflow run pages.yml --ref main
