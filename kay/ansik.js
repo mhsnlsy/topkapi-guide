@@ -18,7 +18,8 @@ const st=document.createElement('style');
 st.textContent=`#ans{position:fixed;inset:0;z-index:80;background:var(--bg,var(--p,#f6f3ec));color:var(--ink,#1d232b);display:flex;flex-direction:column;font:15px/1.55 system-ui,sans-serif;text-align:left}
 #ans[hidden]{display:none}#ans .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;border-bottom:1px solid var(--line,#ddd)}
 #ans button,#ans input{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,#ccc);border-radius:999px;padding:6px 12px}#ans button{cursor:pointer}#ans button:disabled{opacity:.4}
-#ans .x{margin-left:auto}#ans .ic{flex:1;overflow:auto;padding:12px max(14px,calc(50% - 360px)) 40px}#ans input{width:100%;box-sizing:border-box}
+#ans .x{margin-left:auto}
+@media(max-width:480px){#ans .bar button{padding:6px 9px;font-size:14px}}#ans .ic{flex:1;overflow:auto;padding:12px max(14px,calc(50% - 360px)) 40px}#ans input{width:100%;box-sizing:border-box}
 #ans h3{font:700 22px/1.25 Georgia,serif;margin:4px 0}#ans h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:18px 0 6px}
 #ans .tur{font-size:12.5px;opacity:.7}#ans .d{font-weight:600;color:var(--acc,#9c3d22)}#ans p{margin:8px 0}
 #ans .cip{display:flex;flex-wrap:wrap;gap:6px}#ans .cip button{font-size:13px;padding:4px 10px;border-left:4px solid;text-align:left;max-width:100%}

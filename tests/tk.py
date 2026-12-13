@@ -20,6 +20,6 @@ with sync_playwright() as p:
         # find an empty point on the canvas
         pt=pg.evaluate("""(()=>{const rc=new THREE.Raycaster();for(let y=innerHeight*.2;y<innerHeight*.7;y+=15)for(let x=innerWidth-5;x>0;x-=15){if(document.elementFromPoint(x,y)!==ren.domElement)continue;rc.setFromCamera({x:x/innerWidth*2-1,y:-y/innerHeight*2+1},cam);if(!rc.intersectObjects(Y.map(o=>o.g),true).length)return[x,y]}})()""")
         (pg.touchscreen.tap if touch else pg.mouse.click)(*pt);pg.wait_for_timeout(300);print('empty',pt,st())
-        pg.click('#bBilgi');print('reopen',st(),errs)
+        pg.is_visible('#bBilgi') or pg.click('#bMenu');pg.click('#bBilgi');print('reopen',st(),errs)
         c.close()
     b.close()
