@@ -73,6 +73,12 @@ body:has(#ayKart:not([hidden])) #panel,body:has(#rotKart:not([hidden])) #panel,b
 @media(max-width:900px){body:has(#sonuc:not([hidden]),#ayKart:not([hidden]),#rotKart:not([hidden]),#ebPop:not([hidden])) :is(#rotBar,#konBox){visibility:hidden}}
 /* with a route running, the player text stays short so the map remains visible */
 @media(max-width:699px){body:has(#rotBar:not([hidden])) #sesBar .mt{max-height:16vh}}
+/* phones: the route bar is one slim row, the closed card puts its buttons side by side */
+@media(max-width:900px){div#rotBar{flex-wrap:nowrap;gap:6px;padding:5px 7px}div#rotBar .tx{order:2;flex:1 1 0;min-width:0;font-size:12px;line-height:1.25}#rbP{order:1}#rbL{order:3}#rbX{order:4;white-space:nowrap}#rbE{order:5}
+#rotBar #rbP,#rotBar #rbL{font-size:0}#rbP::before{content:"◀";font-size:13px}#rbL::before{content:"🎧";font-size:15px}
+div#rotBar:has(#rbW:not(:empty)){flex-wrap:wrap;justify-content:center}div#rotBar:has(#rbW:not(:empty)) .tx{order:0;flex:1 0 100%}
+body:has(#panel.mini:not([hidden]) .ses) #rotBar #rbL{display:none}
+#panel.mini:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;padding:10px 14px}#panel.mini .bar{display:contents}#panel.mini h1{order:1;flex:1 1 calc(100% - 52px);min-width:0}#panel.mini .kapat{order:2}#panel.mini .donem{order:3;flex:1 0 100%}#panel.mini>.ses.bas{order:4;margin:8px 0 0!important}#panel.mini .genis{order:5;margin:8px 0 0 auto}}
 @media(max-width:900px){body:has(#top.acik) #gez{visibility:hidden}#ayKart,#rotKart,#hos{max-height:calc(100% - 215px)!important}}
 #vin{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,rgba(255,255,255,0) 52%,rgba(18,30,48,.20) 100%),linear-gradient(180deg,rgba(255,244,222,.10),rgba(255,244,222,0) 35%)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}}:root[data-theme=dark] #vin{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.32) 100%)}
 .okn{color:#3f9a63;font-weight:600}h2.okd::after{content:attr(data-okt);margin-left:8px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#3f9a63;background:rgba(63,154,99,.18);border-radius:999px;padding:1px 9px;white-space:nowrap}.pin.okp::before{content:'✓ ';color:#2f7d4f;font-weight:700}
@@ -496,12 +502,21 @@ const durum=o=>{if(!yy)return 2;const y=o.d&&o.d.y;if(y)return y<=yy?2:0;const r
 const cinC={c16:0x3f8f3a,c17:0x2f5fb3,c18:0xd08a12,c0:0x8b8f96};
 function ciniRenk(o){const r=bilinen(o);let c=r&&r[9]?r[9][0]:null;if(!c&&o.d){const p=o.d.p;c=p.some(x=>x[1]===17)?'c17':p.some(x=>x[1]===18)?'c18':(o.d.c.length||p.length)?'c0':null}if(!c)return null;if(yy&&c!=='c0'&&yy<+c.slice(1))return null;if(durum(o)<=0)return null;return cinC[c]}
 let vurgu=new Set();
+// gold outline around a building's footprint: a solid line and a soft glow outside it (made on first use)
+const halkaM=[[0xff9500,1],[0xffbe2e,.5]].map(([c,a])=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:a,depthWrite:false,side:THREE.DoubleSide}));
+function serit(q,a,b){let A=0;q.forEach((p,i)=>{const n=q[(i+1)%q.length];A+=p[0]*n[1]-n[0]*p[1]});const s=A>0?1:-1,N=q.map((p,i)=>{const n=q[(i+1)%q.length],dx=n[0]-p[0],dz=n[1]-p[1],l=Math.hypot(dx,dz)||1;return[s*dz/l,-s*dx/l]});
+const V_=q.map((p,i)=>{const u=N[(i+q.length-1)%q.length],v=N[i],k=1/Math.max(.35,1+u[0]*v[0]+u[1]*v[1]),m=[(u[0]+v[0])*k,(u[1]+v[1])*k];return[[p[0]+m[0]*a,p[1]+m[1]*a],[p[0]+m[0]*b,p[1]+m[1]*b]]}),P=[];
+V_.forEach(([i0,o0],i)=>{const[i1,o1]=V_[(i+1)%V_.length];for(const c of[i0,o0,o1,i0,o1,i1])P.push(c[0],0,c[1])});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));return g}
+function halka(o,on){if(!o.halka){if(!on)return;const g=new THREE.Group();let R;
+  if(o.d&&o.d.r&&o.d.r.length&&!o.kit)R=o.d.r.map(a=>a.map(p=>[X(p[0]),Z(p[1])]));else{const k=new THREE.Box3().setFromObject(o.g);R=[[[k.min.x,k.min.z],[k.max.x,k.min.z],[k.max.x,k.max.z],[k.min.x,k.max.z]]]}
+  R.forEach(q=>[[0,7,0],[7,19,1]].forEach(([a,b,i])=>{const m=new THREE.Mesh(serit(q,a,b),halkaM[i]);m.raycast=()=>{};m.renderOrder=3;g.add(m)}));g.position.y=o.g.position.y+2.4;sc.add(g);o.halka=g}
+ o.halka.visible=on}
 function boya(){kirli=ren.shadowMap.needsUpdate=true;ROTA.forEach(a=>{if(a.g)a.g.visible=!yy});Y.forEach(o=>{const s=durum(o),m=o.m;let duvar=o.dis?0xdcc8a2:0xf8f1e3,kur=0x97a1ab,op=1;
 if(s===1)op=.5;if(s===0)op=.08;if(s===-1){op=.22;duvar=0xdddddd;kur=0xd0d0d0}
 if(cini){const c=ciniRenk(o);if(c){duvar=c;kur=c}else{duvar=0xd8d3c8;kur=0xb4b8bd}}
-if(vurgu.has(o)){duvar=0xf2b32c;kur=0xd98f14;op=1}
-if(sec===o||inSR(o)){duvar=0xd9663f;kur=0xb04a2a;op=1}
-for(const k in m){m[k].transparent=op<1;m[k].opacity=op;m[k].depthWrite=op===1;m[k].needsUpdate=true}m.duvar.color.setHex(duvar);if(m.oz)m.oz.color.setHex(sec===o?0xd9663f:vurgu.has(o)?0xf2b32c:m.oz.userData.c0);if(m.tas){m.tas.color.setHex(duvar===0xf8f1e3?0xeeeae0:duvar);m.koyu.color.setHex(kur===0x97a1ab?0x7b8592:kur)}{const RK=kur===0x97a1ab?0xa2acb6:kur;m.kursun.color.setHex(kur);m.kiremit.color.setHex(RK);m.kubbe.color.setHex(RK)}m.hat.transparent=true;m.hat.opacity=.30*op;m.hat.depthWrite=false;
+// a chosen or highlighted building keeps its own colours; it gets a warm light and a gold outline on the ground
+const isik=sec===o||inSR(o)||vurgu.has(o);if(isik)op=1;
+for(const k in m){m[k].transparent=op<1;m[k].opacity=op;m[k].depthWrite=op===1;m[k].needsUpdate=true}m.duvar.color.setHex(duvar);if(m.oz)m.oz.color.setHex(m.oz.userData.c0);if(m.tas){m.tas.color.setHex(duvar===0xf8f1e3?0xeeeae0:duvar);m.koyu.color.setHex(kur===0x97a1ab?0x7b8592:kur)}{const RK=kur===0x97a1ab?0xa2acb6:kur;m.kursun.color.setHex(kur);m.kiremit.color.setHex(RK);m.kubbe.color.setHex(RK)}m.hat.transparent=true;m.hat.opacity=isik?1:.30*op;m.hat.depthWrite=false;m.hat.color.setHex(isik?0xc77700:0x5a4a36);for(const k in m)if(m[k].emissive)m[k].emissive.setHex(!isik?0:k==='duvar'?0x140c00:0x120b00);halka(o,isik);
 o.g.traverse(c=>{if(c.isMesh)c.castShadow=op===1})})}
 let mini=true,hg=false,ag=false;
 const SRG=[37,38,39,40],inSR=o=>!!(o&&sec&&SRG.includes(o.no)&&SRG.includes(sec.no));
