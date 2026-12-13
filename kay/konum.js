@@ -27,7 +27,9 @@ function konCoz(M,v){const n=v.length,A=M.map((r,i)=>[...r,v[i]]);
  return A.map((r,i)=>r[n]/r[i])}
 const konOlc=(F,p)=>[(p.lon-F.lon0)*F.m[0],(p.lat-F.lat0)*F.m[1]];
 const konDuz=(F,x,y)=>cx.add(cx.mul(F.a,[x,-y]),F.b);
-function konEk(F,x,y){const D=F.duz;if(!D)return[0,0];let e=0,n=0;const q=konDuz(F,x,y);
+function konEk(F,x,y){const D=F.duz,G=F.guney;let e=0,n=0;
+ if(G&&y>KON_Y0){const t=y-KON_Y0,h=x-KON_X0;e=t*(G.u[0]+G.v[0]*h);n=t*(G.u[1]+G.v[1]*h)}
+ if(!D)return[e,n];const q=konDuz(F,x,y);
  D.q.forEach((c,i)=>{const k=Math.exp(-((q[0]-c[0])**2+(q[1]-c[1])**2)/(2*D.s*D.s));e+=k*D.e[i];n+=k*D.n[i]});return[e,n]}
 function konDuzelt(F,s,l){
  const q=F.pts.map(p=>konDuz(F,p.x,p.y)),r=F.pts.map((p,i)=>cx.sub(konOlc(F,p),q[i]));
@@ -39,24 +41,46 @@ function konDisarda(pts,par){let top=0,sw=0;
   if(par){F.duz=konDuzelt(F,par[0],par[1]);if(!F.duz)return Infinity}
   const p=pts[i],w=p.w>0?p.w:1,d=cx.sub(cx.add(konDuz(F,p.x,p.y),konEk(F,p.x,p.y)),konOlc(F,p));top+=w*(d[0]*d[0]+d[1]*d[1]);sw+=w}
  return Math.sqrt(top/sw)}
-function konUydur(pts){
+function konCekirdek(pts){
  const F=konBenzer(pts);if(!F||F.pts.length<6||F.pts.length>40)return F;
  const duzsuz=konDisarda(F.pts,null);let en=duzsuz,par=null;
  for(const s of[60,100,160])for(const l of[.1,.3,1]){const d=konDisarda(F.pts,[s,l]);if(d<en){en=d;par=[s,l]}}
  if(par&&en<duzsuz*.85){F.duz=konDuzelt(F,par[0],par[1]);if(F.duz)F.rms=en}
  return F}
+// The First Courtyard (south of the Gate of Salutation) is drawn at about half the scale of the rest of the plan.
+// So the fit is made on the points north of that gate, and south of it an extra stretch, fitted to the points there,
+// grows from zero at the gate: metres += t*(u + v*(x-727)), t = plan pixels south of the gate.
+const KON_Y0=2278,KON_X0=727;
+function konGuney(F,alt){let a=0,b=0,c=0;const g=[[0,0],[0,0]];
+ alt.forEach(p=>{const t=p.y-KON_Y0,k=[t,t*(p.x-KON_X0)],r=cx.sub(konOlc(F,p),cx.add(konDuz(F,p.x,p.y),konEk(F,p.x,p.y)));
+  a+=k[0]*k[0];b+=k[0]*k[1];c+=k[1]*k[1];for(let i=0;i<2;i++){g[i][0]+=k[i]*r[0];g[i][1]+=k[i]*r[1]}});
+ if(!(a>0))return null;
+ const d=a*c-b*b;if(!(d>1e-9*a*c))return{u:[g[0][0]/a,g[0][1]/a],v:[0,0]};// one point: stretch along the courtyard only
+ return{u:[(c*g[0][0]-b*g[1][0])/d,(c*g[0][1]-b*g[1][1])/d],v:[(a*g[1][0]-b*g[0][0])/d,(a*g[1][1]-b*g[0][1])/d]}}
+function konUydur(pts){
+ pts=(pts||[]).filter(p=>isFinite(p.x)&&isFinite(p.y)&&isFinite(p.lat)&&isFinite(p.lon));
+ const ust=pts.filter(p=>p.y<=KON_Y0+20),alt=pts.filter(p=>p.y>KON_Y0+20&&p.x>=300);
+ const F=ust.length>=3?konCekirdek(ust):null;if(!F)return konCekirdek(pts);
+ if(alt.length)F.guney=konGuney(F,alt);
+ F.pts=pts;F.res=pts.map(p=>{const d=cx.sub(cx.add(konDuz(F,p.x,p.y),konEk(F,p.x,p.y)),konOlc(F,p));return Math.hypot(d[0],d[1])});
+ return F}
 function konYukle(){let y=null;try{y=JSON.parse(localStorage.getItem('tpKal'))}catch(e){}
- if(Array.isArray(y)&&y.length>=3){const f=konUydur(y);if(f){KON.fit=f;KON.yerel=true;return}}
+ if(Array.isArray(y)&&y.length>=3){// points recorded on this device; if none is in the First Courtyard, the shipped ones there still apply
+  const g=p=>p.y>KON_Y0+20,f=konUydur(y.some(g)?y:y.concat(GPS.pts.filter(g)));if(f){KON.fit=f;KON.yerel=true;return}}
  KON.fit=konUydur(GPS.pts);KON.yerel=false}
 konYukle();
-const konPlana=(lat,lon,F=KON.fit)=>{const t=[(lon-F.lon0)*F.m[0],(lat-F.lat0)*F.m[1]],ters=e=>{const z=cx.div(cx.sub(e,F.b),F.a);return[z[0],-z[1]]};let p=ters(t);
- if(F.duz)for(let i=0;i<12;i++){const k=konEk(F,p[0],p[1]),y=ters(cx.sub(t,k));p=[(p[0]+y[0])/2,(p[1]+y[1])/2]}return p};
+const konPlana=(lat,lon,F=KON.fit)=>{const t=[(lon-F.lon0)*F.m[0],(lat-F.lat0)*F.m[1]],z=cx.div(cx.sub(t,F.b),F.a);let p=[z[0],-z[1]];
+ if(F.duz||F.guney){const f=(x,y)=>cx.sub(cx.add(konDuz(F,x,y),konEk(F,x,y)),t);
+  for(let i=0;i<20;i++){const r=f(p[0],p[1]);if(Math.hypot(r[0],r[1])<.05)break;
+   const a=cx.sub(f(p[0]+1,p[1]),r),b=cx.sub(f(p[0],p[1]+1),r),d=a[0]*b[1]-a[1]*b[0];if(!d)break;
+   p=[p[0]-(r[0]*b[1]-r[1]*b[0])/d,p[1]-(a[0]*r[1]-a[1]*r[0])/d]}}
+ return p};
 const konEnlem=(x,y,F=KON.fit)=>{const w=cx.add(konDuz(F,x,y),konEk(F,x,y));return[F.lat0+w[1]/F.m[1],F.lon0+w[0]/F.m[0]]};
 // bearing (deg clockwise from north) -> direction on the plan (x right, y down)
 const konYonu=b=>{const t=b*Math.PI/180,z=cx.div([Math.sin(t),Math.cos(t)],KON.fit.a),n=Math.hypot(z[0],z[1])||1;return[z[0]/n,-z[1]/n]};
 const konBolge=p=>inP(p,V.HP)?'HG':inP(p,V.G.tc)?'TC':inP(p,V.G.fc)?'FC':inP(p,[[0,2215],[1440,2215],[1440,3300],[0,3300]])?'BC':inP(p,V.G.av)?'AV':null;
 const konBolgeAd=k=>Tt({HG:'gH',TC:'g3',FC:'g4',BC:'g1',AV:'g2'}[k]);
-const konM=px=>px/KON.fit.ppm;
+const konM=(a,b)=>{const p=konEnlem(a[0],a[1]),q=konEnlem(b[0],b[1]),m=KON.fit.m;return Math.hypot((p[1]-q[1])*m[0],(p[0]-q[0])*m[1])};
 // ---- scene objects ----
 const KG=new THREE.Group();KG.visible=false;KG.position.y=3;sc.add(KG);
 const kMat=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthTest:false,depthWrite:false,side:THREE.DoubleSide});
@@ -110,7 +134,7 @@ function konCiz(){
 const konPrecise=()=>!!(KON.fit&&KON.fit.rms<=22&&KON.sm&&Math.sqrt(KON.sm.v)<=30);
 function konYakinlar(n){
  if(!KON.pos||KON.dis)return[];const px=KON.pos,out=[];
- Y.forEach(o=>{if(durum(o)===0)return;const d=konM(Math.hypot(o.mer.x-X(px[0]),o.mer.z-Z(px[1])));out.push({o,m:d})});
+ Y.forEach(o=>{if(durum(o)===0)return;const d=konM([o.mer.x+690,o.mer.z+1200],px);out.push({o,m:d})});
  out.sort((a,b)=>a.m-b.m);return out.slice(0,n)}
 function konListe(){
  const L2=konYakinlar(7).filter(r=>r.m<=140);
