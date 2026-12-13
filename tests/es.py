@@ -35,7 +35,7 @@ with sync_playwright() as p:
                 t = g.inner_text('#entp'); assert 'Hecho clave' in t and 'En Topkapı' in t, t[:200]
                 g.keyboard.press('Escape')
             # encyclopedia
-            g.click('#ansAc'); assert g.inner_text('#ans .bar').find('Todas las entradas') >= 0
+            g.is_visible('#ansAc') or g.click('#bMenu'); g.click('#ansAc'); assert g.inner_text('#ans .bar').find('Todas las entradas') >= 0
             assert g.locator('#ans .cip button').count() >= 200
             g.fill('#ans input', 'solimán'); assert 0 < g.locator('#ans .cip button').count() < 60
             g.locator('#ans .cip button').first.click(); g.wait_for_timeout(200)
