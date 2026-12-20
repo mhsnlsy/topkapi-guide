@@ -13,8 +13,20 @@ export async function makeToken(secret, label = '', now = Date.now() / 1000) {
   const exp = Math.floor(now + VALID), l = cleanLabel(label), m = exp + '.' + l;
   return {token: m + '.' + await sig(secret, m), exp};
 }
+// One permanent link, for the owner: ?k=p.<64 hex>. Only the SHA-256 of the key is kept here, so the key cannot be read from the code.
+// To revoke it, replace PERM_HASH (or set it to '') and deploy. It never expires; its stats label is 'kalici'.
+const PERM_HASH = 'ae57a772e803a91ac8e9633f221e25fe6fdc423c1566375e632aeea05a0891ef';
+export const PERM_EXP = 32503680000; // year 3000
+async function permOk(token) {
+  const m = /^p\.([0-9a-f]{64})$/.exec(String(token || ''));
+  if (!m || !PERM_HASH) return false;
+  const want = hex(await crypto.subtle.digest('SHA-256', te.encode(m[1])));
+  let r = 0; for (let i = 0; i < 64; i++) r |= want.charCodeAt(i) ^ PERM_HASH.charCodeAt(i);
+  return r === 0;
+}
 // returns {exp,label} or null
 export async function checkToken(secret, token, now = Date.now() / 1000) {
+  if (await permOk(token)) return {exp: PERM_EXP, label: 'kalici'};
   const m = /^(\d{9,11})\.([a-z0-9-]{0,20})\.([0-9a-f]{40})$/.exec(String(token || ''));
   if (!m || Number(m[1]) <= now) return null;
   const want = await sig(secret, m[1] + '.' + m[2]);
