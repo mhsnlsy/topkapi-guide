@@ -58,3 +58,14 @@ console.log('worker OK');
   const r4 = await worker.fetch(new Request('https://x/__st', {method: 'POST', body: 'a', headers: {Cookie: c2}}), env); if (r4.status !== 204) throw 'post without KV';
 }
 console.log('stats ok');
+{
+  // permanent link: a wrong key is refused; the real key (PERM_KEY=... when running the test by hand) must open, set a long cookie and pass /
+  let r = await get('/?k=p.' + '0'.repeat(64)); if (r.status !== 401) throw 'perm: wrong key must be refused';
+  r = await get('/?k=p.nothex'); if (r.status !== 401) throw 'perm: malformed key';
+  if (process.env.PERM_KEY) {
+    r = await get('/?k=p.' + process.env.PERM_KEY); if (r.status !== 303) throw 'perm: real key must open';
+    const c = r.headers.get('Set-Cookie'); if (!/Max-Age=\d{9,}/.test(c)) throw 'perm: long cookie';
+    r = await get('/', {Cookie: c.split(';')[0]}); if (r.status !== 200 || r.headers.get('X-Tp-Exp') !== '32503680000') throw 'perm: page opens with the cookie';
+  }
+  console.log('perm ok');
+}
