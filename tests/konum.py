@@ -20,7 +20,7 @@ with sync_playwright() as p:
     ll=pg.evaluate("tpKon.toLatLon(544,274)")  # Baghdad Pavilion on the plan
     ctx.set_geolocation({'latitude':ll[0],'longitude':ll[1],'accuracy':8})
     pg.evaluate('hosKapat()')
-    pg.click('#bKonum');pg.wait_for_timeout(1500)
+    pg.click('#bDaha');pg.click('#bKonum');pg.wait_for_timeout(1500)
     s=pg.evaluate('tpKon.state()')
     chk('geolocation fix lands on plan point',s['on'] and s['pos'] and abs(s['pos'][0]-544)<6 and abs(s['pos'][1]-274)<6,s['pos'])
     chk('marker visible',s['vis'] and pg.evaluate("getComputedStyle(document.getElementById('ben')).display")=='block')
@@ -69,7 +69,7 @@ with sync_playwright() as p:
     chk('calibration panel no page errors',not errs,errs);ctx.close()
     # --- permission denied
     ctx,pg,errs=page(b,1280,800,perm=False)
-    pg.click('#bKonum');pg.wait_for_timeout(400);chk('privacy card appears first',pg.is_visible('#konSor'))
+    pg.click('#bDaha');pg.click('#bKonum');pg.wait_for_timeout(400);chk('privacy card appears first',pg.is_visible('#konSor'))
     pg.screenshot(path='/tmp/k4.png');pg.click('#konEv');pg.wait_for_timeout(1500)
     chk('denied permission shows help and stops',pg.is_visible('#konIpucu') and not pg.is_visible('#konDur'),pg.inner_text('#konIpucu') if pg.is_visible('#konIpucu') else '')
     chk('denied no page errors',not errs,errs);ctx.close()

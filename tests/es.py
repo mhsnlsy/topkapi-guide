@@ -35,7 +35,7 @@ with sync_playwright() as p:
                 t = g.inner_text('#entp'); assert 'Hecho clave' in t and 'En Topkapı' in t, t[:200]
                 g.keyboard.press('Escape')
             # encyclopedia
-            g.is_visible('#ansAc') or g.click('#bMenu'); g.click('#ansAc'); assert g.inner_text('#ans .bar').find('Todas las entradas') >= 0
+            g.is_visible('#ansAc') or g.click('#bMenu' if g.is_visible('#bMenu') else '#bDaha'); g.click('#ansAc'); assert g.inner_text('#ans .bar').find('Todas las entradas') >= 0
             assert g.locator('#ans .cip button').count() >= 200
             g.fill('#ans input', 'solimán'); assert 0 < g.locator('#ans .cip button').count() < 60
             g.locator('#ans .cip button').first.click(); g.wait_for_timeout(200)
@@ -59,7 +59,7 @@ with sync_playwright() as p:
     g.evaluate("localStorage.setItem('dil','es')"); g.reload(); g.wait_for_timeout(2500); g.evaluate("typeof hosKapat==='function'&&hosKapat()")
     assert g.evaluate("document.documentElement.lang") == 'es'
     g.click('#bRota'); t = g.inner_text('#rotKart'); assert 'Rutas sugeridas' in t and 'Tengo aproximadamente 1 hora' in t, t[:200]
-    g.click('#rotC'); g.click('#bAyar'); t = g.inner_text('#ayKart'); assert 'Tamaño del texto' in t and 'uso sin conexión' in t.lower(), t[:300]
+    g.click('#rotC'); g.is_visible('#bAyar') or g.click('#bMenu' if g.is_visible('#bMenu') else '#bDaha'); g.click('#bAyar'); t = g.inner_text('#ayKart'); assert 'Tamaño del texto' in t and 'uso sin conexión' in t.lower(), t[:300]
     g.click('#ayC')
     # every building opens in Spanish through tpGit with no page error
     for n in (1, 8, 33, 37, 47, 64, 110): g.evaluate(f"tpGit({n})"); g.wait_for_timeout(120)

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     g.goto('file://' + root + '/worker/public/model.html'); g.wait_for_timeout(2500)
     g.evaluate("hosKapat()")
     g.evaluate("localStorage.setItem('tpDinle','{\"x.mp3\":{\"p\":50,\"d\":60,\"k\":1}}');localStorage.setItem('tpHiz','1.5');localStorage.setItem('dil','en')")
-    g.click('#bAyar'); g.wait_for_timeout(500)
+    g.is_visible('#bAyar') or g.click('#bMenu' if g.is_visible('#bMenu') else '#bDaha'); g.click('#bAyar'); g.wait_for_timeout(500)
     g.click('#ayRB'); assert 'again' in g.inner_text('#ayRB').lower(), g.inner_text('#ayRB')
     assert g.evaluate("localStorage.getItem('tpDinle')") is not None
     with g.expect_navigation(): g.click('#ayRB')

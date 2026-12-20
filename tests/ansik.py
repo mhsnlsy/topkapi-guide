@@ -9,7 +9,7 @@ with sync_playwright() as p:
             g=b.new_page(viewport={'width':w,'height':800});errs=[];g.on('pageerror',lambda e:errs.append(str(e)))
             g.route('**/three.min.js',lambda r:r.fulfill(body=three,content_type='application/javascript'))
             g.goto('file://'+root+f'/worker/public/{name}.html');g.wait_for_timeout(2500)
-            if name=='model' and w==400: g.click('#bMenu')
+            if name=='model': g.click('#bMenu' if w==400 else '#bDaha')
             g.click('#ansAc');assert g.is_visible('#ans')
             assert g.locator('#ans .cip button').count()>=200
             g.screenshot(path=f'/tmp/a_{name}_{w}_list.png')
