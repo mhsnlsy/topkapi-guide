@@ -27,6 +27,9 @@ r = await get('/?k=' + old.token); if (r.status !== 401) throw 'expired link ref
 r = await get('/', {Cookie: 'tp=' + (await makeToken('other', 'x')).token}); if (r.headers.get('X-Tp-Landing') !== '1') throw 'other secret';
 const t2 = await makeToken(secret, 'a', now + 3600); if (t2.exp <= exp) throw 'renewed link has a later expiry';
 r = await get('/sw.js'); if (r.status !== 200 || r.headers.get('Service-Worker-Allowed') !== '/' || !/javascript/.test(r.headers.get('Content-Type'))) throw 'sw.js must be served without a link';
+env.ASSETS = {fetch: async () => new Response('img')};
+r = await get('/landing-bg.webp'); if (r.status !== 200 || r.headers.get('Content-Type') !== 'image/webp') throw 'landing background without a link';
+env.ASSETS = assets;
 r = await get('/manifest.webmanifest'); if (r.status !== 200) throw 'manifest without a link';
 r = await get('/three.min.js'); if (r.status !== 401) throw 'three.min.js needs a link';
 r = await get('/three.min.js', {Cookie: c}); if (r.status !== 200 || !/javascript/.test(r.headers.get('Content-Type'))) throw 'three.min.js with a link';
