@@ -604,8 +604,9 @@ let oncekiBant=true;
 function zum(k){uz=Math.max(220,Math.min(innerWidth<700?6200:5000,uz*k));const b=uz<1900;if(b!==oncekiBant){oncekiBant=b;if(no)pinKur()}}
 // zoom toward the point under the cursor / between the fingers: that ground point stays put on screen
 const zRC=new THREE.Raycaster(),zP0=new THREE.Vector3(),zP1=new THREE.Vector3(),zN=new THREE.Vector2(),zPL=new THREE.Plane(new THREE.Vector3(0,1,0),0);
-function zumN(k,cx,cy){zPL.constant=-hed.y;zN.set(cx/innerWidth*2-1,-cy/innerHeight*2+1);zRC.setFromCamera(zN,cam);if(!zRC.ray.intersectPlane(zPL,zP0)){zum(k);return}const u0=uz;zum(k);if(uz===u0)return;kam();zRC.setFromCamera(zN,cam);if(zRC.ray.intersectPlane(zPL,zP1)){hed.x+=zP0.x-zP1.x;hed.z+=zP0.z-zP1.z}}
-el_.addEventListener('wheel',e=>{e.preventDefault();H1=null;zumN(Math.exp(e.deltaY*.001),e.clientX,e.clientY)},{passive:false});
+function zumN(k,cx,cy){zN.set(cx/innerWidth*2-1,-cy/innerHeight*2+1);zRC.setFromCamera(zN,cam);const ht=zRC.intersectObjects(Y.map(o=>o.g),true)[0];zPL.constant=-(ht?ht.point.y:hed.y);if(!zRC.ray.intersectPlane(zPL,zP0)){zum(k);return}const u0=uz;zum(k);if(uz===u0)return;kam();zRC.setFromCamera(zN,cam);if(zRC.ray.intersectPlane(zPL,zP1)){hed.x+=zP0.x-zP1.x;hed.z+=zP0.z-zP1.z}}
+// the name labels (pins) sit above the canvas, so the wheel must work over them too
+const teker=e=>{e.preventDefault();H1=null;zumN(Math.exp(e.deltaY*.001),e.clientX,e.clientY)};el_.addEventListener('wheel',teker,{passive:false});$('pins').addEventListener('wheel',teker,{passive:false});
 function donemSec(y){yy=y;[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.y===y));boya();panel();pinKur()}
 function zamanKur(){$('time').innerHTML='<span class="tlk">'+Tt('tl')+'</span>';donem.forEach(([y,a,b])=>{const e=document.createElement('button');e.dataset.y=y;e.innerHTML=`<b>${a}</b><small>${b}</small>`;e.onclick=()=>{tur(false);donemSec(y)};$('time').appendChild(e)})}zamanKur();
 let ZT=null;function tur(a){if(!a&&!ZT)return;clearInterval(ZT);ZT=null;$('bTur').setAttribute('aria-pressed',a);if(a){sec_(null);let i=1;donemSec(donem[i][0]);ZT=setInterval(()=>{i=i%5+1;donemSec(donem[i][0])},5000)}}
