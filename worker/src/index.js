@@ -1,6 +1,7 @@
 // Link-protected mirror of the Topkapı guide. Visitors need a personal link (?k=TOKEN) made in the admin page.
 // A link is valid for 3 days from creation. A valid link sets an HttpOnly cookie, then the page opens at /.
-import {checkToken, checkAdmin} from './link.js';
+import {checkToken, checkAdmin, makeToken} from './link.js';
+import {ADMIN} from './admin.js';
 import {bump, record, report, PANEL} from './stat.js';
 
 const COOKIE = 'tp';
@@ -39,6 +40,25 @@ export default {
     }
     const ck = await checkToken(env.LINK_SECRET, cookieOf(req, COOKIE));
     if (!ck) return html(NO(lang), 401);
+    // owner admin page: only the permanent owner link opens it
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+      if (ck.label !== 'kalici') return html(NO(lang), 401);
+      const J = (o, st = 200) => new Response(JSON.stringify(o), {status: st, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'}});
+      if (url.pathname === '/admin' && req.method === 'GET') return new Response(ADMIN, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer'}});
+      // API calls carry a custom header, which a page on another site cannot add (CSRF guard)
+      if (req.headers.get('X-Tp-Admin-Req') !== '1') return new Response('Not found', {status: 404});
+      if (url.pathname === '/admin/api/stats' && req.method === 'GET') return J(await report(env));
+      if (url.pathname === '/admin/api/link' && req.method === 'POST') {
+        let b; try { b = await req.json(); } catch (e) { return J({error: 'bad json'}, 400); }
+        const names = (Array.isArray(b.names) ? b.names : ['']).map(x => String(x).slice(0, 40)).slice(0, 100), days = Number(b.days);
+        if (!names.length || !(days === 0 || (days >= 1 && days <= 3650))) return J({error: 'bad input'}, 400);
+        const now = Date.now() / 1000, valid = days === 0 ? 99999999999 - now : days * 86400;
+        const links = [];
+        for (const n of names) { const t = await makeToken(env.LINK_SECRET, n, now, valid); links.push({name: n, token: t.token, exp: t.exp}); }
+        return J({links});
+      }
+      return new Response('Not found', {status: 404});
+    }
     // anonymous counters (opens per link label, cards read); never stores IPs, names or locations
     if (url.pathname === '/__st' && req.method === 'POST') { ctx && ctx.waitUntil(record(env, ck.label, await req.text())); return new Response(null, {status: 204}); }
     // narration files; byte ranges are needed by iPhone Safari

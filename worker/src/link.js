@@ -9,8 +9,8 @@ async function sig(secret, msg) {
   return hex(await crypto.subtle.sign('HMAC', k, te.encode('link:' + msg))).slice(0, 40);
 }
 export const cleanLabel = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 20);
-export async function makeToken(secret, label = '', now = Date.now() / 1000) {
-  const exp = Math.floor(now + VALID), l = cleanLabel(label), m = exp + '.' + l;
+export async function makeToken(secret, label = '', now = Date.now() / 1000, valid = VALID) {
+  const exp = Math.floor(now + valid), l = cleanLabel(label), m = exp + '.' + l;
   return {token: m + '.' + await sig(secret, m), exp};
 }
 // One permanent link, for the owner: ?k=p.<64 hex>. Only the SHA-256 of the key is kept here, so the key cannot be read from the code.

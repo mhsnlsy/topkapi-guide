@@ -69,3 +69,27 @@ console.log('stats ok');
   }
   console.log('perm ok');
 }
+{
+  // admin page: only the permanent owner link may open it
+  const kv = new Map(), STATS = {get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, list: async () => ({keys: [...kv.keys()].map(name => ({name})), list_complete: true})};
+  const e2 = {...env, STATS};
+  const g = (p, h = {}, o = {}) => worker.fetch(new Request('https://x' + p, {headers: h, ...o}), e2);
+  const t = await makeToken(secret, 'Ayse');
+  let r = await g('/admin', {Cookie: 'tp=' + t.token}); if (r.status !== 401) throw 'admin: an ordinary link must not open it';
+  r = await g('/admin'); if (r.status !== 401) throw 'admin: no cookie';
+  if (process.env.PERM_KEY) {
+    const ck = {Cookie: 'tp=p.' + process.env.PERM_KEY};
+    r = await g('/admin', ck); if (r.status !== 200 || !(await r.text()).includes('Ziyaretçi linki')) throw 'admin: owner opens the page';
+    r = await g('/admin/api/stats', ck); if (r.status !== 404) throw 'admin: api needs the header';
+    const H = {...ck, 'X-Tp-Admin-Req': '1'};
+    r = await g('/admin/api/stats', H); if (r.status !== 200 || !(await r.json()).ok) throw 'admin: stats';
+    r = await g('/admin/api/link', {...H, 'Content-Type': 'application/json'}, {method: 'POST', body: JSON.stringify({names: ['Ali', ''], days: 30})});
+    const j = await r.json(); if (r.status !== 200 || j.links.length !== 2) throw 'admin: links ' + JSON.stringify(j);
+    const c1 = await checkToken(secret, j.links[0].token); if (!c1 || c1.label !== 'ali' || Math.abs(c1.exp - (Date.now() / 1000 + 30 * 86400)) > 10) throw 'admin: 30-day link must verify';
+    r = await g('/admin/api/link', {...H, 'Content-Type': 'application/json'}, {method: 'POST', body: JSON.stringify({names: ['Kalici Ziyaretci'], days: 0})});
+    const p = await r.json(); const c2 = await checkToken(secret, p.links[0].token); if (!c2 || c2.exp < 4e10) throw 'admin: permanent visitor link';
+    r = await g('/admin/api/link', {...H, 'Content-Type': 'application/json'}, {method: 'POST', body: JSON.stringify({names: ['x'], days: -5})}); if (r.status !== 400) throw 'admin: bad days refused';
+    r = await g('/admin/api/link', {Cookie: 'tp=' + t.token, 'X-Tp-Admin-Req': '1'}, {method: 'POST', body: '{}'}); if (r.status !== 401) throw 'admin: ordinary link cannot make links';
+  }
+  console.log('admin ok');
+}
