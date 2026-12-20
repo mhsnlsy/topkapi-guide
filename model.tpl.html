@@ -592,7 +592,7 @@ ren.domElement.addEventListener('pointerdown',()=>{if(!$('hos').hidden)hosKapat(
 const el_=ren.domElement,pt=new Map();let hareket=0,cimd=0,cm=null,aci=null;
 el_.onpointerdown=e=>{el_.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);hareket=0;H1=null;cm=null;cimd=0;aci=null;if(pt.size===2){const[a,b]=[...pt.values()];cimd=Math.hypot(a[0]-b[0],a[1]-b[1]);cm=[(a[0]+b[0])/2,(a[1]+b[1])/2];aci=Math.atan2(b[1]-a[1],b[0]-a[0])}tur(false)};
 el_.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];hareket+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
-if(pt.size===2){const[a,b]=[...pt.values()],m=Math.hypot(a[0]-b[0],a[1]-b[1]);if(cimd)zum(cimd/m);cimd=m;hareket=99;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;Haz=Hel=null;
+if(pt.size===2){const[a,b]=[...pt.values()],m=Math.hypot(a[0]-b[0],a[1]-b[1]);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if(cimd)zumN(cimd/m,mx,my);cimd=m;hareket=99;Haz=Hel=null;
 // iki parmak: sıkıştır = yakınlaştır, çevir = döndür, birlikte yukarı/aşağı = eğ
 if(m>40){const q=Math.atan2(b[1]-a[1],b[0]-a[0]);if(aci!==null){let d=q-aci;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;az+=d}aci=q}
 if(cm)el=Math.max(.08,Math.min(1.54,el+(my-cm[1])*.004));cm=[mx,my]}
@@ -602,7 +602,10 @@ const birak=e=>{const tek=pt.size===1;pt.delete(e.pointerId);cimd=0;cm=null;aci=
 el_.onpointerup=el_.onpointercancel=birak;el_.oncontextmenu=e=>e.preventDefault();
 let oncekiBant=true;
 function zum(k){uz=Math.max(220,Math.min(innerWidth<700?6200:5000,uz*k));const b=uz<1900;if(b!==oncekiBant){oncekiBant=b;if(no)pinKur()}}
-el_.addEventListener('wheel',e=>{e.preventDefault();H1=null;zum(Math.exp(e.deltaY*.001))},{passive:false});
+// zoom toward the point under the cursor / between the fingers: that ground point stays put on screen
+const zRC=new THREE.Raycaster(),zP0=new THREE.Vector3(),zP1=new THREE.Vector3(),zN=new THREE.Vector2(),zPL=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+function zumN(k,cx,cy){zPL.constant=-hed.y;zN.set(cx/innerWidth*2-1,-cy/innerHeight*2+1);zRC.setFromCamera(zN,cam);if(!zRC.ray.intersectPlane(zPL,zP0)){zum(k);return}const u0=uz;zum(k);if(uz===u0)return;kam();zRC.setFromCamera(zN,cam);if(zRC.ray.intersectPlane(zPL,zP1)){hed.x+=zP0.x-zP1.x;hed.z+=zP0.z-zP1.z}}
+el_.addEventListener('wheel',e=>{e.preventDefault();H1=null;zumN(Math.exp(e.deltaY*.001),e.clientX,e.clientY)},{passive:false});
 function donemSec(y){yy=y;[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.y===y));boya();panel();pinKur()}
 function zamanKur(){$('time').innerHTML='<span class="tlk">'+Tt('tl')+'</span>';donem.forEach(([y,a,b])=>{const e=document.createElement('button');e.dataset.y=y;e.innerHTML=`<b>${a}</b><small>${b}</small>`;e.onclick=()=>{tur(false);donemSec(y)};$('time').appendChild(e)})}zamanKur();
 let ZT=null;function tur(a){if(!a&&!ZT)return;clearInterval(ZT);ZT=null;$('bTur').setAttribute('aria-pressed',a);if(a){sec_(null);let i=1;donemSec(donem[i][0]);ZT=setInterval(()=>{i=i%5+1;donemSec(donem[i][0])},5000)}}
