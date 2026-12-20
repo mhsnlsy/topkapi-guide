@@ -9,6 +9,15 @@ const cookieOf = (req, n) => (req.headers.get('Cookie') || '').split(/;\s*/).map
 const NO = lang => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Topkapı</title>
 <style>:root{--bg:#f6f1e7;--fg:#2b2620}@media(prefers-color-scheme:dark){:root{--bg:#1c1814;--fg:#efe7d8}}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif;text-align:center}div{max-width:320px;padding:16px}h1{font-size:20px}p{opacity:.75}</style></head>
 <body><div><h1>Topkapı Palace Guide</h1><p>${lang === 'tr' ? 'Bu bağlantı geçersiz veya süresi dolmuş. Lütfen yeni bir bağlantı isteyin.' : 'This link is invalid or has expired. Please ask for a new link.'}</p></div></body></html>`;
+// public front door at "/": says what the guide is; the guide itself still needs a personal link
+const HOME = lang => {
+  const T = lang === 'tr'
+    ? {h: 'Topkapı Sarayı Rehberi', p: 'Sarayın avlularını, mekânlarını ve tarihî ayrıntılarını bir araya getiren etkileşimli 3B rehber. Sesli anlatım, ansiklopedi ve önerilen gezi rotaları içerir.', a: 'Rehber kişisel bağlantıyla açılır. Bağlantınız yoksa rehberinizden yeni bir bağlantı isteyin.', b: 'Portföye dön'}
+    : {h: 'Topkapı Palace Guide', p: 'An interactive 3D guide to the palace: its courtyards, buildings and historical details, with audio narration, an encyclopedia and suggested visit routes.', a: 'The guide opens with a personal link. If you do not have one yet, ask your guide for a new link.', b: 'Back to portfolio'};
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${T.h}</title>
+<style>:root{--bg:#f6f1e7;--fg:#2b2620;--ac:#a66f55}@media(prefers-color-scheme:dark){:root{--bg:#1c1814;--fg:#efe7d8;--ac:#d9a07f}}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}main{max-width:420px;padding:24px}h1{font-size:26px;line-height:1.2;margin:0 0 14px}p{margin:0 0 14px;opacity:.8}.n{padding:12px 14px;border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);border-radius:10px;font-size:14px}a{color:var(--ac);font-size:14px}</style></head>
+<body><main><h1>${T.h}</h1><p>${T.p}</p><p class="n">${T.a}</p><a href="https://muhsinulusoy.dev/">${T.b} ↗</a></main></body></html>`;
+};
 const PUBLIC = {'/sw.js': 'text/javascript; charset=utf-8', '/manifest.webmanifest': 'application/manifest+json', '/icon-192.png': 'image/png', '/icon-512.png': 'image/png'};
 const html = (b, s) => new Response(b, {status: s, headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow'}});
 
@@ -39,6 +48,11 @@ export default {
       return new Response(null, {status: 303, headers: {Location: url.pathname, 'Set-Cookie': `${COOKIE}=${k}; Max-Age=${age}; Path=/; HttpOnly; Secure; SameSite=Lax`, 'Cache-Control': 'no-store'}});
     }
     const ck = await checkToken(env.LINK_SECRET, cookieOf(req, COOKIE));
+    if (!ck && url.pathname === '/' && req.method === 'GET') {
+      const r = html(HOME(lang), 200);
+      r.headers.set('X-Tp-Landing', '1');   // lets sw.js drop saved copies instead of caching this page
+      return r;
+    }
     if (!ck) return html(NO(lang), 401);
     // owner admin page: only the permanent owner link opens it
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {

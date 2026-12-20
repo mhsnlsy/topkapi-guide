@@ -23,7 +23,7 @@ async function page(req) {
   const u = new URL(req.url);
   try {
     const r = await fetch(req);
-    if (r.status === 401) { await purge(); return r; }          // expired or invalid link: drop the saved copy too
+    if (r.status === 401 || r.headers.get('X-Tp-Landing')) { await purge(); return r; }          // expired or invalid link: drop the saved copy too
     if (r.ok) {
       const c = await caches.open(SH), e = r.headers.get('X-Tp-Exp');
       await c.put(pageKey(u), r.clone());
