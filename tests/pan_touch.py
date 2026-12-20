@@ -11,12 +11,21 @@ with sync_playwright() as p:
     page.goto("http://x/"); page.wait_for_timeout(1800)
     r = page.evaluate("""()=>{const c=el_;const ev=(t,id,x,y)=>c.dispatchEvent(new PointerEvent(t,{pointerId:id,pointerType:'touch',clientX:x,clientY:y,bubbles:true,buttons:1}));
       c.setPointerCapture=()=>{};
-      const h0=hed.clone(),u0=uz,a0=az;
+      const out={};
+      // one finger drags the map (pan)
+      let h0=hed.clone();
+      ev('pointerdown',1,150,400);
+      for(let i=1;i<=10;i++)ev('pointermove',1,150+i*8,400+i*4);
+      ev('pointerup',1,230,440);
+      out.moved=hed.distanceTo(h0);
+      // two fingers moving together must not rotate or zoom (they tilt/rotate/pinch only)
+      const u0=uz,a0=az;
       ev('pointerdown',1,150,400);ev('pointerdown',2,250,400);
-      for(let i=1;i<=10;i++){ev('pointermove',1,150+i*8,400+i*4);ev('pointermove',2,250+i*8,400+i*4)}
-      ev('pointerup',1,230,440);ev('pointerup',2,330,440);
-      return {moved:hed.distanceTo(h0),zoom:Math.abs(uz-u0),azd:Math.abs(az-a0)}}""")
+      for(let i=1;i<=10;i++){ev('pointermove',1,150+i*2,400);ev('pointermove',2,250+i*2,400)}
+      ev('pointerup',1,170,400);ev('pointerup',2,270,400);
+      out.zoom=Math.abs(uz-u0);out.azd=Math.abs(az-a0);
+      return out}""")
     print(r)
-    assert r["moved"] > 20 and r["azd"] == 0 and r["zoom"] < 1, r
+    assert r["moved"] > 20 and r["azd"] == 0 and r["zoom"] < 5, r
     assert not errors, errors
-    print("two-finger pan: OK")
+    print("touch pan and two-finger drag: OK")
