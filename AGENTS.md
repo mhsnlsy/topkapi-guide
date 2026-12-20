@@ -45,7 +45,7 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 - Move date to Topkapı is stated only as "16th century".
 - Heights/layouts are representative; First Courtyard is schematic. All 115 plan entries have text (checked 2026-12-20); a few (e.g. 82 Woodshed, 84 Latrines, 90 Prayer Room) still have only one short bullet.
 - The phone toolbar is solved (Search + ☰ Menu + language toggle). On wide screens (>900 px) Settings, My location, Help, Fullscreen, 2D plan, E-book and Encyclopedia live in a "More" dropdown (`#bDaha`, CSS list in `model.tpl.html`; closes on a choice, outside click or Esc) so the toolbar is one row at 1280 px; tests open it with `#bDaha` (`tests/daha.py`).
-- Touch gestures: one finger pans, two fingers pinch-zoom / rotate / tilt (`el_.onpointermove`); `python3 tests/pan_touch.py` checks this. `tests/es.py` takes about 2 minutes.
+- Touch gestures: one finger pans, two fingers pinch-zoom / rotate / tilt (`el_.onpointermove`); `python3 tests/pan_touch.py` checks this. Wheel and pinch zoom go through `zumN(k,x,y)`, which keeps the ground point under the cursor / between the fingers fixed on screen by shifting `hed`; `python3 tests/zoom_point.py` checks it (sets `tpRM=1` so the view offset does not glide during the test). `tests/es.py` takes about 2 minutes.
 - Source PDFs (thesis/books) are NOT in the repo (copyright); text was extracted into the `kay/*.py` data files.
 
 
