@@ -11,6 +11,7 @@ if (!token.includes('.john-smith.')) throw 'label';
 let r = await get('/'); if (r.status !== 200 || r.headers.get('X-Tp-Landing') !== '1' || !(await r.text()).includes('Topkap')) throw 'no token shows the public front page';
 r = await get('/dizin'); if (r.status !== 401) throw 'no token must be refused';
 r = await get('/', {'Accept-Language': 'tr'}); if (!(await r.text()).includes('kişisel bağlantı')) throw 'turkish front page';
+r = await get('/'); if (!(await r.text()).includes('mailto:info@muhsinulusoy.dev')) throw 'request-link mail button';
 r = await get('/?k=' + token); if (r.status !== 303) throw 'good link';
 const ck = r.headers.get('Set-Cookie'); if (!/HttpOnly/.test(ck) || !/Secure/.test(ck)) throw 'cookie flags';
 if (r.headers.get('Location') !== '/') throw 'token must be stripped from URL';
