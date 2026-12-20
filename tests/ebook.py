@@ -67,7 +67,7 @@ with sync_playwright() as p:
         if w < 900: pg.click('#bMenu')
         for lang, name in (('en', 'English'), ('tr', 'Türkçe'), ('es', 'Español')):
             pg.click('#dilT button[aria-label="%s"]' % name); pg.wait_for_timeout(200)
-            pg.is_visible('#bEbook') or pg.click('#bMenu')  # the phone menu closes after each choice
+            pg.is_visible('#bEbook') or pg.click('#bMenu' if pg.is_visible('#bMenu') else '#bDaha')  # the phone menu closes after each choice
             pg.click('#bEbook')
             hrefs = pg.evaluate("[...document.querySelectorAll('#ebPop a')].map(a=>a.getAttribute('href'))")
             assert hrefs == ['/ebook/topkapi-four-hours-%s.epub' % lang, '/ebook/topkapi-four-hours-%s.pdf' % lang, '/ebook/topkapi-guide-%s.pdf' % lang], hrefs
