@@ -43,8 +43,9 @@ Procedural textures are drawn on canvas in `TX` (wall with arched windows, terra
 ## Known caveats / TODO
 - Some guide sentences come from general knowledge, not the thesis sources; Harem population figures and popup "At Topkapı" lines need verification.
 - Move date to Topkapı is stated only as "16th century".
-- Heights/layouts are representative; First Courtyard is schematic. 11 plan numbers have no text yet.
-- Mobile toolbar wraps to 3 rows (a "Menu" button was proposed).
+- Heights/layouts are representative; First Courtyard is schematic. All 115 plan entries have text (checked 2026-12-20); a few (e.g. 82 Woodshed, 84 Latrines, 90 Prayer Room) still have only one short bullet.
+- The phone toolbar is solved (Search + ☰ Menu + language toggle). The desktop toolbar still wraps to two rows at 1280 px (14 buttons).
+- Touch gestures: one finger pans, two fingers pinch-zoom / rotate / tilt (`el_.onpointermove`); `python3 tests/pan_touch.py` checks this. `tests/es.py` takes about 2 minutes.
 - Source PDFs (thesis/books) are NOT in the repo (copyright); text was extracted into the `kay/*.py` data files.
 
 
