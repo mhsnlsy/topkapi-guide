@@ -227,16 +227,18 @@ function kalCiz(){
  kal.innerHTML='<h3></h3><p class="k"></p><div class="a"></div><div id="kalS" class="k"></div><ol></ol><div class="a"></div>';
  kal.firstChild.textContent=Tt('kalB');kal.children[1].textContent=Tt('kalAd');
  const bt=(p,t,f)=>{const b=ke('button');b.textContent=t;b.onclick=f;p.appendChild(b);return b};
- const a1=kal.children[2];const kb=bt(a1,Tt('kalKay'),kalKaydet);kb.disabled=!(sec&&sec.mer&&KON.raw);
- q$('kalS').textContent=(KON.rec?Tt('kalSur')(KON.rec.l.length):sec&&sec.mer?'→ '+kisa(isim(sec)):Tt('kalSec'))+' · '+(F?Tt('kalHata')(Math.round(F.rms))+(KON.yerel?'':' ('+Tt('kalVar')+')'):'');
+ const a1=kal.children[2];const kb=bt(a1,Tt('kalKay'),kalKaydet);kb.disabled=!(sec&&sec.mer&&KON.raw);if(!KON.raw)bt(a1,Tt('kalAc'),()=>{if(!KON.on)konAc()});
+ q$('kalS').textContent=(KON.rec?Tt('kalSur')(KON.rec.l.length):KON.kalYok?Tt('kalYok'):!KON.raw?Tt('kalGps'):sec&&sec.mer?'→ '+kisa(isim(sec)):Tt('kalSec'))+' · '+(F?Tt('kalHata')(Math.round(F.rms))+(KON.yerel?'':' ('+Tt('kalVar')+')'):'');
  const ol=kal.children[4];y.forEach((p,i)=>{const li=ke('li');const r=KON.yerel&&F&&F.res?F.res[i]:null;li.textContent=p.n+' · ±'+Math.round(p.acc||0)+' m'+(r!=null?' · Δ'+Math.round(r)+' m':'');const x=ke('button');x.textContent='✕';x.style.marginLeft='6px';x.style.padding='0 7px';x.onclick=()=>{const z=kalKayit();z.splice(i,1);kalYaz(z)};li.appendChild(x);ol.appendChild(li)});
  const a2=kal.lastChild;bt(a2,Tt('kalKop'),async()=>{const t=JSON.stringify(kalKayit().map(p=>({n:p.n,x:p.x,y:p.y,lat:+p.lat.toFixed(7),lon:+p.lon.toFixed(7),w:1})));try{await navigator.clipboard.writeText(t);q$('kalS').textContent=Tt('kalKopt')}catch(e){prompt('Copy',t)}});
  bt(a2,Tt('kalSil'),()=>{kalYaz([])});bt(a2,Tt('kalKap'),()=>{kal.hidden=true;konYerles()});konYerles()}
 function kalKaydet(){
- if(!sec||!sec.mer||!KON.raw||KON.rec)return;const o=sec;KON.rec={l:[]};kalCiz();
- setTimeout(()=>{const l=KON.rec.l;KON.rec=null;if(!l.length){kalCiz();return}
+ if(!sec||!sec.mer||!KON.raw||KON.rec)return;const o=sec;KON.kalYok=false;KON.rec={l:[]};kalCiz();
+ setTimeout(()=>{const l=KON.rec.l;KON.rec=null;KON.kalYok=!l.length;if(!l.length){kalCiz();return}
   let sw=0,la=0,lo=0;l.forEach(r=>{const w=1/(r.acc*r.acc);sw+=w;la+=w*r.lat;lo+=w*r.lon});
   const acc=Math.max(3,Math.sqrt(1/sw)),y=kalKayit();y.push({n:kisa(isim(o)),x:Math.round(o.mer.x+690),y:Math.round(o.mer.z+1200),lat:la/sw,lon:lo/sw,acc,w:Math.min(4,25/(acc*acc))+.05});kalYaz(y)},8000)}
+// keep the panel in step with the selected building and the GPS state (the buttons enable themselves)
+let kalSig='';setInterval(()=>{if(kal.hidden||KON.rec)return;const g=(sec&&sec.no)+'|'+!!(sec&&sec.mer)+'|'+!!KON.raw+'|'+!!KON.kalYok;if(g!==kalSig){kalSig=g;kalCiz()}},400);
 if(/[?&#]kal(=1|\b)/.test(location.search+location.hash)){kal.hidden=false;kalCiz()}
 // test / demo hook: feed a position without the GPS
 window.tpKon={fix:(lat,lon,acc,hd,spd)=>{if(!KON.on){KON.on=true;konBtn(true);konDur.hidden=false}konFix(lat,lon,acc,hd,spd)},toPlan:konPlana,toLatLon:konEnlem,state:()=>({on:KON.on,pos:KON.pos,dis:KON.dis,dist:KON.dist,reg:KON.reg,rms:KON.fit&&KON.fit.rms,ppm:KON.fit&&KON.fit.ppm,hd:KON.hd,tak:KON.tak,vis:KG.visible,yerel:KON.yerel}),calibrate:y=>kalYaz(y)};
