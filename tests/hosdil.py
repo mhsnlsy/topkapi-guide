@@ -17,6 +17,6 @@ with sync_playwright() as p:
     assert g.evaluate('L') == 'es' and 'Empezar' in g.inner_text('#hosTur')
     assert g.evaluate("document.querySelector('#dilT button[aria-pressed=true]').textContent") == 'ES'
     assert g.evaluate('document.documentElement.scrollWidth') <= 400
-    fs = g.evaluate("parseFloat(getComputedStyle(document.querySelector('.pin')).fontSize)")
+    fs = g.evaluate("parseFloat(getComputedStyle(document.querySelector('.pin:not(.muze)')).fontSize)")
     assert fs <= 10, fs
     print('hosdil ok', fs, errs)

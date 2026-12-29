@@ -41,7 +41,7 @@ const rtT=k=>(RTX[L]&&RTX[L][k])||RTX.en[k];
 const rtIntro=c=>{const g=V[c];return g?{intro:c,ad:g.tr.t,adE:g.en.t,adS:(g.es||g.en).t}:null};
 const rtObj=s=>typeof s==='number'?Y.find(o=>o.no===s):/^c:/.test(s)?rtIntro(s.slice(2)):/^src-/.test(s)?Y.find(o=>o.id===s):Y.find(o=>o.dis&&o.k===+String(s).slice(1));
 const RT_KAM=[700,1300,.04];
-function rtShow(o){if(o.intro){if(!$('hos').hidden)hosKapat();o.intro==='HG'?haremAc():avluAc(o.intro);mini=false;panel();pinKur()}else konAcYapi(o,{u:Math.min(Math.max(uz,RT_KAM[0]),RT_KAM[1]),k:RT_KAM[2]})}
+function rtShow(o){if(o.intro){if(!$('hos').hidden)hosKapat();yakin=true;o.intro==='HG'?haremAc():avluAc(o.intro);mini=false;panel();pinKur()}else konAcYapi(o,{u:Math.min(Math.max(uz,RT_KAM[0]),RT_KAM[1]),k:RT_KAM[2]})}
 // route stops: the camera stays farther out than a plain building tap (keeps the surroundings in view) and glides more slowly: [nearest, farthest, speed]
 const rtDef=()=>{const a=RT.routes.slice(),ok=n=>RT.acc&&RT.acc[n]==='ok';
  const h4=RT.routes.find(r=>r.id==='h4');if(h4&&RT.acc){const s=h4.stops.filter(x=>typeof x==='number'&&ok(x));if(s.length>=4)a.push({id:'ha',min:120,stops:s})}return a};
