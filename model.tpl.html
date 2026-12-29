@@ -379,7 +379,7 @@ const DPB=[ // four corners of each building, height, 1 = lead or metal roof
 [[1450,390],[1540,442],[1455,582],[1362,528],20],[[1378,555],[1455,605],[1400,682],[1310,632],22],
 [[930,230],[1035,272],[950,408],[850,345],20,1],[[798,190],[912,262],[865,338],[757,270],17,1],[[858,115],[938,172],[905,222],[808,180],16],
 [[1130,592],[1390,745],[1300,888],[1056,734],27],     // 2 calligraphy
-[[1400,740],[1550,812],[1472,935],[1322,893],23],     // 1 cartography, beside the south entrance
+[[1400,740],[1550,812],[1472,935],[1322,893],23],     // 1 cartography, beside the east entrance
 [[330,682],[425,738],[390,795],[297,735],15,1]];      // toilets
 const DPG=[[[412,468],[530,570],[432,728],[302,640]],[[578,245],[652,312],[512,485],[436,424]]]; // art galleries G1 and G2: not in use (owner, 2026-12), so only the plot and a title
 const DPT=[[1560,545],[1620,500],[1675,545],[1600,615],[1655,605],[1530,625],[1500,560],[1570,690],[1640,670],[710,135],[745,175],[695,185],[668,600],[745,660],[735,745],[690,790],[785,790],[1230,285],[1170,265],[600,440],[555,500],[640,360],[560,900],[640,960]];
@@ -389,7 +389,7 @@ DPB.forEach(b=>{const r=b.slice(0,4).map(p=>DP(...p));cokgen(q,r,b[4],m.duvar);c
 const duv=(a,b,h=14,w=5)=>{const p=DP(...a),r=DP(...b),dx=r[0]-p[0],dz=r[1]-p[1];kutu(w,h,Math.hypot(dx,dz)+2,m.sokel,X((p[0]+r[0])/2),0,Z((p[1]+r[1])/2),q,Math.atan2(dx,dz))};
 [[[830,96],[945,185]],[[945,185],[1045,245]],[[1250,330],[1450,372]],[[1450,372],[1560,445]],[[1560,445],[1700,520]],[[1700,520],[1690,650]],[[1690,650],[1614,742]],[[780,1035],[420,850]],[[420,850],[285,735]],[[735,50],[752,60]]].forEach(l=>duv(...l));
 duv([838,112],[680,372],22,6);
-// gates: the south one is the stone portal towards the First Courtyard; r = turned a quarter
+// gates: the east one is the stone portal towards the First Courtyard; r = turned a quarter
 const kapi=(x,y,w,h,r)=>{const p=DP(x,y),k=new THREE.Group();k.position.set(X(p[0]),0,Z(p[1]));k.rotation.y=r;q.add(k);for(const s of[-1,1])kutu(w*.3,h*.72,8,m.korn,s*w*.35,0,0,k);kutu(w,h*.28,8,m.korn,0,h*.72,0,k);kutu(w+5,2.5,11,m.sokel,0,h,0,k)};
 kapi(1580,778,30,32,Math.PI/2);kapi(784,72,24,22,0);
 // paved lanes, gallery plots and trees
@@ -507,7 +507,7 @@ yapiP({no:null,id:x.id,ad:x.a,adE:x.aE,adS:x.aS,k:null,d,ozel:2,kit:!!x.kut,basl
 // Bugünkü gezi güzergâhı: Harem'e İkinci Avlu'dan girilir, Üçüncü Avlu'ya çıkılır (plan no. 13 ve 48)
 const ROTA=[{ad:['Harem girişi','Harem entrance','Entrada al Harén'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit','Salida del Harén'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains','Restos de la cisterna'],x:842,y:1719,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office','Taquilla'],x:835,y:2465,top:26,k:33},{ad:['🚻 Tuvalet','🚻 Toilets','🚻 Aseos'],x:1170,y:1900,top:16,no:5},{ad:['🌙 İftariye Kameriyesi','🌙 İftar Pavilion','🌙 Pabellón del Iftar'],x:480,y:395,top:20,no:51},
 // Imperial Mint museums: the two entrances and the museum numbers of the visitor signs; yak = shown only when the camera is nearer than this, dm = section of the DM card
-...[[['Darphane güney girişi','Mint museums: south entrance','Casa de la Moneda: entrada sur'],1580,778,[24,0],{yon:-1,ok:'⬅ ',yuk:44,yak:1500}],[['Darphane kuzey girişi','Mint museums: north entrance','Casa de la Moneda: entrada norte'],784,72,[0,-20],{yon:1,don:-Math.PI/2,ok:'⬇ ',yuk:36,yak:1100}]].map(([ad,x,y,k,o])=>{const p=DP(x,y);return Object.assign({ad,x:p[0]+k[0],y:p[1]+k[1],kuc:.42,renk:0x1f9d55,dm:0},o)}),
+...[[['Darphane doğu girişi','Mint museums: east entrance','Casa de la Moneda: entrada este'],1580,778,[24,0],{yon:-1,ok:'⬅ ',yuk:44,yak:1500}],[['Darphane kuzey girişi','Mint museums: north entrance','Casa de la Moneda: entrada norte'],784,72,[0,-20],{yon:1,don:-Math.PI/2,ok:'⬇ ',yuk:36,yak:1100}]].map(([ad,x,y,k,o])=>{const p=DP(x,y);return Object.assign({ad,x:p[0]+k[0],y:p[1]+k[1],kuc:.42,renk:0x1f9d55,dm:0},o)}),
 ...[[1436,845,2,'Harita','Maps','Mapas'],[1220,740,5,'Hat','Calligraphy','Caligrafía'],[690,700,6,'Porselen','Porcelain','Porcelana'],[905,475,13,'Darphane','Mint','Ceca'],[1098,385,15,'Silahlar','Armoury','Armería']].map(([x,y,dm,...a],i)=>({ad:a.map(t=>(i+1)+' · '+t),x:DP(x,y)[0],y:DP(x,y)[1],top:44,dm,yak:1300})),
 ...[[['G1 · Sanat Galerisi 1 (kapalı)','G1 · Art Gallery 1 (closed)','G1 · Galería de Arte 1 (cerrada)'],418,602,8],[['G2 · Sanat Galerisi 2 (kapalı)','G2 · Art Gallery 2 (closed)','G2 · Galería de Arte 2 (cerrada)'],545,366,8],[['🚻 Tuvalet','🚻 Toilets','🚻 Aseos'],360,738,28]].map(([ad,x,y,top])=>({ad,x:DP(x,y)[0],y:DP(x,y)[1],top,dm:0,yak:900}))];
 // bilet gişesi Has Fırın binasının içinde: yalnızca ön (yola bakan) yüzünde etiket

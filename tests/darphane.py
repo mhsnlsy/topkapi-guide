@@ -18,7 +18,7 @@ with sync_playwright() as p:
     g.evaluate("hosKapat()")
     ix = g.evaluate('DMG')
     assert g.evaluate("ROTA.filter(a=>a.dm).map(a=>a.dm)") == ix
-    s, n_ = g.evaluate("ROTA.filter(a=>a.dm===0&&a.renk).map(a=>[a.x,a.y])"); assert s[0] > n_[0] + 300 and s[1] > n_[1]  # south entrance: on the First Courtyard side
+    s, n_ = g.evaluate("ROTA.filter(a=>a.dm===0&&a.renk).map(a=>[a.x,a.y])"); assert s[0] > n_[0] + 300 and s[1] > n_[1]  # east entrance: on the First Courtyard side
     for i, w in zip(ix, WANT): assert ('Museum' in V['DM']['en']['s'][i][0] or 'Gallery' in V['DM']['en']['s'][i][0]) and w in V['DM']['en']['s'][i][0], (i, w)
     for lang in ('en', 'tr', 'es'):
         for _ in range(3):
@@ -38,7 +38,7 @@ with sync_playwright() as p:
         if shots: g.screenshot(path=f'{shots}/dmj_{lang}.png')
         assert g.evaluate('document.documentElement.scrollWidth') <= 400
         g.evaluate("sec_(null)"); g.wait_for_timeout(200)
-        # labels on the model: hidden from afar, shown near; museum labels open their section; south entrance lies south of the north one
+        # labels on the model: hidden from afar, shown near; museum labels open their section; east entrance lies south of the north one
         g.evaluate("$('panel').hidden=true;H1=null;Haz=Hel=null;az=0;el=1.3;uz=1250;hed=new THREE.Vector3(X(285),0,Z(2890))"); g.wait_for_timeout(900)
         lab = g.evaluate("[...document.querySelectorAll('#pins .pin')].filter(b=>b.style.display!=='none').map(b=>b.textContent)")
         assert sum(l[1:4] == ' · ' for l in lab) >= 4, (lang, lab)
