@@ -103,6 +103,7 @@ def book(L):
         ch.append((k.lower(), V[k][L]['t'], h))
     # tile guide
     ch.append(('cn', V['CN'][L]['t'], intro('CN')))
+    ch.append(('dm', V['DM'][L]['t'], intro('DM')))  # Imperial Mint museums
     # encyclopedia: everything that is not a plan building, grouped by kind
     kinds = {}
     for i, n in N.items():

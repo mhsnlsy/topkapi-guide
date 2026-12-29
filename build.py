@@ -26,7 +26,7 @@ from graf import kur
 import json as _J
 _g=_J.dumps(kur('veri.json'),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 def _sira():  # natural reading order of the narrated cards
-    v=_J.load(open('veri.json'));k=['I|%s|%s'%(v[i]['en']['t'],h) for i in ('GN','BC','AV','TC','FC','HG','CN') for h,_ in v[i]['en']['s']]
+    v=_J.load(open('veri.json'));k=['I|%s|%s'%(v[i]['en']['t'],h) for i in ('GN','BC','AV','TC','FC','HG','CN','DM') for h,_ in v[i]['en']['s']]
     return k+['B|'+n for n in v['BAN'].values()]+['B|'+d['aE'] for d in v['D']]+['E|'+e['en']['t'] for e in v['E'].values()]
 from yer import yer
 _man_=_J.load(open(_man)) if os.path.exists(_man) else {}
@@ -59,7 +59,7 @@ for _d in _V['D']:
     _t=_V['TN'].get(str(_d['n'])); _AD['B%s'%_d['n']]=('No. %s · '%_t if _t else '')+_d['a']
 for _e in _V['EKY']: _AD['B'+_e['id']]=_e['a']
 _AD['Bcook-kitchen-service']='Mutfak ve hizmet yapıları'
-_AG={'HG':'Harem','AV':'İkinci Avlu','TC':'Üçüncü Avlu','FC':'Dördüncü Avlu','GN':'Genel tanıtım','BC':'Birinci Avlu','CN':'Çiniler'}
+_AG={'HG':'Harem','AV':'İkinci Avlu','TC':'Üçüncü Avlu','FC':'Dördüncü Avlu','GN':'Genel tanıtım','BC':'Birinci Avlu','CN':'Çiniler','DM':'Darphane müzeleri'}
 _SB={}
 for _k,_n in _AG.items():
     _AD[_k]=_n+' (anlatım)'

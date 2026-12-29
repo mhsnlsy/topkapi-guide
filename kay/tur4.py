@@ -315,7 +315,7 @@ def block(bid):
         h += ba_entry(30, 'h30').replace('</div>', '<p>%s</p></div>' % X('Because arms and trophies were kept here it was also called the Armoury (Cebehane). The antiquities collected here later moved to the new Archaeological Museum, opened in 1891 next to the Tiled Pavilion.'), 1)
         h += '<div class="ent" id="h31"><h3>%s</h3>' % X('The Imperial Mint and its museums') + \
              kitap.paras([x for en, hh, tx in intro_sections('BC') if en == 'The Mint and the service buildings' for x in tx]) + '</div>'
-        h += intro_sec('BC', ['The Imperial Mint Museums today', 'The Museum of Palace Porcelain', 'The Museum of Calligraphy',
+        h += intro_sec('DM', ['The Imperial Mint Museums today', 'The mint and how a coin was made', 'The Museum of Palace Porcelain', 'The Museum of Calligraphy',
                               'The Museum of the Royal Armoury', 'The Museum of the Mint and Industrial Instruments', 'The Gallery of Cartography'])
         h += stage_sections(1, ['Petitions and the Deavi Pavilion', 'Processions and ambassadors'])
         h += eky('src-cellat')

@@ -30,7 +30,7 @@ from genel_giris import GN
 from avlu1_giris import BC
 from ent_data import ENT
 import guncel
-CN=guncel.CN
+CN=guncel.CN;DM=guncel.DM
 guncel.uygula(GN,BC,AV,HG)
 EDATA={k:dict(a=v["a"],en=v["en"],tr=v["tr"]) for k,v in ENT.items()}
 from ek_metin import M as EKM
@@ -79,7 +79,7 @@ print('numara',len(D),'koordinatlı',len(D),'kayıtlı',sum(1 for d in D if d['b
 from yazim import hepsi
 for d in D:
     for k in ('tE','bE','cE'): d[k]=hepsi(d[k])
-for g in (HG,AV,TC,FC,GN,BC,CN): g['en']=hepsi(g['en'])
+for g in (HG,AV,TC,FC,GN,BC,CN,DM): g['en']=hepsi(g['en'])
 for v in EDATA.values(): v['en']=hepsi(v['en'])
 BAE=hepsi(BAE)
 # ---- Spanish (translation memory in kay/es/, see es_tm.py) ----
@@ -88,7 +88,7 @@ es_tm.TM.update({es_tm.H(yazim.yaz(k)):v for k,v in guncel.ES.items()})
 for d in D:
     d['aS']=es_tm.tr(d['aE']);d['sS']=es_tm.tr(d['sE']);d['tS']=es_tm.tr(d['tE'])
     for k in ('b','c'): d[k+'S']=[[es_tm.tr(x[0]),''] for x in d[k+'E']]
-for g in (HG,AV,TC,FC,GN,BC,CN): g['es']=es_tm.deep(g['en'])
+for g in (HG,AV,TC,FC,GN,BC,CN,DM): g['es']=es_tm.deep(g['en'])
 for v in EDATA.values():
     v['es']=es_tm.deep(v['en']);v['a']['es']=[es_tm.tr(s) for s in v['a']['en']]
 BAS={k:es_tm.deep(list(v)) for k,v in BAE.items()};BANS={k:es_tm.tr(v) for k,v in BAN.items()};ETS=[es_tm.tr(x) for x in ETE]
@@ -108,8 +108,8 @@ def _tnref(o):
         for i in range(len(o)): o[i]=_tnref(o[i])
     elif isinstance(o,str): return _re.sub(r'\((no\.|n\.º) (\d+)\)',f,o)
     return o
-for _g in (HG,AV,TC,FC,GN,BC,CN,EDATA): _tnref(_g)
-t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(ES=int(ES_OK),HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS),ensure_ascii=False,separators=(',',':')))
+for _g in (HG,AV,TC,FC,GN,BC,CN,DM,EDATA): _tnref(_g)
+t=open('liste.tpl.html').read().replace('/*ARA*/',open('ara.js').read()).replace('/*D*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*HG*/',json.dumps(dict(ES=int(ES_OK),HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,DM=DM,HP=HP,E=EDATA),ensure_ascii=False,separators=(',',':'))).replace('/*G*/',json.dumps(dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS),ensure_ascii=False,separators=(',',':')))
 open('../dizin.html','w').write(t)
 
 # ---- 3D-only objects from the source plan (kay/kaynak_ek.py) ----
@@ -131,4 +131,4 @@ for _e in EKY:
     if _e['id'] in ('src-cellat','src-tulumba-kapisi'): _e['sk'],_e['skE'],_e['skS']='Birinci Avlu','First Courtyard','Primer Patio'
     if _e['id'] in ('src-gotlar-sutunu','src-gulhane-parki'): _e['sk'],_e['skE'],_e['skS']='Sarayın aşağısı (Gülhane)','Below the palace (Gülhane)','Bajo el palacio (Gülhane)'
 KISLA=dict(nums=list(range(14,20)),a=kaynak_ek.KISLA_AD['tr'],aE=kaynak_ek.KISLA_AD['en'],aS=kaynak_ek.KISLA_AD['es'],y=_dd[14]['y'],t=_dd[14]['t'],tE=_dd[14]['tE'],tS=_dd[14]['tS'],b=_kb,bE=_kbE,bS=_kbS,r=[kaynak_ek.KISLA_R,kaynak_ek.KISLA_R2],tavan=[q for n in range(14,20) for q in _dd[n]['r']],m=kaynak_ek.KISLA_M,h=kaynak_ek.KISLA_H)
-json.dump(dict(EKY=EKY,KISLA=KISLA,ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,HP=HP,E=EDATA,D=D,TN=_TNJ['tn'],G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(EKY=EKY,KISLA=KISLA,ES=int(ES_OK),BAS=BAS,BANS=BANS,BA={k:list(v) for k,v in BA.items()},BAE={k:list(v) for k,v in BAE.items()},BAN=BAN,HG=HG,AV=AV,TC=TC,FC=FC,GN=GN,BC=BC,CN=CN,DM=DM,HP=HP,E=EDATA,D=D,TN=_TNJ['tn'],G=dict(geo.GEO,e=geo.ETIKET,eE=ETE,eS=ETS)),open('../veri.json','w'),ensure_ascii=False,separators=(',',':'))

@@ -47,7 +47,7 @@ def auto(V, L):
         add(d['aE'], d['a' + sfx]); add(d['tE'], d['t' + sfx]); lst(d['bE'], d['b' + sfx]); lst(d['cE'], d['c' + sfx])
     for x in V['EKY']:
         add(x['aE'], x['a' + sfx]); lst(x['bE'], x['b' + sfx])
-    for k in ('GN', 'BC', 'AV', 'TC', 'FC', 'HG', 'CN', 'HP'):
+    for k in ('GN', 'BC', 'AV', 'TC', 'FC', 'HG', 'CN', 'DM', 'HP'):
         if k in V and 'en' in V[k] and L in V[k]: walk(V[k]['en'], V[k][L])
     for n, r in V['BAE'].items():
         if L == 'es':

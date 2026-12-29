@@ -112,44 +112,11 @@ _AV = [sec("The Second Courtyard as a museum today",
            "El Segundo Patio como museo hoy",
            "Dos partes del Segundo Patio pasan fácilmente inadvertidas. En las cocinas, del lado del mar de Mármara, hay salas que muestran cómo cocinaba el palacio, cómo servía el café y cómo guardaba los alimentos, y la casa de los sorbetes muestra sus dulces, sorbetes y remedios. En las Caballerizas Reales el Museo de Relojes expone más de trescientos relojes, muchos de ellos hechos para los sultanes o regalados a ellos. Ambos se describen en sus propias fichas del plano.")]
 
-_BC = [
-    sec("The Imperial Mint Museums today",
-        "Since late October 2026 the Imperial Mint and the buildings around it have been open as five museums, after seven years of restoration: the Museum of Palace Porcelain, the Museum of Calligraphy, the Museum of the Royal Armoury, the Museum of the Mint and Industrial Instruments, and the Gallery of Cartography. About 10,500 objects from the palace's collections are shown in 46 halls over some 17,000 square metres, most of them taken out of the stores and many shown for the first time. Plan at least one hour; to see all five museums at an easy pace, allow about two hours.",
-        "Darphane müzeleri bugün",
-        "Yedi yıllık restorasyonun ardından, Ekim 2026'nın sonundan beri Darphane-i Âmire ve çevresindeki yapılar beş müze olarak ziyarete açıktır: Saray Porselenleri Müzesi, Hüsn-i Hat Müzesi, Saray Silahlar Müzesi, Darphane ve Endüstri Aletleri Müzesi ve Harita Galerisi. Sarayın koleksiyonlarından yaklaşık 10.500 eser, 17.000 metrekare kadar bir alanda 46 salonda sergileniyor; çoğu depolardan çıkarıldı, birçoğu ilk kez görülüyor. En az bir saat ayırın; beş müzeyi rahat bir tempoda görmek için yaklaşık iki saat gerekir.",
-        "Los museos de la Casa de la Moneda hoy",
-        "Desde finales de octubre de 2026, tras siete años de restauración, la Casa de la Moneda Imperial y los edificios que la rodean están abiertos como cinco museos: el Museo de la Porcelana del Palacio, el Museo de la Caligrafía, el Museo de la Armería Real, el Museo de la Casa de la Moneda y los Instrumentos Industriales y la Galería de Cartografía. Se exponen unos 10.500 objetos de las colecciones del palacio en 46 salas, en unos 17.000 metros cuadrados; la mayoría salieron de los almacenes y muchos se ven por primera vez. Calcule al menos una hora; para ver los cinco museos con calma, unas dos horas."),
-    sec("The Museum of Palace Porcelain",
-        "The largest of the five, with more than 5,000 pieces. The palace holds more than ten thousand pieces of Chinese porcelain, one of the richest collections of its kind outside China, and the museum shows Chinese work of the Yuan, Ming and Qing dynasties, including about forty blue-and-white pieces of the 14th century, a type of which only some two hundred survive in the world. There are celadons, Japanese porcelain of the Edo and Meiji periods, European porcelain of the 18th to 20th century, and wares of the porcelain factory the Ottomans founded at Yıldız Palace in 1894. Before the museum opened, only a selection of this porcelain could be seen in the palace kitchens.",
-        "Saray Porselenleri Müzesi",
-        "Beş müzenin en büyüğüdür; 5.000'den fazla parçası var. Sarayda on binden fazla Çin porseleni bulunur; bu, Çin dışındaki en zengin koleksiyonlardan biridir. Müzede Yuan, Ming ve Qing hanedanlarının Çin işleri sergilenir; bunlar arasında 14. yüzyıldan yaklaşık kırk mavi-beyaz parça vardır, bu türden dünyada ancak iki yüz kadar parça günümüze ulaşmıştır. Seladonlar, Edo ve Meiji dönemlerinin Japon porselenleri, 18.–20. yüzyıl Avrupa porselenleri ve Osmanlı'nın 1894'te Yıldız Sarayı'nda kurduğu porselen fabrikasının ürünleri de yer alır. Müze açılmadan önce bu porselenlerin yalnız bir seçkisi saray mutfaklarında görülebiliyordu.",
-        "El Museo de la Porcelana del Palacio",
-        "Es el mayor de los cinco, con más de 5.000 piezas. El palacio guarda más de diez mil piezas de porcelana china, una de las colecciones más ricas de su tipo fuera de China, y el museo muestra obra china de las dinastías Yuan, Ming y Qing, con unas cuarenta piezas azules y blancas del siglo XIV, un tipo del que solo se conservan en el mundo unas doscientas. Hay celadones, porcelana japonesa de los periodos Edo y Meiji, porcelana europea de los siglos XVIII al XX y productos de la fábrica de porcelana que los otomanos fundaron en el Palacio de Yıldız en 1894. Antes de que se abriera el museo, solo se podía ver una selección de esta porcelana en las cocinas del palacio."),
-    sec("The Museum of Calligraphy",
-        "About 2,000 works of Islamic calligraphy, most of them taken out of the palace stores and shown for the first time, in two buildings and about ten halls. The route begins with calligraphy by the Ottoman sultans themselves, some written by their own hands, and goes on to the styles of script, calligraphy as an art and the tools of the calligrapher. Works of the great masters such as Şeyh Hamdullah, Ahmed Karahisari and Hâfız Osman stand out. It replaces the earlier calligraphy display in the Third Courtyard.",
-        "Hüsn-i Hat Müzesi",
-        "İki binada ve on kadar salonda, çoğu saray depolarından çıkarılıp ilk kez gösterilen yaklaşık 2.000 İslam hat eseri vardır. Gezi, Osmanlı padişahlarının kendi hatlarıyla başlar, sonra yazı türlerine, bir sanat olarak hata ve hattatın araçlarına geçer. Şeyh Hamdullah, Ahmed Karahisarî ve Hâfız Osman gibi büyük ustaların eserleri öne çıkar. Müze, Üçüncü Avlu'daki önceki hat sergisinin yerini almıştır.",
-        "El Museo de la Caligrafía",
-        "Unas 2.000 obras de caligrafía islámica, la mayoría sacadas de los almacenes del palacio y mostradas por primera vez, en dos edificios y unas diez salas. El recorrido empieza con caligrafía de los propios sultanes otomanos, alguna escrita de su puño y letra, y sigue con los estilos de escritura, la caligrafía como arte y las herramientas del calígrafo. Destacan obras de los grandes maestros, como Şeyh Hamdullah, Ahmed Karahisari y Hâfız Osman. Sustituye a la antigua exposición de caligrafía del Tercer Patio."),
-    sec("The Museum of the Royal Armoury",
-        "About 2,500 weapons, pieces of armour and firearms over some 1,500 years, Ottoman, European and Asian, shown as the working of an imperial army and not only as weapons. At the entrance stands an armoured Ottoman horseman of the 16th century. Among the highlights is the sword of Mehmed II with prayers on the blade. There are sections on ceremonies such as the departure of the army on campaign and the girding of the sultan with the sword, and on great Ottoman victories. It replaces an earlier display of arms in the Second Courtyard.",
-        "Saray Silahlar Müzesi",
-        "Yaklaşık 1.500 yıla yayılan, Osmanlı, Avrupa ve Asya'dan yaklaşık 2.500 silah, zırh ve ateşli silah burada, yalnız silah olarak değil bir imparatorluk ordusunun işleyişi olarak sunulur. Girişte 16. yüzyıldan zırhlı bir Osmanlı atlısı durur. Öne çıkanlar arasında II. Mehmed'in üzerinde dualar yazılı kılıcı vardır. Orduyu sefere uğurlama ve padişaha kılıç kuşatma gibi törenlere, büyük Osmanlı zaferlerine ayrılmış bölümler bulunur. Müze, İkinci Avlu'daki önceki silah sergisinin yerini almıştır.",
-        "El Museo de la Armería Real",
-        "Unas 2.500 armas, piezas de armadura y armas de fuego a lo largo de unos 1.500 años, otomanas, europeas y asiáticas, mostradas como el funcionamiento de un ejército imperial y no solo como armas. En la entrada hay un jinete otomano con armadura del siglo XVI. Entre las piezas destacadas está la espada de Mehmed II con oraciones en la hoja. Hay secciones sobre ceremonias como la partida del ejército a la campaña y el ceñido de la espada al sultán, y sobre las grandes victorias otomanas. Sustituye a una antigua exposición de armas del Segundo Patio."),
-    sec("The Museum of the Mint and Industrial Instruments",
-        "About 500 objects tell the history of Ottoman coinage from the first coins to the early Republic. A chronological table at the entrance helps to place them. The visit also covers the tools of the mint, with historic casting furnaces and casting stations imported from Europe, which have been kept in place in the workshop halls where coins were struck.",
-        "Darphane ve Endüstri Aletleri Müzesi",
-        "Yaklaşık 500 eser, Osmanlı para basımının ilk sikkelerden erken Cumhuriyet'e kadarki tarihini anlatır. Girişteki kronolojik tablo bunları yerine oturtmaya yardım eder. Ziyaret, Avrupa'dan getirilmiş tarihî döküm ocakları ve döküm istasyonlarıyla darphanenin araçlarını da kapsar; bunlar sikkelerin basıldığı atölye salonlarında yerlerinde korunmuştur.",
-        "El Museo de la Casa de la Moneda y los Instrumentos Industriales",
-        "Unos 500 objetos cuentan la historia de la moneda otomana desde las primeras piezas hasta los inicios de la República. Una tabla cronológica a la entrada ayuda a situarlos. La visita abarca también las herramientas de la ceca, con hornos de fundición históricos y puestos de colada traídos de Europa, que se han conservado en su sitio en las salas de taller donde se acuñaba la moneda."),
-    sec("The Gallery of Cartography",
-        "About 200 maps, plans and sketches. They include Ottoman maps of the 18th and 19th century, European printed maps, plans of fortresses and battles, building plans, relief maps and engravings of Istanbul. A research centre and library for the palace collections open in the same complex.",
-        "Harita Galerisi",
-        "Yaklaşık 200 harita, plan ve kroki sergilenir: 18. ve 19. yüzyıl Osmanlı haritaları, Avrupa basma haritaları, kale ve savaş planları, yapı planları, kabartma haritalar ve İstanbul gravürleri. Aynı külliyede sarayın koleksiyonlarına yönelik bir araştırma merkezi ve kütüphane de açılmıştır.",
-        "La Galería de Cartografía",
-        "Unos 200 mapas, planos y bocetos. Incluyen mapas otomanos de los siglos XVIII y XIX, mapas impresos europeos, planos de fortalezas y de batallas, planos de edificios, mapas en relieve y grabados de Estambul. En el mismo conjunto se han abierto también un centro de investigación y una biblioteca para las colecciones del palacio."),
-]
+# the five museums have their own card (DM) in darphane.py; the First Courtyard introduction only points to it
+import darphane
+ES.update(darphane.ES)
+DM = darphane.DM
+_BC = [darphane.BC_SEC]
 
 _HG = [sec("What the decoration tells you",
            "In the Harem the decoration is a quick way to date a room. Tiles in blue, white and red are mostly from the rebuilding after the fire of 1665, so of the second half of the 17th century, with a few of the 16th century in the apartment of Murad III. Gold leaf, gilded woodwork, mirrors, Rococo curves and painted landscapes are mostly of the 18th century, with some of the early 19th. The Tiles tab of the model and the tile guide explain İznik tiles in more detail, and the Tile Art Gallery on the Mabeyn road shows tiles from the Harem stores.",
@@ -223,17 +190,17 @@ EK = {
 EK = {n: [(tr, en) for en, tr in l] for n, l in EK.items()}
 
 # ---------------------------------------------------------------- Imperial Mint building card (k31): EN, TR
-BA31_EN = ("17th c.; museums since 2026.", [
-    "The mint where the state struck its coins.",
-    "Since late October 2026 the mint and the buildings around it have been open as five museums: porcelain, calligraphy, the royal armoury, the mint and industrial instruments, and cartography. See the introduction to the First Courtyard for each of them.",
+BA31_EN = ("Early 18th c. (1727) on this site; museums since 2026.", [
+    "The mint where the state struck its coins. It moved to this site in the early 18th century and later became one of the largest workplaces in Istanbul.",
+    "Since late October 2026 it has been open as five museums: cartography, calligraphy, palace porcelain, the mint and industrial instruments, and the royal armoury. The button below opens the guide to them.",
     "It is the largest museum area of the palace: about 10,500 objects in 46 halls. Plan at least one hour, about two hours for all five museums.",
 ])
-BA31_TR = (17, "17. yüzyıl; 2026'dan beri müze.", [
-    "Devletin sikke bastığı darphane.",
-    "Ekim 2026'nın sonundan beri darphane ve çevresindeki yapılar beş müze olarak açıktır: porselen, hat, saray silahları, darphane ve endüstri aletleri ve harita. Her biri için Birinci Avlu tanıtımına bakın.",
+BA31_TR = (18, "Bugünkü yerinde 18. yüzyıl başı (1727); 2026'dan beri müze.", [
+    "Devletin sikke bastığı darphane. Bugünkü yerine 18. yüzyılın başında taşındı, sonra İstanbul'un en büyük iş yerlerinden biri oldu.",
+    "Ekim 2026'nın sonundan beri beş müze olarak açıktır: harita, hat, saray porselenleri, darphane ve endüstri araçları, saray silahları. Aşağıdaki düğme müzelerin rehberini açar.",
     "Sarayın en büyük müze alanıdır: 46 salonda yaklaşık 10.500 eser. En az bir saat, beşini de görmek için yaklaşık iki saat ayırın.",
 ])
-ES["17th c.; museums since 2026."] = "Siglo XVII; museos desde 2026."
-ES["The mint where the state struck its coins."] = "La ceca donde el Estado acuñaba su moneda."
-ES[BA31_EN[1][1]] = "Desde finales de octubre de 2026 la ceca y los edificios que la rodean están abiertos como cinco museos: porcelana, caligrafía, la armería real, la ceca y los instrumentos industriales, y cartografía. Vea la introducción del Primer Patio para cada uno de ellos."
+ES[BA31_EN[0]] = "Principios del siglo XVIII (1727) en este lugar; museos desde 2026."
+ES[BA31_EN[1][0]] = "La ceca donde el Estado acuñaba su moneda. Se trasladó a este lugar a principios del siglo XVIII y llegó a ser uno de los mayores centros de trabajo de Estambul."
+ES[BA31_EN[1][1]] = "Desde finales de octubre de 2026 está abierta como cinco museos: cartografía, caligrafía, porcelana del palacio, la ceca y los instrumentos industriales, y la armería real. El botón de abajo abre la guía de los museos."
 ES[BA31_EN[1][2]] = "Es la mayor zona de museos del palacio: unos 10.500 objetos en 46 salas. Calcule al menos una hora, unas dos horas para los cinco museos."
