@@ -187,5 +187,8 @@ Worker (`worker/src/stat.js`, KV binding `STATS` in wrangler.toml; everything is
 - One tap = one action: `sonDok` swallows the click a label or card would receive when it appears under the finger. Double tap / double click goes closer. One-finger drag keeps the ground under the finger; `sinir()` keeps the model on screen.
 - A tap on open ground opens the courtyard card and keeps the camera at the tapped spot; a region chosen from a menu, card or search (`yakin=true`) flies in to `bolgeU()`.
 - `tpVurgu` (narration) never moves the camera away from the open building.
-- Overview (`genel`, `genelH`) includes the First Courtyard on computers too. The "🏛 Imperial Mint Museums" label (first `ROTA` entry, `one`) is shown at every distance; museum numbers appear closer in.
+- Overview (`genel`, `genelH`) includes the First Courtyard on computers too. The "🏛 Imperial Mint Museums" label (first `ROTA` entry, `one`) stands over the EAST ENTRANCE (owner, 2026-12-29) and is shown at every distance; museum numbers appear closer in.
 - Phones: the Back button closes the open list, menu, encyclopedia or card (one history entry, only while something is open). Sideways phones have their own card layout (`max-height:500px`).
+
+## Trees and paths of the Second Courtyard (2026-12-29)
+- For **Today** the trees are traced from the owner's Google Maps satellite screenshot: `SERVI` (cypresses, at the foot of the tree, not at the tip of the shadow) and `TAC` (round crowns with radius), in screenshot pixels, turned into plan pixels by `A2()`. Paths (`YOL2`) and lawn (`CIM2`) use the same mapping. For the centuries the older schematic trees are shown instead (`AG2.bugun` / `AG2.eski`, switched in `boya()`). Heights are estimates; trees hidden under larger crowns may be missing. Test: `tests/agaclar.py`.
