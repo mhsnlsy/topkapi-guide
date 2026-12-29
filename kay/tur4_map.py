@@ -9,7 +9,7 @@ G = V['G']
 DD = {int(d['n']): d for d in V['D']}
 EK = {x['id']: x for x in V['EKY']}
 # First Courtyard buildings (drawn as rectangles in the 3D model; the gate stands on the road axis)
-KR = {'k29': (651, 3248, 781, 3318), 'k30': (358, 2903, 538, 3047), 'k31': (100, 2520, 300, 2700),
+KR = {'k29': (651, 3248, 781, 3318), 'k30': (358, 2903, 538, 3047), 'k31': (195, 2500, 620, 2868),
       'k32': (40, 2250, 190, 2400), 'k33': (790, 2385, 880, 2545), 'k34': (1270, 2500, 1310, 2540)}
 COURT = {'First Courtyard': (80, 2400, 1340, 3340), 'Second Courtyard': tuple(G['av'][0] + G['av'][2]) if False else (430, 1320, 1140, 2165),
          'Third Courtyard': (600, 556, 1335, 1180), 'Fourth Courtyard': (440, 60, 1335, 555)}
