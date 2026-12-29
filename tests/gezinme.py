@@ -1,6 +1,6 @@
 # Navigation as a visitor uses it, phone and computer: a tapped building never shrinks, one tap = one action, double tap goes closer,
 # the ground follows the finger, Back closes cards, the Imperial Mint label is on the first screen, a sideways phone can start.
-import os
+import os, time
 from playwright.sync_api import sync_playwright
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 three = open(root + '/node_modules/three/build/three.min.js').read()
@@ -21,7 +21,7 @@ with sync_playwright() as p:
         g.evaluate("hosKapat();window.tpRM=1;0"); g.evaluate("touch=>{if(touch)kartKapat()}", touch); g.wait_for_timeout(1500)
         assert g.evaluate(pin, 'Imperial Mint Museums'), (w, 'mint label on the first screen')
         n = 0
-        for x, y in ((300, 1100), (880, 900), (780, 1700), (300, 2900)):
+        for x, y in ((300, 1100), (880, 900), (780, 1700), (300, 2900), (420, 1650), (1180, 1600)):
             for u, e in ((300, .5), (700, .9), (2500, .6)):
                 for fx, fy in ((.5, .45), (.55, .64)):
                     g.evaluate(AT, [x, y, 0, u, e]); g.wait_for_timeout(250); g.evaluate(AT, [x, y, 0, u, e])
@@ -51,7 +51,10 @@ with sync_playwright() as p:
             c = g.evaluate(GR, [280, 500]); T('touchEnd', [])
             assert ((a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2) ** .5 < 25 * 1500 * .65 / 844, ('ground slips under the finger', a, c)
             g.evaluate(AT, [660, 1450, 0, 1500, .9]); g.wait_for_timeout(600)
-            for _ in range(2): T('touchStart', [(195, 420)]); T('touchEnd', [])
+            t0 = time.time()  # both taps within 0.2 s, also when the machine renders slowly
+            for i in range(2):
+                for j, (k, pts) in enumerate((('touchStart', [{'x': 195, 'y': 420, 'id': 0}]), ('touchEnd', []))):
+                    cdp.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': pts, 'timestamp': t0 + i * .15 + j * .04})
             g.wait_for_timeout(1200); assert g.evaluate('uz') < 1000, ('double tap', g.evaluate('uz'))
             g.evaluate("sec_(Y.find(o=>o.no===33));mini=false;panel();0"); g.wait_for_timeout(700)
             g.go_back(); g.wait_for_timeout(500); assert g.evaluate("mini&&!$('panel').hidden")
