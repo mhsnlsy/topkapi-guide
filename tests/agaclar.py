@@ -15,9 +15,15 @@ with sync_playwright() as p:
       return{n,out,s:AG2.sayi}})()""")
     assert not r['out'], r['out']
     assert r['s'][2] >= 40, r
+    # the old plane tree in front of the kitchens stands free
+    near = g.evaluate("""(()=>{let n=0;const m=new THREE.Matrix4(),v=new THREE.Vector3();AG2.bugun.children.forEach(im=>{for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);v.setFromMatrixPosition(m);if(Math.hypot(v.x+690-1072,v.z+1200-1420)<130)n++}});return n})()""")
+    assert near == 0, near
+    # phones: the detailed trees stay within a triangle budget
+    tri = g.evaluate("AG2.bugun.children.reduce((a,im)=>a+im.count*(im.geometry.index?im.geometry.index.count:im.geometry.attributes.position.count)/3,0)")
+    assert tri < 140000, tri
     vis = "[AG2.bugun.visible,AG2.eski.visible]"
     assert g.evaluate(vis) == [True, False]
     g.evaluate("donemSec(16)"); assert g.evaluate(vis) == [False, True]
     g.evaluate("donemSec(0)"); assert g.evaluate(vis) == [True, False]
     assert not errs, errs
-    print('agaclar ok', r['s']); b.close()
+    print('agaclar ok', r['s'], round(tri), g.evaluate('[ren.info.render.triangles,ren.info.render.calls]')); b.close()

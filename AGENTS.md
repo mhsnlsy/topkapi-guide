@@ -184,7 +184,7 @@ Worker (`worker/src/stat.js`, KV binding `STATS` in wrangler.toml; everything is
 
 ## Navigation rules (owner's review, 2026-12-29; test: `tests/gezinme.py`)
 - A tap on a building goes through `dokun(o,point)`: it is centred and never looks smaller afterwards. Do not call `git(o.mer, uz)` for taps: with an unchanged distance buildings shrank by up to 38%. Buildings larger than the view are centred on the tapped spot. `UZ0` is the one nearest distance for every zoom path.
-- One tap = one action: `sonDok` swallows the click a label or card would receive when it appears under the finger. Double tap / double click goes closer. One-finger drag keeps the ground under the finger; `sinir()` keeps the model on screen.
+- One tap = one action: a click whose finger went down on the map (`basti===el_`) but landed on a label or card that appeared under it is swallowed. Double tap / double click goes closer. One-finger drag keeps the ground under the finger; `sinir()` keeps the model on screen.
 - A tap on open ground opens the courtyard card and keeps the camera at the tapped spot; a region chosen from a menu, card or search (`yakin=true`) flies in to `bolgeU()`.
 - `tpVurgu` (narration) never moves the camera away from the open building.
 - Overview (`genel`, `genelH`) includes the First Courtyard on computers too. The "🏛 Imperial Mint Museums" label (first `ROTA` entry, `one`) stands over the EAST ENTRANCE (owner, 2026-12-29) and is shown at every distance; museum numbers appear closer in.
@@ -192,3 +192,10 @@ Worker (`worker/src/stat.js`, KV binding `STATS` in wrangler.toml; everything is
 
 ## Trees and paths of the Second Courtyard (2026-12-29)
 - For **Today** the trees are traced from the owner's Google Maps satellite screenshot: `SERVI` (cypresses, at the foot of the tree, not at the tip of the shadow) and `TAC` (round crowns with radius), in screenshot pixels, turned into plan pixels by `A2()`. Paths (`YOL2`) and lawn (`CIM2`) use the same mapping. For the centuries the older schematic trees are shown instead (`AG2.bugun` / `AG2.eski`, switched in `boya()`). Heights are estimates; trees hidden under larger crowns may be missing. Test: `tests/agaclar.py`.
+- Plane trees (owner, 2026-12-29): `CIN` builds trunk + limbs, leafy clumps and loose leaf sprays (three variants, instanced by `cinarDik`); the old hollow tree in front of the kitchens uses the same clumps. Keep the ground round that old tree free (`yasli`, 132 plan units).
+
+## Search index with places (owner, 2026-12-29: choosing any result zooms to it; test: `tests/arama.py`)
+- `kay/arama.py` says where every search result is: intro sections (`BOLUM`), encyclopedia articles (`MADDE`, else their `nums`), information cards (`KART`), extra search words of buildings (`KELIME`). It is written to `veri.json` as `AY`; the build fails on an unknown section, card or place. New section/article/card -> add its place there.
+- Labels in `ROTA` are search results of kind Place: `id`, `tam` (full name TR/EN/ES), `ara` (search words in all languages). `gizli` = found by search only (cafés and gift shop of the Mint, approximate, read from the visitor sign).
+- `odak(refs)` moves the camera (`sigU` = distance that shows the whole building) and marks the spot: `hedefYer` (pulsing label) or `vurgu`. Articles and cards with a place open a short card on the map (`mad`) with a button to the encyclopedia. `araSil()` clears it all.
+- Ranking in `kay/ara.js`: exact title, whole words in the title, whole words in synonyms, beginnings of words, then text. Results with a place show 📍.

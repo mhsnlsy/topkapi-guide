@@ -81,7 +81,7 @@ function tara(){for(const id of['panel','detay','entp']){const k=document.getEle
 let bekle=0;new MutationObserver(()=>{if(!bekle)bekle=setTimeout(()=>{bekle=0;tara()},80)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 new MutationObserver(()=>{yaz();tara()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.tpAns={ac,kapat,N,dugme:btn};
-window.tpAnsAra=L=>Object.keys(N).filter(i=>!N[i].n&&!N[i].kart).map(i=>({t:N[i].t[L],alt:N[i].t.en+' '+N[i].t.tr+' '+(N[i].t.es||''),k:S[L].ac,x:N[i].x[L],n:null,go:()=>ac('madde',i)}));
+window.tpAnsAra=L=>Object.keys(N).filter(i=>!N[i].n&&!N[i].kart).map(i=>({i,t:N[i].t[L],alt:N[i].t.en+' '+N[i].t.tr+' '+(N[i].t.es||''),k:S[L].ac,x:N[i].x[L],n:null,go:()=>ac('madde',i)}));
 if(window.tpAnsYer)window.tpAnsYer(btn);else if(yer)yer.before(btn);
 yaz();tara();
 })

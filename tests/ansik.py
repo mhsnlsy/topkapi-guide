@@ -30,7 +30,7 @@ with sync_playwright() as p:
             g.keyboard.press('Escape');g.evaluate('tpAns.kapat()')
             # search box finds encyclopedia entries
             g.fill(q,'devshirme');g.wait_for_timeout(300)
-            g.locator('#sonuc button',has_text='Devshirme').first.click();assert g.is_visible('#ans');g.evaluate('tpAns.kapat()')
+            g.locator('#sonuc button',has_text='Devshirme').first.click();g.wait_for_timeout(200);(g.is_visible('#ans') or g.evaluate("document.getElementById('madAc').click()"));assert g.is_visible('#ans');g.evaluate('tpAns.kapat()')
             g.locator(lang).evaluate('e=>e.click()');g.wait_for_timeout(300)
             g.evaluate("tpAns.ac('madde','divan')");assert 'Bağlantılar' in g.inner_text('#ans')
             if w==400: g.screenshot(path=f'/tmp/a_{name}_{w}_tr.png')
