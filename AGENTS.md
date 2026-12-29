@@ -178,5 +178,5 @@ Worker (`worker/src/stat.js`, KV binding `STATS` in wrangler.toml; everything is
 - The five museums have their own card `DM` (EN/TR/ES), handled like `CN`: opened from the overview panel, from the Imperial Mint building card (k31), from search on both pages, narrated, and in the full guide e-book. The First Courtyard introduction (`BC`) keeps one short pointer section (`BC_SEC`).
 - Section order follows the visitor signs on site (1 cartography, 2 calligraphy, 3 porcelain, 4 mint, 5 armoury). `DMG` in `model.tpl.html` holds the positions of the five museum sections for the jump buttons: update it when sections are added or moved.
 - Content comes from the panels the owner photographed on site. No panel of the Museum of Calligraphy has been seen yet; object counts (10,500 / 5,000 / 2,500 / 2,000 / 500 / 200) come from press reports.
-- The mint is dated to the early 18th century (1727) on this site, not the 17th.
+- The main mint moved to this site in the early 18th century (1727); one source has coins struck here from the early 17th, so the 17th century is marked "earlier form" (`00122` in `topkapi.html`).
 - The Four-Hour Tour e-book takes only the overview, the coin-making section and the five museum sections.

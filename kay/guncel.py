@@ -191,16 +191,16 @@ EK = {n: [(tr, en) for en, tr in l] for n, l in EK.items()}
 
 # ---------------------------------------------------------------- Imperial Mint building card (k31): EN, TR
 BA31_EN = ("Early 18th c. (1727) on this site; museums since 2026.", [
-    "The mint where the state struck its coins. It moved to this site in the early 18th century and later became one of the largest workplaces in Istanbul.",
+    "The mint where the state struck its coins. Coins are said to have been struck here already in the 17th century; the main mint moved to this site in the early 18th and became one of the largest workplaces in Istanbul.",
     "Since late October 2026 it has been open as five museums: cartography, calligraphy, palace porcelain, the mint and industrial instruments, and the royal armoury. The button below opens the guide to them.",
     "It is the largest museum area of the palace: about 10,500 objects in 46 halls. Plan at least one hour, about two hours for all five museums.",
 ])
 BA31_TR = (18, "Bugünkü yerinde 18. yüzyıl başı (1727); 2026'dan beri müze.", [
-    "Devletin sikke bastığı darphane. Bugünkü yerine 18. yüzyılın başında taşındı, sonra İstanbul'un en büyük iş yerlerinden biri oldu.",
+    "Devletin sikke bastığı darphane. Burada 17. yüzyılda da sikke basıldığı söylenir; ana darphane 18. yüzyılın başında bu yere taşındı ve İstanbul'un en büyük iş yerlerinden biri oldu.",
     "Ekim 2026'nın sonundan beri beş müze olarak açıktır: harita, hat, saray porselenleri, darphane ve endüstri araçları, saray silahları. Aşağıdaki düğme müzelerin rehberini açar.",
     "Sarayın en büyük müze alanıdır: 46 salonda yaklaşık 10.500 eser. En az bir saat, beşini de görmek için yaklaşık iki saat ayırın.",
 ])
 ES[BA31_EN[0]] = "Principios del siglo XVIII (1727) en este lugar; museos desde 2026."
-ES[BA31_EN[1][0]] = "La ceca donde el Estado acuñaba su moneda. Se trasladó a este lugar a principios del siglo XVIII y llegó a ser uno de los mayores centros de trabajo de Estambul."
+ES[BA31_EN[1][0]] = "La ceca donde el Estado acuñaba su moneda. Se dice que aquí ya se acuñaba en el siglo XVII; la ceca principal se trasladó a este lugar a principios del XVIII y llegó a ser uno de los mayores centros de trabajo de Estambul."
 ES[BA31_EN[1][1]] = "Desde finales de octubre de 2026 está abierta como cinco museos: cartografía, caligrafía, porcelana del palacio, la ceca y los instrumentos industriales, y la armería real. El botón de abajo abre la guía de los museos."
 ES[BA31_EN[1][2]] = "Es la mayor zona de museos del palacio: unos 10.500 objetos en 46 salas. Calcule al menos una hora, unas dos horas para los cinco museos."
