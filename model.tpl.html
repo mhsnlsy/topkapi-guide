@@ -284,7 +284,7 @@ const DEN=(()=>{const n0=sc.children.length,IM=(u,v)=>{const a=(u-613)*3.18,b=(v
  return{agac,yasak,pip,IM,uzk}})();
 (function(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const icn=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 const yer=[];V.G.g.forEach(a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=Math.round((x1-x0)*(y1-y0)/5200);for(let i=0;i<n*3&&yer.length<4000;i++){const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(icn(p,a)&&rnd()<.45&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}});
-for(let i=0;i<2000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>1128&&p[0]<1345&&p[1]>1230&&p[1]<1910)&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}
+for(let i=0;i<2000;i++){const p=[-650+rnd()*2700,-250+rnd()*3550];if(!icn(p,V.G.z)&&!(p[1]>2380&&p[0]>100&&p[0]<1560)&&!(p[0]>-32&&p[0]<110&&p[1]>2640&&p[1]<3145)&&!(p[0]>1128&&p[0]<1345&&p[1]>1230&&p[1]<1910)&&!(p[0]>1305&&p[0]<1378&&p[1]>1728&&p[1]<1910))yer.push(p)}
 for(let i=yer.length-1;i>=0;i--){const[x,y]=yer[i];if(x>770&&x<1125&&y>1275&&y<1430||x>660&&x<860&&y>2220&&y<2420)yer.splice(i,1)}
 const yakin=(x,y)=>YOL2.some(l=>l.slice(1).some((b,i)=>{const a=l[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<30}))||Math.hypot(x-842,y-1719)<60;
 for(let i=yer.length-1;i>=0;i--)if(yakin(...yer[i]))yer.splice(i,1);
@@ -367,31 +367,36 @@ kubbe(g,m,-12,78,0,28);
 koy(g,cil8(48),m.tugla,148,24,0,36,48,36);koy(g,kubbeG,m.kubbe,148,48,0,37,18,37);
 for(const e of[-1,1]){k(130,22,14,m.tugla,-115,0,e*55);k(136,3,20,m.kursun,-115,22,e*55)}k(14,22,110,m.tugla,-173,0,0);k(20,3,124,m.kursun,-173,22,0)}
 // Mint: long tile-roofed ranges around small courts.
-// Imperial Mint: traced from the visitor-route sign on site (owner's photo; the bottom of the sign is south, 2026-12-29). DP turns sign pixels into plan pixels.
-const DP=(x,y)=>[195+(x-400)*.31,2500+(y-460)*.433];
-const DPD=[[540,465],[1412,490],[1440,580],[1650,700],[1672,885],[1772,1245],[1376,1275],[1085,1300],[1055,1145],[1035,960],[690,985],[640,1033],[400,1033]].map(p=>DP(...p)); // outer line of the complex
-const DPB=[ // [x1,y1,x2,y2,height,shed] of each building, on the sign
-[565,592,1048,668,22],[575,668,706,820,22],[595,815,930,888,22],[940,672,1072,866,26], // 3 porcelain: four wings round a court
-[597,898,1024,968,18],
-[1072,598,1190,656,22],[1086,662,1220,736,24],[1086,742,1220,808,24],[1094,814,1230,924,26], // 4 mint
-[1236,740,1470,890,30],[1268,896,1562,998,24],[1236,652,1418,732,18,1],[1232,586,1356,646,16,1], // 5 armoury and the sheds behind it
-[1282,1022,1636,1098,20],
-[1036,936,1212,1140,26],                       // 2 calligraphy
-[1082,1148,1300,1282,22],                      // 1 cartography, beside the south entrance
-[640,498,842,598,18,1],[545,502,634,598,16,1],[902,476,1026,550,18,1],[1032,476,1142,550,18,1]]; // galleries, toilets
-const DPT=[[1420,1120],[1480,1150],[1540,1130],[1600,1160],[1660,1140],[1500,1215],[1580,1215],[1650,1210],[1350,1120],[760,740],[880,700],[900,745],[790,775],[1500,650],[1560,700],[1600,780],[1520,790],[1600,860],[560,700],[545,790],[525,860],[1190,515],[1320,530],[1650,960],[1690,1040]];
+// Imperial Mint: buildings traced from the owner's Google Maps satellite view (2026-12-29); names and numbers from the visitor-route sign.
+// DP turns pixels of that screenshot (north up) into plan pixels: the plan's +x runs along Hagia Irene's axis (31.5 degrees), anchored on its main dome.
+const DP=(x,y)=>[515+(x*.853+y*.522-1833)*.40,2989+(y*.853-x*.522-285)*.37];
+const DPD=[[735,50],[850,105],[945,185],[1045,245],[1255,330],[1450,372],[1560,445],[1700,520],[1690,650],[1602,745],[1555,815],[1475,940],[1318,900],[1058,745],[888,1066],[780,1035],[420,850],[285,735],[285,610],[430,430],[590,230]].map(p=>DP(...p)); // outer line of the complex
+const DPB=[ // four corners of each building, height, 1 = lead or metal roof
+[[655,418],[748,478],[545,750],[430,790],22],[[752,488],[985,632],[918,748],[692,592],24],[[850,708],[932,758],[782,1030],[700,985],22],[[545,752],[752,850],[700,985],[430,795],21], // 3 porcelain: wings round a garden court
+[[1000,715],[1048,745],[862,1062],[782,1022],20],
+[[730,300],[833,376],[775,470],[672,408],24],[[837,380],[925,435],[862,528],[777,472],24],[[928,437],[1008,492],[955,578],[864,530],24],[[1010,494],[1135,570],[1048,665],[957,582],25], // 4 mint
+[[1060,250],[1250,340],[1130,535],[945,410],30],[[1270,340],[1385,408],[1265,605],[1148,528],24], // 5 armoury
+[[1450,390],[1540,442],[1455,582],[1362,528],20],[[1378,555],[1455,605],[1400,682],[1310,632],22],
+[[930,230],[1035,272],[950,408],[850,345],20,1],[[798,190],[912,262],[865,338],[757,270],17,1],[[858,115],[938,172],[905,222],[808,180],16],
+[[1130,592],[1390,745],[1300,888],[1056,734],27],     // 2 calligraphy
+[[1400,740],[1550,812],[1472,935],[1322,893],23],     // 1 cartography, beside the south entrance
+[[330,682],[425,738],[390,795],[297,735],15,1]];      // toilets
+const DPG=[[[412,468],[530,570],[432,728],[302,640]],[[578,245],[652,312],[512,485],[436,424]]]; // art galleries G1 and G2: not in use (owner, 2026-12), so only the plot and a title
+const DPT=[[1560,545],[1620,500],[1675,545],[1600,615],[1655,605],[1530,625],[1500,560],[1570,690],[1640,670],[710,135],[745,175],[695,185],[668,600],[745,660],[735,745],[690,790],[785,790],[1230,285],[1170,265],[600,440],[555,500],[640,360],[560,900],[640,960]];
 function darphane(g,m){const q=new THREE.Group(),ox=g.position.x,oz=g.position.z;q.position.set(-ox,0,-oz);g.add(q);
-const R=([a,b,c,d])=>[[a,b],[c,b],[c,d],[a,d]].map(p=>DP(...p));
-DPB.forEach(b=>{const r=R(b);cokgen(q,r,b[4],m.duvar);cokgen(q,r,3,m.sokel,0,1);kirma(q,r,b[4],b[5]?m.kursun:m.dam)});
-// enclosing wall, open at the two entrances
-const duv=(a,b)=>{const p=DP(...a),r=DP(...b),dx=r[0]-p[0],dz=r[1]-p[1];kutu(5,15,Math.hypot(dx,dz)+2,m.sokel,X((p[0]+r[0])/2),0,Z((p[1]+r[1])/2),q,Math.atan2(dx,dz))};
-[[[540,465],[1330,488]],[[1404,490],[1440,580]],[[1440,580],[1650,700]],[[1650,700],[1672,885]],[[1672,885],[1772,1245]],[[1772,1245],[1424,1272]],[[1328,1278],[1300,1280]],[[540,465],[400,1033]],[[400,1033],[640,1033]],[[640,1033],[690,968]]].forEach(l=>duv(...l));
-// gates: the south one is the stone portal towards Hagia Irene and the First Courtyard
-const kapi=(x,y,w,h)=>{const p=DP(x,y),cx=X(p[0]),cz=Z(p[1]);for(const s of[-1,1])kutu(w*.3,h*.72,8,m.korn,cx+s*w*.35,0,cz,q);kutu(w,h*.28,8,m.korn,cx,h*.72,cz,q);kutu(w+5,2.5,11,m.sokel,cx,h,cz,q)};
-kapi(1376,1275,30,32);kapi(1367,489,24,22);
-// paved lanes and trees
-const b=new THREE.Group(),tas=mat(0xcfc6b2);q.add(b);
-[[1340,1000,1400,1275],[1215,930,1262,1145],[1340,480,1395,590],[850,560,1400,590],[1222,590,1236,935],[1030,888,1262,934]].forEach(r=>{const a=R(r).map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))),o=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(a)),tas);o.rotation.x=-Math.PI/2;o.position.y=.4;o.receiveShadow=true;b.add(o)});
+DPB.forEach(b=>{const r=b.slice(0,4).map(p=>DP(...p));cokgen(q,r,b[4],m.duvar);cokgen(q,r,3,m.sokel,0,1);kirma(q,r,b[4],b[5]?m.kursun:m.dam)});
+// enclosing walls, open at the two entrances; the higher one is the old wall between the workshops and the garden side
+const duv=(a,b,h=14,w=5)=>{const p=DP(...a),r=DP(...b),dx=r[0]-p[0],dz=r[1]-p[1];kutu(w,h,Math.hypot(dx,dz)+2,m.sokel,X((p[0]+r[0])/2),0,Z((p[1]+r[1])/2),q,Math.atan2(dx,dz))};
+[[[830,96],[945,185]],[[945,185],[1045,245]],[[1250,330],[1450,372]],[[1450,372],[1560,445]],[[1560,445],[1700,520]],[[1700,520],[1690,650]],[[1690,650],[1614,742]],[[780,1035],[420,850]],[[420,850],[285,735]],[[735,50],[752,60]]].forEach(l=>duv(...l));
+duv([838,112],[680,372],22,6);
+// gates: the south one is the stone portal towards the First Courtyard; r = turned a quarter
+const kapi=(x,y,w,h,r)=>{const p=DP(x,y),k=new THREE.Group();k.position.set(X(p[0]),0,Z(p[1]));k.rotation.y=r;q.add(k);for(const s of[-1,1])kutu(w*.3,h*.72,8,m.korn,s*w*.35,0,0,k);kutu(w,h*.28,8,m.korn,0,h*.72,0,k);kutu(w+5,2.5,11,m.sokel,0,h,0,k)};
+kapi(1580,778,30,32,Math.PI/2);kapi(784,72,24,22,0);
+// paved lanes, gallery plots and trees
+const b=new THREE.Group(),tas=mat(0xcfc6b2),bos=mat(0xbdb39c);q.add(b);
+const zem=(l,mm,y)=>{const o=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(l.map(p=>DP(...p)).map(p=>new THREE.Vector2(X(p[0]),-Z(p[1]))))),mm);o.rotation.x=-Math.PI/2;o.position.y=y;o.receiveShadow=true;b.add(o)};
+[[[745,275],[1600,762],[1562,808],[715,305]],[[760,80],[820,108],[660,395],[590,450],[535,520],[500,490]],[[1048,665],[1090,600],[1140,590],[1056,734],[1000,705]],[[640,590],[840,715],[745,850],[555,745]],[[985,632],[1000,715],[782,1022],[770,1010],[932,758]]].forEach(l=>zem(l,tas,.4));
+DPG.forEach(l=>{zem(l,bos,.7);const r=l.map(p=>DP(...p));r.forEach((p,i)=>{const n=r[(i+1)%4],dx=n[0]-p[0],dz=n[1]-p[1];kutu(1.6,1.6,Math.hypot(dx,dz),tas,X((p[0]+n[0])/2),.4,Z((p[1]+n[1])/2),b,Math.atan2(dx,dz))})});
 const tg=new THREE.IcosahedronGeometry(1,1),ye=[mat(0x4d7b38),mat(0x35602b)],gv=mat(0x6b5239);DPT.forEach((t,i)=>{const p=DP(...t),s=8+i%4*1.4;koy(b,sil,gv,X(p[0]),s*.7,Z(p[1]),1.4,s*1.4,1.4);koy(b,tg,ye[i%2],X(p[0]),s*1.8,Z(p[1]),s,s*.9,s)});g.userData.bahce=b}
 // Bâbüsselâm (Gate of Salutation): two octagonal towers with pointed lead caps, a crenellated wall and a deep arch.
 function babusselam(g,m){m.tas=mat(0xeeeae0);m.koyu=mat(0x7b8592);m.bayrak=mat(0xcc2229);
@@ -502,9 +507,9 @@ yapiP({no:null,id:x.id,ad:x.a,adE:x.aE,adS:x.aS,k:null,d,ozel:2,kit:!!x.kut,basl
 // Bugünkü gezi güzergâhı: Harem'e İkinci Avlu'dan girilir, Üçüncü Avlu'ya çıkılır (plan no. 13 ve 48)
 const ROTA=[{ad:['Harem girişi','Harem entrance','Entrada al Harén'],x:505,y:1581,yon:-1,renk:0x1f9d55,no:13},{ad:['Harem çıkışı','Harem exit','Salida del Harén'],x:632,y:1130,yon:1,renk:0xd9480f,no:48},{ad:['Sarnıç kalıntısı','Cistern remains','Restos de la cisterna'],x:842,y:1719,top:14,git:'Sarnıç|cisterns'},{ad:['Bilet gişesi','Ticket office','Taquilla'],x:835,y:2465,top:26,k:33},{ad:['🚻 Tuvalet','🚻 Toilets','🚻 Aseos'],x:1170,y:1900,top:16,no:5},{ad:['🌙 İftariye Kameriyesi','🌙 İftar Pavilion','🌙 Pabellón del Iftar'],x:480,y:395,top:20,no:51},
 // Imperial Mint museums: the two entrances and the museum numbers of the visitor signs; yak = shown only when the camera is nearer than this, dm = section of the DM card
-{ad:['Darphane güney girişi','Mint museums: south entrance','Casa de la Moneda: entrada sur'],x:DP(1376,0)[0],y:DP(0,1275)[1]+22,yon:1,don:Math.PI/2,kuc:.42,yuk:44,ok:'⬆ ',renk:0x1f9d55,dm:0,yak:1500},
-{ad:['Darphane kuzey girişi','Mint museums: north entrance','Casa de la Moneda: entrada norte'],x:DP(1367,0)[0],y:DP(0,489)[1]-20,yon:1,don:-Math.PI/2,kuc:.42,yuk:36,ok:'⬇ ',renk:0x1f9d55,dm:0,yak:1100},
-...[[1190,1215,2,'Harita','Maps','Mapas'],[1124,1040,5,'Hat','Calligraphy','Caligrafía'],[835,745,6,'Porselen','Porcelain','Porcelana'],[1152,740,13,'Darphane','Mint','Ceca'],[1354,815,15,'Silahlar','Armoury','Armería']].map(([x,y,dm,...a],i)=>({ad:a.map(t=>(i+1)+' · '+t),x:DP(x,0)[0],y:DP(0,y)[1],top:44,dm,yak:900}))];
+...[[['Darphane güney girişi','Mint museums: south entrance','Casa de la Moneda: entrada sur'],1580,778,[24,0],{yon:-1,ok:'⬅ ',yuk:44,yak:1500}],[['Darphane kuzey girişi','Mint museums: north entrance','Casa de la Moneda: entrada norte'],784,72,[0,-20],{yon:1,don:-Math.PI/2,ok:'⬇ ',yuk:36,yak:1100}]].map(([ad,x,y,k,o])=>{const p=DP(x,y);return Object.assign({ad,x:p[0]+k[0],y:p[1]+k[1],kuc:.42,renk:0x1f9d55,dm:0},o)}),
+...[[1436,845,2,'Harita','Maps','Mapas'],[1220,740,5,'Hat','Calligraphy','Caligrafía'],[690,700,6,'Porselen','Porcelain','Porcelana'],[905,475,13,'Darphane','Mint','Ceca'],[1098,385,15,'Silahlar','Armoury','Armería']].map(([x,y,dm,...a],i)=>({ad:a.map(t=>(i+1)+' · '+t),x:DP(x,y)[0],y:DP(x,y)[1],top:44,dm,yak:1300})),
+...[[['G1 · Sanat Galerisi 1 (kapalı)','G1 · Art Gallery 1 (closed)','G1 · Galería de Arte 1 (cerrada)'],418,602,8],[['G2 · Sanat Galerisi 2 (kapalı)','G2 · Art Gallery 2 (closed)','G2 · Galería de Arte 2 (cerrada)'],545,366,8],[['🚻 Tuvalet','🚻 Toilets','🚻 Aseos'],360,738,28]].map(([ad,x,y,top])=>({ad,x:DP(x,y)[0],y:DP(x,y)[1],top,dm:0,yak:900}))];
 // bilet gişesi Has Fırın binasının içinde: yalnızca ön (yola bakan) yüzünde etiket
 ROTA.forEach(a=>{if(!a.yon){a.mer=new THREE.Vector3(X(a.x),a.top,Z(a.y));return}const s=new THREE.Shape([[-38,-8],[8,-8],[8,-20],[38,0],[8,20],[8,8],[-38,8]].map(p=>new THREE.Vector2(p[0]*a.yon,p[1])));a.g=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:6,bevelEnabled:false}),new THREE.MeshBasicMaterial({color:a.renk}));a.g.rotation.x=-Math.PI/2;const yk=a.yuk||70;a.g.position.set(X(a.x),yk,Z(a.y));if(a.don)a.g.rotation.z=a.don;if(a.kuc)a.g.scale.setScalar(a.kuc);sc.add(a.g);a.mer=new THREE.Vector3(X(a.x),yk,Z(a.y));a.top=yk+(a.kuc?14:22)});
 
@@ -516,17 +521,17 @@ const BI=(u,v)=>{const a=(u-535)*.857,b=(v-118)*.857;return[759+a*.99912+b*.0418
 // Bâb-ı Hümâyûn'dan çıkan yol güvenlik noktasına kadar hafif sağa gider, sonra sola kıvrılır ve Bâbüsselâm'a kadar hemen hemen düz uzanır (yakın çekim 3B görüntüden)
 const YOLN=[[716,3248],[734,3186],[758,3126],[725,3070],[684,2996],[683,2900],[684,2860],[698,2740],[726,2584],[753,2411],[759,2262]];
 const YOLP=(()=>{const o=[],P=i=>YOLN[Math.max(0,Math.min(YOLN.length-1,i))];for(let i=0;i<YOLN.length-1;i++)for(let k=0;k<6;k++){const t=k/6,a=P(i-1),b=P(i),c=P(i+1),d=P(i+2),f=(u,v,w,z)=>.5*(2*v+(-u+w)*t+(2*u-5*v+4*w-z)*t*t+(-u+3*v-3*w+z)*t*t*t);o.push([f(a[0],b[0],c[0],d[0]),f(a[1],b[1],c[1],d[1])])}o.push(YOLN[YOLN.length-1]);return o})();
-alan([[150,2480],[1520,2480],[1520,GY+30],[150,GY+30]],0x9bb368,-3,TX.grass,70);
-[[29,Math.round(GK[0])-65,GY-35,Math.round(GK[0])+65,GY+35,'g',46],[30,358,2903,538,3047,'d',60],[31,195,2500,620,2868,'f',28],[32,40,2250,190,2400,'c',40],[33,790,2385,880,2545,'m',24],[34,1270,2500,1310,2540,'t',90]].forEach(([k,a,b,c,d,t,h])=>yapi({no:null,ad:M[k][0],adE:V.BAN[k],k,x1:a,y1:b,x2:c,y2:d,tip:t,h,dis:true}));
+alan([[150,2480],[1520,2480],[1520,GY+30],[600,GY+30],[345,3150],[40,3122],[-10,3062],[6,2720]],0x9bb368,-3,TX.grass,70);
+[[29,Math.round(GK[0])-65,GY-35,Math.round(GK[0])+65,GY+35,'g',46],[30,358,2903,538,3047,'d',60],[31,48,2742,500,3072,'f',28],[32,40,2250,190,2400,'c',40],[33,790,2385,880,2545,'m',24],[34,1270,2500,1310,2540,'t',90]].forEach(([k,a,b,c,d,t,h])=>yapi({no:null,ad:M[k][0],adE:V.BAN[k],k,x1:a,y1:b,x2:c,y2:d,tip:t,h,dis:true}));
 
 {const g=new THREE.Group(),tas=mat(0xd8cdb4),yol=0xd6cdb8;
 YOLP.reduce((a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),w=18,ox=-dy/n*w,oy=dx/n*w,ex=dx/n*4,ey=dy/n*4;alan([[a[0]-ex+ox,a[1]-ey+oy],[b[0]+ex+ox,b[1]+ey+oy],[b[0]+ex-ox,b[1]+ey-oy],[a[0]-ex-ox,a[1]-ey-oy]],yol,-2.4,TX.pave,56);return b});
-const DYOL=[[498,2862],[506,2884],[590,2892],[684,2880]];DYOL.slice(1).forEach((b,i)=>{const a=DYOL[i],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),ox=-dy/n*8,oy=dx/n*8,ex=dx/n*4,ey=dy/n*4;alan([[a[0]-ex+ox,a[1]-ey+oy],[b[0]+ex+ox,b[1]+ey+oy],[b[0]+ex-ox,b[1]+ey-oy],[a[0]-ex-ox,a[1]-ey-oy]],yol,-2.2,TX.pave,56)});
-[[[150,2480],[690,2250]],[[828,2255],[1520,2480]],[[1520,2480],[1520,GY]],[[1520,GY],[Math.round(GK[0])+65,GY]],[[Math.round(GK[0])-65,GY],[150,GY]],[[150,GY],[150,2480]]].concat([[[487,640],[480,950],[470,1040]],[[470,1040],[598,1048],[597,830]]].flatMap(l=>l.slice(1).map((q,i)=>[BI(...l[i]),BI(...q)]))).forEach(([a,b])=>{const dx=b[0]-a[0],dz=b[1]-a[1];kutu(8,24,Math.hypot(dx,dz),tas,X((a[0]+b[0])/2),-3,Z((a[1]+b[1])/2),g,Math.atan2(dx,dz))});
+const DYOL=[[488,2824],[540,2832],[610,2856],[684,2866]];DYOL.slice(1).forEach((b,i)=>{const a=DYOL[i],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),ox=-dy/n*8,oy=dx/n*8,ex=dx/n*4,ey=dy/n*4;alan([[a[0]-ex+ox,a[1]-ey+oy],[b[0]+ex+ox,b[1]+ey+oy],[b[0]+ex-ox,b[1]+ey-oy],[a[0]-ex-ox,a[1]-ey-oy]],yol,-2.2,TX.pave,56)});
+[[[150,2480],[690,2250]],[[828,2255],[1520,2480]],[[1520,2480],[1520,GY]],[[1520,GY],[Math.round(GK[0])+65,GY]],[[Math.round(GK[0])-65,GY],[345,3150]],[[345,3150],[40,3122]],[[40,3122],[-10,3062]],[[-10,3062],[6,2720]],[[6,2720],[150,2480]]].concat([[[487,640],[480,950],[470,1040]],[[470,1040],[598,1048],[597,830]]].flatMap(l=>l.slice(1).map((q,i)=>[BI(...l[i]),BI(...q)]))).forEach(([a,b])=>{const dx=b[0]-a[0],dz=b[1]-a[1];kutu(8,24,Math.hypot(dx,dz),tas,X((a[0]+b[0])/2),-3,Z((a[1]+b[1])/2),g,Math.atan2(dx,dz))});
 const tac=new THREE.IcosahedronGeometry(1,1),yaprak=[mat(0x4d7b38),mat(0x35602b)],govde=mat(0x6b5239);let t=5;const r=()=>(t=(t*16807)%2147483647)/2147483647;
-for(let i=0,n=0;i<900&&n<130;i++){const x=180+r()*1310,y=2480+r()*720;if(DEN.uzk(x,y,YOLP)<52)continue;if((x<660&&y<2960)||(x>300&&x<620&&y>2870&&y<3070)||(x>770&&x<910&&y>2370&&y<2560)||(x>600&&x<830&&y>GY-100))continue;n++;const s=13+r()*13;koy(g,sil,govde,X(x),s*.6,Z(y),2.5,s*1.2,2.5);koy(g,tac,yaprak[n%2],X(x),s*1.6,Z(y),s,s*.9,s)}
+for(let i=0,n=0;i<900&&n<130;i++){const x=180+r()*1310,y=2480+r()*720;if(DEN.uzk(x,y,YOLP)<52)continue;if((x<660&&y<2960)||(x<345&&y<3090)||(x<600&&y>3130)||(x>300&&x<620&&y>2870&&y<3070)||(x>770&&x<910&&y>2370&&y<2560)||(x>600&&x<830&&y>GY-100))continue;n++;const s=13+r()*13;koy(g,sil,govde,X(x),s*.6,Z(y),2.5,s*1.2,2.5);koy(g,tac,yaprak[n%2],X(x),s*1.6,Z(y),s,s*.9,s)}
 // yürüyüş yolunun iki yanındaki ağaç sırası
-YOLN.slice(1).forEach((q,i)=>{const a=YOLN[i],dx=q[0]-a[0],dy=q[1]-a[1],n=Math.hypot(dx,dy);for(let d=10;d<n;d+=46)for(const k of[-1,1]){const x=a[0]+dx/n*d+(-dy/n)*k*(44+r()*16),y=a[1]+dy/n*d+(dx/n)*k*(44+r()*16),s=13+r()*12;if(x<684&&(DEN.uzk(x,y,DYOL)<s+10||x-s<DP(1772,0)[0]&&y<2870))continue;koy(g,sil,govde,X(x),s*.6,Z(y),2.5,s*1.2,2.5);koy(g,tac,yaprak[(i+d)%2|0],X(x),s*1.6,Z(y),s,s*.9,s)}});
+YOLN.slice(1).forEach((q,i)=>{const a=YOLN[i],dx=q[0]-a[0],dy=q[1]-a[1],n=Math.hypot(dx,dy);for(let d=10;d<n;d+=46)for(const k of[-1,1]){const x=a[0]+dx/n*d+(-dy/n)*k*(44+r()*16),y=a[1]+dy/n*d+(dx/n)*k*(44+r()*16),s=13+r()*12;if(x<684&&(DEN.uzk(x,y,DYOL)<s+10))continue;koy(g,sil,govde,X(x),s*.6,Z(y),2.5,s*1.2,2.5);koy(g,tac,yaprak[(i+d)%2|0],X(x),s*1.6,Z(y),s,s*.9,s)}});
 sc.add(g)}
 const bilinen=o=>o.k!==null?M[o.k]:null;
 const durum=o=>{if(!yy)return 2;const y=o.d&&o.d.y;if(y)return y<=yy?2:0;const r=bilinen(o);if(r)return +r[7][yy-15];if(o.dis&&V.BA[o.k])return V.BA[o.k][0]<=yy?2:0;return -1};
@@ -565,7 +570,7 @@ const x=document.createElement('button');x.className='kapat';x.textContent='✕'
 function kartKapat(){$('panel').hidden=true;$('bBilgi').setAttribute('aria-pressed',false);if(sec||hg||ag){sec=null;hg=false;ag=false;boya();panel();pinKur()}}
 const inP=(p,a)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[xi,yi]=a[i],[xj,yj]=a[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c};
 function haremAc(){sec=null;hg=true;ag=false;mini=true;$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true);boya();panel();pinKur();git(new THREE.Vector3(X(300),0,Z(1100)),Math.max(220,uz*.94))}
-function avluAc(k='AV',uc){sec=null;hg=false;ag=k;mini=true;$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true);boya();panel();pinKur();{const c={BC:[660,2760],AV:[785,1740],GN:[700,1200],TC:[960,830],FC:[880,300],DM:[407,2690]}[k];if(c)git(new THREE.Vector3(X(c[0]),0,Z(c[1])),k==='GN'?genel():k==='DM'?Math.max(420,Math.min(uz*.94,innerWidth<=900?760:560)):Math.max(220,uz*.94))}}
+function avluAc(k='AV',uc){sec=null;hg=false;ag=k;mini=true;$('panel').hidden=false;$('bBilgi').setAttribute('aria-pressed',true);boya();panel();pinKur();{const c={BC:[660,2760],AV:[785,1740],GN:[700,1200],TC:[960,830],FC:[880,300],DM:[285,2900]}[k];if(c)git(new THREE.Vector3(X(c[0]),0,Z(c[1])),k==='GN'?genel():k==='DM'?Math.max(420,Math.min(uz*.94,innerWidth<=900?1100:640)):Math.max(220,uz*.94))}}
 // opens the Imperial Mint museums card at one of its sections (labels on the model)
 function dmAc(i){avluAc('DM');if(!i)return;mini=false;panel();const h=$('dm'+i);if(h)h.scrollIntoView({block:'start'})}
 const EDATA=V.E;/*ENT*/
