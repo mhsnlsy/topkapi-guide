@@ -42,7 +42,7 @@ liste.setAttribute('role','dialog');
 ['pointerdown','click','wheel','touchstart','touchmove'].forEach(t=>[bar,liste,ana].forEach(e=>e.addEventListener(t,x=>x.stopPropagation())));
 // 3D page: under the toolbar; plan index: bottom corner
 const ust=document.getElementById('top');
-const alt=()=>{const g=document.getElementById('gez');return Math.max(ust.getBoundingClientRect().bottom,g&&g.getClientRects().length?g.getBoundingClientRect().bottom:0)};
+const alt=()=>{const g=document.getElementById('gez');return Math.max(ust.getBoundingClientRect().bottom,g&&innerWidth<=900&&g.getClientRects().length?g.getBoundingClientRect().bottom:0)};
 function yerlestir(){for(const e of[ana,bar,liste]){if(ust){e.style.top=Math.round(alt()+8)+'px';e.style.bottom='auto'}else{e.style.bottom='calc(12px + env(safe-area-inset-bottom,0px))';e.style.top='auto'}}
  liste.style.maxHeight=Math.max(220,innerHeight-(ust?alt()+20:24))+'px';kacin()}
 // the floating "Audio guide" badge must never sit on top of the e-book panel: move it beside the panel, or hide it when there is no room

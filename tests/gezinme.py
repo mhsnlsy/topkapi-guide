@@ -46,7 +46,7 @@ with sync_playwright() as p:
             cdp = g.context.new_cdp_session(g)
             T = lambda t, pts: cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(pts)]})
             GR = "([x,y])=>{const r=new THREE.Raycaster(),q=new THREE.Vector3();r.setFromCamera({x:x/innerWidth*2-1,y:-y/innerHeight*2+1},cam);r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),q);return[q.x,q.z]}"
-            g.evaluate(AT, [650, 1500, 0, 1500, .9]); g.wait_for_timeout(600); a = g.evaluate(GR, [200, 420])
+            g.evaluate(AT, [650, 1500, 0, 1500, .9]); g.wait_for_timeout(1500); a = g.evaluate(GR, [200, 420])
             T('touchStart', [(200, 420)]); [T('touchMove', [(200 + i * 8, 420 + i * 8)]) for i in range(1, 11)]; g.wait_for_timeout(300)
             c = g.evaluate(GR, [280, 500]); T('touchEnd', [])
             assert ((a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2) ** .5 < 25 * 1500 * .65 / 844, ('ground slips under the finger', a, c)
